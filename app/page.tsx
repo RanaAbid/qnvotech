@@ -3,7 +3,6 @@ import dynamic from "next/dynamic";
 import { HeroPanel } from "@/components/HeroMotion";
 import { Cta } from "@/components/Cta";
 import { Reveal } from "@/components/Motion";
-import { ColorBand } from "@/components/SectionBackdrop";
 import { ServiceCard } from "@/components/ServiceCard";
 import { Container, TextLink } from "@/components/ui";
 import { FaqStructuredData, StructuredData } from "@/components/JsonLd";
@@ -21,7 +20,7 @@ const ProcessFilm = dynamic(() => import("@/components/ProcessFilm").then((mod) 
 });
 const IndustriesHome = dynamic(() => import("@/components/IndustriesHome").then((mod) => mod.IndustriesHome));
 const HomeTeam = dynamic(() => import("@/components/HomeTeam").then((mod) => mod.HomeTeam));
-const FaqList = dynamic(() => import("@/components/FaqList").then((mod) => mod.FaqList));
+const HomeFaq = dynamic(() => import("@/components/HomeFaq").then((mod) => mod.HomeFaq));
 
 const homeTitle = "AI, Web Development & Technical SEO Company | QNVO Technologies";
 const homeDescription =
@@ -167,22 +166,7 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      <ColorBand tone="deep" className="py-16 md:py-20" aria-labelledby="home-faq-heading">
-        <Container>
-          <Reveal variant="blur">
-            <p className="anim-eyebrow eyebrow">Questions</p>
-            <h2 id="home-faq-heading" className="anim-title mt-3 font-display text-[1.85rem] font-bold md:text-4xl">
-              Straight answers
-            </h2>
-          </Reveal>
-          <Reveal className="mt-8">
-            <FaqList items={faqs.slice(0, 3)} />
-          </Reveal>
-          <Reveal className="anim-cta mt-6">
-            <TextLink href="/faq/">Read all frequently asked questions</TextLink>
-          </Reveal>
-        </Container>
-      </ColorBand>
+      <HomeFaq />
       <Cta />
     </>
   );

@@ -6,6 +6,7 @@ type Variant = "founder" | "compact";
 type Props = {
   member: TeamMember;
   variant?: Variant;
+  index?: number;
 };
 
 function LinkedInIcon() {
@@ -16,21 +17,23 @@ function LinkedInIcon() {
   );
 }
 
-export function TeamCard({ member, variant = "compact" }: Props) {
+export function TeamCard({ member, variant = "compact", index = 0 }: Props) {
   if (variant === "founder") {
     return (
-      <article className="team-card team-card--founder group">
+      <article className="team-card team-card--founder group" style={{ ["--team-i" as string]: index }}>
+        <div className="team-card__halo" aria-hidden="true" />
         <div className="team-card__media">
-          <TeamPortrait
-            slug={member.slug}
-            name={member.name}
-            facePosition={member.facePosition}
-            sizes="(min-width: 1024px) 220px, 45vw"
-            priority
-            className="transition duration-500 ease-out group-hover:scale-[1.04]"
-          />
-          <div className="team-card__media-veil" aria-hidden="true" />
-          <span className="team-card__badge">Founding team</span>
+          <div className="team-card__ring" aria-hidden="true" />
+          <div className="team-card__photo">
+            <TeamPortrait
+              slug={member.slug}
+              name={member.name}
+              facePosition={member.facePosition}
+              sizes="(min-width: 1024px) 180px, 40vw"
+              priority
+              className="transition duration-700 ease-out group-hover:scale-[1.06]"
+            />
+          </div>
         </div>
         <div className="team-card__body">
           <p className="team-card__focus">{member.focus}</p>

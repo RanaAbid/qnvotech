@@ -31,7 +31,7 @@ export const teamMembers: TeamMember[] = [
     image: "/team/abid-nazir.jpg",
     facePosition: "center 14%",
     featured: true,
-    skills: ["Web development", "Front-end", "Custom software", "Team lead"],
+    skills: ["Full-stack", "SEO", "Web development", "Custom software"],
   },
   {
     slug: "usama-khalid",
@@ -57,7 +57,7 @@ export const teamMembers: TeamMember[] = [
     location: "Islamabad, Pakistan",
     linkedin: "https://www.linkedin.com/in/iam-zeeshan-zulfiqar/",
     image: "/team/zeeshan-zulfiqar.jpg",
-    facePosition: "center 88%",
+    facePosition: "center bottom",
     featured: true,
     skills: ["Cloud", "DevOps", "IBM / Azure", "Agentic AI mentoring"],
   },

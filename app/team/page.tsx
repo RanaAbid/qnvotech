@@ -1,6 +1,7 @@
 import { Cta } from "@/components/Cta";
 import { InnerPage } from "@/components/InnerPage";
 import { Reveal } from "@/components/Motion";
+import { TeamAtmosphere } from "@/components/TeamAtmosphere";
 import { TeamCard } from "@/components/TeamCard";
 import { Container, TextLink } from "@/components/ui";
 import { featuredTeam, teamMembers } from "@/content/team";
@@ -38,29 +39,34 @@ export default function TeamPage() {
         }),
       ]}
     >
-      <section className="team-founders-band" aria-labelledby="team-founders-heading">
-        <Container>
+      <section className="team-stage" aria-labelledby="team-founders-heading">
+        <TeamAtmosphere />
+        <Container className="relative z-[1]">
           <Reveal variant="left">
-            <div className="team-founders-band__intro">
-              <p className="eyebrow text-amber">Founding team</p>
-              <h2 id="team-founders-heading" className="mt-3 max-w-2xl font-display text-[1.75rem] font-bold text-white md:text-[2.25rem]">
+            <div className="team-stage__intro">
+              <p className="team-stage__eyebrow">Founding team</p>
+              <h2
+                id="team-founders-heading"
+                className="team-stage__title mt-3 max-w-2xl font-display text-[1.75rem] font-bold md:text-[2.35rem]"
+              >
                 The three who built QNVO
               </h2>
-              <p className="mt-4 max-w-2xl text-lg leading-relaxed text-offwhite/90">
+              <p className="team-stage__copy mt-4 max-w-2xl text-lg leading-relaxed">
                 Abid Nazir, Usama Khalid and Zeeshan Zulfiqar — web, AI and cloud leadership behind the company.
               </p>
             </div>
           </Reveal>
-          <Reveal className="stagger-host team-founders-grid mt-10" variant="scale">
-            {founders.map((member) => (
-              <TeamCard key={member.slug} member={member} variant="founder" />
+          <Reveal className="stagger-host team-founders-grid mt-12" variant="scale">
+            {founders.map((member, index) => (
+              <TeamCard key={member.slug} member={member} variant="founder" index={index} />
             ))}
           </Reveal>
         </Container>
       </section>
 
-      <section className="bg-white py-14 md:py-20" aria-labelledby="team-all-heading">
-        <Container>
+      <section className="team-roster" aria-labelledby="team-all-heading">
+        <div className="team-roster__glow" aria-hidden="true" />
+        <Container className="relative z-[1]">
           <Reveal variant="blur">
             <p className="eyebrow">Engineering roster</p>
             <h2 id="team-all-heading" className="mt-3 font-display text-[1.75rem] font-bold md:text-[2.25rem]">
