@@ -4,7 +4,10 @@ import { Container } from "@/components/ui";
 import { services, servicesInOrder } from "@/lib/data";
 import { contentUpdated, publicEmail, tagline } from "@/lib/site";
 
-const copyrightYear = Number.parseInt(contentUpdated.slice(0, 4), 10) || 2026;
+const copyrightYear = Math.max(
+  Number.parseInt(contentUpdated.slice(0, 4), 10) || new Date().getFullYear(),
+  new Date().getFullYear(),
+);
 
 const company = [
   { href: "/about/", label: "About" },

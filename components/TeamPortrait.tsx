@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useState } from "react";
 
 type Props = {
   slug: string;
@@ -13,17 +12,20 @@ type Props = {
   priority?: boolean;
 };
 
-const EXT_CHAIN = ["jpg", "png", "webp", "svg"] as const;
+/** Known public files — avoids 404 probes for missing jpg/png/webp. */
+const PHOTO_SRC: Record<string, string> = {
+  "abid-nazir": "/team/abid-nazir.jpg",
+  "usama-khalid": "/team/usama-khalid.jpg",
+  "zeeshan-zulfiqar": "/team/zeeshan-zulfiqar.jpg",
+  "muhammad-shahbaz": "/team/muhammad-shahbaz.jpg",
+  "ammar-zaib": "/team/ammar-zaib.png",
+  "talha-kaleem": "/team/talha-kaleem.jpg",
+  "mubashir-naeem": "/team/mubashir-naeem.jpg",
+  "arslan-ijaz": "/team/arslan-ijaz.jpg",
+  "saira-maryum": "/team/saira-maryum.svg",
+  "amna-ijaz": "/team/amna-ijaz.svg",
+};
 
-function buildChain(slug: string, preferredExt?: string) {
-  const start = preferredExt && EXT_CHAIN.includes(preferredExt as (typeof EXT_CHAIN)[number])
-    ? preferredExt
-    : "jpg";
-  const ordered = [start, ...EXT_CHAIN.filter((ext) => ext !== start)];
-  return ordered.map((ext) => `/team/${slug}.${ext}`);
-}
-
-/** Prefers real photo; falls back through png/webp/svg. Face-focused crop by default. */
 export function TeamPortrait({
   slug,
   name,
@@ -32,35 +34,19 @@ export function TeamPortrait({
   className = "",
   priority = false,
 }: Props) {
-  const chain = useMemo(() => {
-    // Prefer the denser Ammar PNG when present.
-    if (slug === "ammar-zaib") return buildChain(slug, "png");
-    return buildChain(slug, "jpg");
-  }, [slug]);
-
-  const [index, setIndex] = useState(0);
-  const src = chain[Math.min(index, chain.length - 1)];
+  const src = PHOTO_SRC[slug] ?? `/team/${slug}.svg`;
   const isSvg = src.endsWith(".svg");
 
   return (
     <Image
       src={src}
-      alt={`${name} — team portrait`}
+      alt={isSvg ? "" : `${name} — team portrait`}
       fill
       priority={priority}
-      unoptimized
+      unoptimized={isSvg}
       sizes={sizes}
       className={`team-portrait ${className}`.trim()}
       style={{ objectPosition: facePosition }}
-      onError={() => {
-        setIndex((current) => Math.min(current + 1, chain.length - 1));
-      }}
-      onLoadingComplete={(img) => {
-        // Guard against HTML/SVG mistakenly served as .jpg
-        if (!isSvg && img.naturalWidth < 2) {
-          setIndex((current) => Math.min(current + 1, chain.length - 1));
-        }
-      }}
     />
   );
 }
