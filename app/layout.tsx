@@ -1,5 +1,6 @@
+import type { CSSProperties } from "react";
 import type { Metadata, Viewport } from "next";
-import { Inter, Sora } from "next/font/google";
+import { JetBrains_Mono, Poppins } from "next/font/google";
 import { headers } from "next/headers";
 import { AnalyticsPageViews } from "@/components/Analytics";
 import { Footer } from "@/components/Footer";
@@ -11,24 +12,24 @@ import { resolveAnalyticsConfig } from "@/lib/analytics";
 import { organizationNode, websiteNode } from "@/lib/seo";
 import { absoluteUrl, companyName, defaultDescription, siteUrl } from "@/lib/site";
 import "./globals.css";
+import "./design-system.css";
 
-const sora = Sora({
+/** Capellan / Fusion-style geometric sans (99designs reference). */
+const poppins = Poppins({
   subsets: ["latin"],
-  // 800 is used by display kickers/titles in globals.css
-  weight: ["600", "700", "800"],
-  variable: "--font-sora",
-  // optional avoids late LCP from font swaps under slow networks / lab throttle
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-poppins",
   display: "optional",
   preload: true,
   adjustFontFallback: true,
 });
 
-const inter = Inter({
+const mono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-inter",
+  weight: ["500"],
+  variable: "--font-mono",
   display: "optional",
-  preload: true,
+  preload: false,
   adjustFontFallback: true,
 });
 
@@ -98,8 +99,20 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   // Browsers strip `nonce` from the DOM after applying CSP. That makes React see a
   // server/client attribute mismatch on hydration — suppress those false warnings.
   return (
-    <html lang="en" className={`${sora.variable} ${inter.variable}`} suppressHydrationWarning>
-      <body data-csp-nonce={nonce} className="bg-offwhite font-sans text-slate antialiased" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${poppins.variable} ${mono.variable}`}
+      style={
+        {
+          ["--font-display"]: "var(--font-poppins)",
+          ["--font-sans"]: "var(--font-poppins)",
+          ["--font-sora"]: "var(--font-poppins)",
+          ["--font-inter"]: "var(--font-poppins)",
+        } as CSSProperties
+      }
+      suppressHydrationWarning
+    >
+      <body data-csp-nonce={nonce} className="bg-paper font-sans text-slate antialiased" suppressHydrationWarning>
         {/* Keeps the menu button on the right if the stylesheet request fails (live hard refresh). */}
         <style
           suppressHydrationWarning
