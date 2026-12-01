@@ -28,6 +28,13 @@ mkdirSync(join(appDir, "_next"), { recursive: true });
 mkdirSync(join(appDir, "public", "_next"), { recursive: true });
 cpSync(join(root, ".next", "static"), join(appDir, "_next", "static"), { recursive: true });
 cpSync(join(root, ".next", "static"), join(appDir, "public", "_next", "static"), { recursive: true });
+// LiteSpeed serves these files itself. public/.htaccess does not cover /_next at the app root.
+const noMultiViews = join(root, "cpanel-root.htaccess");
+if (existsSync(noMultiViews)) {
+  cpSync(noMultiViews, join(appDir, ".htaccess"));
+  cpSync(noMultiViews, join(appDir, "_next", ".htaccess"));
+  cpSync(noMultiViews, join(appDir, "public", "_next", ".htaccess"));
+}
 
 // cPanel servers are Linux x64: replace whatever native sharp binaries the local build traced.
 const imgDir = join(appDir, "node_modules", "@img");

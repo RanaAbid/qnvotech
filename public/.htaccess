@@ -1,3 +1,11 @@
-# LiteSpeed content negotiation turns a hard refresh of a hashed .css/.js file
-# into HTTP 406, so the page renders with no stylesheet.
+# LiteSpeed MultiViews: a hard refresh requests CSS/JS with
+# Accept: text/css,*/*;q=0.1 (and Cache-Control: no-cache).
+# Content negotiation then returns HTTP 406, so the page has no stylesheet.
+# A normal refresh reuses the cached CSS and still looks fine.
 Options -MultiViews
+
+<IfModule mod_mime.c>
+  AddType text/css .css
+  AddType text/javascript .js
+  AddType text/javascript .mjs
+</IfModule>
