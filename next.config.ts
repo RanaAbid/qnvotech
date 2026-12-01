@@ -83,6 +83,7 @@ const nextConfig: NextConfig = {
         headers: [{ key: "Cache-Control", value: "no-store, max-age=0" }, ...headers],
       },
       { source: "/images/:path*", headers: immutable },
+      { source: "/team/:path*", headers: immutable },
       { source: "/logo/:path*", headers: immutable },
       { source: "/videos/:path*", headers: day },
       { source: "/icons/:path*", headers: immutable },
