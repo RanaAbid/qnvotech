@@ -8,6 +8,7 @@ const copyrightYear = Number.parseInt(contentUpdated.slice(0, 4), 10) || 2026;
 
 const company = [
   { href: "/about/", label: "About" },
+  { href: "/team/", label: "Team" },
   { href: "/products/", label: "Products" },
   { href: "/industries/", label: "Industries" },
   { href: "/technologies/", label: "Technologies" },

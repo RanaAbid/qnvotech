@@ -20,6 +20,7 @@ const ProcessFilm = dynamic(() => import("@/components/ProcessFilm").then((mod) 
   loading: () => <section className="process-film" aria-hidden="true" />,
 });
 const IndustriesHome = dynamic(() => import("@/components/IndustriesHome").then((mod) => mod.IndustriesHome));
+const HomeTeam = dynamic(() => import("@/components/HomeTeam").then((mod) => mod.HomeTeam));
 const FaqList = dynamic(() => import("@/components/FaqList").then((mod) => mod.FaqList));
 
 const homeTitle = "AI, Web Development & Technical SEO Company | QNVO Technologies";
@@ -126,6 +127,8 @@ export default async function HomePage() {
       </section>
 
       <ProcessFilm />
+
+      <HomeTeam />
 
       <IndustriesHome
         items={industries.map((item) => ({
