@@ -8,11 +8,15 @@ out
 *.tsbuildinfo
 npm-debug.log*
 .DS_Store
+
+# Lighthouse / perf dumps (regenerate locally when needed)
+scripts/.lh-*.json
 scripts/.lighthouse-*.json
 scripts/.perf-summary.json
 
 # cPanel deploy bundle (built locally, not committed)
 /deploy
 
-# Local browser-check leftovers
+# Local browser-check leftovers + accidental download crumbs
 .tmp-*
+/$
