@@ -1,0 +1,72 @@
+User-Agent: *
+Allow: /
+Disallow: /api/
+Disallow: /privacy/
+Disallow: /terms/
+Disallow: /accessibility/
+Disallow: /privacy-policy/
+Disallow: /terms-of-use/
+Disallow: /accessibility-statement/
+
+User-Agent: GPTBot
+Allow: /
+Disallow: /api/
+Disallow: /privacy/
+Disallow: /terms/
+Disallow: /accessibility/
+Disallow: /privacy-policy/
+Disallow: /terms-of-use/
+Disallow: /accessibility-statement/
+
+User-Agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /privacy/
+Disallow: /terms/
+Disallow: /accessibility/
+Disallow: /privacy-policy/
+Disallow: /terms-of-use/
+Disallow: /accessibility-statement/
+
+User-Agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Disallow: /privacy/
+Disallow: /terms/
+Disallow: /accessibility/
+Disallow: /privacy-policy/
+Disallow: /terms-of-use/
+Disallow: /accessibility-statement/
+
+User-Agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /privacy/
+Disallow: /terms/
+Disallow: /accessibility/
+Disallow: /privacy-policy/
+Disallow: /terms-of-use/
+Disallow: /accessibility-statement/
+
+User-Agent: Google-Extended
+Allow: /
+Disallow: /api/
+Disallow: /privacy/
+Disallow: /terms/
+Disallow: /accessibility/
+Disallow: /privacy-policy/
+Disallow: /terms-of-use/
+Disallow: /accessibility-statement/
+
+User-Agent: CCBot
+Allow: /
+Disallow: /api/
+Disallow: /privacy/
+Disallow: /terms/
+Disallow: /accessibility/
+Disallow: /privacy-policy/
+Disallow: /terms-of-use/
+Disallow: /accessibility-statement/
+
+Host: https://qnvotech.com
+Sitemap: https://qnvotech.com/sitemap.xml

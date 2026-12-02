@@ -1,0 +1,15 @@
+# App-root rules. /_next/static is served from here on cPanel, not from public/.
+# Without this, LiteSpeed MultiViews returns 406 for hashed CSS/JS on hard refresh.
+Options -MultiViews
+
+<IfModule mod_mime.c>
+  AddType text/css .css
+  AddType text/javascript .js
+  AddType text/javascript .mjs
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|mjs|woff2)$">
+    Header set X-Content-Type-Options "nosniff"
+  </FilesMatch>
+</IfModule>
