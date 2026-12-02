@@ -15,5 +15,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
-      - run: npm run typecheck
+      # Build first: it generates next-env.d.ts, which is not committed.
       - run: npm run build
+      - run: npm run typecheck
