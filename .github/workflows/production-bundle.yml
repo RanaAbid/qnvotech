@@ -1,0 +1,64 @@
+name: Production bundle
+
+# Builds the site on GitHub and commits the ready-to-run files to the `production`
+# branch. The cPanel server checks out `production`, so it never runs npm or next build.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: production-bundle
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_SITE_URL: https://qnvotech.com
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run package:cpanel
+
+      - name: Commit bundle to the production branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          PROD="$RUNNER_TEMP/production"
+          if git ls-remote --exit-code --heads origin production >/dev/null; then
+            git fetch --depth=1 origin production:refs/remotes/origin/production
+            git worktree add -B production "$PROD" origin/production
+          else
+            git worktree add --orphan -b production "$PROD"
+          fi
+
+          # Replace everything with the fresh bundle (history stays linear so cPanel can pull).
+          find "$PROD" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a deploy/app/. "$PROD/"
+          rm -rf "$PROD/.next/cache"
+          cp scripts/cpanel/deploy.sh "$PROD/deploy.sh"
+          cp scripts/cpanel/update.sh "$PROD/update.sh"
+          cp scripts/cpanel/production.cpanel.yml "$PROD/.cpanel.yml"
+          echo "main@${GITHUB_SHA::7}" > "$PROD/BUILD_INFO"
+
+          cd "$PROD"
+          # -f: package folders inside node_modules ship their own .gitignore files.
+          git add -A -f .
+          if git diff --cached --quiet; then
+            echo "Bundle unchanged."
+            exit 0
+          fi
+          git commit -q -m "Build main@${GITHUB_SHA::7}"
+          git push origin production

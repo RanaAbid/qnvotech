@@ -2,12 +2,12 @@
 # cPanel Git Version Control deployment ("Deploy HEAD Commit").
 # Builds the Next.js site on the server and copies the standalone bundle
 # into the Node.js app root used by "Setup Node.js App" (startup file: server.js).
-# The steps live in scripts/cpanel-deploy.sh so scripts/server-update.sh can reuse them.
+# FALLBACK ONLY (builds on the server). Normal deploys use the pre-built `production`
+# branch made by .github/workflows/production-bundle.yml (see scripts/cpanel/).
 #
 # Requirements:
 #   - Node.js app created in cPanel with Application root "qnvotech".
-#   - The cPanel clone of this repo must have a clean working tree
-#     (scripts/server-update.sh pulls and deploys in one step and keeps it clean).
+#   - The cPanel clone of this repo must have a clean working tree.
 deployment:
   tasks:
     - /bin/bash scripts/cpanel-deploy.sh

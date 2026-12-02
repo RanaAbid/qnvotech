@@ -1,6 +1,7 @@
 #!/bin/bash
 # Builds the site from this repo checkout and installs it into the cPanel Node.js app root.
-# Run from the repo root. Used by .cpanel.yml ("Deploy HEAD Commit") and scripts/server-update.sh.
+# Run from the repo root. Fallback only: used by main's .cpanel.yml if cPanel checks out `main`.
+# The normal path is the pre-built `production` branch (.github/workflows/production-bundle.yml).
 set -euo pipefail
 
 # Where the running app lives (Setup Node.js App > Application root).
