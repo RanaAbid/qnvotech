@@ -38,6 +38,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/insights/", priority: 0.65, changeFrequency: "weekly" },
     { path: "/faq/", priority: 0.6, changeFrequency: "monthly" },
     { path: "/contact/", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/free-website-audit/", priority: 0.85, changeFrequency: "monthly" },
+    { path: "/book-consultation/", priority: 0.85, changeFrequency: "monthly" },
+    { path: "/pricing/", priority: 0.8, changeFrequency: "monthly" },
   ];
 
   const primary = primaryPaths.map(({ path, priority, changeFrequency }) => ({

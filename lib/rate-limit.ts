@@ -72,6 +72,35 @@ export async function allowContact(ip: string): Promise<boolean> {
   return memoryAllow(safeIp);
 }
 
+const LEAD_LIMIT = 5;
+const LEAD_WINDOW_MS = 60 * 60 * 1000;
+const leadBuckets = new Map<string, Bucket>();
+
+function memoryAllowLead(key: string): boolean {
+  const now = Date.now();
+  if (leadBuckets.size > 5000) {
+    for (const [id, bucket] of leadBuckets) {
+      if (bucket.resetAt <= now) leadBuckets.delete(id);
+    }
+  }
+  const current = leadBuckets.get(key);
+  if (!current || current.resetAt <= now) {
+    leadBuckets.set(key, { count: 1, resetAt: now + LEAD_WINDOW_MS });
+    return true;
+  }
+  if (current.count >= LEAD_LIMIT) return false;
+  current.count += 1;
+  return true;
+}
+
+/** Lead forms: max 5 submissions / IP / hour. */
+export async function allowLead(ip: string, kind: "audit" | "consultation"): Promise<boolean> {
+  const safeIp = ip.replace(/[^\w.:-]/g, "").slice(0, 64) || "unknown";
+  const shared = await sharedAllow(`qnvo:lead:${kind}:${safeIp}`);
+  if (shared !== null) return shared;
+  return memoryAllowLead(`${kind}:${safeIp}`);
+}
+
 /**
  * Best-effort client IP for rate limiting. Prefer the first X-Forwarded-For hop
  * only when a trusted edge sets it; spoofing is possible on direct Node exposure.

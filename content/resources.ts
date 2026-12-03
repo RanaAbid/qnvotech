@@ -41,6 +41,24 @@ export const resourceGroups: ResourceGroup[] = [
         href: "/contact/",
         kind: "Contact",
       },
+      {
+        title: "Free website audit",
+        body: "Short written audit in 24–48 hours — speed, indexation, schema, links, mobile.",
+        href: "/free-website-audit/",
+        kind: "Lead",
+      },
+      {
+        title: "Book consultation",
+        body: "15-minute scoping call. Confirmation within 24 hours.",
+        href: "/book-consultation/",
+        kind: "Lead",
+      },
+      {
+        title: "Pricing scope",
+        body: "AI, web and SEO tiers. Prices marked pending owner confirmation.",
+        href: "/pricing/",
+        kind: "Scope",
+      },
     ],
   },
   {

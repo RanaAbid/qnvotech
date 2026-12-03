@@ -21,6 +21,9 @@ const company = [
   { href: "/case-studies/", label: "Work" },
   { href: "/insights/", label: "Insights" },
   { href: "/faq/", label: "FAQ" },
+  { href: "/free-website-audit/", label: "Free website audit" },
+  { href: "/book-consultation/", label: "Book consultation" },
+  { href: "/pricing/", label: "Pricing" },
   { href: "/contact/", label: "Contact" },
 ];
 

@@ -219,11 +219,16 @@ export const primaryNav: NavEntry[] = [
           { href: "/resources/", label: "Resources", description: "Guides, services, work and FAQs." },
           { href: "/insights/", label: "Insights" },
           { href: "/faq/", label: "FAQ" },
+          { href: "/pricing/", label: "Pricing", description: "Scope tiers — prices pending owner confirmation." },
         ],
       },
       {
         title: "Connect",
-        items: [{ href: "/contact/", label: "Contact" }],
+        items: [
+          { href: "/contact/", label: "Contact" },
+          { href: "/free-website-audit/", label: "Free website audit", description: "Short written audit in 24–48 hours." },
+          { href: "/book-consultation/", label: "Book consultation", description: "15-minute scoping call." },
+        ],
       },
     ],
     spotlight: {
@@ -264,6 +269,9 @@ const megaActivePrefixes: Record<string, string[]> = {
     "/insights/",
     "/faq/",
     "/contact/",
+    "/pricing/",
+    "/free-website-audit/",
+    "/book-consultation/",
   ],
 };
 
