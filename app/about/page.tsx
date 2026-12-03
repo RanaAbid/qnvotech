@@ -77,8 +77,12 @@ export default function AboutPage() {
               <p>{aboutPullQuote}</p>
             </blockquote>
             <p className="anim-cta mt-8 flex flex-wrap gap-x-5 gap-y-2">
-              <TextLink href="/contact/">Discuss a project</TextLink>
-              <TextLink href="/how-we-deliver/">Read the process</TextLink>
+              <TextLink href="/contact/" arrow>
+                Discuss a project
+              </TextLink>
+              <TextLink href="/how-we-deliver/" arrow>
+                Read the process
+              </TextLink>
             </p>
           </Reveal>
           <Reveal variant="right">

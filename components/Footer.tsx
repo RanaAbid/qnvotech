@@ -9,22 +9,35 @@ const copyrightYear = Math.max(
   new Date().getFullYear(),
 );
 
-const company = [
+type FooterLink = {
+  href: string;
+  label: string;
+  strong?: boolean;
+};
+
+const companyLinks: FooterLink[] = [
   { href: "/about/", label: "About" },
   { href: "/team/", label: "Team" },
   { href: "/products/", label: "Products" },
   { href: "/industries/", label: "Industries" },
   { href: "/technologies/", label: "Technologies" },
   { href: "/how-we-deliver/", label: "How we deliver" },
+];
+
+const resourceLinks: FooterLink[] = [
   { href: "/partners/", label: "Partners" },
-  { href: "/resources/", label: "Resources" },
+  { href: "/resources/", label: "Resources hub" },
   { href: "/case-studies/", label: "Work" },
   { href: "/insights/", label: "Insights" },
   { href: "/faq/", label: "FAQ" },
-  { href: "/free-website-audit/", label: "Free website audit" },
-  { href: "/book-consultation/", label: "Book consultation" },
-  { href: "/pricing/", label: "Pricing" },
-  { href: "/contact/", label: "Contact" },
+];
+
+const startLinks: FooterLink[] = [
+  { href: "/free-website-audit/", label: "Free website audit", strong: true },
+  { href: "/book-consultation/", label: "Book consultation", strong: true },
+  { href: "/pricing/", label: "Pricing", strong: true },
+  { href: "/contact/", label: "Contact", strong: true },
+  { href: `mailto:${publicEmail}`, label: publicEmail },
 ];
 
 const legal = [
@@ -66,8 +79,44 @@ function FooterOrbits() {
   );
 }
 
+function FooterLinkItem({ item }: { item: FooterLink }) {
+  const className = [
+    "qnvo-link",
+    "qnvo-link--on-dark",
+    item.strong ? "site-footer-link-strong qnvo-link--arrow" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  if (item.href.startsWith("mailto:")) {
+    return (
+      <a className={className} href={item.href}>
+        {item.label}
+      </a>
+    );
+  }
+
+  return (
+    <Link className={className} href={item.href}>
+      {item.label}
+    </Link>
+  );
+}
+
 export function Footer() {
-  const serviceLinks = servicesInOrder(services).slice(0, 10);
+  const serviceLinks: FooterLink[] = [
+    ...servicesInOrder(services)
+      .slice(0, 5)
+      .map((service) => ({ href: `/services/${service.slug}/`, label: service.title })),
+    { href: "/services/", label: "All services", strong: true },
+  ];
+
+  const columns = [
+    { title: "Services", links: serviceLinks },
+    { title: "Company", links: companyLinks },
+    { title: "Resources", links: resourceLinks },
+    { title: "Get started", links: startLinks },
+  ];
 
   return (
     <footer className="site-footer relative mt-auto overflow-hidden bg-navy text-offwhite [overflow:clip]">
@@ -75,7 +124,7 @@ export function Footer() {
       <div className="hero-grid pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
       <FooterOrbits />
 
-      <Container className="site-footer-inner relative z-10">
+      <Container className="site-footer-shell relative z-10">
         <div className="site-footer-brand">
           <Link href="/" className="site-footer-logo" aria-label="QNVO Technologies home">
             <OptimizedImage
@@ -88,53 +137,31 @@ export function Footer() {
             />
           </Link>
           <p className="site-footer-tagline">{tagline}</p>
-          <a className="site-footer-email" href={`mailto:${publicEmail}`}>
-            {publicEmail}
-          </a>
           <Link href="/contact/" className="site-footer-cta">
             Discuss a project
           </Link>
         </div>
 
-        <div className="site-footer-links">
-          <nav className="site-footer-col site-footer-col--services" aria-label="Services">
-            <h2 className="site-footer-heading">Services</h2>
-            <ul className="site-footer-list site-footer-list--services">
-              {serviceLinks.map((service) => (
-                <li key={service.slug}>
-                  <Link href={`/services/${service.slug}/`}>{service.title}</Link>
-                </li>
-              ))}
-              <li>
-                <Link href="/services/" className="site-footer-link-strong">
-                  All services
-                </Link>
-              </li>
-            </ul>
-          </nav>
-
-          <nav className="site-footer-col site-footer-col--company" aria-label="Company">
-            <h2 className="site-footer-heading">Company</h2>
-            <ul className="site-footer-list site-footer-list--company">
-              {company.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href}>{item.label}</Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <nav className="site-footer-col site-footer-col--legal" aria-label="Legal">
-            <h2 className="site-footer-heading">Legal drafts</h2>
-            <ul className="site-footer-list site-footer-list--legal">
-              {legal.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href}>{item.label}</Link>
-                </li>
-              ))}
-            </ul>
-            <p className="site-footer-note">These pages are drafts and are not indexed.</p>
-          </nav>
+        <div className="site-footer-nav">
+          {columns.map((column) => (
+            <nav
+              key={column.title}
+              className={`site-footer-col${column.title === "Get started" ? " site-footer-col--start" : ""}`}
+              aria-label={column.title}
+            >
+              <h2 className="site-footer-heading">{column.title}</h2>
+              <ul className="site-footer-list">
+                {column.links.map((item) => (
+                  <li key={item.href}>
+                    <FooterLinkItem item={item} />
+                  </li>
+                ))}
+              </ul>
+              {column.title === "Get started" ? (
+                <p className="site-footer-aside">A message starts a conversation — it is not a quote or a contract.</p>
+              ) : null}
+            </nav>
+          ))}
         </div>
       </Container>
 
@@ -143,6 +170,13 @@ export function Footer() {
           <p className="site-footer-copy">
             © {copyrightYear} QNVO Technologies. No client names, prices or office addresses are published on this site.
           </p>
+          <nav className="site-footer-legal" aria-label="Legal drafts">
+            {legal.map((item) => (
+              <Link key={item.href} className="qnvo-link qnvo-link--on-dark" href={item.href}>
+                {item.label}
+              </Link>
+            ))}
+          </nav>
         </Container>
       </div>
     </footer>

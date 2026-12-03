@@ -148,9 +148,13 @@ export function ServicesCatalog({ groups, total }: { groups: CatalogGroup[]; tot
           <Reveal>
             <p className="max-w-3xl text-lg leading-relaxed text-slate">
               Every service page states who it is for, what a typical scope can include, and what QNVO Technologies does not promise. Prefer examples over catalogues?{" "}
-              <TextLink href="/case-studies/">Browse platforms and use cases</TextLink>
+              <TextLink href="/case-studies/" arrow>
+                Browse platforms and use cases
+              </TextLink>
               {" · "}
-              <TextLink href="/industries/">Explore industries</TextLink>
+              <TextLink href="/industries/" arrow>
+                Explore industries
+              </TextLink>
             </p>
           </Reveal>
         </Container>

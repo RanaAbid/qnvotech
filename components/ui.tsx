@@ -15,17 +15,42 @@ export function Container({ children, className = "" }: { children: React.ReactN
   return <div className={`mx-auto w-full max-w-content px-4 sm:px-6 ${className}`}>{children}</div>;
 }
 
-export function TextLink({ href, children }: { href: string; children: React.ReactNode }) {
-  const className = "font-semibold text-navy underline decoration-blue/50 underline-offset-4 hover:decoration-blue";
-  if (href.startsWith("mailto:")) {
+type TextLinkProps = {
+  href: string;
+  children: React.ReactNode;
+  className?: string;
+  /** Dark navy / footer surfaces */
+  tone?: "default" | "on-dark" | "soft";
+  /** Sliding arrow for standalone CTAs */
+  arrow?: boolean;
+  external?: boolean;
+};
+
+export function TextLink({ href, children, className = "", tone = "default", arrow = false, external = false }: TextLinkProps) {
+  const classes = [
+    "qnvo-link",
+    tone === "on-dark" ? "qnvo-link--on-dark" : "",
+    tone === "soft" ? "qnvo-link--soft" : "",
+    arrow ? "qnvo-link--arrow" : "",
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  if (href.startsWith("mailto:") || href.startsWith("tel:") || external || /^https?:\/\//i.test(href)) {
     return (
-      <a href={href} className={className}>
+      <a
+        href={href}
+        className={classes}
+        {...(external || /^https?:\/\//i.test(href) ? { rel: "noopener noreferrer", target: "_blank" } : {})}
+      >
         {children}
       </a>
     );
   }
+
   return (
-    <Link href={href} className={className}>
+    <Link href={href} className={classes}>
       {children}
     </Link>
   );

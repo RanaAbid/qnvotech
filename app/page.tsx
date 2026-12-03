@@ -120,7 +120,9 @@ export default async function HomePage() {
               ))}
           </Reveal>
           <Reveal className="anim-cta mt-8">
-            <TextLink href="/services/">Browse all {catalog.length} service areas</TextLink>
+            <TextLink href="/services/" arrow>
+              Browse all {catalog.length} service areas
+            </TextLink>
           </Reveal>
         </Container>
       </section>
@@ -155,13 +157,17 @@ export default async function HomePage() {
                 <h3 className="mt-3 font-display text-2xl font-semibold">{item.title}</h3>
                 <p className="mt-3">{item.summary}</p>
                 <p className="mt-5">
-                  <TextLink href={`/case-studies/#${item.id}`}>Read the {item.code} case study</TextLink>
+                  <TextLink href={`/case-studies/#${item.id}`} arrow>
+                    Read the {item.code} case study
+                  </TextLink>
                 </p>
               </article>
             ))}
           </Reveal>
           <Reveal className="anim-cta mt-8">
-            <TextLink href="/case-studies/#use-cases-heading">Browse illustrative use cases</TextLink>
+            <TextLink href="/case-studies/#use-cases-heading" arrow>
+              Browse illustrative use cases
+            </TextLink>
           </Reveal>
         </Container>
       </section>

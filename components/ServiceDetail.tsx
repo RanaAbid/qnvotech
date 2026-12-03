@@ -230,9 +230,13 @@ export function ServiceDetail({
 
             <Reveal className="mt-12">
               <div className="svc-detail-links">
-                <TextLink href="/contact/">Discuss your project</TextLink>
+                <TextLink href="/contact/" arrow>
+                  Discuss your project
+                </TextLink>
                 <span aria-hidden="true">·</span>
-                <TextLink href="/how-we-deliver/">Read the delivery process</TextLink>
+                <TextLink href="/how-we-deliver/" arrow>
+                  Read the delivery process
+                </TextLink>
                 {relatedInsights.map((insight) => (
                   <span key={insight.slug} className="contents">
                     <span aria-hidden="true">·</span>
@@ -256,7 +260,7 @@ export function ServiceDetail({
               </Link>
               <p className="svc-detail-rail-mail">
                 Or email{" "}
-                <a href="mailto:info@qnvotech.com">info@qnvotech.com</a>
+                <TextLink href="mailto:info@qnvotech.com">info@qnvotech.com</TextLink>
               </p>
             </div>
 
@@ -265,7 +269,9 @@ export function ServiceDetail({
                 <p className="svc-detail-rail-label">Service group</p>
                 <p className="svc-detail-rail-group">{group.title}</p>
                 <p className="svc-detail-rail-copy">{group.blurb}</p>
-                <TextLink href={`/services/#svc-group-${group.id}`}>View group on services</TextLink>
+                <TextLink href={`/services/#svc-group-${group.id}`} arrow>
+                  View group on services
+                </TextLink>
               </div>
             ) : null}
 
@@ -275,7 +281,9 @@ export function ServiceDetail({
                 <ul className="svc-detail-rail-related">
                   {related.map((item) => (
                     <li key={item.slug}>
-                      <Link href={`/services/${item.slug}/`}>{item.title}</Link>
+                      <Link className="qnvo-link qnvo-link--arrow" href={`/services/${item.slug}/`}>
+                        {item.title}
+                      </Link>
                     </li>
                   ))}
                 </ul>

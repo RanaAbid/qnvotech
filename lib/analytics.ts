@@ -6,7 +6,8 @@
  */
 
 export const DEFAULT_GTM_ID = "GTM-MZHN4NQS";
-export const DEFAULT_GA_MEASUREMENT_ID = "G-KC8ERNZR58";
+/** GA4 property "QNVO Technologies" (owner Measurement ID, 2026-12-04). */
+export const DEFAULT_GA_MEASUREMENT_ID = "G-74RGST97D7";
 
 const GTM_PATTERN = /^GTM-[A-Z0-9]+$/i;
 const GA_PATTERN = /^G-[A-Z0-9]{4,32}$/;

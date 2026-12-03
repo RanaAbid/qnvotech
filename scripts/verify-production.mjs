@@ -140,7 +140,7 @@ const home = await request("/");
 results.headers.push(
   check(
     "analytics GTM/GA in HTML",
-    /GTM-MZHN4NQS|googletagmanager\.com\/gtm\.js|G-KC8ERNZR58/.test(home.body) &&
+    /GTM-MZHN4NQS|googletagmanager\.com\/gtm\.js|G-74RGST97D7/.test(home.body) &&
       /dataLayer|gtag\('consent'/.test(home.body) &&
       !/"measurementId":""/.test(home.body),
     /GTM-MZHN4NQS/.test(home.body)

@@ -1,9 +1,8 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { InnerPage } from "@/components/InnerPage";
-import { LeadAtmosphere } from "@/components/LeadAtmosphere";
 import { Reveal } from "@/components/Motion";
-import { Container, TextLink } from "@/components/ui";
+import { Container } from "@/components/ui";
 import { pageMetadata, webPageNode } from "@/lib/seo";
 import { absoluteUrl, publicEmail } from "@/lib/site";
 
@@ -28,6 +27,12 @@ const nextSteps = [
     title: "What a call is",
     body: "A conversation about fit and next written steps. It is not a quote or a contract.",
   },
+];
+
+const prepareItems = [
+  "Which service line is closest (AI agent, web, or technical SEO)",
+  "The systems or URL involved",
+  "A preferred day or time window",
 ];
 
 export const metadata = pageMetadata({
@@ -64,43 +69,64 @@ export default function BookConsultationPage() {
       ]}
     >
       <section className="lead-stage lead-stage--consult">
-        <LeadAtmosphere tone="deep" />
-        <Container className="relative z-[1] grid items-start gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-14">
-          <Reveal variant="left">
-            <aside className="lead-rail">
-              <p className="lead-rail__eyebrow">What happens next</p>
-              <h2 className="lead-rail__title">After you send the form</h2>
-              <ol className="lead-rail__steps">
-                {nextSteps.map((step, index) => (
-                  <li key={step.title} style={{ ["--i" as string]: index }}>
-                    <span>0{index + 1}</span>
-                    <div>
-                      <p className="lead-rail__step-title">{step.title}</p>
-                      <p className="lead-rail__step-body">{step.body}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-              <p className="lead-rail__note">
-                Prefer a written audit first?{" "}
-                <Link href="/free-website-audit/">Request a free website audit</Link>.
-              </p>
-              <p className="lead-rail__note">
-                Public inbox:{" "}
-                <a href={`mailto:${publicEmail}`}>{publicEmail}</a>
-              </p>
-            </aside>
-          </Reveal>
+        <div className="lead-consult-bg" aria-hidden="true">
+          <div className="lead-consult-bg__wash" />
+          <div className="lead-consult-bg__panel" />
+        </div>
 
-          <Reveal variant="right" className="lead-form-shell">
-            <p className="lead-stage__eyebrow">Request a slot</p>
-            <h2 className="lead-stage__title mt-2 font-display text-[1.65rem] font-bold text-navy md:text-[2rem]">Consultation form</h2>
-            <p className="lead-stage__copy mt-3 mb-6 max-w-md text-slate">AI agents, web development or technical SEO — pick one and tell us when you are free.</p>
-            <ConsultationForm />
-            <p className="mt-4 text-sm text-slate">
-              See USD tiers on the <TextLink href="/pricing/">pricing page</TextLink>.
-            </p>
-          </Reveal>
+        <Container className="relative z-[1]">
+          <div className="lead-consult-layout">
+            <Reveal variant="left" className="lead-consult-layout__col">
+              <aside className="lead-rail lead-rail--fill">
+                <div className="lead-rail__main">
+                  <p className="lead-rail__eyebrow">What happens next</p>
+                  <h2 className="lead-rail__title">After you send the form</h2>
+                  <ol className="lead-rail__steps">
+                    {nextSteps.map((step, index) => (
+                      <li key={step.title} style={{ ["--i" as string]: index }}>
+                        <span>0{index + 1}</span>
+                        <div>
+                          <p className="lead-rail__step-title">{step.title}</p>
+                          <p className="lead-rail__step-body">{step.body}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+
+                <div className="lead-rail__foot">
+                  <p className="lead-rail__foot-label">What to prepare</p>
+                  <ul className="lead-rail__prepare">
+                    {prepareItems.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                  <div className="lead-rail__links">
+                    <Link className="qnvo-link qnvo-link--on-dark qnvo-link--arrow" href="/pricing/">
+                      See USD tiers on the pricing page
+                    </Link>
+                    <Link className="qnvo-link qnvo-link--on-dark qnvo-link--arrow" href="/free-website-audit/">
+                      Request a free website audit
+                    </Link>
+                    <a className="qnvo-link qnvo-link--on-dark" href={`mailto:${publicEmail}`}>
+                      {publicEmail}
+                    </a>
+                  </div>
+                </div>
+              </aside>
+            </Reveal>
+
+            <Reveal variant="right" className="lead-consult-layout__col">
+              <div className="lead-consult-form">
+                <p className="lead-stage__eyebrow">Request a slot</p>
+                <h2 className="lead-consult-form__title">Consultation form</h2>
+                <p className="lead-consult-form__lede">
+                  AI agents, web development or technical SEO — pick one and tell us when you are free.
+                </p>
+                <ConsultationForm />
+              </div>
+            </Reveal>
+          </div>
         </Container>
       </section>
     </InnerPage>

@@ -11,7 +11,7 @@ import {
   ProductHeroMedia,
   ProductModuleBoard,
 } from "@/components/ProductShowcase";
-import { Container } from "@/components/ui";
+import { Container, TextLink } from "@/components/ui";
 import { productBySlug, productSlugs, products } from "@/content/products";
 import { services } from "@/lib/data";
 import { faqNode, pageMetadata, softwareApplicationNode, webPageNode } from "@/lib/seo";
@@ -106,14 +106,9 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
             {appHost ? (
               <p className="mt-4 text-sm text-slate">
                 Product URL:{" "}
-                <a
-                  className="font-semibold text-navy underline decoration-blue/40 underline-offset-4"
-                  href={product.appUrl}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
+                <TextLink href={product.appUrl!} external arrow>
                   {appHost}
-                </a>
+                </TextLink>
               </p>
             ) : null}
           </Reveal>

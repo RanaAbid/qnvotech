@@ -1,7 +1,5 @@
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import { InnerPage } from "@/components/InnerPage";
-import { LeadAtmosphere } from "@/components/LeadAtmosphere";
 import { Reveal } from "@/components/Motion";
 import { Container, TextLink } from "@/components/ui";
 import { auditChecks, auditDeliverables, auditFaqs } from "@/content/leads";
@@ -51,43 +49,51 @@ export default function FreeWebsiteAuditPage() {
       ]}
     >
       <section className="lead-stage lead-stage--audit">
-        <LeadAtmosphere tone="warm" />
-        <Container className="relative z-[1] grid items-start gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14">
-          <Reveal variant="left" className="lead-form-shell">
-            <p className="lead-stage__eyebrow">Start here</p>
-            <h2 className="lead-stage__title mt-2 font-display text-[1.65rem] font-bold text-navy md:text-[2rem]">Request the audit</h2>
-            <p className="lead-stage__copy mt-3 mb-6 max-w-md text-slate">Takes under a minute. We reply within 24–48 hours.</p>
-            <AuditForm />
-            <p className="mt-4 text-sm text-slate">
-              Prefer email? Write to <TextLink href={`mailto:${publicEmail}`}>{publicEmail}</TextLink>.
-            </p>
-          </Reveal>
+        <div className="lead-consult-bg" aria-hidden="true">
+          <div className="lead-consult-bg__wash" />
+          <div className="lead-consult-bg__panel" />
+        </div>
 
-          <Reveal variant="right">
-            <div className="lead-checklist">
-              <p className="lead-stage__eyebrow">What we check</p>
-              <h2 className="mt-2 font-display text-[1.65rem] font-bold text-navy md:text-[2rem]">Five technical areas</h2>
-              <ol className="lead-checklist__list mt-8">
-                {auditChecks.map((item, index) => (
-                  <li key={item.title} className="lead-checklist__item" style={{ ["--i" as string]: index }}>
-                    <span className="lead-checklist__num">0{index + 1}</span>
-                    <div>
-                      <h3 className="font-display text-xl font-semibold text-navy">{item.title}</h3>
-                      <p className="mt-2 leading-relaxed text-slate">{item.body}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </Reveal>
+        <Container className="relative z-[1]">
+          <div className="lead-consult-layout">
+            <Reveal variant="left" className="lead-consult-layout__col">
+              <div className="lead-audit-form">
+                <p className="lead-stage__eyebrow">Start here</p>
+                <h2 className="lead-audit-form__title">Request the audit</h2>
+                <p className="lead-audit-form__lede">Takes under a minute. We reply within 24–48 hours.</p>
+                <AuditForm />
+                <p className="lead-audit-form__note">
+                  Prefer email? Write to <TextLink href={`mailto:${publicEmail}`}>{publicEmail}</TextLink>.
+                </p>
+              </div>
+            </Reveal>
+
+            <Reveal variant="right" className="lead-consult-layout__col">
+              <div className="lead-checklist lead-checklist--panel">
+                <p className="lead-stage__eyebrow">What we check</p>
+                <h2 className="lead-checklist__title">Five technical areas</h2>
+                <ol className="lead-checklist__list lead-checklist__list--fill">
+                  {auditChecks.map((item, index) => (
+                    <li key={item.title} className="lead-checklist__item" style={{ ["--i" as string]: index }}>
+                      <span className="lead-checklist__num">0{index + 1}</span>
+                      <div>
+                        <h3 className="lead-checklist__item-title">{item.title}</h3>
+                        <p className="lead-checklist__item-body">{item.body}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </Reveal>
+          </div>
         </Container>
       </section>
 
-      <section className="lead-deliver bg-white py-16 md:py-24">
-        <Container className="grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-end">
+      <section className="lead-deliver">
+        <Container className="lead-deliver__grid">
           <Reveal variant="blur">
             <p className="eyebrow">What you get</p>
-            <h2 className="mt-3 font-display text-[1.75rem] font-bold text-navy md:text-[2rem]">After you submit</h2>
+            <h2 className="lead-deliver__title">After you submit</h2>
           </Reveal>
           <Reveal>
             <ul className="lead-deliver__list">
@@ -97,11 +103,11 @@ export default function FreeWebsiteAuditPage() {
                 </li>
               ))}
             </ul>
-            <p className="mt-8 text-slate">
+            <p className="lead-deliver__cta">
               Want a live conversation first?{" "}
-              <Link href="/book-consultation/" className="font-semibold text-navy underline decoration-blue/50 underline-offset-4">
+              <TextLink href="/book-consultation/" arrow>
                 Book a consultation
-              </Link>
+              </TextLink>
               .
             </p>
           </Reveal>

@@ -63,7 +63,9 @@ export default function ProductsPage() {
                   These pages are for product discovery and agentic browsing: clear modules, honest non-claims, and links to the live application when one exists.
                 </p>
                 <p className="mt-4">
-                  <TextLink href="/services/">Looking for custom project services instead?</TextLink>
+                  <TextLink href="/services/" arrow>
+                    Looking for custom project services instead?
+                  </TextLink>
                 </p>
               </div>
               <div className="product-index-banner-media" aria-hidden="true">

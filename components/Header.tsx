@@ -180,7 +180,9 @@ export function Header() {
       <div className="site-topline">
         <Container className="site-topline-inner">
           <p>{tagline}</p>
-          <a href={`mailto:${publicEmail}`}>{publicEmail}</a>
+          <a className="qnvo-link qnvo-link--on-dark" href={`mailto:${publicEmail}`}>
+            {publicEmail}
+          </a>
         </Container>
       </div>
 
@@ -440,7 +442,7 @@ export function Header() {
                           <ul>
                             {column.items.map((item) => (
                               <li key={item.href + item.label}>
-                                <Link href={item.href} onClick={() => closeMobile(false)}>
+                                <Link className="qnvo-link" href={item.href} onClick={() => closeMobile(false)}>
                                   {item.label}
                                 </Link>
                               </li>
@@ -449,7 +451,11 @@ export function Header() {
                         </div>
                       ))}
                       {entry.spotlight ? (
-                        <Link href={entry.spotlight.href} className="site-mobile-spotlight" onClick={() => closeMobile(false)}>
+                        <Link
+                          href={entry.spotlight.href}
+                          className="site-mobile-spotlight qnvo-link qnvo-link--arrow"
+                          onClick={() => closeMobile(false)}
+                        >
                           {entry.spotlight.cta}
                         </Link>
                       ) : null}

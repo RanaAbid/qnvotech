@@ -57,7 +57,9 @@ export default function IndustriesPage() {
                 </h2>
                 <p className="mt-3 flex-1 leading-relaxed">{item.card}</p>
                 <p className="mt-6">
-                  <TextLink href={`/industries/${item.slug}/`}>Read industry details</TextLink>
+                  <TextLink href={`/industries/${item.slug}/`} arrow>
+                    Read industry details
+                  </TextLink>
                 </p>
               </article>
             ))}

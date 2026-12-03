@@ -82,7 +82,7 @@ export default function ContactPage() {
               <noscript>
                 <p className="mt-6 font-semibold text-white">
                   The form needs JavaScript. Email{" "}
-                  <a className="underline decoration-white/50 underline-offset-4" href={`mailto:${publicEmail}`}>
+                  <a className="qnvo-link qnvo-link--on-dark" href={`mailto:${publicEmail}`}>
                     {publicEmail}
                   </a>{" "}
                   and your question still has a path.

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { Inter, Sora } from "next/font/google";
 import { headers } from "next/headers";
 import { AnalyticsPageViews } from "@/components/Analytics";
@@ -7,7 +8,7 @@ import { Header } from "@/components/Header";
 import { BackToTop } from "@/components/Motion";
 import { StructuredData } from "@/components/JsonLd";
 import { SkipLink } from "@/components/ui";
-import { resolveAnalyticsConfig } from "@/lib/analytics";
+import { DEFAULT_GA_MEASUREMENT_ID, resolveAnalyticsConfig } from "@/lib/analytics";
 import { organizationNode, websiteNode } from "@/lib/seo";
 import { absoluteUrl, companyName, defaultDescription, siteUrl } from "@/lib/site";
 import "./globals.css";
@@ -79,21 +80,18 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const nonce = (await headers()).get("x-nonce") ?? "";
   const analytics = resolveAnalyticsConfig();
-  const { gtmId, gaId, disabled } = analytics;
+  const { gtmId, disabled } = analytics;
+  // Owner Measurement ID (2026-12-04). Prefer resolved env, fall back to the published default.
+  const gaId = analytics.gaId || DEFAULT_GA_MEASUREMENT_ID;
 
-  // Bootstrap ahead of gtm.js / gtag.js. Analytics storage is granted; ads stay denied.
-  const bootstrap = disabled
-    ? ""
-    : [
-        "window.dataLayer=window.dataLayer||[];",
-        "function gtag(){dataLayer.push(arguments);}",
-        "gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});",
-        "gtag('js',new Date());",
-        gtmId ? `window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});` : "",
-        gaId && !gtmId ? `gtag('config','${gaId}',{anonymize_ip:true,send_page_view:false});` : "",
-      ]
-        .filter(Boolean)
-        .join("");
+  // GTM-only bootstrap (nonce'd). GA4 init is owned by <GoogleAnalytics nonce={...} />.
+  const gtmBootstrap =
+    !disabled && gtmId
+      ? [
+          "window.dataLayer=window.dataLayer||[];",
+          "window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});",
+        ].join("")
+      : "";
 
   // Browsers strip `nonce` from the DOM after applying CSP. That makes React see a
   // server/client attribute mismatch on hydration — suppress those false warnings.
@@ -108,12 +106,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               "@media (max-width:1099px){.site-nav-bar{position:relative}.site-nav-desktop{display:none!important}.site-nav-inner{display:flex!important;align-items:center;width:100%;min-height:4rem;padding-right:4.25rem}.site-nav-actions{position:absolute!important;right:1rem;top:50%;z-index:5;transform:translateY(-50%);margin:0!important}.site-topline-inner{display:flex;flex-direction:column;align-items:flex-start;gap:.12rem}.site-topline-inner p{flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}}",
           }}
         />
-        {!disabled && bootstrap ? (
+        {gtmBootstrap ? (
           <script
-            id="qnvo-gtag-bootstrap"
+            id="qnvo-gtm-bootstrap"
             nonce={nonce || undefined}
             suppressHydrationWarning
-            dangerouslySetInnerHTML={{ __html: bootstrap }}
+            dangerouslySetInnerHTML={{ __html: gtmBootstrap }}
           />
         ) : null}
         {!disabled && gtmId ? (
@@ -122,17 +120,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             id="qnvo-gtm"
             async
             src={`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`}
-            nonce={nonce || undefined}
-            suppressHydrationWarning
-          />
-        ) : null}
-        {/* Standalone GA4 only when GTM is off — GTM already fires G-KC8ERNZR58 and must not double-count. */}
-        {!disabled && !gtmId && gaId ? (
-          // eslint-disable-next-line @next/next/no-sync-scripts -- async gtag; native tag avoids next/script nonce hydration mismatch
-          <script
-            id="qnvo-ga"
-            async
-            src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`}
             nonce={nonce || undefined}
             suppressHydrationWarning
           />
@@ -158,7 +145,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <Footer />
         </div>
         <BackToTop />
-        {!disabled ? <AnalyticsPageViews gaId={gaId} standaloneGa={!gtmId} /> : null}
+        {!disabled ? <AnalyticsPageViews gaId={gaId} /> : null}
+        {/* GA4 via @next/third-parties — nonce required for CSP strict-dynamic. */}
+        {!disabled ? <GoogleAnalytics gaId={gaId} nonce={nonce || undefined} /> : null}
       </body>
     </html>
   );

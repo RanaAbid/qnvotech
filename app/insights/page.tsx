@@ -34,7 +34,9 @@ export default function InsightsPage() {
                 This page is not filled with generated posts, sample headlines or borrowed statistics. An insight is added when QNVO Technologies has a finished article.
               </p>
               <p className="mt-8">
-                <TextLink href="/services/">Browse technology services</TextLink>
+                <TextLink href="/services/" arrow>
+                  Browse technology services
+                </TextLink>
               </p>
             </div>
           </Container>
@@ -70,7 +72,9 @@ export default function InsightsPage() {
               <p className="mt-5">
                 <TextLink href={`/services/${article.relatedServiceSlug}/`}>Related: {article.relatedServiceLabel}</TextLink>
                 {" · "}
-                <TextLink href={`/insights/${article.slug}/`}>Read article</TextLink>
+                <TextLink href={`/insights/${article.slug}/`} arrow>
+                  Read article
+                </TextLink>
               </p>
             </article>
           ))}

@@ -70,10 +70,14 @@ export default function PartnersPage() {
               The path is short on purpose. Nothing becomes binding until it is written.
             </p>
             <p className="mt-6">
-              <TextLink href="/technologies/">See technology groups we discuss</TextLink>
+              <TextLink href="/technologies/" arrow>
+                See technology groups we discuss
+              </TextLink>
             </p>
             <p className="mt-3">
-              <TextLink href="/how-we-deliver/">See how delivery works</TextLink>
+              <TextLink href="/how-we-deliver/" arrow>
+                See how delivery works
+              </TextLink>
             </p>
           </Reveal>
           <ol className="partner-step-rail">

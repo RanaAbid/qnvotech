@@ -159,7 +159,9 @@ export default function HowWeDeliverPage() {
             ))}
           </div>
           <p className="mt-8">
-            <TextLink href="/resources/">Browse the resources hub</TextLink>
+            <TextLink href="/resources/" arrow>
+              Browse the resources hub
+            </TextLink>
           </p>
         </Container>
       </section>
