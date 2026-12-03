@@ -66,9 +66,6 @@ export default function PricingPage() {
           <Reveal variant="blur">
             <div className="lead-stage__intro max-w-3xl">
               <p className="lead-stage__eyebrow">How to read this page</p>
-              <p className="lead-stage__copy mt-4 text-lg leading-relaxed">
-                Amounts are in <strong className="text-navy">USD</strong>, based on Pakistan market delivery converted for international quoting (~PKR 280 ≈ $1). A message still starts a conversation — not a locked contract.
-              </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link href="/book-consultation/" className="btn btn-blue">
                   Book consultation
