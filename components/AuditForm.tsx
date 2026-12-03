@@ -105,10 +105,10 @@ export function AuditForm() {
 
   if (done) {
     return (
-      <div className="rounded-[1.5rem] border border-navy/10 bg-white p-6 md:p-8" role="status" aria-live="polite">
+      <div className="lead-audit-form__done" role="status" aria-live="polite">
         <p className="font-display text-2xl font-bold text-navy">Audit requested</p>
         <p className="mt-3 text-lg leading-relaxed text-slate">We reply within 24–48 hours with a short written audit.</p>
-        <Link href="/book-consultation/" className="btn btn-blue mt-6">
+        <Link href="/book-consultation/" className="btn btn-blue mt-6 w-full sm:w-auto">
           Book a consultation instead
         </Link>
       </div>
