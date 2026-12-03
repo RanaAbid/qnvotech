@@ -1,7 +1,20 @@
 import type { MetadataRoute } from "next";
 import { legalPagesIndexable, siteUrl } from "@/lib/site";
 
-const agents = ["*", "GPTBot", "OAI-SearchBot", "ClaudeBot", "PerplexityBot", "Google-Extended", "CCBot"];
+const agents = [
+  "*",
+  "GPTBot",
+  "OAI-SearchBot",
+  "ClaudeBot",
+  "PerplexityBot",
+  "Google-Extended",
+  "CCBot",
+  "Meta-ExternalAgent",
+  "Applebot-Extended",
+  "DuckAssistBot",
+  "YouBot",
+  "ChatGPT-User",
+];
 
 export default function robots(): MetadataRoute.Robots {
   const disallow = ["/api/"];

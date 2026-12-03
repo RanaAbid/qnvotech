@@ -8,7 +8,7 @@ import { absoluteUrl, siteUrl } from "@/lib/site";
 
 const title = "Industry Software, AI and Digital Services";
 const description =
-  "QNVO Technologies discusses AI, web development, cloud, cybersecurity and digital services for banking, retail, healthcare, public sector, SaaS and other industries. No invented client logos or guaranteed outcomes.";
+  "Banking, retail, healthcare, public sector, SaaS and more — sector pages that explain constraints and related services, without invented clients.";
 
 export const metadata = pageMetadata({
   title: "Industry AI, Web & Software Services | QNVO Technologies",

@@ -7,6 +7,8 @@ import { absoluteUrl, contentUpdated, legalPagesIndexable } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date(`${contentUpdated}T00:00:00.000Z`);
+  // Package §4c publish date for the four insights (owner-approved 2026-12-04).
+  const insightsPublished = new Date("2026-12-04T00:00:00.000Z");
 
   const primaryPaths: Array<{ path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }> = [
     { path: "/", priority: 1, changeFrequency: "weekly" },
@@ -38,9 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/insights/", priority: 0.65, changeFrequency: "weekly" },
     { path: "/faq/", priority: 0.6, changeFrequency: "monthly" },
     { path: "/contact/", priority: 0.8, changeFrequency: "monthly" },
-    { path: "/free-website-audit/", priority: 0.85, changeFrequency: "monthly" },
-    { path: "/book-consultation/", priority: 0.85, changeFrequency: "monthly" },
-    { path: "/pricing/", priority: 0.8, changeFrequency: "monthly" },
+    // Lead pages exist in the repo but package §4c/§6 says do NOT add them yet.
   ];
 
   const primary = primaryPaths.map(({ path, priority, changeFrequency }) => ({
@@ -54,9 +54,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter((article) => !article.draft)
     .map((article) => ({
       url: absoluteUrl(`/insights/${article.slug}/`),
-      lastModified: new Date(`${article.publishedAt}T00:00:00.000Z`),
+      lastModified: insightsPublished,
       changeFrequency: "monthly" as const,
-      priority: 0.6,
+      priority: 0.7,
     }));
 
   const legal = legalPagesIndexable

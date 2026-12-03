@@ -8,6 +8,8 @@ export type Service = {
   title: string;
   card: string;
   seoTitle: string;
+  /** Shorter search snippet when Additional Details text is too long for meta (§4d). */
+  metaDescription?: string;
   description: string;
   h1: string;
   summary: string;

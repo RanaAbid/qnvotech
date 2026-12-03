@@ -89,6 +89,8 @@ const coreServiceCatalog: Service[] = [
     title: "AI agent development",
     card: "AI agent development for bounded tasks that use approved data and tools, then return a result a person can review.",
     seoTitle: "AI Agent Development Company & Services | QNVO Technologies",
+    metaDescription:
+      "AI agent development for bounded business tasks with approved data and human review. No autonomous outcomes or accuracy guarantees.",
     description:
       "AI agent development services for bounded business tasks with approved data and human review. Discuss AI agent software with QNVO Technologies. No autonomous outcome or accuracy guarantees on this page.",
     h1: "AI Agent Development Company Services",
@@ -417,6 +419,8 @@ const coreServiceCatalog: Service[] = [
     title: "Web development",
     card: "Business web development company services for server-rendered websites with clear navigation, accessibility and page speed.",
     seoTitle: "Web Development Company for Businesses | QNVO Technologies",
+    metaDescription:
+      "Web development company services for business websites — SEO-friendly structure, accessibility and speed. Built for organizations worldwide.",
     description:
       "Web development company services for business websites, SEO-friendly structure, accessibility and speed. QNVO Technologies builds sites for organizations worldwide.",
     h1: "Web Development Company Services for Businesses",
@@ -498,7 +502,9 @@ const coreServiceCatalog: Service[] = [
     slug: "technical-seo",
     title: "Technical SEO",
     card: "Technical SEO for Google and search engines: crawl, metadata, structured data, internal links and page speed. Rankings are not guaranteed.",
-    seoTitle: "Technical SEO Services for Google & Search | QNVO Technologies",
+    seoTitle: "Technical SEO Services for Google | QNVO Technologies",
+    metaDescription:
+      "Technical SEO services for Google crawlability, metadata, structured data, internal links and page speed. No ranking guarantee.",
     description:
       "Technical SEO services for Google crawlability, metadata, structured data, internal links and page speed. QNVO Technologies does not guarantee rankings, traffic or a Google results position.",
     h1: "Technical SEO Services for Google and Search Engines",

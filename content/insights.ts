@@ -25,7 +25,7 @@ export const insights: Insight[] = [
       "How to evaluate an AI agent development company: bounded tasks, approved data, human review, and a written scope before any build starts.",
     focusKeyword: "AI agent development company",
     publishedAt: "2026-11-10",
-    draft: true,
+    draft: false,
     relatedServiceSlug: "ai-agent-development",
     relatedServiceLabel: "AI agent development",
     sections: [
@@ -92,7 +92,7 @@ export const insights: Insight[] = [
       "A practical guide to custom ERP software development: fit with existing systems, configuration vs custom build, and what belongs in a written scope.",
     focusKeyword: "custom ERP software development",
     publishedAt: "2026-11-09",
-    draft: true,
+    draft: false,
     relatedServiceSlug: "erp-solutions",
     relatedServiceLabel: "ERP solutions",
     sections: [
@@ -161,7 +161,7 @@ export const insights: Insight[] = [
       "How enterprise software development services should define users, data, integrations, and handover — without treating a website page as a contract.",
     focusKeyword: "enterprise software development services",
     publishedAt: "2026-11-08",
-    draft: true,
+    draft: false,
     relatedServiceSlug: "enterprise-software-development",
     relatedServiceLabel: "Enterprise software",
     sections: [
@@ -239,7 +239,7 @@ export const insights: Insight[] = [
       "How to approach AI automation for business processes with documented steps, system hand-offs, and human checkpoints — without a savings guarantee.",
     focusKeyword: "AI automation for business processes",
     publishedAt: "2026-11-07",
-    draft: true,
+    draft: false,
     relatedServiceSlug: "ai-automation",
     relatedServiceLabel: "AI automation",
     sections: [
@@ -323,7 +323,25 @@ export function getInsight(slug: string): Insight | undefined {
 }
 
 export function insightForService(serviceSlug: string): Insight | undefined {
-  return publishedInsights().find((item) => item.relatedServiceSlug === serviceSlug);
+  return insightsForService(serviceSlug)[0];
+}
+
+/** Package §5 further-reading map: AI automation also links the AI agent article. */
+const extraInsightSlugsByService: Record<string, string[]> = {
+  "ai-automation": ["ai-agent-development-company"],
+};
+
+export function insightsForService(serviceSlug: string): Insight[] {
+  const primary = publishedInsights().filter((item) => item.relatedServiceSlug === serviceSlug);
+  const extras = (extraInsightSlugsByService[serviceSlug] ?? [])
+    .map((slug) => getInsight(slug))
+    .filter((item): item is Insight => item !== undefined && !item.draft);
+  const seen = new Set<string>();
+  return [...primary, ...extras].filter((item) => {
+    if (seen.has(item.slug)) return false;
+    seen.add(item.slug);
+    return true;
+  });
 }
 
 export function insightWordCount(article: Insight): number {

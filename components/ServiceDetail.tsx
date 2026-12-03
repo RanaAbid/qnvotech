@@ -2,14 +2,14 @@ import Link from "next/link";
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import { Cta } from "@/components/Cta";
 import { FaqList } from "@/components/FaqList";
-import { StructuredData } from "@/components/JsonLd";
+import { FaqStructuredData, StructuredData } from "@/components/JsonLd";
 import { Reveal } from "@/components/Motion";
 import { ServiceCard } from "@/components/ServiceCard";
 import { Container, TextLink } from "@/components/ui";
 import type { Insight } from "@/content/insights";
 import type { Service } from "@/lib/data";
 import { serviceGroups, servicesForGroup } from "@/lib/data";
-import { breadcrumbNode, faqNode, serviceNode } from "@/lib/seo";
+import { breadcrumbNode, serviceNode } from "@/lib/seo";
 
 const sections = [
   { id: "problem", label: "Problem" },
@@ -45,20 +45,21 @@ export function ServiceDetail({
   service,
   catalog,
   related,
-  relatedInsight,
+  relatedInsights = [],
   crumbs,
 }: {
   service: Service;
   catalog: Service[];
   related: Service[];
-  relatedInsight?: Insight;
+  relatedInsights?: Insight[];
   crumbs: Crumb[];
 }) {
   const group = groupForService(service, catalog);
 
   return (
     <>
-      <StructuredData data={[breadcrumbNode(crumbs), serviceNode(service), faqNode(service.faqs)]} />
+      <StructuredData data={[breadcrumbNode(crumbs), serviceNode(service)]} />
+      <FaqStructuredData items={service.faqs} />
 
       <div className="svc-detail-hero page-banner-enter">
         <div className="svc-detail-hero-glow" aria-hidden="true" />
@@ -232,12 +233,12 @@ export function ServiceDetail({
                 <TextLink href="/contact/">Discuss your project</TextLink>
                 <span aria-hidden="true">·</span>
                 <TextLink href="/how-we-deliver/">Read the delivery process</TextLink>
-                {relatedInsight ? (
-                  <>
+                {relatedInsights.map((insight) => (
+                  <span key={insight.slug} className="contents">
                     <span aria-hidden="true">·</span>
-                    <TextLink href={`/insights/${relatedInsight.slug}/`}>Read the related insight</TextLink>
-                  </>
-                ) : null}
+                    <TextLink href={`/insights/${insight.slug}/`}>Further reading: {insight.title}</TextLink>
+                  </span>
+                ))}
               </div>
             </Reveal>
           </div>

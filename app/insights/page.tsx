@@ -9,9 +9,8 @@ const articles = insightsNewestFirst();
 
 export const metadata = pageMetadata({
   title: "Insights on Software & AI Work | QNVO Technologies",
-  description: articles.length
-    ? "Original QNVO Technologies writing on AI agents, ERP, enterprise software and process automation, linked to the related service pages."
-    : "QNVO Technologies has not published articles yet. Insights will appear here only as original writing linked to a service.",
+  description:
+    "Original writing on AI agents, ERP, enterprise software and AI automation — four published articles linked to the service pages.",
   path: "/insights/",
 });
 
@@ -53,7 +52,7 @@ export default function InsightsPage() {
       ]}
       eyebrow="Insights"
       title="Insights"
-      lede="Original writing on the services QNVO Technologies discusses. Articles are linked to a related service page. Draft pieces are marked until the copy is approved."
+      lede="Original writing on the services QNVO Technologies discusses. Each article links to a related service page."
     >
       <section className="bg-[#e8eef5] py-16 md:py-20">
         <Container className="grid gap-6">
@@ -63,28 +62,15 @@ export default function InsightsPage() {
                 <span>{formatInsightDate(article.publishedAt)}</span>
                 <span aria-hidden="true">·</span>
                 <span>{insightReadingMinutes(article)} min read</span>
-                {article.draft ? (
-                  <span className="rounded-full bg-[#fff1d6] px-3 py-1 font-semibold text-navy">Draft · not indexed</span>
-                ) : null}
               </div>
               <h2 className="mt-4 font-display text-[1.75rem] font-bold text-navy md:text-[2rem]">
-                {article.draft ? (
-                  <span>{article.title}</span>
-                ) : (
-                  <TextLink href={`/insights/${article.slug}/`}>{article.title}</TextLink>
-                )}
+                <TextLink href={`/insights/${article.slug}/`}>{article.title}</TextLink>
               </h2>
               <p className="mt-3 max-w-3xl text-lg leading-relaxed">{article.description}</p>
               <p className="mt-5">
                 <TextLink href={`/services/${article.relatedServiceSlug}/`}>Related: {article.relatedServiceLabel}</TextLink>
-                {!article.draft ? (
-                  <>
-                    {" · "}
-                    <TextLink href={`/insights/${article.slug}/`}>Read article</TextLink>
-                  </>
-                ) : (
-                  <span className="ml-2 text-sm font-semibold text-slate">Draft copy is not linked for crawling.</span>
-                )}
+                {" · "}
+                <TextLink href={`/insights/${article.slug}/`}>Read article</TextLink>
               </p>
             </article>
           ))}

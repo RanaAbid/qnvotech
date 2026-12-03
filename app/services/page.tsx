@@ -9,7 +9,7 @@ import { absoluteUrl, siteUrl } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "AI, Web, SEO & Software Services Catalog | QNVO Technologies",
   description:
-    "Browse QNVO Technologies services: AI agent development, web development company work, technical SEO for Google, ecommerce, Shopify, WordPress, cloud DevOps, cybersecurity and more. Scope is agreed in writing.",
+    "23 service areas — AI agent development, web development, technical SEO, ecommerce, Shopify, WordPress, cloud, cybersecurity and more.",
   path: "/services/",
 });
 

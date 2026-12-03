@@ -22,9 +22,9 @@ const IndustriesHome = dynamic(() => import("@/components/IndustriesHome").then(
 const HomeTeam = dynamic(() => import("@/components/HomeTeam").then((mod) => mod.HomeTeam));
 const HomeFaq = dynamic(() => import("@/components/HomeFaq").then((mod) => mod.HomeFaq));
 
-const homeTitle = "AI, Web Development & Technical SEO Company | QNVO Technologies";
+const homeTitle = "AI, Web Development & Technical SEO | QNVO Technologies";
 const homeDescription =
-  "QNVO Technologies is an AI, web development and technical SEO company for businesses — plus ecommerce, Shopify, WordPress, cloud DevOps and cybersecurity. Services are available worldwide. No fake rankings or client lists on this site.";
+  "AI agent, web development and technical SEO services for businesses worldwide — scoped in writing, with no invented clients or guaranteed rankings.";
 
 export const metadata = pageMetadata({
   title: homeTitle,
@@ -43,7 +43,7 @@ export default async function HomePage() {
       <StructuredData
         data={[
           webPageNode({
-            name: "AI, Web Development & Technical SEO Company",
+            name: "AI, Web Development & Technical SEO",
             description: homeDescription,
             path: "/",
           }),

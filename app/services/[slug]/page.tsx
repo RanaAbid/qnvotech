@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { ServiceDetail } from "@/components/ServiceDetail";
-import { insightForService } from "@/content/insights";
+import { insightsForService } from "@/content/insights";
 import { services, relatedServices } from "@/lib/data";
 import { pageMetadata } from "@/lib/seo";
 import { getService, getServices } from "@/lib/sanity";
@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!service) return {};
   return pageMetadata({
     title: service.seoTitle,
-    description: service.description,
+    description: service.metaDescription ?? service.description,
     path: `/services/${service.slug}/`,
   });
 }
@@ -28,14 +28,14 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   if (!service) notFound();
   const catalog = await getServices();
   const related = relatedServices(service, catalog);
-  const relatedInsight = insightForService(service.slug);
+  const relatedInsights = insightsForService(service.slug);
 
   return (
     <ServiceDetail
       service={service}
       catalog={catalog}
       related={related}
-      relatedInsight={relatedInsight}
+      relatedInsights={relatedInsights}
       crumbs={[
         { name: "Home", path: "/" },
         { name: "Services", path: "/services/" },

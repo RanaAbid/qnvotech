@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { Insight } from "@/content/insights";
 import type { Faq, Service } from "@/lib/data";
-import { absoluteUrl, companyName, defaultDescription, publicEmail, siteUrl, tagline } from "@/lib/site";
+import { absoluteUrl, companyName, defaultDescription, publicEmail, siteUrl } from "@/lib/site";
 
 type Crumb = { name: string; path: string };
 
@@ -15,13 +15,46 @@ type PageMetaInput = {
   modifiedTime?: string;
 };
 
-const logoUrl = `${siteUrl}/logo/qnvo-logo-horizontal-transparent.png`;
-
+/** Verified live 2026-12-04 — returns HTTP 200. */
 const ogImage = {
   url: `${siteUrl}/og-default.png`,
   width: 1200,
   height: 630,
   alt: "QNVO Technologies wordmark",
+};
+
+const organizationDescription =
+  "QNVO Technologies is a technology services company for AI, web development, ecommerce, cloud, cybersecurity and technical SEO.";
+
+const organizationSameAs = [
+  "https://www.youtube.com/@qnvotech",
+  "https://x.com/qnvotech",
+  "https://www.instagram.com/qnvotech/",
+  "https://www.facebook.com/qnvotech/",
+  "https://www.linkedin.com/company/qnvotechnologies/",
+  "https://www.tiktok.com/@qnvotech",
+];
+
+/** Package §4e Service overrides for the three core pages (Name + Description + serviceType). */
+const coreServiceSchema: Record<string, { name: string; description: string; serviceType: string }> = {
+  "ai-agent-development": {
+    name: "AI Agent Development Company Services",
+    description:
+      "AI agent development services for bounded business tasks with approved data and human review. Discuss AI agent software with QNVO Technologies. No autonomous outcome or accuracy guarantees on this page.",
+    serviceType: "AI Agent Development",
+  },
+  "web-development": {
+    name: "Web Development Company Services for Businesses",
+    description:
+      "Web development company services for business websites, SEO-friendly structure, accessibility and speed. QNVO Technologies builds sites for organizations worldwide.",
+    serviceType: "Web Development",
+  },
+  "technical-seo": {
+    name: "Technical SEO Services for Google and Search Engines",
+    description:
+      "Technical SEO services for Google crawlability, metadata, structured data, internal links and page speed. QNVO Technologies does not guarantee rankings, traffic or a Google results position.",
+    serviceType: "Technical SEO",
+  },
 };
 
 function normalizeDescription(description: string): string {
@@ -66,31 +99,18 @@ export function pageMetadata({
   };
 }
 
+/** Package §4e Organization — no logo, foundingDate, address or phone. */
 export function organizationNode(): Record<string, unknown> {
-  // sameAs omitted: LinkedIn/GitHub URLs were not provided for publication.
   return {
     "@type": "Organization",
     "@id": `${siteUrl}/#organization`,
     name: companyName,
+    alternateName: "QNVO",
     url: absoluteUrl("/"),
     email: publicEmail,
-    slogan: tagline,
-    description: defaultDescription,
-    logo: {
-      "@type": "ImageObject",
-      url: logoUrl,
-      width: 484,
-      height: 176,
-    },
-    image: ogImage.url,
-    contactPoint: [
-      {
-        "@type": "ContactPoint",
-        contactType: "sales",
-        email: publicEmail,
-        availableLanguage: ["English"],
-      },
-    ],
+    description: organizationDescription,
+    areaServed: "Worldwide",
+    sameAs: organizationSameAs,
   };
 }
 
@@ -142,19 +162,14 @@ export function breadcrumbNode(items: Crumb[]): Record<string, unknown> {
 }
 
 export function serviceNode(service: Service): Record<string, unknown> {
+  const core = coreServiceSchema[service.slug];
   return {
     "@type": "Service",
-    name: service.h1,
-    alternateName: service.title,
-    serviceType: service.h1,
-    description: service.description,
-    url: absoluteUrl(`/services/${service.slug}/`),
+    name: core?.name ?? service.h1,
+    description: core?.description ?? service.description,
     provider: { "@id": `${siteUrl}/#organization` },
-    areaServed: {
-      "@type": "Place",
-      name: "Worldwide",
-    },
-    brand: { "@id": `${siteUrl}/#organization` },
+    areaServed: "Worldwide",
+    serviceType: core?.serviceType ?? service.h1,
   };
 }
 
@@ -201,23 +216,17 @@ export function faqNode(items: Faq[]): Record<string, unknown> {
   };
 }
 
+/** Package §4e Article — no image until a dedicated article image is verified. */
 export function articleNode(article: Insight): Record<string, unknown> {
   return {
     "@type": "Article",
     headline: article.title,
     description: article.description,
+    author: { "@id": `${siteUrl}/#organization` },
+    publisher: { "@id": `${siteUrl}/#organization` },
     datePublished: article.publishedAt,
     dateModified: article.publishedAt,
-    author: {
-      "@type": "Organization",
-      name: companyName,
-      url: absoluteUrl("/"),
-    },
-    publisher: { "@id": `${siteUrl}/#organization` },
     mainEntityOfPage: absoluteUrl(`/insights/${article.slug}/`),
-    url: absoluteUrl(`/insights/${article.slug}/`),
-    image: ogImage.url,
     inLanguage: "en",
-    isAccessibleForFree: true,
   };
 }
