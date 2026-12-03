@@ -1,0 +1,7 @@
+---
+# Copied to the root of the `production` branch as .cpanel.yml by
+# .github/workflows/production-bundle.yml. The bundle is already built on GitHub,
+# so cPanel's "Deploy HEAD Commit" only copies files and restarts the app.
+deployment:
+  tasks:
+    - /bin/bash deploy.sh
