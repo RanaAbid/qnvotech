@@ -864,6 +864,12 @@
       "namedRegex": "^/accessibility\\-statement(?:/)?$"
     },
     {
+      "page": "/book-consultation",
+      "regex": "^/book\\-consultation(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/book\\-consultation(?:/)?$"
+    },
+    {
       "page": "/case-studies",
       "regex": "^/case\\-studies(?:/)?$",
       "routeKeys": {},
@@ -880,6 +886,12 @@
       "regex": "^/faq(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/faq(?:/)?$"
+    },
+    {
+      "page": "/free-website-audit",
+      "regex": "^/free\\-website\\-audit(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/free\\-website\\-audit(?:/)?$"
     },
     {
       "page": "/how-we-deliver",
@@ -910,6 +922,12 @@
       "regex": "^/partners(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/partners(?:/)?$"
+    },
+    {
+      "page": "/pricing",
+      "regex": "^/pricing(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/pricing(?:/)?$"
     },
     {
       "page": "/privacy",
