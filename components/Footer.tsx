@@ -28,6 +28,7 @@ const resourceLinks: FooterLink[] = [
   { href: "/resources/", label: "Resources hub" },
   { href: "/case-studies/", label: "Work" },
   { href: "/insights/", label: "Insights" },
+  { href: "/reviews/", label: "Reviews" },
   { href: "/faq/", label: "FAQ" },
 ];
 

@@ -110,6 +110,12 @@ export const resourceGroups: ResourceGroup[] = [
         kind: "Articles",
       },
       {
+        title: "Client reviews",
+        body: "Fiverr and Freelancer marketplace reviews for QNVO work — quotes as written, not invented.",
+        href: "/reviews/",
+        kind: "Reviews",
+      },
+      {
         title: "Technologies",
         body: "Stacks discussed for a written scope — not a partner badge wall.",
         href: "/technologies/",

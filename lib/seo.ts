@@ -230,3 +230,56 @@ export function articleNode(article: Insight): Record<string, unknown> {
     inLanguage: "en",
   };
 }
+
+type ReviewSchemaInput = {
+  authorName: string;
+  authorCountry: string;
+  rating: number;
+  body: string;
+  projectTitle: string;
+  datePublished: string;
+};
+
+/** Standalone Organization node with AggregateRating + Review[] for the reviews page only. */
+export function organizationReviewsNode(input: {
+  reviews: ReviewSchemaInput[];
+  ratingValue: number;
+  reviewCount: number;
+  bestRating: number;
+  worstRating: number;
+}): Record<string, unknown> {
+  return {
+    "@type": "Organization",
+    "@id": `${siteUrl}/#organization-reviews`,
+    name: companyName,
+    url: absoluteUrl("/"),
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: String(input.ratingValue),
+      reviewCount: String(input.reviewCount),
+      bestRating: String(input.bestRating),
+      worstRating: String(input.worstRating),
+    },
+    review: input.reviews.map((review) => ({
+      "@type": "Review",
+      author: {
+        "@type": "Person",
+        name: review.authorName,
+        address: {
+          "@type": "PostalAddress",
+          addressCountry: review.authorCountry,
+        },
+      },
+      datePublished: review.datePublished,
+      reviewBody: review.body,
+      name: review.projectTitle,
+      reviewRating: {
+        "@type": "Rating",
+        ratingValue: String(review.rating),
+        bestRating: "5",
+        worstRating: "1",
+      },
+      itemReviewed: { "@id": `${siteUrl}/#organization` },
+    })),
+  };
+}

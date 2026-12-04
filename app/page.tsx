@@ -20,6 +20,7 @@ const ProcessFilm = dynamic(() => import("@/components/ProcessFilm").then((mod) 
 });
 const IndustriesHome = dynamic(() => import("@/components/IndustriesHome").then((mod) => mod.IndustriesHome));
 const HomeFaq = dynamic(() => import("@/components/HomeFaq").then((mod) => mod.HomeFaq));
+const ReviewsShowcase = dynamic(() => import("@/components/ReviewsShowcase").then((mod) => mod.ReviewsShowcase));
 
 const homeTitle = "AI, Web Development & Technical SEO | QNVO Technologies";
 const homeDescription =
@@ -168,6 +169,8 @@ export default async function HomePage() {
           </Reveal>
         </Container>
       </section>
+
+      <ReviewsShowcase variant="home" />
 
       <HomeFaq />
       <Cta />
