@@ -92,7 +92,7 @@ jobs:
           mkdir -p ~/.ssh
           printf '%s' "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh         
-        getent hosts server2.cybernetaustralia.com && echo "DNS_OK" || echo "DNS_FAILED"
+          getent hosts server2.cybernetaustralia.com && echo "DNS_OK" || echo "DNS_FAILED"
           if timeout 5 bash -c 'exec 3<>/dev/tcp/server2.cybernetaustralia.com/22'; then echo "PORT22_OPEN"; else echo "PORT22_BLOCKED_OR_TIMEOUT"; fi
           ssh-keyscan -T 5 -H server2.cybernetaustralia.com >> ~/.ssh/known_hosts && echo "KEYSCAN_OK" || echo "KEYSCAN_FAILED"
           # The server-side key is forced to run ~/install-production.sh, so this
