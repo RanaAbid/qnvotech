@@ -2,9 +2,13 @@ name: Production bundle
 
 # Builds the site on GitHub and commits the ready-to-run files to the `production`
 # branch. The cPanel server checks out `production`, so it never runs npm or next build.
+# After a new bundle is pushed, the `deploy` job SSHs into the cPanel server and runs
+# ~/install-production.sh, so a push to main goes live with no manual step.
+
 on:
   push:
     branches: [main]
+
   workflow_dispatch:
 
 concurrency:
@@ -17,20 +21,30 @@ permissions:
 jobs:
   bundle:
     runs-on: ubuntu-latest
+
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+
     env:
       NEXT_PUBLIC_SITE_URL: https://qnvotech.com
       NEXT_TELEMETRY_DISABLED: 1
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+
       - run: npm ci
+
       - run: npm run build
+
       - run: npm run package:cpanel
 
       - name: Commit bundle to the production branch
+        id: commit
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -58,7 +72,31 @@ jobs:
           git add -A -f .
           if git diff --cached --quiet; then
             echo "Bundle unchanged."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
+
           git commit -q -m "Build main@${GITHUB_SHA::7}"
           git push origin production
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: bundle
+    if: needs.bundle.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+
+    concurrency:
+      group: production-bundle
+      cancel-in-progress: false
+
+    steps:
+      - name: Deploy the new bundle to cPanel
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          printf '%s' "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H server2.cybernetaustralia.com >> ~/.ssh/known_hosts
+          # The server-side key is forced to run ~/install-production.sh, so this
+          # connection deploys the bundle and prints its result.
+          ssh -i ~/.ssh/deploy_key -o BatchMode=yes qnvotech@server2.cybernetaustralia.com
