@@ -17,8 +17,10 @@ type ThemedSelectProps = {
   required?: boolean;
   disabled?: boolean;
   invalid?: boolean;
+  valid?: boolean;
   describedBy?: string;
   autoComplete?: string;
+  onBlur?: () => void;
 };
 
 type FlatOption = ThemedSelectOption & { group?: string };
@@ -35,8 +37,10 @@ export function ThemedSelect({
   required,
   disabled,
   invalid,
+  valid,
   describedBy,
   autoComplete,
+  onBlur,
 }: ThemedSelectProps) {
   const listId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -87,6 +91,14 @@ export function ThemedSelect({
     setOpen(false);
   }
 
+  function onTriggerBlur() {
+    // Fire blur only when focus leaves the full select widget, not when moving to a menu option.
+    queueMicrotask(() => {
+      const active = document.activeElement;
+      if (!rootRef.current?.contains(active)) onBlur?.();
+    });
+  }
+
   function onTriggerKeyDown(event: ReactKeyboardEvent<HTMLButtonElement>) {
     if (disabled) return;
     if (event.key === "ArrowDown" || event.key === "Enter" || event.key === " ") {
@@ -117,7 +129,7 @@ export function ThemedSelect({
       <button
         type="button"
         id={id}
-        className={`field themed-select-trigger${invalid ? " is-invalid" : ""}${!selected ? " is-placeholder" : ""}`}
+        className={`field themed-select-trigger${invalid ? " is-invalid" : valid ? " is-valid" : ""}${!selected ? " is-placeholder" : ""}`}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listId}
@@ -128,6 +140,7 @@ export function ThemedSelect({
         disabled={disabled}
         onClick={() => (open ? setOpen(false) : openList())}
         onKeyDown={onTriggerKeyDown}
+        onBlur={onTriggerBlur}
       >
         <span>{display}</span>
       </button>

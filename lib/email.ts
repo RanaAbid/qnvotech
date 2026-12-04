@@ -20,7 +20,7 @@ function looksLikeFromAddress(value: string): boolean {
   return looksLikeEmail(bare);
 }
 
-type MailInput = { replyTo: string; subject: string; text: string };
+type MailInput = { to: string; replyTo: string; subject: string; text: string };
 type MailResult = "sent" | "unconfigured" | "failed";
 
 /** Prefer the site's own SMTP mailbox (MAIL_* vars); fall back to Resend if SMTP is not set. */
@@ -34,8 +34,7 @@ async function sendSmtpMail(input: MailInput): Promise<MailResult> {
   const host = process.env.MAIL_HOST?.trim();
   const user = process.env.MAIL_USERNAME?.trim();
   const pass = process.env.MAIL_PASSWORD;
-  const to = process.env.CONTACT_EMAIL?.trim();
-  if (!host || !user || !pass || !to) return "unconfigured";
+  if (!host || !user || !pass) return "unconfigured";
 
   const port = Number(process.env.MAIL_PORT?.trim() || 465);
   const encryption = (process.env.MAIL_ENCRYPTION?.trim() || (port === 465 ? "ssl" : "tls")).toLowerCase();
@@ -43,7 +42,7 @@ async function sendSmtpMail(input: MailInput): Promise<MailResult> {
   // Laravel-style "${APP_NAME}" is not expanded here (or expands to nothing), so fall back to the company name.
   const rawName = singleLine(process.env.MAIL_FROM_NAME?.trim() || "");
   const fromName = rawName && !rawName.includes("${") ? rawName : "QNVO Technologies";
-  if (!looksLikeEmail(to) || !looksLikeEmail(fromAddress) || !Number.isInteger(port)) return "unconfigured";
+  if (!looksLikeEmail(input.to) || !looksLikeEmail(fromAddress) || !Number.isInteger(port)) return "unconfigured";
 
   try {
     const transport = nodemailer.createTransport({
@@ -59,7 +58,7 @@ async function sendSmtpMail(input: MailInput): Promise<MailResult> {
     });
     await transport.sendMail({
       from: { name: fromName, address: fromAddress },
-      to,
+      to: input.to,
       replyTo: input.replyTo,
       subject: singleLine(input.subject),
       text: input.text,
@@ -73,10 +72,9 @@ async function sendSmtpMail(input: MailInput): Promise<MailResult> {
 
 async function sendResendMail(input: MailInput): Promise<MailResult> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
-  const to = process.env.CONTACT_EMAIL?.trim();
   const from = process.env.RESEND_FROM_EMAIL?.trim();
-  if (!apiKey || !to || !from) return "unconfigured";
-  if (!looksLikeEmail(to) || !looksLikeFromAddress(from)) return "unconfigured";
+  if (!apiKey || !from) return "unconfigured";
+  if (!looksLikeEmail(input.to) || !looksLikeFromAddress(from)) return "unconfigured";
 
   try {
     const response = await fetch("https://api.resend.com/emails", {
@@ -87,7 +85,7 @@ async function sendResendMail(input: MailInput): Promise<MailResult> {
       },
       body: JSON.stringify({
         from,
-        to: [to],
+        to: [input.to],
         reply_to: input.replyTo,
         subject: input.subject,
         text: input.text,
@@ -102,6 +100,8 @@ async function sendResendMail(input: MailInput): Promise<MailResult> {
 }
 
 export async function sendEnquiry(input: ContactInput): Promise<"sent" | "unconfigured" | "failed"> {
+  const ownerInbox = process.env.CONTACT_EMAIL?.trim() || "info@qnvotech.com";
+  if (!looksLikeEmail(ownerInbox)) return "unconfigured";
   const organization = input.organization ? singleLine(input.organization) : "Not provided";
   const region = contactRegionLabel(input.region);
   const country = contactCountryLabel(input.country);
@@ -123,14 +123,40 @@ export async function sendEnquiry(input: ContactInput): Promise<"sent" | "unconf
     "Reply to the visitor. The automated from-address is not a contact inbox.",
   ].join("\n");
 
-  return sendMail({
+  const ownerResult = await sendMail({
+    to: ownerInbox,
     replyTo: input.email,
     subject: `Website enquiry — ${service}`,
     text,
   });
+  if (ownerResult !== "sent") return ownerResult;
+
+  const ackText = [
+    `Hi ${singleLine(input.name)},`,
+    "",
+    "Thanks for contacting QNVO Technologies.",
+    "We received your enquiry and will review it soon.",
+    "",
+    `Service interest: ${service}`,
+    `Region / country: ${region} / ${country}`,
+    "",
+    "If you need to add details, reply to this email.",
+    "Public contact: info@qnvotech.com",
+    "",
+    "— QNVO Technologies",
+  ].join("\n");
+  void sendMail({
+    to: input.email,
+    replyTo: ownerInbox,
+    subject: "We received your enquiry — QNVO Technologies",
+    text: ackText,
+  });
+  return "sent";
 }
 
 export async function sendAuditRequest(input: AuditInput): Promise<"sent" | "unconfigured" | "failed"> {
+  const ownerInbox = process.env.CONTACT_EMAIL?.trim() || "info@qnvotech.com";
+  if (!looksLikeEmail(ownerInbox)) return "unconfigured";
   const text = [
     "Free website audit request",
     "",
@@ -142,16 +168,42 @@ export async function sendAuditRequest(input: AuditInput): Promise<"sent" | "unc
     "Reply within 24–48 hours with a short written audit.",
   ].join("\n");
 
-  return sendMail({
+  const ownerResult = await sendMail({
+    to: ownerInbox,
     replyTo: input.email,
     subject: "Free website audit request",
     text,
   });
+  if (ownerResult !== "sent") return ownerResult;
+
+  const ackText = [
+    `Hi ${singleLine(input.name)},`,
+    "",
+    "Thanks for requesting a free website audit from QNVO Technologies.",
+    "We received your form and will reply within 24-48 hours with a short written audit.",
+    "",
+    `Website: ${singleLine(input.websiteUrl)}`,
+    `Biggest problem: ${singleLine(input.biggestProblem)}`,
+    "",
+    "If you need to add context, reply to this email.",
+    "Public contact: info@qnvotech.com",
+    "",
+    "— QNVO Technologies",
+  ].join("\n");
+  void sendMail({
+    to: input.email,
+    replyTo: ownerInbox,
+    subject: "Free website audit request received — QNVO Technologies",
+    text: ackText,
+  });
+  return "sent";
 }
 
 export async function sendConsultationRequest(
   input: ConsultationInput,
 ): Promise<"sent" | "unconfigured" | "failed"> {
+  const ownerInbox = process.env.CONTACT_EMAIL?.trim() || "info@qnvotech.com";
+  if (!looksLikeEmail(ownerInbox)) return "unconfigured";
   const safeMessage = input.message.replace(/\0/g, "").replace(/\r\n/g, "\n");
   const text = [
     "Consultation booking request",
@@ -167,9 +219,33 @@ export async function sendConsultationRequest(
     "Confirm within 24 hours and schedule a 15-minute call.",
   ].join("\n");
 
-  return sendMail({
+  const ownerResult = await sendMail({
+    to: ownerInbox,
     replyTo: input.email,
     subject: `Consultation request — ${singleLine(input.service)}`,
     text,
   });
+  if (ownerResult !== "sent") return ownerResult;
+
+  const ackText = [
+    `Hi ${singleLine(input.name)},`,
+    "",
+    "Thanks for booking a consultation with QNVO Technologies.",
+    "We received your request and will send a confirmation email within 24 hours.",
+    "",
+    `Service: ${singleLine(input.service)}`,
+    `Preferred slot: ${singleLine(input.preferredSlot)}`,
+    "",
+    "If you need to add details, reply to this email.",
+    "Public contact: info@qnvotech.com",
+    "",
+    "— QNVO Technologies",
+  ].join("\n");
+  void sendMail({
+    to: input.email,
+    replyTo: ownerInbox,
+    subject: "Consultation request received — QNVO Technologies",
+    text: ackText,
+  });
+  return "sent";
 }

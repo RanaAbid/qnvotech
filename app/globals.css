@@ -2830,8 +2830,15 @@ nextjs-portal > * {
 
 .field[aria-invalid="true"],
 .field.is-invalid {
-  border-color: rgba(2, 40, 95, 0.55);
-  box-shadow: 0 0 0 3px rgba(2, 40, 95, 0.08);
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.16);
+  background: #fff7f7;
+}
+
+.field.is-valid {
+  border-color: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16);
+  background: #f3fdf6;
 }
 
 .field:disabled {
@@ -2962,12 +2969,67 @@ select.field optgroup {
 .field-error {
   margin-top: 0.5rem;
   border-radius: 0.75rem;
-  border: 1px solid rgba(2, 40, 95, 0.18);
-  background: rgba(0, 112, 232, 0.08);
+  border: 1px solid rgba(185, 28, 28, 0.25);
+  background: rgba(254, 226, 226, 0.9);
   padding: 0.55rem 0.75rem;
   font-size: 0.92rem;
   font-weight: 700;
-  color: #02285f;
+  color: #991b1b;
+}
+
+.form-status {
+  border-radius: 0.95rem;
+  border: 1px solid transparent;
+  padding: 0.9rem 1rem;
+}
+
+.form-status--error {
+  border-color: rgba(185, 28, 28, 0.3);
+  background: rgba(254, 242, 242, 0.95);
+  color: #991b1b;
+}
+
+.form-status--success {
+  border-color: rgba(22, 101, 52, 0.3);
+  background: rgba(240, 253, 244, 0.96);
+  color: #166534;
+}
+
+.form-status__title {
+  margin: 0;
+  font-weight: 700;
+}
+
+.form-status__body {
+  margin: 0.45rem 0 0;
+  line-height: 1.55;
+}
+
+.form-status--success .form-status__title,
+.form-status--success .form-status__body {
+  color: #166534;
+}
+
+.form-status--error .form-status__title,
+.form-status--error .form-status__body {
+  color: #991b1b;
+}
+
+.field-success {
+  margin-top: 0.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(22, 101, 52, 0.28);
+  background: rgba(220, 252, 231, 0.9);
+  padding: 0.55rem 0.75rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #166534;
+}
+
+.lead-audit-form__done.form-status--success {
+  background: rgba(240, 253, 244, 0.96);
+  border: 1px solid rgba(22, 101, 52, 0.3);
+  color: #166534;
 }
 
 /* Site-wide SweetAlert2 theme (QNVO) */

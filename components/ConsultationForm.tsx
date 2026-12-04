@@ -3,13 +3,15 @@
 import Link from "next/link";
 import { useId, useRef, useState, type FormEvent } from "react";
 import { consultationServices } from "@/content/leads";
+import { TurnstileWidget } from "@/components/TurnstileWidget";
+import { FieldMessage, FormStatus, fieldStateClass, resolveFieldState } from "@/components/FormFeedback";
 import { consultationSchema } from "@/lib/validations";
 
 type FieldErrors = Record<string, string>;
 
 const inputClass = "field";
 
-export function ConsultationForm() {
+export function ConsultationForm({ siteKey }: { siteKey: string }) {
   const baseId = useId();
   const formRef = useRef<HTMLFormElement>(null);
   const submittingRef = useRef(false);
@@ -19,6 +21,47 @@ export function ConsultationForm() {
   const [done, setDone] = useState(false);
   const [honeypot, setHoneypot] = useState("");
   const [service, setService] = useState("");
+  const [token, setToken] = useState("");
+  const [valid, setValid] = useState<Record<string, boolean>>({});
+
+  function getPayload(form?: HTMLFormElement) {
+    const source = form ?? formRef.current;
+    const data = source ? new FormData(source) : new FormData();
+    return {
+      name: String(data.get("name") ?? ""),
+      email: String(data.get("email") ?? ""),
+      service: String(data.get("service") ?? ""),
+      preferredSlot: String(data.get("preferredSlot") ?? ""),
+      message: String(data.get("message") ?? ""),
+      companyWebsite: honeypot,
+      turnstileToken: token,
+    };
+  }
+
+  function validateField(name: string, form?: HTMLFormElement) {
+    const parsed = consultationSchema.safeParse(getPayload(form));
+    let message = "";
+    if (!parsed.success) {
+      const issue = parsed.error.issues.find((item) => item.path[0] === name);
+      if (issue) message = issue.message;
+    }
+    setErrors((current) => {
+      const next = { ...current };
+      if (message) next[name] = message;
+      else delete next[name];
+      return next;
+    });
+    setValid((current) => {
+      const next = { ...current };
+      if (message) delete next[name];
+      else next[name] = true;
+      return next;
+    });
+  }
+
+  function inputClassFor(name: string) {
+    return `${inputClass}${fieldStateClass(resolveFieldState(errors[name], valid[name]))}`;
+  }
 
   function focusFirstInvalid(nextErrors: FieldErrors) {
     const order = ["name", "email", "service", "preferredSlot", "message"];
@@ -34,17 +77,9 @@ export function ConsultationForm() {
     setPending(true);
     setFormError("");
     setErrors({});
+    setValid({});
 
-    const data = new FormData(event.currentTarget);
-    const payload = {
-      name: String(data.get("name") ?? ""),
-      email: String(data.get("email") ?? ""),
-      service,
-      preferredSlot: String(data.get("preferredSlot") ?? ""),
-      message: String(data.get("message") ?? ""),
-      companyWebsite: honeypot,
-      turnstileToken: "",
-    };
+    const payload = getPayload(event.currentTarget);
 
     const local = consultationSchema.safeParse(payload);
     if (!local.success) {
@@ -54,6 +89,7 @@ export function ConsultationForm() {
         if (typeof key === "string" && !nextErrors[key]) nextErrors[key] = issue.message;
       }
       setErrors(nextErrors);
+      setValid({});
       focusFirstInvalid(nextErrors);
       setPending(false);
       submittingRef.current = false;
@@ -84,6 +120,7 @@ export function ConsultationForm() {
             : {};
         if (Object.keys(nextErrors).length) {
           setErrors(nextErrors);
+          setValid({});
           focusFirstInvalid(nextErrors);
         } else {
           setFormError(
@@ -97,6 +134,7 @@ export function ConsultationForm() {
         return;
       }
       setDone(true);
+      setToken("");
     } catch {
       setFormError("Network error. Email info@qnvotech.com instead.");
     }
@@ -106,15 +144,14 @@ export function ConsultationForm() {
 
   if (done) {
     return (
-      <div className="rounded-[1.5rem] border border-navy/10 bg-white p-6 md:p-8" role="status" aria-live="polite">
-        <p className="font-display text-2xl font-bold text-navy">Request received</p>
-        <p className="mt-3 text-lg leading-relaxed text-slate">
-          You get a confirmation email within 24 hours, then a 15-minute call on the preferred slot if it is free.
+      <FormStatus tone="success" className="rounded-[1.5rem] p-6 md:p-8" title="Request received">
+        <p className="form-status__body mt-3 text-lg leading-relaxed">
+          We sent a confirmation email to you and notified the QNVO inbox. You get the slot confirmation within 24 hours if your preferred time is free.
         </p>
         <Link href="/free-website-audit/" className="btn btn-outline mt-6">
           Prefer a free website audit
         </Link>
-      </div>
+      </FormStatus>
     );
   }
 
@@ -124,11 +161,11 @@ export function ConsultationForm() {
         <label htmlFor={`${baseId}-name`} className="font-semibold text-navy">
           Name
         </label>
-        <input id={`${baseId}-name`} name="name" autoComplete="name" className={inputClass} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? `${baseId}-name-error` : undefined} />
+        <input id={`${baseId}-name`} name="name" autoComplete="name" className={inputClassFor("name")} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? `${baseId}-name-error` : undefined} onBlur={(event) => validateField("name", event.currentTarget.form ?? undefined)} />
         {errors.name ? (
-          <p id={`${baseId}-name-error`} className="field-error" role="alert">
+          <FieldMessage id={`${baseId}-name-error`} tone="error">
             {errors.name}
-          </p>
+          </FieldMessage>
         ) : null}
       </div>
 
@@ -136,11 +173,11 @@ export function ConsultationForm() {
         <label htmlFor={`${baseId}-email`} className="font-semibold text-navy">
           Email
         </label>
-        <input id={`${baseId}-email`} name="email" type="email" autoComplete="email" className={inputClass} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? `${baseId}-email-error` : undefined} />
+        <input id={`${baseId}-email`} name="email" type="email" autoComplete="email" className={inputClassFor("email")} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? `${baseId}-email-error` : undefined} onBlur={(event) => validateField("email", event.currentTarget.form ?? undefined)} />
         {errors.email ? (
-          <p id={`${baseId}-email-error`} className="field-error" role="alert">
+          <FieldMessage id={`${baseId}-email-error`} tone="error">
             {errors.email}
-          </p>
+          </FieldMessage>
         ) : null}
       </div>
 
@@ -150,9 +187,25 @@ export function ConsultationForm() {
         </label>
         <select
           id={`${baseId}-service`}
-          className={inputClass}
+          className={inputClassFor("service")}
+          name="service"
           value={service}
-          onChange={(event) => setService(event.target.value)}
+          onChange={(event) => {
+            const next = event.target.value;
+            setService(next);
+            setErrors((current) => {
+              const nextErrors = { ...current };
+              if (next) delete nextErrors.service;
+              return nextErrors;
+            });
+            setValid((current) => {
+              const nextValid = { ...current };
+              if (next) nextValid.service = true;
+              else delete nextValid.service;
+              return nextValid;
+            });
+          }}
+          onBlur={(event) => validateField("service", event.currentTarget.form ?? undefined)}
           aria-invalid={Boolean(errors.service)}
           aria-describedby={errors.service ? `${baseId}-service-error` : undefined}
         >
@@ -164,9 +217,9 @@ export function ConsultationForm() {
           ))}
         </select>
         {errors.service ? (
-          <p id={`${baseId}-service-error`} className="field-error" role="alert">
+          <FieldMessage id={`${baseId}-service-error`} tone="error">
             {errors.service}
-          </p>
+          </FieldMessage>
         ) : null}
       </div>
 
@@ -177,15 +230,16 @@ export function ConsultationForm() {
         <input
           id={`${baseId}-preferredSlot`}
           name="preferredSlot"
-          className={inputClass}
+          className={inputClassFor("preferredSlot")}
           placeholder="e.g. Tuesday afternoon PKT"
           aria-invalid={Boolean(errors.preferredSlot)}
           aria-describedby={errors.preferredSlot ? `${baseId}-preferredSlot-error` : undefined}
+          onBlur={(event) => validateField("preferredSlot", event.currentTarget.form ?? undefined)}
         />
         {errors.preferredSlot ? (
-          <p id={`${baseId}-preferredSlot-error`} className="field-error" role="alert">
+          <FieldMessage id={`${baseId}-preferredSlot-error`} tone="error">
             {errors.preferredSlot}
-          </p>
+          </FieldMessage>
         ) : null}
       </div>
 
@@ -197,14 +251,15 @@ export function ConsultationForm() {
           id={`${baseId}-message`}
           name="message"
           rows={5}
-          className={inputClass}
+          className={inputClassFor("message")}
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? `${baseId}-message-error` : undefined}
+          onBlur={(event) => validateField("message", event.currentTarget.form ?? undefined)}
         />
         {errors.message ? (
-          <p id={`${baseId}-message-error`} className="field-error" role="alert">
+          <FieldMessage id={`${baseId}-message-error`} tone="error">
             {errors.message}
-          </p>
+          </FieldMessage>
         ) : null}
       </div>
 
@@ -213,10 +268,12 @@ export function ConsultationForm() {
         <input id={`${baseId}-companyWebsite`} tabIndex={-1} autoComplete="off" value={honeypot} onChange={(event) => setHoneypot(event.target.value)} />
       </div>
 
+      <TurnstileWidget siteKey={siteKey} onToken={setToken} />
+
       {formError ? (
-        <p className="field-error" role="alert" aria-live="assertive">
+        <FormStatus tone="error" title="Could not send request">
           {formError}
-        </p>
+        </FormStatus>
       ) : null}
 
       <button type="submit" className="btn btn-blue min-h-11 w-full sm:w-auto" disabled={pending}>

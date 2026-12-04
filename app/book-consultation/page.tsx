@@ -41,7 +41,13 @@ export const metadata = pageMetadata({
   path: "/book-consultation/",
 });
 
+function safeSiteKey(): string {
+  const value = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? "";
+  return /^[A-Za-z0-9_-]{10,200}$/.test(value) ? value : "";
+}
+
 export default function BookConsultationPage() {
+  const siteKey = safeSiteKey();
   return (
     <InnerPage
       crumbs={[
@@ -123,7 +129,7 @@ export default function BookConsultationPage() {
                 <p className="lead-consult-form__lede">
                   AI agents, web development or technical SEO — pick one and tell us when you are free.
                 </p>
-                <ConsultationForm />
+                <ConsultationForm siteKey={siteKey} />
               </div>
             </Reveal>
           </div>

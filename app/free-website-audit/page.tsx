@@ -20,7 +20,13 @@ export const metadata = pageMetadata({
   path: "/free-website-audit/",
 });
 
+function safeSiteKey(): string {
+  const value = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? "";
+  return /^[A-Za-z0-9_-]{10,200}$/.test(value) ? value : "";
+}
+
 export default function FreeWebsiteAuditPage() {
+  const siteKey = safeSiteKey();
   return (
     <InnerPage
       crumbs={[
@@ -61,7 +67,7 @@ export default function FreeWebsiteAuditPage() {
                 <p className="lead-stage__eyebrow">Start here</p>
                 <h2 className="lead-audit-form__title">Request the audit</h2>
                 <p className="lead-audit-form__lede">Takes under a minute. We reply within 24–48 hours.</p>
-                <AuditForm />
+                <AuditForm siteKey={siteKey} />
                 <p className="lead-audit-form__note">
                   Prefer email? Write to <TextLink href={`mailto:${publicEmail}`}>{publicEmail}</TextLink>.
                 </p>
