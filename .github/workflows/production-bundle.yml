@@ -95,4 +95,10 @@ jobs:
           ssh-keyscan -H server2.cybernetaustralia.com >> ~/.ssh/known_hosts
           # The server-side key is forced to run ~/install-production.sh, so this
           # connection deploys the bundle and prints its result.
-          ssh -v -i ~/.ssh/deploy_key -o BatchMode=yes qnvotech@server2.cybernetaustralia.com
+          ls -l ~/.ssh/deploy_key
+          ssh-keygen -y -f ~/.ssh/deploy_key
+          ssh -v -i ~/.ssh/deploy_key -o BatchMode=yes qnvotech@server2.cybernetaustralia.com > ssh-deploy.log 2>&1
+          SSH_EXIT=$?
+          cat ssh-deploy.log
+          echo "SSH_EXIT=$SSH_EXIT"
+          exit $SSH_EXIT
