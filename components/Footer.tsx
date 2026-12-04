@@ -17,7 +17,6 @@ type FooterLink = {
 
 const companyLinks: FooterLink[] = [
   { href: "/about/", label: "About" },
-  { href: "/team/", label: "Team" },
   { href: "/products/", label: "Products" },
   { href: "/industries/", label: "Industries" },
   { href: "/technologies/", label: "Technologies" },

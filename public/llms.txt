@@ -14,7 +14,6 @@ Do not treat automated sender addresses as the public contact inbox.
 - [Industries](https://qnvotech.com/industries/): Sector pages describing constraints — not client logos or guaranteed outcomes.
 - [Technologies](https://qnvotech.com/technologies/): Stacks discussed for a written scope — not a partner badge wall.
 - [About](https://qnvotech.com/about/): Name, markets and facts that are intentionally omitted.
-- [Team](https://qnvotech.com/team/): The people who started QNVO Technologies — Abid Nazir, Usama Khalid and Zeeshan Zulfiqar.
 - [How we deliver](https://qnvotech.com/how-we-deliver/): Discover, written scope, build, handover, continue only if written. Applies across service tracks. `/process/` redirects here.
 - [Partners](https://qnvotech.com/partners/): Engagement models for teams working with QNVO. No invented partner logos or reseller claims.
 - [Resources](https://qnvotech.com/resources/): Hub of public pages — delivery, services, work, insights and FAQs. No fake PDF library.

@@ -213,7 +213,6 @@ export const primaryNav: NavEntry[] = [
         title: "About QNVO",
         items: [
           { href: "/about/", label: "About" },
-          { href: "/team/", label: "Team", description: "Engineers and delivery leads — public profiles." },
           { href: "/how-we-deliver/", label: "How we deliver", description: "Discover to handover — written scope first." },
           { href: "/partners/", label: "Partners", description: "Engagement models — no invented logos." },
           { href: "/resources/", label: "Resources", description: "Guides, services, work and FAQs." },
@@ -262,7 +261,6 @@ const megaActivePrefixes: Record<string, string[]> = {
   technologies: ["/technologies/"],
   company: [
     "/about/",
-    "/team/",
     "/how-we-deliver/",
     "/partners/",
     "/resources/",
