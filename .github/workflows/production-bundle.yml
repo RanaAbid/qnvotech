@@ -85,10 +85,6 @@ jobs:
     if: needs.bundle.outputs.changed == 'true'
     runs-on: ubuntu-latest
 
-    concurrency:
-      group: production-bundle
-      cancel-in-progress: false
-
     steps:
       - name: Deploy the new bundle to cPanel
         run: |
