@@ -1,8 +1,8 @@
 {
   "version": 1,
   "functions": {
-    "/api/audit": {},
     "/api/consultation": {},
-    "/api/contact": {}
+    "/api/contact": {},
+    "/api/audit": {}
   }
 }
