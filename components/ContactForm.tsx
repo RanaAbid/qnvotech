@@ -1,34 +1,18 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from "react";
+import { useId, useMemo, useRef, useState, type FormEvent } from "react";
 import {
   contactRegions,
   contactServiceOptions,
   countriesForRegion,
 } from "@/lib/contact-options";
 import { ThemedSelect } from "@/components/ThemedSelect";
+import { TurnstileWidget } from "@/components/TurnstileWidget";
+import { FieldMessage, FormStatus, fieldStateClass, resolveFieldState } from "@/components/FormFeedback";
 import { notify } from "@/lib/notify";
 import { contactSchema } from "@/lib/validations";
 
 type FieldErrors = Record<string, string>;
-
-type TurnstileRenderOptions = {
-  sitekey: string;
-  callback: (token: string) => void;
-  "expired-callback": () => void;
-  "error-callback": () => void;
-};
-
-interface TurnstileApi {
-  render: (element: HTMLElement, options: TurnstileRenderOptions) => string;
-  remove: (widgetId: string) => void;
-}
-
-declare global {
-  interface Window {
-    turnstile?: TurnstileApi;
-  }
-}
 
 const inputClass = "field";
 const serviceOptions = contactServiceOptions();
@@ -44,35 +28,48 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
   const [region, setRegion] = useState("");
   const [country, setCountry] = useState("");
   const [serviceInterest, setServiceInterest] = useState("");
+  const [valid, setValid] = useState<Record<string, boolean>>({});
   const formRef = useRef<HTMLFormElement>(null);
-  const widgetRef = useRef<HTMLDivElement>(null);
   const submittingRef = useRef(false);
 
   const countryOptions = useMemo(() => countriesForRegion(region), [region]);
 
-  useEffect(() => {
-    if (!siteKey || !widgetRef.current) return;
-    const nonce = document.body.dataset.cspNonce ?? "";
-    let widgetId = "";
-    const script = document.createElement("script");
-    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-    script.async = true;
-    if (nonce) script.nonce = nonce;
-    script.onload = () => {
-      if (!widgetRef.current || !window.turnstile) return;
-      widgetId = window.turnstile.render(widgetRef.current, {
-        sitekey: siteKey,
-        callback: (value) => setToken(value),
-        "expired-callback": () => setToken(""),
-        "error-callback": () => setToken(""),
-      });
+  function getPayload(form?: HTMLFormElement) {
+    const source = form ?? formRef.current;
+    const data = source ? new FormData(source) : new FormData();
+    return {
+      name: String(data.get("name") ?? ""),
+      email: String(data.get("email") ?? ""),
+      organization: String(data.get("organization") ?? ""),
+      region: String(data.get("region") ?? ""),
+      country: String(data.get("country") ?? ""),
+      serviceInterest: String(data.get("serviceInterest") ?? ""),
+      message: String(data.get("message") ?? ""),
+      companyWebsite: honeypot,
+      turnstileToken: token,
     };
-    document.head.appendChild(script);
-    return () => {
-      script.remove();
-      if (widgetId && window.turnstile) window.turnstile.remove(widgetId);
-    };
-  }, [siteKey]);
+  }
+
+  function validateField(name: string, form?: HTMLFormElement) {
+    const parsed = contactSchema.safeParse(getPayload(form));
+    let message = "";
+    if (!parsed.success) {
+      const issue = parsed.error.issues.find((item) => item.path[0] === name);
+      if (issue) message = issue.message;
+    }
+    setErrors((current) => {
+      const next = { ...current };
+      if (message) next[name] = message;
+      else delete next[name];
+      return next;
+    });
+    setValid((current) => {
+      const next = { ...current };
+      if (message) delete next[name];
+      else next[name] = true;
+      return next;
+    });
+  }
 
   function focusFirstInvalid(nextErrors: FieldErrors) {
     const order = ["name", "email", "organization", "region", "country", "serviceInterest", "message"];
@@ -85,14 +82,49 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
   function onRegionChange(next: string) {
     setRegion(next);
     setCountry("");
-    if (errors.region || errors.country) {
-      setErrors((current) => {
-        const nextErrors = { ...current };
-        delete nextErrors.region;
-        delete nextErrors.country;
-        return nextErrors;
-      });
-    }
+    setErrors((current) => {
+      const nextErrors = { ...current };
+      delete nextErrors.country;
+      if (next) delete nextErrors.region;
+      return nextErrors;
+    });
+    setValid((current) => {
+      const nextValid = { ...current };
+      delete nextValid.country;
+      if (next) nextValid.region = true;
+      else delete nextValid.region;
+      return nextValid;
+    });
+  }
+
+  function onCountryChange(next: string) {
+    setCountry(next);
+    setErrors((current) => {
+      const nextErrors = { ...current };
+      if (next) delete nextErrors.country;
+      return nextErrors;
+    });
+    setValid((current) => {
+      const nextValid = { ...current };
+      if (next) nextValid.country = true;
+      else delete nextValid.country;
+      return nextValid;
+    });
+  }
+
+  function onServiceChange(next: string) {
+    setServiceInterest(next);
+    setErrors((current) => {
+      const nextErrors = { ...current };
+      if (next) delete nextErrors.serviceInterest;
+      return nextErrors;
+    });
+    setValid((current) => {
+      const nextValid = { ...current };
+      if (next) nextValid.serviceInterest = true;
+      else delete nextValid.serviceInterest;
+      return nextValid;
+    });
   }
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -102,18 +134,7 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
     setFormError("");
     setDone(false);
     const formElement = event.currentTarget;
-    const form = new FormData(formElement);
-    const payload = {
-      name: String(form.get("name") ?? ""),
-      email: String(form.get("email") ?? ""),
-      organization: String(form.get("organization") ?? ""),
-      region: String(form.get("region") ?? ""),
-      country: String(form.get("country") ?? ""),
-      serviceInterest: String(form.get("serviceInterest") ?? ""),
-      message: String(form.get("message") ?? ""),
-      companyWebsite: honeypot,
-      turnstileToken: token,
-    };
+    const payload = getPayload(formElement);
     const parsed = contactSchema.safeParse(payload);
     if (!parsed.success) {
       const next: FieldErrors = {};
@@ -122,14 +143,20 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
         if (typeof key === "string" && !next[key]) next[key] = issue.message;
       }
       setErrors(next);
+      setValid((current) => {
+        const nextValid = { ...current };
+        for (const key of Object.keys(next)) delete nextValid[key];
+        return nextValid;
+      });
       await notify.validation(next, {
         title: "Form needs attention",
-        intro: "Messages appear after you press Send message — not while typing. Fix the items below, then submit again.",
+        intro: "Fix the highlighted fields below, then submit again. Validation also runs when a field loses focus.",
       });
       focusFirstInvalid(next);
       return;
     }
     setErrors({});
+    setValid({});
     submittingRef.current = true;
     setPending(true);
     try {
@@ -147,6 +174,7 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
         setRegion("");
         setCountry("");
         setServiceInterest("");
+        setValid({});
         await notify.success(
           "Message submitted",
           "If email delivery is configured, your message is on its way to the QNVO Technologies inbox. You can also write to info@qnvotech.com.",
@@ -159,6 +187,11 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
           if (typeof value === "string") next[key] = value;
         }
         setErrors(next);
+        setValid((current) => {
+          const nextValid = { ...current };
+          for (const key of Object.keys(next)) delete nextValid[key];
+          return nextValid;
+        });
         if (Object.keys(next).length) {
           await notify.validation(next);
           focusFirstInvalid(next);
@@ -183,10 +216,14 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
 
   function fieldError(name: string) {
     return errors[name] ? (
-      <p id={`${baseId}-${name}-error`} className="field-error" role="alert">
+      <FieldMessage id={`${baseId}-${name}-error`} tone="error">
         {errors[name]}
-      </p>
+      </FieldMessage>
     ) : null;
+  }
+
+  function inputClassFor(name: string) {
+    return `${inputClass}${fieldStateClass(resolveFieldState(errors[name], valid[name]))}`;
   }
 
   function describedBy(name: string, hintId?: string) {
@@ -213,20 +250,17 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
       aria-busy={pending}
     >
       <p className="text-sm text-slate">
-        Required fields are marked with an asterisk (<span aria-hidden="true">*</span>). Validation messages appear when you submit the form.
+        Required fields are marked with an asterisk (<span aria-hidden="true">*</span>). Validation messages appear when a field loses focus and on submit.
       </p>
       {formError ? (
-        <div role="alert" className="rounded-md border border-navy/20 bg-offwhite p-4 font-semibold text-navy">
+        <FormStatus tone="error" title="Could not send message">
           {formError}
-        </div>
+        </FormStatus>
       ) : null}
       {done ? (
-        <div role="status" className="rounded-md border border-navy/15 bg-offwhite p-4">
-          <p className="font-semibold text-navy">Your message was submitted.</p>
-          <p className="mt-2">
-            If email delivery is configured, it is on its way to the QNVO Technologies inbox. You can also write to info@qnvotech.com. This page cannot confirm how quickly a person will read it.
-          </p>
-        </div>
+        <FormStatus tone="success" title="Your message was submitted.">
+          If email delivery is configured, it is on its way to the QNVO Technologies inbox. You can also write to info@qnvotech.com. This page cannot confirm how quickly a person will read it.
+        </FormStatus>
       ) : null}
 
       <div className="grid gap-5 sm:grid-cols-2">
@@ -243,7 +277,8 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
             maxLength={80}
             aria-invalid={Boolean(errors.name)}
             aria-describedby={describedBy("name")}
-            className={`${inputClass}${errors.name ? " is-invalid" : ""}`}
+            className={inputClassFor("name")}
+            onBlur={(event) => validateField("name", event.currentTarget.form ?? undefined)}
           />
           {fieldError("name")}
         </div>
@@ -262,7 +297,8 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
             maxLength={254}
             aria-invalid={Boolean(errors.email)}
             aria-describedby={describedBy("email")}
-            className={`${inputClass}${errors.email ? " is-invalid" : ""}`}
+            className={inputClassFor("email")}
+            onBlur={(event) => validateField("email", event.currentTarget.form ?? undefined)}
           />
           {fieldError("email")}
         </div>
@@ -279,7 +315,8 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
           maxLength={120}
           aria-invalid={Boolean(errors.organization)}
           aria-describedby={describedBy("organization")}
-          className={`${inputClass}${errors.organization ? " is-invalid" : ""}`}
+          className={inputClassFor("organization")}
+          onBlur={(event) => validateField("organization", event.currentTarget.form ?? undefined)}
         />
         {fieldError("organization")}
       </div>
@@ -302,7 +339,12 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
               placeholder="Select a region"
               required
               invalid={Boolean(errors.region)}
+              valid={Boolean(valid.region) && !errors.region}
               describedBy={describedBy("region", `${baseId}-region-hint`)}
+              onBlur={() => {
+                validateField("region");
+                validateField("country");
+              }}
             />
             <p id={`${baseId}-region-hint`} className="mt-2 text-sm text-slate">
               Choose where you are based. Country options load from that region — services are available worldwide.
@@ -319,14 +361,16 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
               name="country"
               label="Country"
               value={country}
-              onChange={setCountry}
+              onChange={onCountryChange}
               options={countryOptions}
               placeholder={region ? "Select a country" : "Select a region first"}
               required
               disabled={!region}
               invalid={Boolean(errors.country)}
+              valid={Boolean(valid.country) && !errors.country}
               describedBy={describedBy("country")}
               autoComplete="country-name"
+              onBlur={() => validateField("country")}
             />
             {fieldError("country")}
           </div>
@@ -343,12 +387,14 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
           name="serviceInterest"
           label="Service interest"
           value={serviceInterest}
-          onChange={setServiceInterest}
+          onChange={onServiceChange}
           groups={serviceOptions}
           placeholder="Select a service area"
           required
           invalid={Boolean(errors.serviceInterest)}
+          valid={Boolean(valid.serviceInterest) && !errors.serviceInterest}
           describedBy={describedBy("serviceInterest", `${baseId}-service-hint`)}
+          onBlur={() => validateField("serviceInterest")}
         />
         <p id={`${baseId}-service-hint`} className="mt-2 text-sm text-slate">
           Choose the closest match. You can describe more than one area in the message.
@@ -370,7 +416,8 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
           rows={6}
           aria-invalid={Boolean(errors.message)}
           aria-describedby={describedBy("message", `${baseId}-message-hint`)}
-          className={`${inputClass}${errors.message ? " is-invalid" : ""}`}
+          className={inputClassFor("message")}
+          onBlur={(event) => validateField("message", event.currentTarget.form ?? undefined)}
         />
         <p id={`${baseId}-message-hint`} className="mt-2 text-sm text-slate">
           At least 20 characters. Do not include passwords, payment cards or other secrets.
@@ -389,9 +436,7 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
           onChange={(event) => setHoneypot(event.target.value)}
         />
       </div>
-      {siteKey ? (
-        <div ref={widgetRef} className="min-h-16" role="group" aria-label="Spam check" />
-      ) : null}
+      <TurnstileWidget siteKey={siteKey} onToken={setToken} />
       <button type="submit" disabled={pending} className="btn btn-blue disabled:cursor-not-allowed disabled:opacity-80">
         {pending ? "Sending…" : "Send message"}
       </button>

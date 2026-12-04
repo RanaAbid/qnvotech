@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useId, useRef, useState, type FormEvent } from "react";
+import { TurnstileWidget } from "@/components/TurnstileWidget";
+import { FieldMessage, FormStatus, fieldStateClass, resolveFieldState } from "@/components/FormFeedback";
 import { auditProblems } from "@/content/leads";
 import { auditSchema } from "@/lib/validations";
 
@@ -9,7 +11,7 @@ type FieldErrors = Record<string, string>;
 
 const inputClass = "field";
 
-export function AuditForm() {
+export function AuditForm({ siteKey }: { siteKey: string }) {
   const baseId = useId();
   const formRef = useRef<HTMLFormElement>(null);
   const submittingRef = useRef(false);
@@ -19,6 +21,46 @@ export function AuditForm() {
   const [done, setDone] = useState(false);
   const [honeypot, setHoneypot] = useState("");
   const [problem, setProblem] = useState("");
+  const [token, setToken] = useState("");
+  const [valid, setValid] = useState<Record<string, boolean>>({});
+
+  function getPayload(form?: HTMLFormElement) {
+    const source = form ?? formRef.current;
+    const data = source ? new FormData(source) : new FormData();
+    return {
+      name: String(data.get("name") ?? ""),
+      email: String(data.get("email") ?? ""),
+      websiteUrl: String(data.get("websiteUrl") ?? ""),
+      biggestProblem: String(data.get("biggestProblem") ?? ""),
+      companyWebsite: honeypot,
+      turnstileToken: token,
+    };
+  }
+
+  function validateField(name: string, form?: HTMLFormElement) {
+    const parsed = auditSchema.safeParse(getPayload(form));
+    let message = "";
+    if (!parsed.success) {
+      const issue = parsed.error.issues.find((item) => item.path[0] === name);
+      if (issue) message = issue.message;
+    }
+    setErrors((current) => {
+      const next = { ...current };
+      if (message) next[name] = message;
+      else delete next[name];
+      return next;
+    });
+    setValid((current) => {
+      const next = { ...current };
+      if (message) delete next[name];
+      else next[name] = true;
+      return next;
+    });
+  }
+
+  function inputClassFor(name: string) {
+    return `${inputClass}${fieldStateClass(resolveFieldState(errors[name], valid[name]))}`;
+  }
 
   function focusFirstInvalid(nextErrors: FieldErrors) {
     const order = ["name", "email", "websiteUrl", "biggestProblem"];
@@ -34,16 +76,10 @@ export function AuditForm() {
     setPending(true);
     setFormError("");
     setErrors({});
+    setValid({});
 
     const form = event.currentTarget;
-    const payload = {
-      name: String(new FormData(form).get("name") ?? ""),
-      email: String(new FormData(form).get("email") ?? ""),
-      websiteUrl: String(new FormData(form).get("websiteUrl") ?? ""),
-      biggestProblem: problem,
-      companyWebsite: honeypot,
-      turnstileToken: "",
-    };
+    const payload = getPayload(form);
 
     const local = auditSchema.safeParse(payload);
     if (!local.success) {
@@ -53,6 +89,7 @@ export function AuditForm() {
         if (typeof key === "string" && !nextErrors[key]) nextErrors[key] = issue.message;
       }
       setErrors(nextErrors);
+      setValid({});
       focusFirstInvalid(nextErrors);
       setPending(false);
       submittingRef.current = false;
@@ -83,6 +120,7 @@ export function AuditForm() {
             : {};
         if (Object.keys(nextErrors).length) {
           setErrors(nextErrors);
+          setValid({});
           focusFirstInvalid(nextErrors);
         } else {
           setFormError(
@@ -96,6 +134,7 @@ export function AuditForm() {
         return;
       }
       setDone(true);
+      setToken("");
     } catch {
       setFormError("Network error. Email info@qnvotech.com instead.");
     }
@@ -105,13 +144,14 @@ export function AuditForm() {
 
   if (done) {
     return (
-      <div className="lead-audit-form__done" role="status" aria-live="polite">
-        <p className="font-display text-2xl font-bold text-navy">Audit requested</p>
-        <p className="mt-3 text-lg leading-relaxed text-slate">We reply within 24–48 hours with a short written audit.</p>
+      <FormStatus tone="success" className="lead-audit-form__done" title="Audit requested">
+        <p className="form-status__body mt-3 text-lg leading-relaxed">
+          We sent a confirmation email to you and notified the QNVO inbox. Expect the written audit within 24–48 hours.
+        </p>
         <Link href="/book-consultation/" className="btn btn-blue mt-6 w-full sm:w-auto">
           Book a consultation instead
         </Link>
-      </div>
+      </FormStatus>
     );
   }
 
@@ -121,11 +161,11 @@ export function AuditForm() {
         <label htmlFor={`${baseId}-name`} className="font-semibold text-navy">
           Name
         </label>
-        <input id={`${baseId}-name`} name="name" autoComplete="name" className={inputClass} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? `${baseId}-name-error` : undefined} />
+        <input id={`${baseId}-name`} name="name" autoComplete="name" className={inputClassFor("name")} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? `${baseId}-name-error` : undefined} onBlur={(event) => validateField("name", event.currentTarget.form ?? undefined)} />
         {errors.name ? (
-          <p id={`${baseId}-name-error`} className="field-error" role="alert">
+          <FieldMessage id={`${baseId}-name-error`} tone="error">
             {errors.name}
-          </p>
+          </FieldMessage>
         ) : null}
       </div>
 
@@ -133,11 +173,11 @@ export function AuditForm() {
         <label htmlFor={`${baseId}-email`} className="font-semibold text-navy">
           Email
         </label>
-        <input id={`${baseId}-email`} name="email" type="email" autoComplete="email" className={inputClass} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? `${baseId}-email-error` : undefined} />
+        <input id={`${baseId}-email`} name="email" type="email" autoComplete="email" className={inputClassFor("email")} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? `${baseId}-email-error` : undefined} onBlur={(event) => validateField("email", event.currentTarget.form ?? undefined)} />
         {errors.email ? (
-          <p id={`${baseId}-email-error`} className="field-error" role="alert">
+          <FieldMessage id={`${baseId}-email-error`} tone="error">
             {errors.email}
-          </p>
+          </FieldMessage>
         ) : null}
       </div>
 
@@ -145,11 +185,11 @@ export function AuditForm() {
         <label htmlFor={`${baseId}-websiteUrl`} className="font-semibold text-navy">
           Website URL
         </label>
-        <input id={`${baseId}-websiteUrl`} name="websiteUrl" type="url" inputMode="url" placeholder="https://" className={inputClass} aria-invalid={Boolean(errors.websiteUrl)} aria-describedby={errors.websiteUrl ? `${baseId}-websiteUrl-error` : undefined} />
+        <input id={`${baseId}-websiteUrl`} name="websiteUrl" type="url" inputMode="url" placeholder="https://" className={inputClassFor("websiteUrl")} aria-invalid={Boolean(errors.websiteUrl)} aria-describedby={errors.websiteUrl ? `${baseId}-websiteUrl-error` : undefined} onBlur={(event) => validateField("websiteUrl", event.currentTarget.form ?? undefined)} />
         {errors.websiteUrl ? (
-          <p id={`${baseId}-websiteUrl-error`} className="field-error" role="alert">
+          <FieldMessage id={`${baseId}-websiteUrl-error`} tone="error">
             {errors.websiteUrl}
-          </p>
+          </FieldMessage>
         ) : null}
       </div>
 
@@ -159,9 +199,25 @@ export function AuditForm() {
         </label>
         <select
           id={`${baseId}-biggestProblem`}
-          className={inputClass}
+          className={inputClassFor("biggestProblem")}
+          name="biggestProblem"
           value={problem}
-          onChange={(event) => setProblem(event.target.value)}
+          onChange={(event) => {
+            const next = event.target.value;
+            setProblem(next);
+            setErrors((current) => {
+              const nextErrors = { ...current };
+              if (next) delete nextErrors.biggestProblem;
+              return nextErrors;
+            });
+            setValid((current) => {
+              const nextValid = { ...current };
+              if (next) nextValid.biggestProblem = true;
+              else delete nextValid.biggestProblem;
+              return nextValid;
+            });
+          }}
+          onBlur={(event) => validateField("biggestProblem", event.currentTarget.form ?? undefined)}
           aria-invalid={Boolean(errors.biggestProblem)}
           aria-describedby={errors.biggestProblem ? `${baseId}-biggestProblem-error` : undefined}
         >
@@ -173,9 +229,9 @@ export function AuditForm() {
           ))}
         </select>
         {errors.biggestProblem ? (
-          <p id={`${baseId}-biggestProblem-error`} className="field-error" role="alert">
+          <FieldMessage id={`${baseId}-biggestProblem-error`} tone="error">
             {errors.biggestProblem}
-          </p>
+          </FieldMessage>
         ) : null}
       </div>
 
@@ -184,10 +240,12 @@ export function AuditForm() {
         <input id={`${baseId}-companyWebsite`} tabIndex={-1} autoComplete="off" value={honeypot} onChange={(event) => setHoneypot(event.target.value)} />
       </div>
 
+      <TurnstileWidget siteKey={siteKey} onToken={setToken} />
+
       {formError ? (
-        <p className="field-error" role="alert" aria-live="assertive">
+        <FormStatus tone="error" title="Could not send request">
           {formError}
-        </p>
+        </FormStatus>
       ) : null}
 
       <button type="submit" className="btn btn-blue min-h-11 w-full sm:w-auto" disabled={pending}>
