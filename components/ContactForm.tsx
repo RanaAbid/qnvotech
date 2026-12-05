@@ -259,7 +259,7 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
       ) : null}
       {done ? (
         <FormStatus tone="success" title="Your message was submitted.">
-          If email delivery is configured, it is on its way to the QNVO Technologies inbox. You can also write to info@qnvotech.com. This page cannot confirm how quickly a person will read it.
+          We sent a confirmation email to you and notified the QNVO inbox. You can also write to info@qnvotech.com if you need to add details.
         </FormStatus>
       ) : null}
 
