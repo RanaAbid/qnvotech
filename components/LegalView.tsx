@@ -24,7 +24,7 @@ export function LegalView({
     >
       <section className="bg-white py-16">
         <Container>
-          <p className="rounded-md border border-navy/15 bg-offwhite px-4 py-3 font-semibold text-navy md:max-w-3xl">
+          <p className="rounded-md border border-navy/15 bg-offwhite px-4 py-3 font-semibold text-navy md:">
             {document.status}. Search engines are asked not to index this page until it is reviewed. Placeholder blocks below must be replaced before publication.
           </p>
           <div className="mt-10 grid gap-10 lg:grid-cols-2">

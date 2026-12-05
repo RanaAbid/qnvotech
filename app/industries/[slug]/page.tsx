@@ -98,7 +98,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
             ))}
           </ul>
 
-          <p className="mt-10 max-w-3xl leading-relaxed text-slate">{industry.note}</p>
+          <p className="mt-10 leading-relaxed text-slate">{industry.note}</p>
           <p className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link href={contactHref({ industry: industry.slug })} className="btn btn-blue">
               Discuss your sector

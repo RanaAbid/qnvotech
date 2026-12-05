@@ -64,7 +64,7 @@ export default function CaseStudiesPage() {
           <h2 id="platform-studies-heading" className="font-display text-[1.85rem] font-bold md:text-4xl">
             Platform case studies
           </h2>
-          <p className="mt-4 max-w-3xl text-lg leading-relaxed">
+          <p className="mt-4 text-lg leading-relaxed">
             Deep looks at two enterprise platforms and the engineering that kind of work involves.
           </p>
           <div className="mt-10 grid gap-8">
@@ -120,7 +120,7 @@ export default function CaseStudiesPage() {
           <h2 id="use-cases-heading" className="font-display text-[1.85rem] font-bold md:text-4xl">
             Illustrative use cases
           </h2>
-          <p className="mt-4 max-w-3xl text-lg leading-relaxed">
+          <p className="mt-4 text-lg leading-relaxed">
             Common challenge shapes and approaches across web, software, cloud, backup and support. These patterns help you recognize similar work. They are not anonymized guarantees, client logos or published outcome metrics.
           </p>
 
@@ -152,7 +152,7 @@ export default function CaseStudiesPage() {
             </div>
           ))}
 
-          <p className="mt-12 max-w-3xl leading-relaxed text-slate">
+          <p className="mt-12 leading-relaxed text-slate">
             No client names, conversion rates, uptime percentages or testimonials are attached to these use cases. If a measured result is published later, it will be real and permissioned.
           </p>
           <p className="mt-8">

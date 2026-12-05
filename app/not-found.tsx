@@ -16,7 +16,7 @@ export default function NotFound() {
       <Container className="relative z-10 py-24">
         <p className="text-sm font-semibold uppercase tracking-[0.16em] text-amber">404</p>
         <h1 className="mt-3 font-display text-[2rem] font-bold text-white md:text-[2.75rem]">Page not found</h1>
-        <p className="mt-4 max-w-xl text-lg text-offwhite">
+        <p className="mt-4 text-lg text-offwhite">
           That address is not part of this website. Use the links below, or email{" "}
           <a className="qnvo-link qnvo-link--on-dark" href={`mailto:${publicEmail}`}>
             {publicEmail}

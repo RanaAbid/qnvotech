@@ -75,7 +75,7 @@ export default async function InsightArticlePage({ params }: { params: Promise<{
                 </section>
               ))}
             </div>
-            <p className="mt-12 max-w-3xl rounded-2xl bg-offwhite p-6 text-lg leading-relaxed">
+            <p className="mt-12 rounded-2xl bg-offwhite p-6 text-lg leading-relaxed">
               Related service:{" "}
               <TextLink href={`/services/${article.relatedServiceSlug}/`}>{article.relatedServiceLabel}</TextLink>
             </p>

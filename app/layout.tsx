@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Inter, Sora } from "next/font/google";
 import { headers } from "next/headers";
-import Script from "next/script";
 import { AnalyticsPageViews } from "@/components/Analytics";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -111,14 +110,27 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {!disabled ? <AnalyticsPageViews gaId={gaId} /> : null}
         {/* GA4 via @next/third-parties — nonce required for CSP strict-dynamic. Do not paste raw gtag snippets. */}
         {!disabled ? <GoogleAnalytics gaId={gaId} nonce={nonce || undefined} /> : null}
-        {/* Microsoft Clarity — external tag only (no inline bootstrap). Default input masking stays ON. */}
+        {/*
+          Microsoft Clarity — plain <script> so the tag exists in the served HTML.
+          next/script afterInteractive only emitted preload + RSC payload (no executable tag).
+          beforeInteractive hit a Next 15 /_not-found build invariant in this app. Same CSP nonce.
+          Default input masking stays ON. Do not paste Clarity's inline bootstrap snippet.
+        */}
         {!disabled ? (
-          <Script
-            id="microsoft-clarity"
-            src={`https://www.clarity.ms/tag/${encodeURIComponent(CLARITY_PROJECT_ID)}`}
-            strategy="afterInteractive"
-            nonce={nonce || undefined}
-          />
+          <>
+            <link
+              rel="preload"
+              as="script"
+              href={`https://www.clarity.ms/tag/${encodeURIComponent(CLARITY_PROJECT_ID)}`}
+            />
+            <script
+              id="microsoft-clarity"
+              src={`https://www.clarity.ms/tag/${encodeURIComponent(CLARITY_PROJECT_ID)}`}
+              async
+              {...(nonce ? { nonce } : {})}
+              suppressHydrationWarning
+            />
+          </>
         ) : null}
       </body>
     </html>

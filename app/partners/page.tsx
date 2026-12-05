@@ -42,7 +42,7 @@ export default function PartnersPage() {
             <h2 id="partner-models-heading" className="mt-3 font-display text-[1.75rem] font-bold text-navy md:text-[2.35rem]">
               Engagement patterns — not a badge wall
             </h2>
-            <p className="mt-4 max-w-3xl text-lg text-slate">
+            <p className="mt-4 text-lg text-slate">
               Choose the shape of the conversation. Stacks and hours still belong in a written agreement.
             </p>
           </Reveal>

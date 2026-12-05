@@ -86,7 +86,7 @@ export default async function HomePage() {
                 <h2 id="about-heading" className="anim-title mt-4 max-w-md font-display text-[1.85rem] font-bold leading-tight text-white md:text-4xl">
                   Technology services for businesses that want a written scope
                 </h2>
-                <p className="anim-copy mt-5 max-w-md text-lg leading-relaxed text-offwhite">
+                <p className="anim-copy mt-5 text-lg leading-relaxed text-offwhite">
                   The work starts with the users, the data, and the systems you already run. Fees, timelines, and deliverables belong in an agreement, not in a slogan.
                 </p>
               </div>
@@ -120,7 +120,7 @@ export default async function HomePage() {
             <h2 id="services-heading" className="anim-title mt-3 max-w-3xl font-display text-[1.85rem] font-bold leading-tight md:text-4xl">
               AI services first, then web, software and operations
             </h2>
-            <p className="anim-copy mt-4 max-w-3xl text-lg">
+            <p className="anim-copy mt-4 text-lg">
               Every page says who the service is for, what a typical scope can include, and what QNVO Technologies does not promise. The full catalog includes Shopify, WordPress, Wix and related capability areas.
             </p>
           </Reveal>
@@ -162,7 +162,7 @@ export default async function HomePage() {
             <h2 id="work-heading" className="anim-title mt-3 font-display text-[1.85rem] font-bold md:text-4xl">
               Platforms and illustrative use cases
             </h2>
-            <p className="anim-copy mt-4 max-w-3xl text-lg">
+            <p className="anim-copy mt-4 text-lg">
               BMS and CSM in depth, plus use-case patterns across web, software, cloud and support. Measured results are published only with permission.
             </p>
           </Reveal>

@@ -14,7 +14,7 @@ export function FaqList({ items }: { items: Faq[] }) {
               −
             </span>
           </summary>
-          <p className="max-w-3xl pb-4 leading-relaxed">{item.answer}</p>
+          <p className="pb-4 leading-relaxed">{item.answer}</p>
         </details>
       ))}
     </div>

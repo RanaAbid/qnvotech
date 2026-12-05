@@ -109,7 +109,7 @@ export default function AboutPage() {
             <h2 id="about-name-heading" className="anim-title mt-3 font-display text-[1.75rem] font-bold md:text-[2.25rem]">
               What QNVO stands for
             </h2>
-            <p className="anim-copy mt-4 max-w-3xl text-lg">Quality • Next-Gen • Vision • Operations — four words that frame how work is discussed on this site.</p>
+            <p className="anim-copy mt-4 text-lg">Quality • Next-Gen • Vision • Operations — four words that frame how work is discussed on this site.</p>
           </Reveal>
           <Reveal className="stagger-host mt-8 grid gap-4 sm:grid-cols-2" variant="scale">
             {letters.map((item) => (
@@ -130,7 +130,7 @@ export default function AboutPage() {
             <h2 id="about-diff-heading" className="anim-title mt-3 font-display text-[1.75rem] font-bold md:text-[2.25rem]">
               What actually makes this different
             </h2>
-            <p className="anim-copy mt-4 max-w-3xl text-lg">
+            <p className="anim-copy mt-4 text-lg">
               Not a buzzword list — the practices this site commits to in public. None of these items invent headcount, ratings or 24/7 coverage.
             </p>
           </Reveal>
@@ -153,7 +153,7 @@ export default function AboutPage() {
             <h2 id="about-standards-heading" className="anim-title mt-3 font-display text-[1.75rem] font-bold text-white md:text-[2.25rem]">
               The standards we hold the conversation to
             </h2>
-            <p className="anim-copy mt-4 max-w-3xl text-lg text-offwhite">
+            <p className="anim-copy mt-4 text-lg text-offwhite">
               These are working rules for how QNVO Technologies talks about delivery — not marketing awards or invented client scores.
             </p>
           </Reveal>

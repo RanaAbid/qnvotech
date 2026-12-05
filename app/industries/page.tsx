@@ -65,7 +65,7 @@ export default function IndustriesPage() {
               </article>
             ))}
           </div>
-          <p className="mt-12 max-w-3xl text-lg leading-relaxed">
+          <p className="mt-12 text-lg leading-relaxed">
             Do not see your sector listed? Describe the workflow on the{" "}
             <TextLink href={contactHref({ topic: "industries" })}>contact page</TextLink>. A message starts a conversation — it is not a quote.
           </p>

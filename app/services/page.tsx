@@ -34,8 +34,8 @@ export default async function ServicesPage() {
         { name: "Services", path: "/services/" },
       ]}
       eyebrow="Services"
-      title="AI, Web Development, SEO and Software Services"
-      lede={`QNVO Technologies groups its work into ${catalog.length} service areas — AI agent development, web development, technical SEO for Google, ecommerce, Shopify, WordPress, cloud DevOps, cybersecurity and digital growth. Each page explains who the service is for, what a typical engagement can include, and how to start a conversation. Nothing here is a quote or a guaranteed search ranking.`}
+      title="AI, web, SEO and software services"
+      lede={`Twenty-three practice areas across AI, web, commerce, platforms, cloud, security and growth. Each page states who it suits, what a typical scope can include, and how to start a conversation — never a quote or a guaranteed ranking.`}
       extraGraph={[
         {
           "@type": "CollectionPage",

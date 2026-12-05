@@ -80,7 +80,7 @@ export function ServiceDetail({
                   {service.h1}
                 </h1>
               </div>
-              <p className="anim-copy mt-5 max-w-2xl text-lg leading-relaxed text-offwhite md:text-xl">{service.summary}</p>
+              <p className="anim-copy mt-5 text-lg leading-relaxed text-offwhite md:text-xl">{service.summary}</p>
               <div className="anim-cta mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link href={contactHref({ service: service.slug })} className="btn btn-blue">
                   Discuss this service

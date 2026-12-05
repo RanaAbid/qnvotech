@@ -19,11 +19,11 @@ export function Cta({
             <div className="hero-grid pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
             <span className="cta-orb cta-orb-a" aria-hidden="true" />
             <span className="cta-orb cta-orb-b" aria-hidden="true" />
-            <div className="relative max-w-3xl">
+            <div className="relative w-full">
               <h2 id="cta-heading" className="anim-title font-display text-[1.85rem] font-bold text-white md:text-4xl">
                 {title}
               </h2>
-              <p className="anim-copy mt-4 text-lg leading-relaxed text-offwhite">{body}</p>
+              <p className="anim-copy mt-4 w-full text-lg leading-relaxed text-offwhite">{body}</p>
               <div className="anim-cta mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link href={contactHref} className="btn btn-blue">
                   Contact QNVO Technologies

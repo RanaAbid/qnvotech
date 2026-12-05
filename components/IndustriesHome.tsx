@@ -116,11 +116,11 @@ export function IndustriesHome({ items }: { items: IndustryTeaser[] }) {
           <div className="industry-head">
             <p className="anim-eyebrow eyebrow industry-eyebrow">Industries</p>
             <div className="mt-3 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-              <div className="max-w-2xl">
+              <div className="min-w-0 flex-1">
                 <h2 id="industries-heading" className="anim-title font-display text-[1.85rem] font-bold leading-tight md:text-4xl">
                   Sector constraints shape the scope
                 </h2>
-                <p className="anim-copy mt-4 text-lg text-slate">
+                <p className="anim-copy mt-4 w-full text-lg text-slate">
                   Banking, retail, healthcare, public sector, SaaS and more — each page explains realities and related services without inventing client logos.
                 </p>
               </div>
@@ -141,7 +141,7 @@ export function IndustriesHome({ items }: { items: IndustryTeaser[] }) {
                 <IndustryIcon slug={spotlight.slug} />
               </span>
               <h3 className="mt-6 font-display text-2xl font-bold text-white md:text-3xl">{spotlight.title}</h3>
-              <p className="mt-3 max-w-md text-base leading-relaxed text-offwhite/90 md:text-lg">{spotlight.card}</p>
+              <p className="mt-3 text-base leading-relaxed text-offwhite/90 md:text-lg">{spotlight.card}</p>
               <span className="industry-tile-cta mt-8">
                 Explore sector
                 <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">

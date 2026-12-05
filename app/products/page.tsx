@@ -60,7 +60,7 @@ export default function ProductsPage() {
                 <h2 id="products-catalog-heading" className="font-display text-[1.75rem] font-bold text-navy md:text-[2.25rem]">
                   Products you can open and operate
                 </h2>
-                <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate">
+                <p className="mt-4 text-lg leading-relaxed text-slate">
                   These pages are for product discovery and agentic browsing: clear modules, honest non-claims, and links to the live application when one exists.
                 </p>
                 <p className="mt-4">

@@ -61,7 +61,7 @@ export default function HowWeDeliverPage() {
                 <h2 id="deliver-overview-heading" className="font-display text-[1.75rem] font-bold text-navy md:text-[2.35rem]">
                   Clarity before code
                 </h2>
-                <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate">
+                <p className="mt-4 text-lg leading-relaxed text-slate">
                   Every engagement follows the same disciplined path — whether the work is an AI agent, a storefront, an ERP change or a hardening review. Timelines and fees live in the agreement, not on this page.
                 </p>
                 <div className="mt-7 flex flex-wrap gap-3">
@@ -93,7 +93,7 @@ export default function HowWeDeliverPage() {
             <h2 id="deliver-phases-heading" className="mt-3 font-display text-[1.75rem] font-bold md:text-[2.25rem]">
               Five phases, one written path
             </h2>
-            <p className="mt-4 max-w-3xl text-lg text-slate">
+            <p className="mt-4 text-lg text-slate">
               Scroll the board. Each phase is a checkpoint — not a marketing promise.
             </p>
           </Reveal>
@@ -143,7 +143,7 @@ export default function HowWeDeliverPage() {
             <h2 id="deliver-tracks-heading" className="mt-3 font-display text-[1.75rem] font-bold md:text-[2.25rem]">
               One delivery spine for every service track
             </h2>
-            <p className="mt-4 max-w-3xl text-lg text-slate">
+            <p className="mt-4 text-lg text-slate">
               The catalog lists what we discuss. Delivery explains how the work moves once a scope is written.
             </p>
           </Reveal>

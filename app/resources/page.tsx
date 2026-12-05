@@ -59,7 +59,7 @@ export default function ResourcesPage() {
                 <h2 id="resource-hub-heading" className="font-display text-[1.75rem] font-bold text-navy md:text-[2.35rem]">
                   Find the page that matches the question
                 </h2>
-                <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate">
+                <p className="mt-4 text-lg leading-relaxed text-slate">
                   Start with delivery if you want the process. Open services if you need a capability area. Use work and insights for published examples and writing.
                 </p>
               </div>
@@ -91,7 +91,7 @@ export default function ResourcesPage() {
               <h2 id={`resource-group-${group.id}`} className="mt-3 font-display text-[1.75rem] font-bold md:text-[2.15rem]">
                 {group.title}
               </h2>
-              <p className="mt-4 max-w-3xl text-lg text-slate">{group.body}</p>
+              <p className="mt-4 text-lg text-slate">{group.body}</p>
             </Reveal>
             <div className="resource-card-grid mt-8">
               {group.items.map((item, index) => (

@@ -134,7 +134,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
               >
                 See {product.shortName} in action
               </h2>
-              <p className="mt-4 max-w-3xl text-lg text-slate">
+              <p className="mt-4 text-lg text-slate">
                 A short walkthrough of the product workspace. Press play when you are ready — the video loads only after you start it.
               </p>
             </Reveal>
@@ -155,7 +155,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
             <h2 id={`${product.slug}-capabilities-heading`} className="mt-3 font-display text-[1.75rem] font-bold md:text-[2.25rem]">
               What {product.shortName} covers
             </h2>
-            <p className="mt-4 max-w-3xl text-lg text-slate">
+            <p className="mt-4 text-lg text-slate">
               Capabilities match the published product scope. Exact access depends on roles, channels and the written agreement for your deployment.
             </p>
           </Reveal>
@@ -175,7 +175,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
             <h2 id={`${product.slug}-gallery-heading`} className="mt-3 font-display text-[1.75rem] font-bold md:text-[2.25rem]">
               Product scenes
             </h2>
-            <p className="mt-4 max-w-3xl text-lg text-slate">
+            <p className="mt-4 text-lg text-slate">
               Generated product photography for context — not screenshots of private customer or candidate data.
             </p>
           </Reveal>
@@ -194,11 +194,11 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                 <h2 id={`${product.slug}-modules-heading`} className="mt-3 font-display text-[1.75rem] font-bold md:text-[2.35rem]">
                   Application areas
                 </h2>
-                <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate">
+                <p className="mt-4 text-lg leading-relaxed text-slate">
                   Each tile is a product area in {product.shortName}. Hover or tap to focus one — permissions and setup still
                   decide what each user can open.
                 </p>
-                <p className="mt-3 max-w-2xl leading-relaxed text-slate">{product.notClaimed}</p>
+                <p className="mt-3 leading-relaxed text-slate">{product.notClaimed}</p>
               </div>
               <div className="product-modules-head-badge" aria-hidden="true">
                 <span className="product-modules-head-badge-label">{product.statusLabel}</span>

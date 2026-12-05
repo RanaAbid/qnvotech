@@ -16,11 +16,11 @@ export function HomeTeam() {
           <div className="team-stage__intro">
             <p className="anim-eyebrow team-stage__eyebrow">Founding team</p>
             <div className="mt-3 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-              <div className="max-w-2xl">
+              <div className="min-w-0 flex-1">
                 <h2 id="team-heading" className="anim-title team-stage__title font-display text-[1.85rem] font-bold leading-tight md:text-4xl">
                   Abid, Usama &amp; Zeeshan built QNVO
                 </h2>
-                <p className="anim-copy team-stage__copy mt-4 text-lg leading-relaxed">
+                <p className="anim-copy team-stage__copy mt-4 w-full text-lg leading-relaxed">
                   The three people who started QNVO Technologies — web, AI and cloud delivery under one written-scope
                   practice.
                 </p>

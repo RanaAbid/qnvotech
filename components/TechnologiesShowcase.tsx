@@ -128,7 +128,7 @@ export function TechnologiesShowcase({
               <h1 className="anim-title mt-4 max-w-3xl font-display text-[2rem] font-bold leading-[1.08] text-white md:text-[2.7rem] lg:text-[3.15rem]">
                 {title}
               </h1>
-              <p className="anim-copy mt-5 max-w-2xl text-lg leading-relaxed text-offwhite md:text-xl">
+              <p className="anim-copy mt-5 text-lg leading-relaxed text-offwhite md:text-xl">
                 Tools are chosen for the problem, the team that will operate them and the licenses you can hold. These lists describe
                 technologies QNVO Technologies can discuss — not partner badges, and not a promise every item appears in every engagement.
               </p>

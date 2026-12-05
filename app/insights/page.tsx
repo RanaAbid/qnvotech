@@ -31,7 +31,7 @@ export default function InsightsPage() {
             <AbstractGraphic className="graphic-frame h-auto w-full" />
             <div className="soft-card p-8">
               <h2 className="font-display text-[1.75rem] font-bold md:text-[2.25rem]">Coming when there is something to say</h2>
-              <p className="mt-4 max-w-3xl text-lg">
+              <p className="mt-4 text-lg">
                 This page is not filled with generated posts, sample headlines or borrowed statistics. An insight is added when QNVO Technologies has a finished article.
               </p>
               <p className="mt-8">
@@ -69,7 +69,7 @@ export default function InsightsPage() {
               <h2 className="mt-4 font-display text-[1.75rem] font-bold text-navy md:text-[2rem]">
                 <TextLink href={`/insights/${article.slug}/`}>{article.title}</TextLink>
               </h2>
-              <p className="mt-3 max-w-3xl text-lg leading-relaxed">{article.description}</p>
+              <p className="mt-3 text-lg leading-relaxed">{article.description}</p>
               <p className="mt-5">
                 <TextLink href={`/services/${article.relatedServiceSlug}/`}>Related: {article.relatedServiceLabel}</TextLink>
                 {" · "}
