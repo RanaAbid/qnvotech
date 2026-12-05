@@ -45,7 +45,12 @@ export default async function HomePage() {
 
   return (
     <>
-      <script nonce={nonce || undefined} dangerouslySetInnerHTML={{ __html: introBootScript }} />
+      {/* Browsers strip nonce from the DOM after CSP — suppress false hydration mismatch. */}
+      <script
+        {...(nonce ? { nonce } : {})}
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{ __html: introBootScript }}
+      />
       <div id="qnvo-intro-shell" className="qnvo-intro-shell" aria-hidden="true">
         <div className="qnvo-intro-shell__core">
           <p className="qnvo-intro-shell__tag">QNVO Technologies</p>
