@@ -2867,6 +2867,16 @@ select.field optgroup {
 
 .themed-select {
   position: relative;
+  z-index: 1;
+}
+
+.themed-select.is-open {
+  z-index: 60;
+}
+
+.contact-form .themed-select-panel {
+  /* Keep the menu above the neighboring Country field / next rows */
+  z-index: 70;
 }
 
 .themed-select-trigger {

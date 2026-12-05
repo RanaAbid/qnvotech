@@ -6,7 +6,9 @@ import {
   useMemo,
   useRef,
   useState,
+  type FocusEvent as ReactFocusEvent,
   type KeyboardEvent as ReactKeyboardEvent,
+  type MouseEvent as ReactMouseEvent,
 } from "react";
 
 export type ThemedSelectOption = { value: string; label: string; description?: string };
@@ -91,22 +93,30 @@ export function ThemedSelect({
 
   useEffect(() => {
     if (!open) return;
-    const onPointer = (event: MouseEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) closeList();
+    const onPointer = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) {
+        setOpen(false);
+        setQuery("");
+        setActiveIndex(-1);
+        onBlur?.();
+      }
     };
     const onKey = (event: globalThis.KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        closeList(true);
+        setOpen(false);
+        setQuery("");
+        setActiveIndex(-1);
+        queueMicrotask(() => document.getElementById(id)?.focus());
       }
     };
-    document.addEventListener("mousedown", onPointer);
+    document.addEventListener("pointerdown", onPointer);
     document.addEventListener("keydown", onKey);
     return () => {
-      document.removeEventListener("mousedown", onPointer);
+      document.removeEventListener("pointerdown", onPointer);
       document.removeEventListener("keydown", onKey);
     };
-  }, [open]);
+  }, [id, onBlur, open]);
 
   useEffect(() => {
     if (!open || activeIndex < 0) return;
@@ -115,10 +125,8 @@ export function ThemedSelect({
   }, [activeIndex, open]);
 
   useEffect(() => {
-    if (!open) return;
-    if (searchable) {
-      queueMicrotask(() => searchRef.current?.focus());
-    }
+    if (!open || !searchable) return;
+    queueMicrotask(() => searchRef.current?.focus());
   }, [open, searchable]);
 
   function closeList(focusTrigger = false) {
@@ -141,15 +149,26 @@ export function ThemedSelect({
     closeList(true);
   }
 
-  function onTriggerBlur() {
+  /** Keep focus inside the widget so search blur cannot unmount options before selection. */
+  function preserveFocus(event: ReactMouseEvent) {
+    event.preventDefault();
+  }
+
+  function onRootBlur(event: ReactFocusEvent<HTMLDivElement>) {
+    const next = event.relatedTarget as Node | null;
+    if (next && rootRef.current?.contains(next)) return;
+    // Defer: option mousedown may move focus momentarily.
     queueMicrotask(() => {
       const active = document.activeElement;
-      if (!rootRef.current?.contains(active)) {
-        setOpen(false);
-        setQuery("");
-        setActiveIndex(-1);
+      if (rootRef.current?.contains(active)) return;
+      if (!open) {
         onBlur?.();
+        return;
       }
+      setOpen(false);
+      setQuery("");
+      setActiveIndex(-1);
+      onBlur?.();
     });
   }
 
@@ -157,8 +176,7 @@ export function ThemedSelect({
     if (!filtered.length) return;
     setActiveIndex((current) => {
       const base = current < 0 ? (delta > 0 ? -1 : 0) : current;
-      const next = Math.min(filtered.length - 1, Math.max(0, base + delta));
-      return next;
+      return Math.min(filtered.length - 1, Math.max(0, base + delta));
     });
   }
 
@@ -168,6 +186,9 @@ export function ThemedSelect({
       event.preventDefault();
       if (!open) openList();
       else if (event.key === "ArrowDown") moveActive(1);
+      else if ((event.key === "Enter" || event.key === " ") && activeIndex >= 0 && filtered[activeIndex]) {
+        choose(filtered[activeIndex].value);
+      }
     } else if (event.key === "ArrowUp") {
       event.preventDefault();
       if (!open) openList(filtered.length - 1);
@@ -178,9 +199,6 @@ export function ThemedSelect({
     } else if (event.key === "End") {
       event.preventDefault();
       if (open) setActiveIndex(filtered.length - 1);
-    } else if (event.key === "Enter" && open && activeIndex >= 0 && filtered[activeIndex]) {
-      event.preventDefault();
-      choose(filtered[activeIndex].value);
     } else if (searchable && event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
       event.preventDefault();
       if (!open) openList(0);
@@ -199,6 +217,7 @@ export function ThemedSelect({
     } else if (event.key === "Enter") {
       event.preventDefault();
       if (activeIndex >= 0 && filtered[activeIndex]) choose(filtered[activeIndex].value);
+      else if (filtered.length === 1) choose(filtered[0].value);
     } else if (event.key === "Escape") {
       event.preventDefault();
       closeList(true);
@@ -213,6 +232,7 @@ export function ThemedSelect({
         variant === "rich" ? " themed-select--rich" : ""
       }`}
       ref={rootRef}
+      onBlur={onRootBlur}
     >
       <input type="hidden" name={name} value={value} required={required} autoComplete={autoComplete} />
       <button
@@ -231,7 +251,6 @@ export function ThemedSelect({
         disabled={disabled}
         onClick={() => (open ? closeList() : openList())}
         onKeyDown={onTriggerKeyDown}
-        onBlur={onTriggerBlur}
       >
         <span className="themed-select-trigger__label">
           <span className="themed-select-trigger__value">{display}</span>
@@ -264,7 +283,6 @@ export function ThemedSelect({
                   setActiveIndex(0);
                 }}
                 onKeyDown={onSearchKeyDown}
-                onBlur={onTriggerBlur}
               />
             </div>
           ) : null}
@@ -293,8 +311,8 @@ export function ThemedSelect({
                       }`}
                       aria-selected={item.value === value}
                       onMouseEnter={() => setActiveIndex(index)}
+                      onMouseDown={preserveFocus}
                       onClick={() => choose(item.value)}
-                      onBlur={onTriggerBlur}
                     >
                       <span className="themed-select-option__main">
                         <span className="themed-select-option__label">{item.label}</span>
