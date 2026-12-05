@@ -4,9 +4,9 @@ import { pageMetadata } from "@/lib/seo";
 import { legalPagesIndexable } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Privacy Policy for This Website | QNVO Technologies",
+  title: "Privacy Policy | QNVO Technologies",
   description:
-    "How QNVO Technologies handles website enquiries, cookies, third parties, privacy rights and contact. Draft — replace owner placeholders before publishing.",
+    "How QNVO Technologies handles website enquiries, cookies, analytics, processors, retention and your privacy rights.",
   path: "/privacy/",
   index: legalPagesIndexable,
 });
@@ -16,7 +16,7 @@ export default function PrivacyPage() {
     <LegalView
       document={privacyPolicy}
       path="/privacy/"
-      lede="This draft outlines how website privacy topics are organized. It is not an approved privacy notice. Replace every owner placeholder before publication."
+      lede="How we handle personal information when you use qnvotech.com or contact QNVO Technologies through this website."
     />
   );
 }

@@ -60,7 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }));
 
   const legal = legalPagesIndexable
-    ? (["/privacy/", "/terms/", "/accessibility/"] as const).map((path) => ({
+    ? (["/privacy/", "/terms/", "/cookies/", "/accessibility/"] as const).map((path) => ({
         url: absoluteUrl(path),
         lastModified,
         changeFrequency: "yearly" as const,

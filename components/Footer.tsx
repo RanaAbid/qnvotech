@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CookiePreferencesButton } from "@/components/CookiePreferencesButton";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { Container } from "@/components/ui";
 import { services, servicesInOrder } from "@/lib/data";
@@ -43,6 +44,7 @@ const startLinks: FooterLink[] = [
 const legal = [
   { href: "/privacy/", label: "Privacy" },
   { href: "/terms/", label: "Terms" },
+  { href: "/cookies/", label: "Cookies" },
   { href: "/accessibility/", label: "Accessibility" },
 ];
 
@@ -170,12 +172,13 @@ export function Footer() {
           <p className="site-footer-copy">
             © {copyrightYear} QNVO Technologies. No client names, prices or office addresses are published on this site.
           </p>
-          <nav className="site-footer-legal" aria-label="Legal drafts">
+          <nav className="site-footer-legal" aria-label="Legal">
             {legal.map((item) => (
               <Link key={item.href} className="qnvo-link qnvo-link--on-dark" href={item.href}>
                 {item.label}
               </Link>
             ))}
+            <CookiePreferencesButton />
           </nav>
         </Container>
       </div>

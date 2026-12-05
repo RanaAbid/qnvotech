@@ -1,14 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { GoogleAnalytics } from "@next/third-parties/google";
 import { Inter, Sora } from "next/font/google";
 import { headers } from "next/headers";
-import { AnalyticsPageViews } from "@/components/Analytics";
+import { ConsentAnalytics } from "@/components/ConsentAnalytics";
+import { CookieConsent } from "@/components/CookieConsent";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { BackToTop } from "@/components/Motion";
 import { StructuredData } from "@/components/JsonLd";
 import { SkipLink } from "@/components/ui";
-import { CLARITY_PROJECT_ID, DEFAULT_GA_MEASUREMENT_ID, resolveAnalyticsConfig } from "@/lib/analytics";
+import { DEFAULT_GA_MEASUREMENT_ID, resolveAnalyticsConfig } from "@/lib/analytics";
 import { organizationNode, websiteNode } from "@/lib/seo";
 import { absoluteUrl, companyName, defaultDescription, siteUrl } from "@/lib/site";
 import "./globals.css";
@@ -107,31 +107,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <Footer />
         </div>
         <BackToTop />
-        {!disabled ? <AnalyticsPageViews gaId={gaId} /> : null}
-        {/* GA4 via @next/third-parties — nonce required for CSP strict-dynamic. Do not paste raw gtag snippets. */}
-        {!disabled ? <GoogleAnalytics gaId={gaId} nonce={nonce || undefined} /> : null}
-        {/*
-          Microsoft Clarity — plain <script> so the tag exists in the served HTML.
-          next/script afterInteractive only emitted preload + RSC payload (no executable tag).
-          beforeInteractive hit a Next 15 /_not-found build invariant in this app. Same CSP nonce.
-          Default input masking stays ON. Do not paste Clarity's inline bootstrap snippet.
-        */}
-        {!disabled ? (
-          <>
-            <link
-              rel="preload"
-              as="script"
-              href={`https://www.clarity.ms/tag/${encodeURIComponent(CLARITY_PROJECT_ID)}`}
-            />
-            <script
-              id="microsoft-clarity"
-              src={`https://www.clarity.ms/tag/${encodeURIComponent(CLARITY_PROJECT_ID)}`}
-              async
-              {...(nonce ? { nonce } : {})}
-              suppressHydrationWarning
-            />
-          </>
-        ) : null}
+        <CookieConsent />
+        {/* GA4 + Clarity load only after analytics cookie consent (see Cookie Policy). */}
+        {!disabled ? <ConsentAnalytics gaId={gaId} /> : null}
       </body>
     </html>
   );

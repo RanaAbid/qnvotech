@@ -4,9 +4,9 @@ import { pageMetadata } from "@/lib/seo";
 import { legalPagesIndexable } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Website Terms of Use Draft Page | QNVO Technologies",
+  title: "Terms of Use | QNVO Technologies",
   description:
-    "Website terms for QNVO Technologies: site use, intellectual property, liability and governing law. Draft — replace owner placeholders before publishing.",
+    "Website terms for qnvotech.com: acceptable use, intellectual property, disclaimer, liability and governing law.",
   path: "/terms/",
   index: legalPagesIndexable,
 });
@@ -16,7 +16,7 @@ export default function TermsPage() {
     <LegalView
       document={termsOfUse}
       path="/terms/"
-      lede="This draft explains how to use the website. It is not a client contract. Replace every owner placeholder before publication."
+      lede="Rules for using this website. Project work is covered only by a separate written agreement."
     />
   );
 }

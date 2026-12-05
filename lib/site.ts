@@ -2,7 +2,8 @@ export const companyName = "QNVO Technologies";
 export const tagline = "Quality • Next-Gen • Vision • Operations";
 export const publicEmail = "info@qnvotech.com";
 export const contentUpdated = "2026-12-04";
-export const legalPagesIndexable = false;
+/** Legal pages are published (privacy, terms, accessibility, cookies). */
+export const legalPagesIndexable = true;
 
 export const defaultDescription =
   "QNVO Technologies is a technology services company for AI agent development, web development, ecommerce, Shopify, WordPress, cloud DevOps, cybersecurity and technical SEO for Google — available for organizations worldwide.";

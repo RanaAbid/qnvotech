@@ -20,7 +20,7 @@ export default function robots(): MetadataRoute.Robots {
   const disallow = ["/api/"];
 
   if (!legalPagesIndexable) {
-    disallow.push("/privacy/", "/terms/", "/accessibility/");
+    disallow.push("/privacy/", "/terms/", "/accessibility/", "/cookies/");
   }
 
   // Draft insights return 200 with noindex via page metadata — do not Disallow live URLs.

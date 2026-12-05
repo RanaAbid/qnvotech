@@ -1,78 +1,90 @@
 export type LegalSection = {
   heading: string;
   paragraphs: string[];
-  placeholders?: string[];
 };
 
 export type LegalDocument = {
   title: string;
-  status: string;
+  /** Short status line shown under the page title area (optional). */
+  updated: string;
   sections: LegalSection[];
 };
 
 export const privacyPolicy: LegalDocument = {
   title: "Privacy Policy",
-  status: "Draft — not for publication",
+  updated: "Last updated: 6 December 2026",
   sections: [
     {
-      heading: "Data collected",
+      heading: "Who we are",
       paragraphs: [
-        "This website may collect information that a visitor chooses to send through the contact form, such as a name, email address, organization, region, country, service interest, and the text of an enquiry.",
-        "Technical data may also be processed when a page is requested, for example to keep the site running and to limit abuse. This draft does not claim a full inventory of every field or log.",
-      ],
-      placeholders: [
-        "[OWNER TO PROVIDE — do not publish with this text] List every category of personal data actually collected, including form fields, server logs, and any analytics identifiers.",
-        "[OWNER TO PROVIDE — do not publish with this text] State how long each category is retained. Do not invent retention periods.",
+        "QNVO Technologies operates the website at qnvotech.com. This policy explains how personal information is handled when you use this website or contact us through it.",
+        "For privacy questions, email info@qnvotech.com.",
       ],
     },
     {
-      heading: "Use",
+      heading: "Information we collect",
       paragraphs: [
-        "Contact details submitted through the form are intended to answer the enquiry and, where appropriate, continue a conversation about a possible project.",
-        "Technical data may be used to operate, secure, and troubleshoot the website.",
-      ],
-      placeholders: [
-        "[OWNER TO PROVIDE — do not publish with this text] Confirm the lawful bases used where GDPR, UK GDPR, or other privacy law applies. Do not invent a lawful-basis assessment.",
+        "When you use the contact form, free website audit form, consultation form, or email us, we receive the details you choose to send. That typically includes your name, email address, organization (if provided), region, country, service interest, and message text.",
+        "Our forms include a honeypot field and Cloudflare Turnstile checks to reduce spam and automated abuse. Those checks may process a verification token and limited technical signals needed to decide whether a submission is human.",
+        "When you request a page, our hosting and security systems may process technical data such as IP address, browser type, device type, referring URL, requested path, and approximate time of the request. This helps keep the site available, diagnose faults, and limit abuse.",
       ],
     },
     {
-      heading: "Cookies",
+      heading: "How we use information",
       paragraphs: [
-        "Google Analytics 4 may load for site measurement when a measurement ID is configured. Advertising storage stays off in the default tag settings on this site.",
-        "Microsoft Clarity may load for free heatmaps and session recordings. Clarity's default input masking stays on, so form field contents are not recorded.",
-        "Essential cookies or similar storage may be needed for security or preference settings. This draft does not claim a finished cookie inventory.",
-      ],
-      placeholders: [
-        "[OWNER TO PROVIDE — do not publish with this text] Publish the real cookie list, purposes, durations, and how a visitor can change or withdraw consent.",
+        "We use enquiry details to respond to your message, understand the project context you describe, and continue a conversation when that is appropriate. A form submission starts a conversation; it is not a contract, quote, or guarantee of work.",
+        "We use technical and security data to operate, protect, and improve the website, including rate limiting, fraud and spam prevention, and basic reliability monitoring.",
+        "If you accept analytics cookies, we use aggregated measurement tools to understand how pages are used so we can improve content and navigation. See the Cookie Policy for details.",
       ],
     },
     {
-      heading: "Third parties",
+      heading: "Legal bases",
       paragraphs: [
-        "Depending on configuration, hosting, email delivery, abuse checks, content, error monitoring, or analytics providers may process limited data needed for those tasks.",
-        "A planned provider list is not proof that every service is active on the live site.",
-      ],
-      placeholders: [
-        "[OWNER TO PROVIDE — do not publish with this text] Name only the providers that are enabled in production, what they receive, and where processing occurs. Do not invent transfer mechanisms or DPA status.",
+        "Where privacy law requires a lawful basis, we rely on: (1) our legitimate interests in operating a business website, answering enquiries, and securing the service; (2) steps taken at your request before a possible contract when you ask about services; and (3) consent for non-essential cookies and analytics where consent is required.",
+        "You may withdraw cookie consent at any time using the cookie preferences control described in the Cookie Policy. Withdrawing consent does not affect the lawfulness of processing that already happened.",
       ],
     },
     {
-      heading: "Rights",
+      heading: "Cookies and similar technologies",
       paragraphs: [
-        "Depending on where you live and which law applies, you may be able to ask for access, correction, deletion, restriction, objection, or withdrawal of consent for personal information held about you.",
-        "Identity may need to be checked before a request is answered. This draft does not invent a complaints authority or response deadline.",
-      ],
-      placeholders: [
-        "[OWNER TO PROVIDE — do not publish with this text] Confirm the legal entity that decides how personal data is used, any data-protection contact role, and the complaints route that applies.",
+        "Essential storage may be used for security, load balancing, abuse prevention, and remembering your cookie preference.",
+        "Optional analytics technologies — Google Analytics 4 and Microsoft Clarity — load only if you accept analytics cookies. Clarity keeps default input masking on so form field contents are not recorded in session replays.",
+        "Full details, purposes, and how to change your choice are in the Cookie Policy at /cookies/.",
       ],
     },
     {
-      heading: "Contact",
+      heading: "Sharing and processors",
       paragraphs: [
-        "For privacy questions about this website, email info@qnvotech.com.",
+        "We do not sell personal information. We use service providers that process data on our behalf to host the site, deliver email, verify forms (Cloudflare Turnstile), and — only with consent — measure site usage (Google Analytics and Microsoft Clarity).",
+        "Those providers receive only what is needed for their role. They may process data outside your country. Where required, we rely on appropriate safeguards offered by those providers for international transfers.",
       ],
-      placeholders: [
-        "[OWNER TO PROVIDE — do not publish with this text] Add a postal address or registered office only if it is confirmed for public use. Do not invent an address or DPO mailbox.",
+    },
+    {
+      heading: "Retention",
+      paragraphs: [
+        "Enquiry messages and related email threads are kept for as long as needed to handle the conversation and for ordinary business records, then deleted or archived when no longer required.",
+        "Server and security logs are retained for a limited operational period needed for troubleshooting and abuse prevention.",
+        "Cookie preference choices are stored in your browser until you clear site data or change the preference. Analytics identifiers follow the retention settings of Google Analytics and Microsoft Clarity when those tools are enabled.",
+      ],
+    },
+    {
+      heading: "Your rights",
+      paragraphs: [
+        "Depending on where you live, you may have rights to access, correct, delete, or restrict personal information we hold about you, or to object to certain processing, or to withdraw consent.",
+        "To make a request, email info@qnvotech.com and describe what you need. We may ask for enough information to confirm your identity before acting on a request.",
+        "You may also have the right to complain to a data protection authority in your country or region.",
+      ],
+    },
+    {
+      heading: "Children",
+      paragraphs: [
+        "This website is aimed at business audiences. We do not knowingly collect personal information from children for marketing or account creation on this site.",
+      ],
+    },
+    {
+      heading: "Changes",
+      paragraphs: [
+        "We may update this policy when our practices or the website change. The “Last updated” date at the top of this page will change when we do. Continued use of the site after an update means the revised policy applies to later visits.",
       ],
     },
   ],
@@ -80,47 +92,70 @@ export const privacyPolicy: LegalDocument = {
 
 export const termsOfUse: LegalDocument = {
   title: "Terms of Use",
-  status: "Draft — not for publication",
+  updated: "Last updated: 6 December 2026",
   sections: [
     {
-      heading: "Services",
+      heading: "Agreement to these terms",
       paragraphs: [
-        "This website describes QNVO Technologies services at a general level, including software, AI, cloud, security, web, ecommerce, CMS platforms, technical SEO, and related digital services.",
-        "Website content is informational. A page, a form submission, or a conversation started from this site is not a signed service agreement, a quote, or a warranty of deliverables.",
-        "Do not interfere with website operations, attempt unauthorized access, submit malware, or use the contact form for spam.",
+        "By using qnvotech.com you agree to these Terms of Use. If you do not agree, do not use the website.",
+        "These terms cover use of the public website only. Any project work is governed by a separate written agreement between you and QNVO Technologies.",
       ],
-      placeholders: [
-        "[OWNER TO PROVIDE — do not publish with this text] Confirm any service-specific restrictions, export rules, or prohibited uses that must appear in the public terms.",
+    },
+    {
+      heading: "What this website is for",
+      paragraphs: [
+        "This website describes QNVO Technologies services at a general level — including software, AI, cloud, security, web, ecommerce, CMS platforms, technical SEO, and related digital work.",
+        "Page content is informational. Visiting a page, submitting a form, or starting an email conversation does not create a contract, quote, delivery date, ranking guarantee, uptime commitment, or other commercial obligation.",
+        "Fees, timelines, deliverables, and acceptance criteria belong only in a written agreement when both parties choose to proceed.",
+      ],
+    },
+    {
+      heading: "Acceptable use",
+      paragraphs: [
+        "You may browse public pages and contact us for legitimate business enquiries.",
+        "You must not attempt unauthorized access, disrupt the site, probe for vulnerabilities without permission, submit malware, scrape the site in a way that harms performance, or use forms for spam, phishing, or unlawful content.",
+        "We may block access or ignore submissions that appear abusive or automated.",
       ],
     },
     {
       heading: "Intellectual property",
       paragraphs: [
-        "The QNVO Technologies name, logo, and original website copy may be protected by copyright, trademark, or other rights.",
-        "You may view and share links to public pages for ordinary personal or business reference. Do not copy the site design, logo, or text for commercial reuse without permission.",
-      ],
-      placeholders: [
-        "[OWNER TO PROVIDE — do not publish with this text] Add trademark registration numbers or ownership claims only if they are verified. Do not invent registrations or exclusive rights.",
+        "The QNVO Technologies name, logo, site design, and original text are protected by copyright and related rights.",
+        "You may link to public pages and quote short excerpts for ordinary reference with attribution. You may not copy the site design, logo, or substantial text for commercial reuse without prior written permission.",
       ],
     },
     {
-      heading: "Liability",
+      heading: "Third-party sites and tools",
       paragraphs: [
-        "The website is provided for general information. Service descriptions can change and may not cover every condition of a future project.",
-        "This draft does not set warranty language, damages caps, or indemnity terms for client work. Those belong in a separate written agreement when an engagement starts.",
+        "The website may link to third-party sites or load third-party tools (for example form verification or, with consent, analytics). Those services have their own terms and privacy practices. QNVO Technologies is not responsible for third-party content or policies.",
       ],
-      placeholders: [
-        "[OWNER TO PROVIDE — do not publish with this text] Provide reviewed disclaimer and limitation-of-liability wording for website use after legal review. Do not invent caps, exclusions, or insurance claims.",
+    },
+    {
+      heading: "Disclaimer",
+      paragraphs: [
+        "The website is provided on an “as is” and “as available” basis. We aim to keep information accurate and the site available, but we do not warrant that every page is complete, current, or uninterrupted.",
+        "Service descriptions can change. Nothing on this site is legal, financial, or professional advice for your specific situation.",
+      ],
+    },
+    {
+      heading: "Limitation of liability",
+      paragraphs: [
+        "To the fullest extent permitted by law, QNVO Technologies is not liable for indirect, incidental, special, consequential, or punitive damages, or for loss of profits, data, or business opportunity, arising from use of this website or reliance on its content.",
+        "Nothing in these terms excludes liability that cannot be excluded under applicable law.",
+        "Client project liability, warranties, and indemnities — if any — are defined only in a separate written services agreement.",
       ],
     },
     {
       heading: "Governing law",
       paragraphs: [
-        "Questions about this website can be sent to info@qnvotech.com.",
-        "This draft does not name a governing law, court, or dispute forum.",
+        "These website terms are governed by the laws of Pakistan, without regard to conflict-of-law rules.",
+        "Courts in Pakistan have non-exclusive jurisdiction over disputes arising from use of this website, unless mandatory consumer or local law in your country requires otherwise.",
       ],
-      placeholders: [
-        "[OWNER TO PROVIDE — do not publish with this text] Name the governing law and forum only after the contracting entity and operating jurisdictions are confirmed. Do not invent a court or legal address.",
+    },
+    {
+      heading: "Contact",
+      paragraphs: [
+        "Questions about these terms: info@qnvotech.com.",
       ],
     },
   ],
@@ -128,35 +163,102 @@ export const termsOfUse: LegalDocument = {
 
 export const accessibilityStatement: LegalDocument = {
   title: "Accessibility Statement",
-  status: "Draft — not for publication",
+  updated: "Last updated: 6 December 2026",
   sections: [
     {
-      heading: "WCAG 2.2 AA commitment",
+      heading: "Our commitment",
       paragraphs: [
-        "QNVO Technologies aims to make this website usable for as many people as possible.",
-        "The build target is WCAG 2.2 Level AA, with WCAG 2.1 Level AA as the baseline. The site uses semantic headings, keyboard-accessible navigation, visible focus, readable contrast, descriptive links, form labels, and a reduced-motion path for decorative animation.",
+        "QNVO Technologies wants qnvotech.com to be usable by as many people as possible, including people who use keyboards, screen readers, magnification, or reduced-motion preferences.",
+        "We design and build toward WCAG 2.2 Level AA, using WCAG 2.1 Level AA as a practical baseline. That includes semantic headings, keyboard-reachable navigation, visible focus styles, readable contrast, descriptive links, labeled form fields, and a reduced-motion path for decorative animation.",
       ],
-      placeholders: [
-        "[OWNER TO PROVIDE — do not publish with this text] Do not publish a conformance claim until a dated review of the live site supports it. Record the review method and environment when ready.",
+    },
+    {
+      heading: "Measures we take",
+      paragraphs: [
+        "Public pages use structured HTML headings and landmarks so assistive technologies can move through content.",
+        "Interactive controls are tested for keyboard use. Skip links help move past repeated navigation.",
+        "Forms include associated labels and validation messages that explain what needs correcting.",
+        "We avoid relying on color alone to convey meaning where practical.",
       ],
     },
     {
       heading: "Known limitations",
       paragraphs: [
-        "This statement does not claim that an independent WCAG audit has been completed.",
-        "Third-party features, when enabled, follow their own accessibility practices and may need separate review.",
-      ],
-      placeholders: [
-        "[OWNER TO PROVIDE — do not publish with this text] List real barriers found on the live site, workarounds if any, and planned fix dates. Do not invent audit findings or deadlines.",
+        "Some third-party embeds (for example CAPTCHA or analytics widgets, when enabled) are controlled by their vendors and may not fully match our own accessibility practices.",
+        "Complex interactive components are improved over time. If something blocks a task, tell us — we treat accessibility reports as defects to fix.",
+        "This statement describes our intent and current approach. It is not a claim that every page has completed an independent formal audit on a specific date.",
       ],
     },
     {
-      heading: "Contact for issues",
+      heading: "Compatibility",
       paragraphs: [
-        "If a page is difficult to use, email info@qnvotech.com. Name the page URL and describe the barrier. Please do not include sensitive personal information in the report.",
+        "The site is intended to work with current major browsers and common assistive technologies. Older browsers may receive a usable but less polished experience.",
       ],
-      placeholders: [
-        "[OWNER TO PROVIDE — do not publish with this text] Add an alternative contact channel or response-time commitment only if it is approved for public use.",
+    },
+    {
+      heading: "Feedback",
+      paragraphs: [
+        "If you find a barrier, email info@qnvotech.com. Include the page URL, what you were trying to do, and the assistive technology or browser you use if you know it. Please do not include passwords or other sensitive secrets in the report.",
+        "We aim to reply to accessibility reports within a few business days and to prioritize fixes that block primary tasks such as reading service information or contacting us.",
+      ],
+    },
+  ],
+};
+
+export const cookiePolicy: LegalDocument = {
+  title: "Cookie Policy",
+  updated: "Last updated: 6 December 2026",
+  sections: [
+    {
+      heading: "What this policy covers",
+      paragraphs: [
+        "This Cookie Policy explains how qnvotech.com uses cookies and similar technologies, and how you can control them.",
+        "It sits alongside the Privacy Policy. For privacy questions, email info@qnvotech.com.",
+      ],
+    },
+    {
+      heading: "What cookies are",
+      paragraphs: [
+        "Cookies are small text files stored on your device. Similar technologies include local storage and pixels used for the same kinds of purposes — remembering a choice, securing a form, or measuring traffic.",
+        "We group them as essential or analytics (optional).",
+      ],
+    },
+    {
+      heading: "Essential cookies and storage",
+      paragraphs: [
+        "These are needed for the site to work securely and for basic preferences. They do not require consent under most cookie rules because the service cannot function properly without them.",
+        "Examples on this site include: storing your cookie preference (so we do not ask on every page load), Cloudflare Turnstile tokens used to verify form submissions, and short-lived technical storage used by the hosting or security layer.",
+        "Essential technologies are not used to build marketing profiles.",
+      ],
+    },
+    {
+      heading: "Analytics cookies (optional)",
+      paragraphs: [
+        "If you choose “Accept analytics”, we enable:",
+        "Google Analytics 4 (Measurement ID configured for QNVO Technologies) — to understand which pages are visited, approximate geography, device type, and navigation patterns. Advertising storage features stay off in our default configuration.",
+        "Microsoft Clarity — for aggregated heatmaps and session recordings that help us spot usability problems. Clarity’s default input masking stays on so text typed into forms is not captured in recordings.",
+        "These tools set or read cookies and similar identifiers only after you accept. If you choose essential only, they do not load.",
+      ],
+    },
+    {
+      heading: "How long they last",
+      paragraphs: [
+        "Your cookie preference is stored in the browser (local storage) until you clear site data or change the preference.",
+        "Analytics cookies follow the retention periods set by Google Analytics and Microsoft Clarity for the QNVO Technologies properties. Session-oriented items expire when the browser session ends; longer-lived analytics identifiers may persist for months unless you clear them.",
+      ],
+    },
+    {
+      heading: "How to change your choice",
+      paragraphs: [
+        "Use “Cookie preferences” in the website footer to open the banner again and switch between accepting analytics or essential-only.",
+        "You can also clear cookies and site data in your browser settings. Browser controls vary by product; check your browser’s help pages for “cookies” or “site data”.",
+        "Blocking all cookies may stop some security checks or preference memory from working correctly.",
+      ],
+    },
+    {
+      heading: "Updates",
+      paragraphs: [
+        "We may update this Cookie Policy when tools or practices change. The “Last updated” date will change when we do.",
       ],
     },
   ],
