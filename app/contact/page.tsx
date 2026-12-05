@@ -1,6 +1,7 @@
 import dynamic from "next/dynamic";
 import { InnerPage } from "@/components/InnerPage";
 import { Container } from "@/components/ui";
+import { resolveContactPrefill } from "@/lib/contact-links";
 import { pageMetadata, webPageNode } from "@/lib/seo";
 import { publicEmail } from "@/lib/site";
 
@@ -34,8 +35,13 @@ function safeSiteKey(): string {
   return /^[A-Za-z0-9_-]{10,200}$/.test(value) ? value : "";
 }
 
-export default function ContactPage() {
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const siteKey = safeSiteKey();
+  const prefill = resolveContactPrefill(await searchParams);
 
   return (
     <InnerPage
@@ -90,7 +96,7 @@ export default function ContactPage() {
               </noscript>
             </div>
           </aside>
-          <ContactForm siteKey={siteKey} />
+          <ContactForm key={`${prefill.serviceInterest}|${prefill.contextLabel}|${prefill.message.slice(0, 40)}`} siteKey={siteKey} prefill={prefill} />
         </Container>
       </section>
     </InnerPage>

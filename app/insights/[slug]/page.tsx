@@ -11,6 +11,7 @@ import {
 } from "@/content/insights";
 import { articleNode, pageMetadata } from "@/lib/seo";
 import { companyName } from "@/lib/site";
+import { contactHref } from "@/lib/contact-links";
 
 export const dynamicParams = false;
 
@@ -80,7 +81,11 @@ export default async function InsightArticlePage({ params }: { params: Promise<{
             </p>
           </Container>
         </article>
-        <Cta title="Discuss this topic for your team" body="Describe the workflow and the systems involved. A message starts a conversation. It is not a quote or a contract." />
+        <Cta
+          title="Discuss this topic for your team"
+          body="Describe the workflow and the systems involved. A message starts a conversation. It is not a quote or a contract."
+          contactHref={contactHref({ service: article.relatedServiceSlug, topic: "insights" })}
+        />
       </InnerPage>
     </>
   );

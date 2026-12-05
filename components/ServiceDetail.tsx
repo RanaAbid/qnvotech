@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { contactHref } from "@/lib/contact-links";
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import { Cta } from "@/components/Cta";
 import { FaqList } from "@/components/FaqList";
@@ -81,7 +82,7 @@ export function ServiceDetail({
               </div>
               <p className="anim-copy mt-5 max-w-2xl text-lg leading-relaxed text-offwhite md:text-xl">{service.summary}</p>
               <div className="anim-cta mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link href="/contact/" className="btn btn-blue">
+                <Link href={contactHref({ service: service.slug })} className="btn btn-blue">
                   Discuss this service
                   <ArrowIcon />
                 </Link>
@@ -118,7 +119,7 @@ export function ServiceDetail({
               <p className="svc-detail-panel-note">
                 Counts describe this page&apos;s outline — not fees, timelines or results. Those belong in a written agreement.
               </p>
-              <Link href="/contact/" className="svc-detail-panel-cta">
+              <Link href={contactHref({ service: service.slug })} className="svc-detail-panel-cta">
                 Start a conversation
                 <ArrowIcon />
               </Link>
@@ -230,7 +231,7 @@ export function ServiceDetail({
 
             <Reveal className="mt-12">
               <div className="svc-detail-links">
-                <TextLink href="/contact/" arrow>
+                <TextLink href={contactHref({ service: service.slug })} arrow>
                   Discuss your project
                 </TextLink>
                 <span aria-hidden="true">·</span>
@@ -254,7 +255,7 @@ export function ServiceDetail({
               <p className="svc-detail-rail-copy">
                 Share the workflow, users and systems involved. QNVO Technologies will say whether it fits this service area.
               </p>
-              <Link href="/contact/" className="btn btn-blue w-full justify-center">
+              <Link href={contactHref({ service: service.slug })} className="btn btn-blue w-full justify-center">
                 Contact
                 <ArrowIcon />
               </Link>
@@ -331,6 +332,7 @@ export function ServiceDetail({
       <Cta
         title={`Talk about ${service.title}`}
         body="Describe the workflow, the users and the systems involved. QNVO Technologies will tell you whether it fits this service."
+        contactHref={contactHref({ service: service.slug })}
       />
     </>
   );

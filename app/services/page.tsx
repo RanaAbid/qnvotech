@@ -5,6 +5,7 @@ import { serviceGroups, servicesForGroup } from "@/lib/data";
 import { pageMetadata } from "@/lib/seo";
 import { getServices } from "@/lib/sanity";
 import { absoluteUrl, siteUrl } from "@/lib/site";
+import { contactHref } from "@/lib/contact-links";
 
 export const metadata = pageMetadata({
   title: "AI, Web, SEO & Software Services Catalog | QNVO Technologies",
@@ -56,7 +57,7 @@ export default async function ServicesPage() {
       ]}
     >
       <ServicesCatalog groups={groups} total={catalog.length} />
-      <Cta />
+      <Cta contactHref={contactHref({ topic: "services" })} />
     </InnerPage>
   );
 }

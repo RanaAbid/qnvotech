@@ -7,6 +7,7 @@ import { PictureFill } from "@/components/OptimizedImage";
 import { productsInOrder } from "@/content/products";
 import { pageMetadata, webPageNode } from "@/lib/seo";
 import { absoluteUrl, siteUrl } from "@/lib/site";
+import { contactHref } from "@/lib/contact-links";
 
 const title = "QNVO Products | My POS, Chat, Link, B.R.A.I.N. and more";
 const description =
@@ -91,6 +92,7 @@ export default function ProductsPage() {
       <Cta
         title="Need access or a rollout conversation?"
         body="Credentials are issued by QNVO Technologies. A website visit does not create an account. Tell us about the counters, warehouses and users you need to support."
+        contactHref={contactHref({ topic: "products" })}
       />
     </InnerPage>
   );

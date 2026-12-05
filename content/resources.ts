@@ -38,7 +38,7 @@ export const resourceGroups: ResourceGroup[] = [
       {
         title: "Contact",
         body: "Form and info@qnvotech.com. A message is not a contract.",
-        href: "/contact/",
+        href: "/contact/?topic=resources",
         kind: "Contact",
       },
       {

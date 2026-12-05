@@ -4,6 +4,7 @@ import { AbstractGraphic } from "@/components/Shapes";
 import { Container, TextLink } from "@/components/ui";
 import { formatInsightDate, insightReadingMinutes, insightsNewestFirst } from "@/content/insights";
 import { pageMetadata } from "@/lib/seo";
+import { contactHref } from "@/lib/contact-links";
 
 const articles = insightsNewestFirst();
 
@@ -41,7 +42,7 @@ export default function InsightsPage() {
             </div>
           </Container>
         </section>
-        <Cta />
+        <Cta contactHref={contactHref({ topic: "insights" })} />
       </InnerPage>
     );
   }

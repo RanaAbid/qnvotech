@@ -5,6 +5,7 @@ import { Reveal } from "@/components/Motion";
 import { Container, TextLink } from "@/components/ui";
 import { partnerIntro, partnerModels, partnerNonClaims, partnerSteps } from "@/content/partners";
 import { pageMetadata, webPageNode } from "@/lib/seo";
+import { contactHref } from "@/lib/contact-links";
 
 const title = "Partner With QNVO Technologies | Engagement Models";
 const description =
@@ -112,7 +113,7 @@ export default function PartnersPage() {
                 ))}
               </ul>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/contact/" className="btn btn-blue">
+                <Link href={contactHref({ topic: "partners" })} className="btn btn-blue">
                   Discuss a collaboration
                 </Link>
                 <Link href="/services/" className="btn btn-ghost">
@@ -127,6 +128,7 @@ export default function PartnersPage() {
       <Cta
         title="Have work to discuss?"
         body="Tell us the system, the users and the constraint. A message starts a conversation — it is not a partner contract."
+        contactHref={contactHref({ topic: "partners" })}
       />
     </InnerPage>
   );

@@ -14,6 +14,7 @@ import {
 import { processSteps } from "@/lib/data";
 import { pageMetadata, webPageNode } from "@/lib/seo";
 import { tagline } from "@/lib/site";
+import { contactHref } from "@/lib/contact-links";
 
 const aboutTitle = "About Our Software and AI Firm | QNVO Technologies";
 const aboutDescription =
@@ -77,7 +78,7 @@ export default function AboutPage() {
               <p>{aboutPullQuote}</p>
             </blockquote>
             <p className="anim-cta mt-8 flex flex-wrap gap-x-5 gap-y-2">
-              <TextLink href="/contact/" arrow>
+              <TextLink href={contactHref({ topic: "about" })} arrow>
                 Discuss a project
               </TextLink>
               <TextLink href="/how-we-deliver/" arrow>
@@ -200,6 +201,7 @@ export default function AboutPage() {
       <Cta
         title="Ready to discuss a project?"
         body="Describe the users, the data and the systems involved. A message starts a conversation. It is not a quote or a contract."
+        contactHref={contactHref({ topic: "about" })}
       />
     </InnerPage>
   );

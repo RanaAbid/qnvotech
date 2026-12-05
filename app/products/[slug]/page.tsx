@@ -16,6 +16,7 @@ import { productBySlug, productSlugs, products } from "@/content/products";
 import { services } from "@/lib/data";
 import { faqNode, pageMetadata, softwareApplicationNode, webPageNode } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
+import { contactHref } from "@/lib/contact-links";
 
 export const dynamicParams = false;
 
@@ -90,7 +91,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                   {product.appCta}
                 </a>
               ) : (
-                <Link href="/contact/" className="btn btn-blue">
+                <Link href={contactHref({ product: product.slug })} className="btn btn-blue">
                   {product.appCta}
                 </Link>
               )}
@@ -99,7 +100,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                   Watch demo
                 </a>
               ) : null}
-              <Link href="/contact/" className="btn btn-outline">
+              <Link href={contactHref({ product: product.slug })} className="btn btn-outline">
                 Discuss access
               </Link>
             </div>
@@ -276,6 +277,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
       <Cta
         title={`Ready to talk about ${product.shortName}?`}
         body="Ask about access, rollout or how this product fits a workflow you already run. A message starts a conversation — it is not a license quote."
+        contactHref={contactHref({ product: product.slug })}
       />
     </InnerPage>
   );

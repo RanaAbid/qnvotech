@@ -7,6 +7,7 @@ import { Reveal } from "@/components/Motion";
 import { Container, TextLink } from "@/components/ui";
 import { technologyGroups, technologyItemCount, type TechnologyGroup } from "@/content/technologies";
 import { breadcrumbNode } from "@/lib/seo";
+import { contactHref } from "@/lib/contact-links";
 
 const groupIcons: Record<string, ReactNode> = {
   "web-product": (
@@ -132,7 +133,7 @@ export function TechnologiesShowcase({
                 technologies QNVO Technologies can discuss — not partner badges, and not a promise every item appears in every engagement.
               </p>
               <div className="anim-cta mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link href="/contact/" className="btn btn-blue">
+                <Link href={contactHref({ topic: "technologies" })} className="btn btn-blue">
                   Discuss your stack
                   <ArrowIcon />
                 </Link>
@@ -203,7 +204,7 @@ export function TechnologiesShowcase({
                 Industries
               </TextLink>
             </p>
-            <Link href="/contact/" className="btn btn-blue mt-8">
+            <Link href={contactHref({ topic: "technologies" })} className="btn btn-blue mt-8">
               Discuss your stack constraints
               <ArrowIcon />
             </Link>
@@ -214,6 +215,7 @@ export function TechnologiesShowcase({
       <Cta
         title="Discuss the stack you can operate"
         body="Tell us which systems you already run and who will own them after handover. QNVO Technologies will say what fits a written scope."
+        contactHref={contactHref({ topic: "technologies" })}
       />
     </>
   );

@@ -7,6 +7,7 @@ import { caseStudies, caseStudyFaqs, useCasesByCategory } from "@/lib/data";
 import { faqNode, pageMetadata } from "@/lib/seo";
 import { absoluteUrl, siteUrl } from "@/lib/site";
 import { useCases } from "@/content/use-cases";
+import { contactHref } from "@/lib/contact-links";
 
 const title = "Case Studies and Use Cases";
 const description =
@@ -103,7 +104,7 @@ export default function CaseStudiesPage() {
                   </ul>
                   <p className="mt-8 leading-relaxed text-slate">{item.notClaimed}</p>
                   <p className="mt-8">
-                    <Link href="/contact/" className="btn btn-blue">
+                    <Link href={contactHref({ topic: "case-studies" })} className="btn btn-blue">
                       Tell us about your platform
                     </Link>
                   </p>
@@ -155,7 +156,7 @@ export default function CaseStudiesPage() {
             No client names, conversion rates, uptime percentages or testimonials are attached to these use cases. If a measured result is published later, it will be real and permissioned.
           </p>
           <p className="mt-8">
-            <Link href="/contact/" className="btn btn-blue">
+            <Link href={contactHref({ topic: "case-studies" })} className="btn btn-blue">
               Discuss a similar workflow
             </Link>
           </p>
@@ -175,6 +176,7 @@ export default function CaseStudiesPage() {
       <Cta
         title="Tell us about your workflow."
         body="Describe the users, the data and the systems involved. A message starts a conversation. It is not a quote or a contract."
+        contactHref={contactHref({ topic: "case-studies" })}
       />
     </InnerPage>
   );

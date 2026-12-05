@@ -6,6 +6,7 @@ import { Container } from "@/components/ui";
 import { resourceGroups } from "@/content/resources";
 import { absoluteUrl, siteUrl } from "@/lib/site";
 import { pageMetadata, webPageNode } from "@/lib/seo";
+import { contactHref } from "@/lib/contact-links";
 
 const title = "Resources for Technology Projects | QNVO Technologies";
 const description =
@@ -111,6 +112,7 @@ export default function ResourcesPage() {
       <Cta
         title="Need a page that is not listed?"
         body="Ask about a service area or a delivery question. A message starts a conversation — it is not a download or a quote."
+        contactHref={contactHref({ topic: "resources" })}
       />
     </InnerPage>
   );

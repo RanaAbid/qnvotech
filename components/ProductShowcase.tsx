@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { PictureFill } from "@/components/OptimizedImage";
 import { Reveal } from "@/components/Motion";
 import type { Product } from "@/content/products";
+import { contactHref } from "@/lib/contact-links";
 
 export function ProductHeroMedia({ product }: { product: Product }) {
   return (
@@ -215,7 +216,7 @@ export function ProductCard({ product }: { product: Product }) {
                 {product.appCta}
               </a>
             ) : (
-              <Link href="/contact/" className="btn btn-outline">
+              <Link href={contactHref({ topic: "products" })} className="btn btn-outline">
                 {product.appCta}
               </Link>
             )}

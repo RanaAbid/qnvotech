@@ -3,6 +3,7 @@ import { InnerPage } from "@/components/InnerPage";
 import { ReviewsShowcase } from "@/components/ReviewsShowcase";
 import { clientReviews, reviewAggregate } from "@/content/reviews";
 import { organizationReviewsNode, pageMetadata, webPageNode } from "@/lib/seo";
+import { contactHref } from "@/lib/contact-links";
 
 const title = "Client Reviews | QNVO Technologies";
 const description =
@@ -48,7 +49,7 @@ export default function ReviewsPage() {
       ]}
     >
       <ReviewsShowcase variant="page" />
-      <Cta />
+      <Cta contactHref={contactHref({ topic: "reviews" })} />
     </InnerPage>
   );
 }

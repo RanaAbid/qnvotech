@@ -10,6 +10,7 @@ import {
 } from "@/content/how-we-deliver";
 import { absoluteUrl } from "@/lib/site";
 import { pageMetadata, webPageNode } from "@/lib/seo";
+import { contactHref } from "@/lib/contact-links";
 
 const title = "How We Deliver Technology Projects | QNVO Technologies";
 const description =
@@ -64,7 +65,7 @@ export default function HowWeDeliverPage() {
                   Every engagement follows the same disciplined path — whether the work is an AI agent, a storefront, an ERP change or a hardening review. Timelines and fees live in the agreement, not on this page.
                 </p>
                 <div className="mt-7 flex flex-wrap gap-3">
-                  <Link href="/contact/" className="btn btn-blue">
+                  <Link href={contactHref({ topic: "process" })} className="btn btn-blue">
                     Start a conversation
                   </Link>
                   <Link href="/services/" className="btn btn-outline">
@@ -169,6 +170,7 @@ export default function HowWeDeliverPage() {
       <Cta
         title="Ready to describe the problem?"
         body="Share the system, the users and the constraints. QNVO Technologies will say whether it fits a service on this site. That reply is not a quote."
+        contactHref={contactHref({ topic: "process" })}
       />
     </InnerPage>
   );

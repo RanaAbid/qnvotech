@@ -5,9 +5,11 @@ import { Container } from "@/components/ui";
 export function Cta({
   title = "Discuss your project",
   body = "Tell us what you are building. A message starts a conversation. It is not a quote or a contract.",
+  contactHref = "/contact/",
 }: {
   title?: string;
   body?: string;
+  contactHref?: string;
 }) {
   return (
     <section className="bg-offwhite px-4 py-8 md:py-12" aria-labelledby="cta-heading">
@@ -23,7 +25,7 @@ export function Cta({
               </h2>
               <p className="anim-copy mt-4 text-lg leading-relaxed text-offwhite">{body}</p>
               <div className="anim-cta mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link href="/contact/" className="btn btn-blue">
+                <Link href={contactHref} className="btn btn-blue">
                   Contact QNVO Technologies
                 </Link>
                 <Link href="/services/" className="btn btn-ghost">

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Reveal } from "@/components/Motion";
 import { ReviewSlider } from "@/components/ReviewSlider";
 import { Container, TextLink } from "@/components/ui";
+import { contactHref } from "@/lib/contact-links";
 import {
   clientReviews,
   fiverrAggregate,
@@ -96,7 +97,7 @@ export function ReviewsShowcase({ variant = "page" }: Props) {
           </Reveal>
         ) : (
           <Reveal className="review-stage__cta-row">
-            <Link href="/contact/" className="btn btn-blue">
+            <Link href={contactHref({ topic: "reviews" })} className="btn btn-blue">
               Discuss a project
             </Link>
             <TextLink href="/case-studies/" arrow>

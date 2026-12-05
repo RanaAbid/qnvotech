@@ -7,6 +7,7 @@ import { Container, TextLink } from "@/components/ui";
 import { pricingLines } from "@/content/leads";
 import { pageMetadata, webPageNode } from "@/lib/seo";
 import { absoluteUrl, publicEmail } from "@/lib/site";
+import { contactHref } from "@/lib/contact-links";
 
 const title = "Pricing | AI, Web & SEO | QNVO Technologies";
 const description =
@@ -201,7 +202,7 @@ export default function PricingPage() {
                 <Link href="/book-consultation/" className="btn btn-blue">
                   Book consultation
                 </Link>
-                <Link href="/contact/" className="btn btn-white">
+                <Link href={contactHref({ topic: "pricing" })} className="btn btn-white">
                   Contact form
                 </Link>
               </div>

@@ -6,6 +6,7 @@ import { Container, TextLink } from "@/components/ui";
 import { getIndustry, industries } from "@/content/industries";
 import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl, siteUrl } from "@/lib/site";
+import { contactHref } from "@/lib/contact-links";
 
 export const dynamicParams = false;
 
@@ -99,7 +100,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
 
           <p className="mt-10 max-w-3xl leading-relaxed text-slate">{industry.note}</p>
           <p className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href="/contact/" className="btn btn-blue">
+            <Link href={contactHref({ industry: industry.slug })} className="btn btn-blue">
               Discuss your sector
             </Link>
             <Link href="/industries/" className="btn btn-white">
@@ -108,7 +109,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
           </p>
         </Container>
       </section>
-      <Cta />
+      <Cta contactHref={contactHref({ industry: industry.slug })} />
     </InnerPage>
   );
 }

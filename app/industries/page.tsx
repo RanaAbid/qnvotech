@@ -5,6 +5,7 @@ import { Container, TextLink } from "@/components/ui";
 import { industries } from "@/content/industries";
 import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl, siteUrl } from "@/lib/site";
+import { contactHref } from "@/lib/contact-links";
 
 const title = "Industry Software, AI and Digital Services";
 const description =
@@ -66,11 +67,15 @@ export default function IndustriesPage() {
           </div>
           <p className="mt-12 max-w-3xl text-lg leading-relaxed">
             Do not see your sector listed? Describe the workflow on the{" "}
-            <TextLink href="/contact/">contact page</TextLink>. A message starts a conversation — it is not a quote.
+            <TextLink href={contactHref({ topic: "industries" })}>contact page</TextLink>. A message starts a conversation — it is not a quote.
           </p>
         </Container>
       </section>
-      <Cta title="Tell us about your sector." body="Share the systems, constraints and what is not working today. QNVO Technologies will say whether it fits a service area on this site." />
+      <Cta
+        title="Tell us about your sector."
+        body="Share the systems, constraints and what is not working today. QNVO Technologies will say whether it fits a service area on this site."
+        contactHref={contactHref({ topic: "industries" })}
+      />
     </InnerPage>
   );
 }

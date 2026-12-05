@@ -4,6 +4,7 @@ import { InnerPage } from "@/components/InnerPage";
 import { Container, TextLink } from "@/components/ui";
 import { faqs } from "@/lib/data";
 import { faqNode, pageMetadata, webPageNode } from "@/lib/seo";
+import { contactHref } from "@/lib/contact-links";
 
 const faqTitle = "FAQ: Services, Regions & Contact | QNVO Technologies";
 const faqDescription =
@@ -41,11 +42,11 @@ export default function FaqPage() {
           </div>
           <p className="mt-8">
             Still deciding where a project fits? <TextLink href="/services/">Explore our services</TextLink> or{" "}
-            <TextLink href="/contact/">contact QNVO Technologies</TextLink>.
+            <TextLink href={contactHref({ topic: "faq" })}>contact QNVO Technologies</TextLink>.
           </p>
         </Container>
       </section>
-      <Cta />
+      <Cta contactHref={contactHref({ topic: "faq" })} />
     </InnerPage>
   );
 }
