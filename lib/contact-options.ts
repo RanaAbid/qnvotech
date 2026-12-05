@@ -14,11 +14,20 @@ export {
   type WorldRegion as ContactRegion,
 };
 
-export type ContactServiceOptionGroup = { group: string; options: { value: string; label: string }[] };
+export type ContactServiceOption = { value: string; label: string; description?: string };
+export type ContactServiceOptionGroup = { group: string; options: ContactServiceOption[] };
 
 export const contactServiceExtras = [
-  { value: "general", label: "General enquiry" },
-  { value: "multiple", label: "Not sure / more than one area" },
+  {
+    value: "general",
+    label: "General enquiry",
+    description: "A first conversation about goals, scope or next steps.",
+  },
+  {
+    value: "multiple",
+    label: "Not sure / more than one area",
+    description: "Tell us more in the message — we will help route the request.",
+  },
 ] as const;
 
 export function contactServiceOptions(): ContactServiceOptionGroup[] {
@@ -27,10 +36,18 @@ export function contactServiceOptions(): ContactServiceOptionGroup[] {
     options: servicesForGroup(group, services).map((service) => ({
       value: service.slug,
       label: service.title,
+      description: service.card,
     })),
   }));
   return [
-    { group: "General", options: contactServiceExtras.map((item) => ({ value: item.value, label: item.label })) },
+    {
+      group: "General",
+      options: contactServiceExtras.map((item) => ({
+        value: item.value,
+        label: item.label,
+        description: item.description,
+      })),
+    },
     ...groups,
   ];
 }

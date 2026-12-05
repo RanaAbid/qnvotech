@@ -337,6 +337,7 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
               onChange={onRegionChange}
               options={[...contactRegions]}
               placeholder="Select a region"
+              searchPlaceholder="Search region…"
               required
               invalid={Boolean(errors.region)}
               valid={Boolean(valid.region) && !errors.region}
@@ -364,6 +365,7 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
               onChange={onCountryChange}
               options={countryOptions}
               placeholder={region ? "Select a country" : "Select a region first"}
+              searchPlaceholder="Type to search country…"
               required
               disabled={!region}
               invalid={Boolean(errors.country)}
@@ -390,6 +392,8 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
           onChange={onServiceChange}
           groups={serviceOptions}
           placeholder="Select a service area"
+          searchPlaceholder="Search services…"
+          variant="rich"
           required
           invalid={Boolean(errors.serviceInterest)}
           valid={Boolean(valid.serviceInterest) && !errors.serviceInterest}
