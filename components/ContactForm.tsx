@@ -10,6 +10,7 @@ import { ThemedSelect } from "@/components/ThemedSelect";
 import { TurnstileWidget } from "@/components/TurnstileWidget";
 import { FieldMessage, FormStatus, fieldStateClass, resolveFieldState } from "@/components/FormFeedback";
 import { notify } from "@/lib/notify";
+import type { ContactPrefill } from "@/lib/contact-links";
 import { contactSchema } from "@/lib/validations";
 
 type FieldErrors = Record<string, string>;
@@ -17,7 +18,13 @@ type FieldErrors = Record<string, string>;
 const inputClass = "field";
 const serviceOptions = contactServiceOptions();
 
-export function ContactForm({ siteKey }: { siteKey: string }) {
+export function ContactForm({
+  siteKey,
+  prefill,
+}: {
+  siteKey: string;
+  prefill?: ContactPrefill;
+}) {
   const baseId = useId();
   const [errors, setErrors] = useState<FieldErrors>({});
   const [formError, setFormError] = useState("");
@@ -27,8 +34,11 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
   const [honeypot, setHoneypot] = useState("");
   const [region, setRegion] = useState("");
   const [country, setCountry] = useState("");
-  const [serviceInterest, setServiceInterest] = useState("");
-  const [valid, setValid] = useState<Record<string, boolean>>({});
+  const [serviceInterest, setServiceInterest] = useState(prefill?.serviceInterest ?? "");
+  const [message, setMessage] = useState(prefill?.message ?? "");
+  const [valid, setValid] = useState<Record<string, boolean>>(() =>
+    prefill?.serviceInterest ? { serviceInterest: true } : ({} as Record<string, boolean>),
+  );
   const formRef = useRef<HTMLFormElement>(null);
   const submittingRef = useRef(false);
 
@@ -174,6 +184,7 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
         setRegion("");
         setCountry("");
         setServiceInterest("");
+        setMessage("");
         setValid({});
         await notify.success(
           "Message submitted",
@@ -249,6 +260,15 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
       className="soft-card contact-form relative space-y-5 p-6 md:p-8"
       aria-busy={pending}
     >
+      {prefill?.contextLabel ? (
+        <div className="form-context-banner" role="status">
+          <p className="form-context-banner__eyebrow">Coming from</p>
+          <p className="form-context-banner__title">{prefill.contextLabel}</p>
+          <p className="form-context-banner__copy">
+            Related fields are prefilled. You can still change Service interest or the message before sending.
+          </p>
+        </div>
+      ) : null}
       <p className="text-sm text-slate">
         Required fields are marked with an asterisk (<span aria-hidden="true">*</span>). Validation messages appear when a field loses focus and on submit.
       </p>
@@ -337,6 +357,7 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
               onChange={onRegionChange}
               options={[...contactRegions]}
               placeholder="Select a region"
+              searchPlaceholder="Search region…"
               required
               invalid={Boolean(errors.region)}
               valid={Boolean(valid.region) && !errors.region}
@@ -364,6 +385,7 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
               onChange={onCountryChange}
               options={countryOptions}
               placeholder={region ? "Select a country" : "Select a region first"}
+              searchPlaceholder="Type to search country…"
               required
               disabled={!region}
               invalid={Boolean(errors.country)}
@@ -390,6 +412,8 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
           onChange={onServiceChange}
           groups={serviceOptions}
           placeholder="Select a service area"
+          searchPlaceholder="Search services…"
+          variant="rich"
           required
           invalid={Boolean(errors.serviceInterest)}
           valid={Boolean(valid.serviceInterest) && !errors.serviceInterest}
@@ -414,6 +438,8 @@ export function ContactForm({ siteKey }: { siteKey: string }) {
           minLength={20}
           maxLength={4000}
           rows={6}
+          value={message}
+          onChange={(event) => setMessage(event.target.value)}
           aria-invalid={Boolean(errors.message)}
           aria-describedby={describedBy("message", `${baseId}-message-hint`)}
           className={inputClassFor("message")}
