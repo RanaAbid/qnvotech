@@ -354,24 +354,28 @@ export function ContactForm({
               Region
               <RequiredMark />
             </label>
-            <ThemedSelect
+            {/* Native select — custom combobox was dropping clicks on some browsers / live builds */}
+            <select
               id={`${baseId}-region`}
               name="region"
-              label="Region"
-              value={region}
-              onChange={onRegionChange}
-              options={[...contactRegions]}
-              placeholder="Select a region"
-              searchPlaceholder="Search region…"
               required
-              invalid={Boolean(errors.region)}
-              valid={Boolean(valid.region) && !errors.region}
-              describedBy={describedBy("region", `${baseId}-region-hint`)}
+              value={region}
+              aria-invalid={Boolean(errors.region)}
+              aria-describedby={describedBy("region", `${baseId}-region-hint`)}
+              className={`${inputClass}${fieldStateClass(resolveFieldState(errors.region, valid.region))}`}
+              onChange={(event) => onRegionChange(event.target.value)}
               onBlur={() => {
                 validateField("region");
                 validateField("country");
               }}
-            />
+            >
+              <option value="">Select a region</option>
+              {contactRegions.map((item) => (
+                <option key={item.value} value={item.value}>
+                  {item.label}
+                </option>
+              ))}
+            </select>
             <p id={`${baseId}-region-hint`} className="mt-2 text-sm text-slate">
               Choose where you are based. Country options load from that region — services are available worldwide.
             </p>
@@ -382,23 +386,26 @@ export function ContactForm({
               Country
               <RequiredMark />
             </label>
-            <ThemedSelect
+            <select
               id={`${baseId}-country`}
               name="country"
-              label="Country"
-              value={country}
-              onChange={onCountryChange}
-              options={countryOptions}
-              placeholder={region ? "Select a country" : "Select a region first"}
-              searchPlaceholder="Type to search country…"
               required
+              value={country}
               disabled={!region}
-              invalid={Boolean(errors.country)}
-              valid={Boolean(valid.country) && !errors.country}
-              describedBy={describedBy("country")}
+              aria-invalid={Boolean(errors.country)}
+              aria-describedby={describedBy("country")}
               autoComplete="country-name"
+              className={`${inputClass}${fieldStateClass(resolveFieldState(errors.country, valid.country))}`}
+              onChange={(event) => onCountryChange(event.target.value)}
               onBlur={() => validateField("country")}
-            />
+            >
+              <option value="">{region ? "Select a country" : "Select a region first"}</option>
+              {countryOptions.map((item) => (
+                <option key={item.value} value={item.value}>
+                  {item.label}
+                </option>
+              ))}
+            </select>
             {fieldError("country")}
           </div>
         </div>
