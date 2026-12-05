@@ -38,7 +38,7 @@ export const privacyPolicy: LegalDocument = {
     {
       heading: "Cookies",
       paragraphs: [
-        "The Google tag (Google Tag Manager / Google Analytics 4) may load for site measurement when a measurement ID is configured. Advertising storage stays off in the default tag settings on this site.",
+        "Google Analytics 4 may load for site measurement when a measurement ID is configured. Advertising storage stays off in the default tag settings on this site.",
         "Essential cookies or similar storage may be needed for security or preference settings. This draft does not claim a finished cookie inventory.",
       ],
       placeholders: [

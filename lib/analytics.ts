@@ -3,20 +3,20 @@
  * NEXT_PUBLIC_* values are baked at build time. Empty/invalid env values
  * fall back to these defaults so production never ships with a blank tag.
  * Set NEXT_PUBLIC_ANALYTICS_DISABLED=1 to turn measurement off entirely.
+ *
+ * GTM was removed (2026-12-05): the previous container was not owned by
+ * qnvotech and double-tagged an inaccessible GA property. Measurement is GA4-only.
  */
 
-export const DEFAULT_GTM_ID = "GTM-MZHN4NQS";
-/** GA4 property "QNVO Technologies" (owner Measurement ID, 2026-12-04). */
+/** GA4 property "QNVO Technologies" (owner Measurement ID). */
 export const DEFAULT_GA_MEASUREMENT_ID = "G-74RGST97D7";
 
-const GTM_PATTERN = /^GTM-[A-Z0-9]+$/i;
 const GA_PATTERN = /^G-[A-Z0-9]{4,32}$/;
 
 export type AnalyticsConfig = {
   disabled: boolean;
-  gtmId: string;
   gaId: string;
-  /** Primary id passed to consent UI / install detection (GTM preferred). */
+  /** Primary measurement id used for install detection / page views. */
   primaryId: string;
 };
 
@@ -32,22 +32,16 @@ export function resolveAnalyticsConfig(): AnalyticsConfig {
     process.env.NEXT_PUBLIC_ANALYTICS_DISABLED?.toLowerCase() === "true";
 
   if (disabled) {
-    return { disabled: true, gtmId: "", gaId: "", primaryId: "" };
+    return { disabled: true, gaId: "", primaryId: "" };
   }
 
-  const gtmId = pickId(process.env.NEXT_PUBLIC_GTM_ID, DEFAULT_GTM_ID, GTM_PATTERN);
   const gaId = pickId(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID, DEFAULT_GA_MEASUREMENT_ID, GA_PATTERN);
 
   return {
     disabled: false,
-    gtmId,
     gaId,
-    primaryId: gtmId || gaId,
+    primaryId: gaId,
   };
-}
-
-export function isGtmId(id: string): boolean {
-  return GTM_PATTERN.test(id);
 }
 
 export function isGaId(id: string): boolean {

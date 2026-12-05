@@ -27,7 +27,7 @@ function contentSecurityPolicy(nonce: string, isLocal: boolean, mode: "enforce" 
     "base-uri 'self'",
     "form-action 'self'",
     "frame-ancestors 'none'",
-    "frame-src https://challenges.cloudflare.com https://www.googletagmanager.com",
+    "frame-src https://challenges.cloudflare.com",
     "connect-src 'self' https://challenges.cloudflare.com https://www.google-analytics.com https://region1.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com",
     "manifest-src 'self'",
     "worker-src 'self'",

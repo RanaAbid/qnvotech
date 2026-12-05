@@ -80,18 +80,9 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const nonce = (await headers()).get("x-nonce") ?? "";
   const analytics = resolveAnalyticsConfig();
-  const { gtmId, disabled } = analytics;
-  // Owner Measurement ID (2026-12-04). Prefer resolved env, fall back to the published default.
+  const { disabled } = analytics;
+  // Owner Measurement ID. Prefer resolved env, fall back to the published default.
   const gaId = analytics.gaId || DEFAULT_GA_MEASUREMENT_ID;
-
-  // GTM-only bootstrap (nonce'd). GA4 init is owned by <GoogleAnalytics nonce={...} />.
-  const gtmBootstrap =
-    !disabled && gtmId
-      ? [
-          "window.dataLayer=window.dataLayer||[];",
-          "window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});",
-        ].join("")
-      : "";
 
   // Browsers strip `nonce` from the DOM after applying CSP. That makes React see a
   // server/client attribute mismatch on hydration — suppress those false warnings.
@@ -106,35 +97,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               "@media (max-width:1099px){.site-nav-bar{position:relative}.site-nav-desktop{display:none!important}.site-nav-inner{display:flex!important;align-items:center;width:100%;min-height:4rem;padding-right:4.25rem}.site-nav-actions{position:absolute!important;right:1rem;top:50%;z-index:5;transform:translateY(-50%);margin:0!important}.site-topline-inner{display:flex;flex-direction:column;align-items:flex-start;gap:.12rem}.site-topline-inner p{flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}}",
           }}
         />
-        {gtmBootstrap ? (
-          <script
-            id="qnvo-gtm-bootstrap"
-            nonce={nonce || undefined}
-            suppressHydrationWarning
-            dangerouslySetInnerHTML={{ __html: gtmBootstrap }}
-          />
-        ) : null}
-        {!disabled && gtmId ? (
-          // eslint-disable-next-line @next/next/no-sync-scripts -- async GTM; native tag avoids next/script nonce hydration mismatch
-          <script
-            id="qnvo-gtm"
-            async
-            src={`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`}
-            nonce={nonce || undefined}
-            suppressHydrationWarning
-          />
-        ) : null}
-        {!disabled && gtmId ? (
-          <noscript>
-            <iframe
-              src={`https://www.googletagmanager.com/ns.html?id=${encodeURIComponent(gtmId)}`}
-              height="0"
-              width="0"
-              style={{ display: "none", visibility: "hidden" }}
-              title="Google Tag Manager"
-            />
-          </noscript>
-        ) : null}
         <StructuredData data={[organizationNode(), websiteNode()]} />
         <div className="flex min-h-screen flex-col">
           <SkipLink />
@@ -146,7 +108,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </div>
         <BackToTop />
         {!disabled ? <AnalyticsPageViews gaId={gaId} /> : null}
-        {/* GA4 via @next/third-parties — nonce required for CSP strict-dynamic. */}
+        {/* GA4 via @next/third-parties — nonce required for CSP strict-dynamic. Do not paste raw gtag snippets. */}
         {!disabled ? <GoogleAnalytics gaId={gaId} nonce={nonce || undefined} /> : null}
       </body>
     </html>

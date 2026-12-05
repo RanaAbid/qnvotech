@@ -5,13 +5,6 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef } from "react";
 
 function sendPageView(url: string, gaId: string) {
-  // GTM (and other dataLayer listeners) can use this custom event.
-  const dataLayer = (window as Window & { dataLayer?: object[] }).dataLayer;
-  dataLayer?.push({
-    event: "qnvo_page_view",
-    page_path: url,
-  });
-
   // App Router client navigations — initial page_view comes from <GoogleAnalytics> gtag config.
   if (gaId) {
     sendGAEvent("event", "page_view", {

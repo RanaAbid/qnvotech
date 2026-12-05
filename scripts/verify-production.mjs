@@ -139,21 +139,26 @@ results.sitemap = check(
 const home = await request("/");
 results.headers.push(
   check(
-    "analytics GTM/GA in HTML",
-    /GTM-MZHN4NQS|googletagmanager\.com\/gtm\.js|G-74RGST97D7/.test(home.body) &&
-      /dataLayer|gtag\('consent'/.test(home.body) &&
+    "analytics GA4 in HTML (no GTM)",
+    /G-74RGST97D7/.test(home.body) &&
+      !/GTM-[A-Z0-9]+/i.test(home.body) &&
+      !/googletagmanager\.com\/gtm\.js/.test(home.body) &&
+      !/id=["']qnvo-gtm/.test(home.body) &&
       !/"measurementId":""/.test(home.body),
-    /GTM-MZHN4NQS/.test(home.body)
-      ? "GTM id present"
-      : `missing tag (measurementId empty=${/"measurementId":""/.test(home.body)})`,
+    /GTM-[A-Z0-9]+/i.test(home.body) || /googletagmanager\.com\/gtm\.js/.test(home.body)
+      ? "GTM leftover present"
+      : /G-74RGST97D7/.test(home.body)
+        ? "GA4 id present, GTM absent"
+        : `missing GA4 (measurementId empty=${/"measurementId":""/.test(home.body)})`,
   ),
 );
 results.headers.push(
   check(
-    "CSP allows GTM frame/connect",
+    "CSP allows GA gtag host",
     typeof home.headers["content-security-policy"] === "string" &&
       home.headers["content-security-policy"].includes("googletagmanager.com") &&
-      /frame-src[^;]*googletagmanager\.com/.test(home.headers["content-security-policy"]),
+      home.headers["content-security-policy"].includes("google-analytics.com") &&
+      !/frame-src[^;]*googletagmanager\.com/.test(home.headers["content-security-policy"]),
     home.headers["content-security-policy"]?.slice(0, 180) || "missing CSP",
   ),
 );
