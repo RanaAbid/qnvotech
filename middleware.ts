@@ -37,10 +37,18 @@ function contentSecurityPolicy(nonce: string, isLocal: boolean, mode: "enforce" 
   ];
   // Enforce only — Report-Only must not include upgrade-insecure-requests (Lighthouse Best Practices).
   if (!isLocal && mode === "enforce") directives.push("upgrade-insecure-requests");
+  directives.push("report-uri /api/csp-report");
   return directives.join("; ");
 }
 
 export function middleware(request: NextRequest) {
+  // HSTS preload prerequisite: never serve the site over plain HTTP behind a proxy.
+  if (request.headers.get("x-forwarded-proto") === "http") {
+    const host = request.headers.get("host") ?? request.nextUrl.host;
+    const { pathname, search } = request.nextUrl;
+    return NextResponse.redirect(`https://${host}${pathname}${search}`, 301);
+  }
+
   const nonce = btoa(crypto.randomUUID());
   const host = request.nextUrl.hostname;
   const isLocal = host === "localhost" || host === "127.0.0.1";
