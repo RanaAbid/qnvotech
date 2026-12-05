@@ -9,9 +9,11 @@
     font-family: var(--font-sora), sans-serif;
     letter-spacing: -0.02em;
     color: #02285f;
+    max-width: none;
+    width: 100%;
   }
 
-  /* Heading ledes use the full content column — do not clamp paragraph width after titles. */
+  /* Heading + following lede use the full content column. */
   main h1 + p,
   main h2 + p,
   main h3 + p,
@@ -1352,7 +1354,8 @@ a.mega-column-title:hover {
 
 .process-film-title {
   margin: 0.7rem 0 0;
-  max-width: 16ch;
+  max-width: none;
+  width: 100%;
   font-family: var(--font-sora), sans-serif;
   font-size: clamp(1.9rem, 3.4vw, 3.15rem);
   font-weight: 700;
@@ -1544,7 +1547,8 @@ a.mega-column-title:hover {
   position: relative;
   z-index: 2;
   margin: 0.7rem 0 0;
-  max-width: 14ch;
+  max-width: none;
+  width: 100%;
   font-family: var(--font-sora), sans-serif;
   font-size: clamp(1.45rem, 2.2vw, 1.85rem);
   font-weight: 700;
@@ -4252,7 +4256,8 @@ select.field optgroup {
   }
 
   .hero-title {
-    max-width: 18ch;
+    max-width: none;
+    width: 100%;
   }
 
   .hero-line {
@@ -4316,7 +4321,8 @@ select.field optgroup {
   }
 
   .hero-title {
-    max-width: 22ch;
+    max-width: none;
+    width: 100%;
   }
 
   .hero-body {
@@ -11070,7 +11076,23 @@ select.field optgroup {
   }
 }
 
-/* Site-wide: paragraphs after headings fill the content column (beats leftover Tailwind max-w-*). */
+/* Site-wide: headings and their ledes fill the content column (beats leftover Tailwind max-w-*). */
+main h1,
+main h2,
+main h3,
+.page-banner h1,
+.page-banner h2,
+.anim-title,
+.hero-title,
+.process-film-title,
+.process-film-card-title,
+.svc-catalog-intro__title,
+.svc-group__title,
+.tech-group-title,
+.tech-footer-title,
+.team-stage__title,
+.home-faq__title,
+[class*="__title"],
 main h1 + p,
 main h2 + p,
 main h3 + p,

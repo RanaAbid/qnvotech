@@ -125,7 +125,7 @@ export function TechnologiesShowcase({
           <div className="tech-hero-layout mt-8">
             <div>
               <p className="anim-eyebrow tech-hero-kicker">Technologies</p>
-              <h1 className="anim-title mt-4 max-w-3xl font-display text-[2rem] font-bold leading-[1.08] text-white md:text-[2.7rem] lg:text-[3.15rem]">
+              <h1 className="anim-title mt-4 font-display text-[2rem] font-bold leading-[1.08] text-white md:text-[2.7rem] lg:text-[3.15rem]">
                 {title}
               </h1>
               <p className="anim-copy mt-5 text-lg leading-relaxed text-offwhite md:text-xl">

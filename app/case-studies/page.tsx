@@ -74,7 +74,7 @@ export default function CaseStudiesPage() {
                   <div className="hero-grid pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
                   <p className="relative text-sm font-semibold uppercase tracking-[0.14em] text-amber">Platform case study</p>
                   <p className="relative mt-3 font-display text-4xl font-bold text-white md:text-5xl">{item.code}</p>
-                  <h3 className="relative mt-2 max-w-3xl font-display text-2xl font-bold text-white">{item.title}</h3>
+                  <h3 className="relative mt-2 font-display text-2xl font-bold text-white">{item.title}</h3>
                 </div>
                 <div className="p-8 md:p-10">
                   <h4 className="font-display text-xl font-semibold text-navy">What it is</h4>

@@ -183,7 +183,7 @@ export function HeroPanel() {
               >
                 <p className="hero-eyebrow text-sm font-semibold uppercase tracking-[0.16em] text-amber">{slide.eyebrow}</p>
                 <TitleTag
-                  className={`hero-title mt-3 max-w-xl font-display text-[1.7rem] font-bold leading-[1.1] text-white sm:mt-4 sm:text-[2.05rem] md:text-5xl lg:text-[3.05rem]${
+                  className={`hero-title mt-3 w-full font-display text-[1.7rem] font-bold leading-[1.1] text-white sm:mt-4 sm:text-[2.05rem] md:text-5xl lg:text-[3.05rem]${
                     slideIndex === 0 ? "" : " hero-slide-title"
                   }`}
                 >

@@ -83,7 +83,7 @@ export default async function HomePage() {
               <span className="cta-orb cta-orb-a" aria-hidden="true" />
               <div className="relative">
                 <p className="anim-eyebrow text-sm font-semibold uppercase tracking-[0.16em] text-amber">About QNVO</p>
-                <h2 id="about-heading" className="anim-title mt-4 max-w-md font-display text-[1.85rem] font-bold leading-tight text-white md:text-4xl">
+                <h2 id="about-heading" className="anim-title mt-4 font-display text-[1.85rem] font-bold leading-tight text-white md:text-4xl">
                   Technology services for businesses that want a written scope
                 </h2>
                 <p className="anim-copy mt-5 text-lg leading-relaxed text-offwhite">
@@ -117,7 +117,7 @@ export default async function HomePage() {
         <Container>
           <Reveal variant="blur">
             <p className="anim-eyebrow eyebrow">Our services</p>
-            <h2 id="services-heading" className="anim-title mt-3 max-w-3xl font-display text-[1.85rem] font-bold leading-tight md:text-4xl">
+            <h2 id="services-heading" className="anim-title mt-3 font-display text-[1.85rem] font-bold leading-tight md:text-4xl">
               AI services first, then web, software and operations
             </h2>
             <p className="anim-copy mt-4 text-lg">
