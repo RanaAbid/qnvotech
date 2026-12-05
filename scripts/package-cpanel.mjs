@@ -2,7 +2,7 @@
 // Usage: NEXT_PUBLIC_SITE_URL=https://qnvotech.com npm run build && npm run package:cpanel
 // Output: deploy/qnvotech-cpanel.zip  (upload + extract into the app root, startup file: server.js)
 import { execFileSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const root = process.cwd();
@@ -23,6 +23,39 @@ console.log("Copying standalone server, static assets and public/ ...");
 cpSync(standalone, appDir, { recursive: true });
 cpSync(join(root, ".next", "static"), join(appDir, ".next", "static"), { recursive: true });
 cpSync(join(root, "public"), join(appDir, "public"), { recursive: true });
+
+// Standalone server.js does not load .env.local — prepend a tiny loader so
+// TURNSTILE_SECRET_KEY / MAIL_* from the live app-root .env.local are available.
+const serverJs = join(appDir, "server.js");
+const serverSrc = readFileSync(serverJs, "utf8");
+if (!serverSrc.includes("qnvo-load-env")) {
+  const loader = `/* qnvo-load-env */
+(() => {
+  const fs = require("fs");
+  const path = require("path");
+  const locked = new Set(Object.keys(process.env));
+  for (const file of [".env", ".env.local"]) {
+    const full = path.join(process.cwd(), file);
+    if (!fs.existsSync(full)) continue;
+    for (const line of fs.readFileSync(full, "utf8").split(/\\r?\\n/)) {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith("#")) continue;
+      const eq = trimmed.indexOf("=");
+      if (eq < 1) continue;
+      const key = trimmed.slice(0, eq).trim();
+      if (!key || locked.has(key)) continue;
+      let value = trimmed.slice(eq + 1).trim();
+      if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
+        value = value.slice(1, -1);
+      }
+      process.env[key] = value;
+    }
+  }
+})();
+`;
+  writeFileSync(serverJs, loader + serverSrc);
+  console.log("Prefixed server.js with .env / .env.local loader");
+}
 // Same copies the cPanel deploy makes, so a hard refresh can read CSS from disk.
 mkdirSync(join(appDir, "_next"), { recursive: true });
 mkdirSync(join(appDir, "public", "_next"), { recursive: true });

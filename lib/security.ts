@@ -1,3 +1,4 @@
+import { loadEnvFiles } from "@/lib/load-env";
 import { siteUrl } from "@/lib/site";
 
 function isLoopbackHost(hostname: string): boolean {
@@ -36,6 +37,8 @@ export function isAllowedOrigin(request: Request): boolean {
 }
 
 export async function verifyTurnstile(token: string, ip: string): Promise<"ok" | "unconfigured" | "fail"> {
+  // Standalone Passenger does not auto-load .env.local — pull it in before reading secrets.
+  loadEnvFiles();
   const secret = process.env.TURNSTILE_SECRET_KEY?.trim();
   // Never silently accept submissions when captcha is missing — owner must set the secret.
   if (!secret) return "unconfigured";

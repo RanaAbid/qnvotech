@@ -42,16 +42,18 @@ function contentSecurityPolicy(nonce: string, isLocal: boolean, mode: "enforce" 
 }
 
 export function middleware(request: NextRequest) {
+  const host = request.nextUrl.hostname;
+  const isLocal = host === "localhost" || host === "127.0.0.1";
+
   // HSTS preload prerequisite: never serve the site over plain HTTP behind a proxy.
-  if (request.headers.get("x-forwarded-proto") === "http") {
-    const host = request.headers.get("host") ?? request.nextUrl.host;
+  // Skip on loopback so local `next start` is not forced onto broken https://localhost.
+  if (!isLocal && request.headers.get("x-forwarded-proto") === "http") {
+    const requestHost = request.headers.get("host") ?? request.nextUrl.host;
     const { pathname, search } = request.nextUrl;
-    return NextResponse.redirect(`https://${host}${pathname}${search}`, 301);
+    return NextResponse.redirect(`https://${requestHost}${pathname}${search}`, 301);
   }
 
   const nonce = btoa(crypto.randomUUID());
-  const host = request.nextUrl.hostname;
-  const isLocal = host === "localhost" || host === "127.0.0.1";
   const policy = contentSecurityPolicy(nonce, isLocal, "enforce");
   const reportOnly = contentSecurityPolicy(nonce, isLocal, "report");
   const requestHeaders = new Headers(request.headers);

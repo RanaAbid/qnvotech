@@ -6,8 +6,11 @@ import {
 } from "@/lib/contact-options";
 import { auditProblems, consultationServices } from "@/content/leads";
 import { renderBrandedEmailHtml, renderBrandedEmailText } from "@/lib/email-templates";
+import { loadEnvFiles } from "@/lib/load-env";
 import { absoluteUrl, publicEmail } from "@/lib/site";
 import type { AuditInput, ConsultationInput, ContactInput } from "@/lib/validations";
+
+loadEnvFiles();
 
 function singleLine(value: string): string {
   return value.replace(/[\r\n\0]+/g, " ").trim();
