@@ -124,17 +124,11 @@ export default async function HomePage() {
               Every page says who the service is for, what a typical scope can include, and what QNVO Technologies does not promise. The full catalog includes Shopify, WordPress, Wix and related capability areas.
             </p>
           </Reveal>
-          <Reveal className="stagger-host mt-10 grid gap-6 lg:grid-cols-2 xl:grid-cols-3" variant="scale">
-            {catalog.filter((service) => service.slug.startsWith("ai-")).map((service) => (
-              <ServiceCard key={service.slug} service={service} featured />
-            ))}
-          </Reveal>
-          <Reveal className="stagger-host mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-            {catalog
-              .filter((service) => !service.slug.startsWith("ai-"))
-              .slice(0, 9)
+          <Reveal className="stagger-host mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-3" variant="scale">
+            {servicesInOrder(catalog)
+              .slice(0, 3)
               .map((service) => (
-                <ServiceCard key={service.slug} service={service} />
+                <ServiceCard key={service.slug} service={service} featured />
               ))}
           </Reveal>
           <Reveal className="anim-cta mt-8">
