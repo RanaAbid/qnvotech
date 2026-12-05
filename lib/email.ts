@@ -4,6 +4,9 @@ import {
   contactRegionLabel,
   contactServiceLabel,
 } from "@/lib/contact-options";
+import { auditProblems, consultationServices } from "@/content/leads";
+import { renderBrandedEmailHtml, renderBrandedEmailText } from "@/lib/email-templates";
+import { absoluteUrl, publicEmail } from "@/lib/site";
 import type { AuditInput, ConsultationInput, ContactInput } from "@/lib/validations";
 
 function singleLine(value: string): string {
@@ -20,7 +23,15 @@ function looksLikeFromAddress(value: string): boolean {
   return looksLikeEmail(bare);
 }
 
-type MailInput = { to: string; replyTo: string; subject: string; text: string };
+function auditProblemLabel(value: string): string {
+  return auditProblems.find((item) => item.value === value)?.label ?? singleLine(value);
+}
+
+function consultationServiceLabel(value: string): string {
+  return consultationServices.find((item) => item.value === value)?.label ?? singleLine(value);
+}
+
+type MailInput = { to: string; replyTo: string; subject: string; text: string; html: string };
 type MailResult = "sent" | "unconfigured" | "failed";
 
 /** Prefer the site's own SMTP mailbox (MAIL_* vars); fall back to Resend if SMTP is not set. */
@@ -62,6 +73,7 @@ async function sendSmtpMail(input: MailInput): Promise<MailResult> {
       replyTo: input.replyTo,
       subject: singleLine(input.subject),
       text: input.text,
+      html: input.html,
     });
     return "sent";
   } catch (error) {
@@ -89,6 +101,7 @@ async function sendResendMail(input: MailInput): Promise<MailResult> {
         reply_to: input.replyTo,
         subject: input.subject,
         text: input.text,
+        html: input.html,
       }),
       cache: "no-store",
       signal: AbortSignal.timeout(8000),
@@ -99,153 +112,226 @@ async function sendResendMail(input: MailInput): Promise<MailResult> {
   }
 }
 
+function ownerInbox(): string | null {
+  const inbox = process.env.CONTACT_EMAIL?.trim() || publicEmail;
+  return looksLikeEmail(inbox) ? inbox : null;
+}
+
+function brandedMail(args: {
+  to: string;
+  replyTo: string;
+  subject: string;
+  preview: string;
+  eyebrow: string;
+  title: string;
+  intro: string;
+  fields: { label: string; value: string }[];
+  messageLabel?: string;
+  message?: string;
+  note?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  footerNote?: string;
+  tone: "user" | "admin";
+}): MailInput {
+  const template = {
+    preview: args.preview,
+    eyebrow: args.eyebrow,
+    title: args.title,
+    intro: args.intro,
+    fields: args.fields,
+    messageLabel: args.messageLabel,
+    message: args.message,
+    note: args.note,
+    ctaLabel: args.ctaLabel,
+    ctaHref: args.ctaHref,
+    footerNote: args.footerNote,
+    tone: args.tone,
+  };
+  return {
+    to: args.to,
+    replyTo: args.replyTo,
+    subject: args.subject,
+    text: renderBrandedEmailText(template),
+    html: renderBrandedEmailHtml(template),
+  };
+}
+
+/**
+ * Owner mail is authoritative. User thank-you is awaited so serverless hosts
+ * do not freeze the process before the second send completes.
+ */
+async function sendOwnerThenUserAck(owner: MailInput, user: MailInput): Promise<MailResult> {
+  const ownerResult = await sendMail(owner);
+  if (ownerResult !== "sent") return ownerResult;
+
+  const userResult = await sendMail(user);
+  if (userResult !== "sent") {
+    console.error("User acknowledgment email failed after owner delivery:", userResult);
+    return "failed";
+  }
+  return "sent";
+}
+
 export async function sendEnquiry(input: ContactInput): Promise<"sent" | "unconfigured" | "failed"> {
-  const ownerInbox = process.env.CONTACT_EMAIL?.trim() || "info@qnvotech.com";
-  if (!looksLikeEmail(ownerInbox)) return "unconfigured";
+  const inbox = ownerInbox();
+  if (!inbox) return "unconfigured";
+
   const organization = input.organization ? singleLine(input.organization) : "Not provided";
   const region = contactRegionLabel(input.region);
   const country = contactCountryLabel(input.country);
   const service = contactServiceLabel(input.serviceInterest);
   const safeMessage = input.message.replace(/\0/g, "").replace(/\r\n/g, "\n");
-  const text = [
-    "New website enquiry",
-    "",
-    `Name: ${singleLine(input.name)}`,
-    `Email: ${singleLine(input.email)}`,
-    `Organization: ${organization}`,
-    `Region: ${region}`,
-    `Country: ${country}`,
-    `Service interest: ${service}`,
-    "",
-    "Message:",
-    safeMessage,
-    "",
-    "Reply to the visitor. The automated from-address is not a contact inbox.",
-  ].join("\n");
+  const name = singleLine(input.name);
+  const email = singleLine(input.email);
+  const fields = [
+    { label: "Name", value: name },
+    { label: "Email", value: email },
+    { label: "Organization", value: organization },
+    { label: "Region", value: region },
+    { label: "Country", value: country },
+    { label: "Service interest", value: service },
+  ];
 
-  const ownerResult = await sendMail({
-    to: ownerInbox,
-    replyTo: input.email,
-    subject: `Website enquiry — ${service}`,
-    text,
-  });
-  if (ownerResult !== "sent") return ownerResult;
-
-  const ackText = [
-    `Hi ${singleLine(input.name)},`,
-    "",
-    "Thanks for contacting QNVO Technologies.",
-    "We received your enquiry and will review it soon.",
-    "",
-    `Service interest: ${service}`,
-    `Region / country: ${region} / ${country}`,
-    "",
-    "If you need to add details, reply to this email.",
-    "Public contact: info@qnvotech.com",
-    "",
-    "— QNVO Technologies",
-  ].join("\n");
-  void sendMail({
-    to: input.email,
-    replyTo: ownerInbox,
-    subject: "We received your enquiry — QNVO Technologies",
-    text: ackText,
-  });
-  return "sent";
+  return sendOwnerThenUserAck(
+    brandedMail({
+      to: inbox,
+      replyTo: email,
+      subject: `Website enquiry — ${service}`,
+      preview: `New enquiry from ${name} about ${service}.`,
+      eyebrow: "New lead",
+      title: "Website enquiry received",
+      intro: "A visitor submitted the contact form on qnvotech.com. Reply to this email to reach them directly.",
+      fields,
+      messageLabel: "Message",
+      message: safeMessage,
+      note: "Reply to the visitor. The automated from-address is not a contact inbox.",
+      ctaLabel: "Open contact page",
+      ctaHref: absoluteUrl("/contact/"),
+      footerNote: `Lead routed to ${inbox}.`,
+      tone: "admin",
+    }),
+    brandedMail({
+      to: email,
+      replyTo: inbox,
+      subject: "Thank you — we received your enquiry | QNVO Technologies",
+      preview: "Thank you for contacting QNVO Technologies. We received your enquiry.",
+      eyebrow: "Thank you",
+      title: `Thanks, ${name}`,
+      intro: "We received your enquiry and will review it soon. Here is a copy of what you submitted.",
+      fields,
+      messageLabel: "Your message",
+      message: safeMessage,
+      note: "If you need to add details, reply to this email.",
+      ctaLabel: "Explore our services",
+      ctaHref: absoluteUrl("/services/"),
+      footerNote: `Public contact: ${publicEmail}`,
+      tone: "user",
+    }),
+  );
 }
 
 export async function sendAuditRequest(input: AuditInput): Promise<"sent" | "unconfigured" | "failed"> {
-  const ownerInbox = process.env.CONTACT_EMAIL?.trim() || "info@qnvotech.com";
-  if (!looksLikeEmail(ownerInbox)) return "unconfigured";
-  const text = [
-    "Free website audit request",
-    "",
-    `Name: ${singleLine(input.name)}`,
-    `Email: ${singleLine(input.email)}`,
-    `Website: ${singleLine(input.websiteUrl)}`,
-    `Biggest problem: ${singleLine(input.biggestProblem)}`,
-    "",
-    "Reply within 24–48 hours with a short written audit.",
-  ].join("\n");
+  const inbox = ownerInbox();
+  if (!inbox) return "unconfigured";
 
-  const ownerResult = await sendMail({
-    to: ownerInbox,
-    replyTo: input.email,
-    subject: "Free website audit request",
-    text,
-  });
-  if (ownerResult !== "sent") return ownerResult;
+  const name = singleLine(input.name);
+  const email = singleLine(input.email);
+  const website = singleLine(input.websiteUrl);
+  const problem = auditProblemLabel(input.biggestProblem);
+  const fields = [
+    { label: "Name", value: name },
+    { label: "Email", value: email },
+    { label: "Website", value: website },
+    { label: "Biggest problem", value: problem },
+  ];
 
-  const ackText = [
-    `Hi ${singleLine(input.name)},`,
-    "",
-    "Thanks for requesting a free website audit from QNVO Technologies.",
-    "We received your form and will reply within 24-48 hours with a short written audit.",
-    "",
-    `Website: ${singleLine(input.websiteUrl)}`,
-    `Biggest problem: ${singleLine(input.biggestProblem)}`,
-    "",
-    "If you need to add context, reply to this email.",
-    "Public contact: info@qnvotech.com",
-    "",
-    "— QNVO Technologies",
-  ].join("\n");
-  void sendMail({
-    to: input.email,
-    replyTo: ownerInbox,
-    subject: "Free website audit request received — QNVO Technologies",
-    text: ackText,
-  });
-  return "sent";
+  return sendOwnerThenUserAck(
+    brandedMail({
+      to: inbox,
+      replyTo: email,
+      subject: "Free website audit request",
+      preview: `Audit request from ${name} for ${website}.`,
+      eyebrow: "Free audit",
+      title: "Website audit request",
+      intro: "A visitor requested a free website audit. Reply within 24–48 hours with a short written audit.",
+      fields,
+      note: "Reply to the visitor to deliver the written audit.",
+      ctaLabel: "Open audit page",
+      ctaHref: absoluteUrl("/free-website-audit/"),
+      footerNote: `Lead routed to ${inbox}.`,
+      tone: "admin",
+    }),
+    brandedMail({
+      to: email,
+      replyTo: inbox,
+      subject: "Thank you — free website audit request received | QNVO Technologies",
+      preview: "Thank you for requesting a free website audit. We will reply within 24–48 hours.",
+      eyebrow: "Audit received",
+      title: `Thanks, ${name}`,
+      intro: "We received your free website audit request and will reply within 24–48 hours with a short written audit.",
+      fields,
+      note: "If you need to add context, reply to this email.",
+      ctaLabel: "Book a consultation",
+      ctaHref: absoluteUrl("/book-consultation/"),
+      footerNote: `Public contact: ${publicEmail}`,
+      tone: "user",
+    }),
+  );
 }
 
 export async function sendConsultationRequest(
   input: ConsultationInput,
 ): Promise<"sent" | "unconfigured" | "failed"> {
-  const ownerInbox = process.env.CONTACT_EMAIL?.trim() || "info@qnvotech.com";
-  if (!looksLikeEmail(ownerInbox)) return "unconfigured";
+  const inbox = ownerInbox();
+  if (!inbox) return "unconfigured";
+
+  const name = singleLine(input.name);
+  const email = singleLine(input.email);
+  const service = consultationServiceLabel(input.service);
+  const preferredSlot = singleLine(input.preferredSlot);
   const safeMessage = input.message.replace(/\0/g, "").replace(/\r\n/g, "\n");
-  const text = [
-    "Consultation booking request",
-    "",
-    `Name: ${singleLine(input.name)}`,
-    `Email: ${singleLine(input.email)}`,
-    `Service: ${singleLine(input.service)}`,
-    `Preferred day/time: ${singleLine(input.preferredSlot)}`,
-    "",
-    "Message:",
-    safeMessage,
-    "",
-    "Confirm within 24 hours and schedule a 15-minute call.",
-  ].join("\n");
+  const fields = [
+    { label: "Name", value: name },
+    { label: "Email", value: email },
+    { label: "Service", value: service },
+    { label: "Preferred day / time", value: preferredSlot },
+  ];
 
-  const ownerResult = await sendMail({
-    to: ownerInbox,
-    replyTo: input.email,
-    subject: `Consultation request — ${singleLine(input.service)}`,
-    text,
-  });
-  if (ownerResult !== "sent") return ownerResult;
-
-  const ackText = [
-    `Hi ${singleLine(input.name)},`,
-    "",
-    "Thanks for booking a consultation with QNVO Technologies.",
-    "We received your request and will send a confirmation email within 24 hours.",
-    "",
-    `Service: ${singleLine(input.service)}`,
-    `Preferred slot: ${singleLine(input.preferredSlot)}`,
-    "",
-    "If you need to add details, reply to this email.",
-    "Public contact: info@qnvotech.com",
-    "",
-    "— QNVO Technologies",
-  ].join("\n");
-  void sendMail({
-    to: input.email,
-    replyTo: ownerInbox,
-    subject: "Consultation request received — QNVO Technologies",
-    text: ackText,
-  });
-  return "sent";
+  return sendOwnerThenUserAck(
+    brandedMail({
+      to: inbox,
+      replyTo: email,
+      subject: `Consultation request — ${service}`,
+      preview: `Consultation request from ${name} for ${service}.`,
+      eyebrow: "Consultation",
+      title: "Consultation booking request",
+      intro: "A visitor requested a consultation. Confirm within 24 hours and schedule a 15-minute call.",
+      fields,
+      messageLabel: "Message",
+      message: safeMessage,
+      note: "Reply to the visitor to lock the preferred slot.",
+      ctaLabel: "Open consultation page",
+      ctaHref: absoluteUrl("/book-consultation/"),
+      footerNote: `Lead routed to ${inbox}.`,
+      tone: "admin",
+    }),
+    brandedMail({
+      to: email,
+      replyTo: inbox,
+      subject: "Thank you — consultation request received | QNVO Technologies",
+      preview: "Thank you for booking a consultation. We will confirm your slot within 24 hours.",
+      eyebrow: "Request received",
+      title: `Thanks, ${name}`,
+      intro: "We received your consultation request and will email you within 24 hours to confirm the slot.",
+      fields,
+      messageLabel: "Your message",
+      message: safeMessage,
+      note: "If you need to add details, reply to this email.",
+      ctaLabel: "Prefer a free audit?",
+      ctaHref: absoluteUrl("/free-website-audit/"),
+      footerNote: `Public contact: ${publicEmail}`,
+      tone: "user",
+    }),
+  );
 }
