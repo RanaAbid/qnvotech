@@ -96,6 +96,13 @@ export function ConsultationForm({ siteKey }: { siteKey: string }) {
       return;
     }
 
+    if (siteKey && !token) {
+      setFormError("Complete the spam check before sending.");
+      setPending(false);
+      submittingRef.current = false;
+      return;
+    }
+
     try {
       const response = await fetch("/api/consultation/", {
         method: "POST",
