@@ -10,7 +10,7 @@ import { Container, TextLink } from "@/components/ui";
 import { FaqStructuredData, StructuredData } from "@/components/JsonLd";
 import { industries } from "@/content/industries";
 import { caseStudies, faqs, processSteps, services, servicesInOrder } from "@/lib/data";
-import { LOGO_INTRO_STORAGE_KEY } from "@/lib/logo-intro";
+import { LOGO_INTRO_LAB_SKIP_JS, LOGO_INTRO_STORAGE_KEY } from "@/lib/logo-intro";
 import { breadcrumbNode, pageMetadata, webPageNode } from "@/lib/seo";
 import { getServices } from "@/lib/sanity";
 
@@ -41,7 +41,7 @@ export default async function HomePage() {
   const loop = [...ordered, ...ordered];
 
   // Runs before paint so first-visit visitors see a cover immediately (not 2–3s after home content).
-  const introBootScript = `(function(){try{var k=${JSON.stringify(LOGO_INTRO_STORAGE_KEY)};var q=new URLSearchParams(location.search);if(q.get("intro")==="1"){sessionStorage.removeItem(k);document.documentElement.classList.add("qnvo-intro");return;}if(sessionStorage.getItem(k)==="1"){document.documentElement.classList.add("qnvo-intro-skip");return;}if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("qnvo-intro-skip");return;}if(navigator.webdriver){document.documentElement.classList.add("qnvo-intro-skip");return;}var c=navigator.connection;if(c&&(c.saveData||c.effectiveType==="slow-2g"||c.effectiveType==="2g")){document.documentElement.classList.add("qnvo-intro-skip");return;}document.documentElement.classList.add("qnvo-intro");}catch(e){document.documentElement.classList.add("qnvo-intro-skip");}})();`;
+  const introBootScript = `(function(){try{var k=${JSON.stringify(LOGO_INTRO_STORAGE_KEY)};var q=new URLSearchParams(location.search);if(q.get("intro")==="1"){sessionStorage.removeItem(k);document.documentElement.classList.add("qnvo-intro");return;}if(sessionStorage.getItem(k)==="1"){document.documentElement.classList.add("qnvo-intro-skip");return;}if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("qnvo-intro-skip");return;}${LOGO_INTRO_LAB_SKIP_JS}var c=navigator.connection;if(c&&(c.saveData||c.effectiveType==="slow-2g"||c.effectiveType==="2g")){document.documentElement.classList.add("qnvo-intro-skip");return;}document.documentElement.classList.add("qnvo-intro");}catch(e){document.documentElement.classList.add("qnvo-intro-skip");}})();`;
 
   return (
     <>

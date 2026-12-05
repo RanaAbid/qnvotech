@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { LogoGlobe } from "@/components/LogoGlobe";
-import { LOGO_INTRO_STORAGE_KEY } from "@/lib/logo-intro";
+import { LOGO_INTRO_STORAGE_KEY, shouldSkipLogoIntroForLab } from "@/lib/logo-intro";
 
 export { LOGO_INTRO_STORAGE_KEY };
 
@@ -16,7 +16,7 @@ function shouldSkipIntro(): boolean {
     // ignore
   }
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return true;
-  if (navigator.webdriver) return true;
+  if (shouldSkipLogoIntroForLab()) return true;
   try {
     if (window.sessionStorage.getItem(LOGO_INTRO_STORAGE_KEY) === "1") return true;
   } catch {
