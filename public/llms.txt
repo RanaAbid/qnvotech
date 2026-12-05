@@ -81,10 +81,11 @@ Do not treat automated sender addresses as the public contact inbox.
 - [Enterprise software development services that stay tied to a written scope](https://qnvotech.com/insights/enterprise-software-development-services/): How enterprise software development services should define users, data, integrations, and handover — without treating a website page as a contract. Published 2026-11-08.
 - [AI automation for business processes: design the hand-off first](https://qnvotech.com/insights/ai-automation-for-business-processes/): How to approach AI automation for business processes with documented steps, system hand-offs, and human checkpoints — without a savings guarantee. Published 2026-11-07.
 
-## Draft notices
+## Legal
 
-These pages exist for review and are marked noindex. Do not cite them as binding terms.
+Legal pages for the public website:
 
-- [Privacy](https://qnvotech.com/privacy/)
-- [Terms](https://qnvotech.com/terms/)
-- [Accessibility](https://qnvotech.com/accessibility/)
+- [Privacy Policy](https://qnvotech.com/privacy/)
+- [Terms of Use](https://qnvotech.com/terms/)
+- [Cookie Policy](https://qnvotech.com/cookies/)
+- [Accessibility Statement](https://qnvotech.com/accessibility/)

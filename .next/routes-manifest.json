@@ -61,6 +61,30 @@
       "regex": "^(?!/_next)/accessibility-statement/(?:/)?$"
     },
     {
+      "source": "/cookie-policy",
+      "destination": "/cookies/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/cookie-policy(?:/)?$"
+    },
+    {
+      "source": "/cookie-policy/",
+      "destination": "/cookies/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/cookie-policy/(?:/)?$"
+    },
+    {
+      "source": "/cookies-policy",
+      "destination": "/cookies/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/cookies-policy(?:/)?$"
+    },
+    {
+      "source": "/cookies-policy/",
+      "destination": "/cookies/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/cookies-policy/(?:/)?$"
+    },
+    {
       "source": "/security.txt",
       "destination": "/.well-known/security.txt",
       "statusCode": 308,
@@ -880,6 +904,12 @@
       "regex": "^/contact(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/contact(?:/)?$"
+    },
+    {
+      "page": "/cookies",
+      "regex": "^/cookies(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/cookies(?:/)?$"
     },
     {
       "page": "/faq",

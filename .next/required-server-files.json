@@ -323,6 +323,26 @@
         "permanent": true
       },
       {
+        "source": "/cookie-policy",
+        "destination": "/cookies/",
+        "permanent": true
+      },
+      {
+        "source": "/cookie-policy/",
+        "destination": "/cookies/",
+        "permanent": true
+      },
+      {
+        "source": "/cookies-policy",
+        "destination": "/cookies/",
+        "permanent": true
+      },
+      {
+        "source": "/cookies-policy/",
+        "destination": "/cookies/",
+        "permanent": true
+      },
+      {
         "source": "/security.txt",
         "destination": "/.well-known/security.txt",
         "permanent": true

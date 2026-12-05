@@ -1,9 +1,6 @@
 User-Agent: *
 Allow: /
 Disallow: /api/
-Disallow: /privacy/
-Disallow: /terms/
-Disallow: /accessibility/
 Disallow: /privacy-policy/
 Disallow: /terms-of-use/
 Disallow: /accessibility-statement/
@@ -11,9 +8,6 @@ Disallow: /accessibility-statement/
 User-Agent: GPTBot
 Allow: /
 Disallow: /api/
-Disallow: /privacy/
-Disallow: /terms/
-Disallow: /accessibility/
 Disallow: /privacy-policy/
 Disallow: /terms-of-use/
 Disallow: /accessibility-statement/
@@ -21,9 +15,6 @@ Disallow: /accessibility-statement/
 User-Agent: OAI-SearchBot
 Allow: /
 Disallow: /api/
-Disallow: /privacy/
-Disallow: /terms/
-Disallow: /accessibility/
 Disallow: /privacy-policy/
 Disallow: /terms-of-use/
 Disallow: /accessibility-statement/
@@ -31,9 +22,6 @@ Disallow: /accessibility-statement/
 User-Agent: ClaudeBot
 Allow: /
 Disallow: /api/
-Disallow: /privacy/
-Disallow: /terms/
-Disallow: /accessibility/
 Disallow: /privacy-policy/
 Disallow: /terms-of-use/
 Disallow: /accessibility-statement/
@@ -41,9 +29,6 @@ Disallow: /accessibility-statement/
 User-Agent: PerplexityBot
 Allow: /
 Disallow: /api/
-Disallow: /privacy/
-Disallow: /terms/
-Disallow: /accessibility/
 Disallow: /privacy-policy/
 Disallow: /terms-of-use/
 Disallow: /accessibility-statement/
@@ -51,9 +36,6 @@ Disallow: /accessibility-statement/
 User-Agent: Google-Extended
 Allow: /
 Disallow: /api/
-Disallow: /privacy/
-Disallow: /terms/
-Disallow: /accessibility/
 Disallow: /privacy-policy/
 Disallow: /terms-of-use/
 Disallow: /accessibility-statement/
@@ -61,9 +43,6 @@ Disallow: /accessibility-statement/
 User-Agent: CCBot
 Allow: /
 Disallow: /api/
-Disallow: /privacy/
-Disallow: /terms/
-Disallow: /accessibility/
 Disallow: /privacy-policy/
 Disallow: /terms-of-use/
 Disallow: /accessibility-statement/
@@ -71,9 +50,6 @@ Disallow: /accessibility-statement/
 User-Agent: Meta-ExternalAgent
 Allow: /
 Disallow: /api/
-Disallow: /privacy/
-Disallow: /terms/
-Disallow: /accessibility/
 Disallow: /privacy-policy/
 Disallow: /terms-of-use/
 Disallow: /accessibility-statement/
@@ -81,9 +57,6 @@ Disallow: /accessibility-statement/
 User-Agent: Applebot-Extended
 Allow: /
 Disallow: /api/
-Disallow: /privacy/
-Disallow: /terms/
-Disallow: /accessibility/
 Disallow: /privacy-policy/
 Disallow: /terms-of-use/
 Disallow: /accessibility-statement/
@@ -91,9 +64,6 @@ Disallow: /accessibility-statement/
 User-Agent: DuckAssistBot
 Allow: /
 Disallow: /api/
-Disallow: /privacy/
-Disallow: /terms/
-Disallow: /accessibility/
 Disallow: /privacy-policy/
 Disallow: /terms-of-use/
 Disallow: /accessibility-statement/
@@ -101,9 +71,6 @@ Disallow: /accessibility-statement/
 User-Agent: YouBot
 Allow: /
 Disallow: /api/
-Disallow: /privacy/
-Disallow: /terms/
-Disallow: /accessibility/
 Disallow: /privacy-policy/
 Disallow: /terms-of-use/
 Disallow: /accessibility-statement/
@@ -111,9 +78,6 @@ Disallow: /accessibility-statement/
 User-Agent: ChatGPT-User
 Allow: /
 Disallow: /api/
-Disallow: /privacy/
-Disallow: /terms/
-Disallow: /accessibility/
 Disallow: /privacy-policy/
 Disallow: /terms-of-use/
 Disallow: /accessibility-statement/
