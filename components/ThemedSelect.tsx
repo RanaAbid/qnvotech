@@ -3,13 +3,13 @@
 import {
   useEffect,
   useId,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
-  type FocusEvent as ReactFocusEvent,
   type KeyboardEvent as ReactKeyboardEvent,
-  type MouseEvent as ReactMouseEvent,
 } from "react";
+import { createPortal } from "react-dom";
 
 export type ThemedSelectOption = { value: string; label: string; description?: string };
 export type ThemedSelectGroup = { group: string; options: ThemedSelectOption[] };
@@ -30,10 +30,8 @@ type ThemedSelectProps = {
   describedBy?: string;
   autoComplete?: string;
   onBlur?: () => void;
-  /** Type-to-filter inside the menu. Default true. */
   searchable?: boolean;
   searchPlaceholder?: string;
-  /** Richer option cards (used for service interest). */
   variant?: "default" | "rich";
 };
 
@@ -66,11 +64,17 @@ export function ThemedSelect({
   const listId = useId();
   const searchId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
+  const onBlurRef = useRef(onBlur);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(-1);
+  const [panelBox, setPanelBox] = useState<{ top: number; left: number; width: number } | null>(null);
+
+  onBlurRef.current = onBlur;
 
   const flat = useMemo<FlatOption[]>(() => {
     if (groups?.length) {
@@ -91,24 +95,51 @@ export function ThemedSelect({
   const selected = flat.find((item) => item.value === value);
   const display = selected?.label ?? placeholder;
 
+  function updatePanelBox() {
+    const trigger = triggerRef.current;
+    if (!trigger) return;
+    const rect = trigger.getBoundingClientRect();
+    const width = Math.max(rect.width, variant === "rich" ? 320 : 240);
+    const left = Math.min(rect.left, window.innerWidth - width - 8);
+    setPanelBox({
+      top: rect.bottom + 6,
+      left: Math.max(8, left),
+      width,
+    });
+  }
+
+  useLayoutEffect(() => {
+    if (!open) {
+      setPanelBox(null);
+      return;
+    }
+    updatePanelBox();
+    const onReposition = () => updatePanelBox();
+    window.addEventListener("resize", onReposition);
+    window.addEventListener("scroll", onReposition, true);
+    return () => {
+      window.removeEventListener("resize", onReposition);
+      window.removeEventListener("scroll", onReposition, true);
+    };
+  }, [open, variant]);
+
   useEffect(() => {
     if (!open) return;
     const onPointer = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) {
-        setOpen(false);
-        setQuery("");
-        setActiveIndex(-1);
-        onBlur?.();
-      }
+      const target = event.target as Node;
+      if (rootRef.current?.contains(target) || panelRef.current?.contains(target)) return;
+      setOpen(false);
+      setQuery("");
+      setActiveIndex(-1);
+      onBlurRef.current?.();
     };
     const onKey = (event: globalThis.KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        setOpen(false);
-        setQuery("");
-        setActiveIndex(-1);
-        queueMicrotask(() => document.getElementById(id)?.focus());
-      }
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      setOpen(false);
+      setQuery("");
+      setActiveIndex(-1);
+      queueMicrotask(() => triggerRef.current?.focus());
     };
     document.addEventListener("pointerdown", onPointer);
     document.addEventListener("keydown", onKey);
@@ -116,7 +147,7 @@ export function ThemedSelect({
       document.removeEventListener("pointerdown", onPointer);
       document.removeEventListener("keydown", onKey);
     };
-  }, [id, onBlur, open]);
+  }, [open]);
 
   useEffect(() => {
     if (!open || activeIndex < 0) return;
@@ -133,9 +164,7 @@ export function ThemedSelect({
     setOpen(false);
     setQuery("");
     setActiveIndex(-1);
-    if (focusTrigger) {
-      queueMicrotask(() => document.getElementById(id)?.focus());
-    }
+    if (focusTrigger) queueMicrotask(() => triggerRef.current?.focus());
   }
 
   function openList(index = Math.max(0, filtered.findIndex((item) => item.value === value))) {
@@ -147,29 +176,6 @@ export function ThemedSelect({
   function choose(next: string) {
     onChange(next);
     closeList(true);
-  }
-
-  /** Keep focus inside the widget so search blur cannot unmount options before selection. */
-  function preserveFocus(event: ReactMouseEvent) {
-    event.preventDefault();
-  }
-
-  function onRootBlur(event: ReactFocusEvent<HTMLDivElement>) {
-    const next = event.relatedTarget as Node | null;
-    if (next && rootRef.current?.contains(next)) return;
-    // Defer: option mousedown may move focus momentarily.
-    queueMicrotask(() => {
-      const active = document.activeElement;
-      if (rootRef.current?.contains(active)) return;
-      if (!open) {
-        onBlur?.();
-        return;
-      }
-      setOpen(false);
-      setQuery("");
-      setActiveIndex(-1);
-      onBlur?.();
-    });
   }
 
   function moveActive(delta: number) {
@@ -193,12 +199,12 @@ export function ThemedSelect({
       event.preventDefault();
       if (!open) openList(filtered.length - 1);
       else moveActive(-1);
-    } else if (event.key === "Home") {
+    } else if (event.key === "Home" && open) {
       event.preventDefault();
-      if (open) setActiveIndex(0);
-    } else if (event.key === "End") {
+      setActiveIndex(0);
+    } else if (event.key === "End" && open) {
       event.preventDefault();
-      if (open) setActiveIndex(filtered.length - 1);
+      setActiveIndex(filtered.length - 1);
     } else if (searchable && event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
       event.preventDefault();
       if (!open) openList(0);
@@ -226,16 +232,105 @@ export function ThemedSelect({
 
   let lastGroup = "";
 
+  const panel =
+    open && panelBox
+      ? createPortal(
+          <div
+            ref={panelRef}
+            className={`themed-select-panel themed-select-panel--portal${
+              variant === "rich" ? " themed-select-panel--rich" : ""
+            }`}
+            style={{ top: panelBox.top, left: panelBox.left, width: panelBox.width }}
+            role="presentation"
+          >
+            {searchable ? (
+              <div className="themed-select-search">
+                <label htmlFor={searchId} className="sr-only">
+                  Search {label}
+                </label>
+                <input
+                  ref={searchRef}
+                  id={searchId}
+                  type="search"
+                  className="themed-select-search__input"
+                  value={query}
+                  placeholder={searchPlaceholder}
+                  autoComplete="off"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  aria-controls={listId}
+                  aria-autocomplete="list"
+                  onChange={(event) => {
+                    setQuery(event.target.value);
+                    setActiveIndex(0);
+                  }}
+                  onKeyDown={onSearchKeyDown}
+                />
+              </div>
+            ) : null}
+            <ul ref={listRef} id={listId} className="themed-select-menu" role="listbox" aria-label={label} tabIndex={-1}>
+              {filtered.length === 0 ? (
+                <li className="themed-select-empty" role="presentation">
+                  No matches for “{query.trim()}”
+                </li>
+              ) : (
+                filtered.map((item, index) => {
+                  const showGroup = Boolean(item.group && item.group !== lastGroup);
+                  if (item.group) lastGroup = item.group;
+                  return (
+                    <li key={`${item.group ?? "flat"}-${item.value}`} role="presentation">
+                      {showGroup ? (
+                        <div className="themed-select-group" aria-hidden="true">
+                          <span className="themed-select-group__title">{item.group}</span>
+                        </div>
+                      ) : null}
+                      <button
+                        type="button"
+                        role="option"
+                        data-index={index}
+                        className={`themed-select-option${item.value === value ? " is-selected" : ""}${
+                          index === activeIndex ? " is-active" : ""
+                        }`}
+                        aria-selected={item.value === value}
+                        onMouseEnter={() => setActiveIndex(index)}
+                        onPointerDown={(event) => {
+                          // Select on pointerdown so touch / preventDefault never eats the click.
+                          if (event.button !== 0) return;
+                          event.preventDefault();
+                          event.stopPropagation();
+                          choose(item.value);
+                        }}
+                      >
+                        <span className="themed-select-option__main">
+                          <span className="themed-select-option__label">{item.label}</span>
+                          {item.description ? (
+                            <span className="themed-select-option__desc">{item.description}</span>
+                          ) : null}
+                        </span>
+                        {item.value === value ? (
+                          <span className="themed-select-option__check" aria-hidden="true" />
+                        ) : null}
+                      </button>
+                    </li>
+                  );
+                })
+              )}
+            </ul>
+          </div>,
+          document.body,
+        )
+      : null;
+
   return (
     <div
       className={`themed-select${open ? " is-open" : ""}${disabled ? " is-disabled" : ""}${
         variant === "rich" ? " themed-select--rich" : ""
       }`}
       ref={rootRef}
-      onBlur={onRootBlur}
     >
       <input type="hidden" name={name} value={value} required={required} autoComplete={autoComplete} />
       <button
+        ref={triggerRef}
         type="button"
         id={id}
         className={`field themed-select-trigger${invalid ? " is-invalid" : valid ? " is-valid" : ""}${
@@ -251,6 +346,18 @@ export function ThemedSelect({
         disabled={disabled}
         onClick={() => (open ? closeList() : openList())}
         onKeyDown={onTriggerKeyDown}
+        onBlur={() => {
+          queueMicrotask(() => {
+            const active = document.activeElement;
+            if (rootRef.current?.contains(active) || panelRef.current?.contains(active)) return;
+            if (open) {
+              setOpen(false);
+              setQuery("");
+              setActiveIndex(-1);
+            }
+            onBlurRef.current?.();
+          });
+        }}
       >
         <span className="themed-select-trigger__label">
           <span className="themed-select-trigger__value">{display}</span>
@@ -259,76 +366,7 @@ export function ThemedSelect({
           ) : null}
         </span>
       </button>
-      {open ? (
-        <div className="themed-select-panel" role="presentation">
-          {searchable ? (
-            <div className="themed-select-search">
-              <label htmlFor={searchId} className="sr-only">
-                Search {label}
-              </label>
-              <input
-                ref={searchRef}
-                id={searchId}
-                type="search"
-                className="themed-select-search__input"
-                value={query}
-                placeholder={searchPlaceholder}
-                autoComplete="off"
-                autoCorrect="off"
-                spellCheck={false}
-                aria-controls={listId}
-                aria-autocomplete="list"
-                onChange={(event) => {
-                  setQuery(event.target.value);
-                  setActiveIndex(0);
-                }}
-                onKeyDown={onSearchKeyDown}
-              />
-            </div>
-          ) : null}
-          <ul ref={listRef} id={listId} className="themed-select-menu" role="listbox" aria-label={label} tabIndex={-1}>
-            {filtered.length === 0 ? (
-              <li className="themed-select-empty" role="presentation">
-                No matches for “{query.trim()}”
-              </li>
-            ) : (
-              filtered.map((item, index) => {
-                const showGroup = Boolean(item.group && item.group !== lastGroup);
-                if (item.group) lastGroup = item.group;
-                return (
-                  <li key={`${item.group ?? "flat"}-${item.value}`} role="presentation">
-                    {showGroup ? (
-                      <div className="themed-select-group" aria-hidden="true">
-                        <span className="themed-select-group__title">{item.group}</span>
-                      </div>
-                    ) : null}
-                    <button
-                      type="button"
-                      role="option"
-                      data-index={index}
-                      className={`themed-select-option${item.value === value ? " is-selected" : ""}${
-                        index === activeIndex ? " is-active" : ""
-                      }`}
-                      aria-selected={item.value === value}
-                      onMouseEnter={() => setActiveIndex(index)}
-                      onMouseDown={preserveFocus}
-                      onClick={() => choose(item.value)}
-                    >
-                      <span className="themed-select-option__main">
-                        <span className="themed-select-option__label">{item.label}</span>
-                        {item.description ? (
-                          <span className="themed-select-option__desc">{item.description}</span>
-                        ) : null}
-                      </span>
-                      {item.value === value ? <span className="themed-select-option__check" aria-hidden="true" /> : null}
-                    </button>
-                  </li>
-                );
-              })
-            )}
-          </ul>
-        </div>
-      ) : null}
+      {panel}
     </div>
   );
 }

@@ -1,17 +1,19 @@
 import Link from "next/link";
 import dynamic from "next/dynamic";
+import { headers } from "next/headers";
 import { HeroPanel } from "@/components/HeroMotion";
 import { Cta } from "@/components/Cta";
+import { LogoIntro } from "@/components/LogoIntro";
 import { Reveal } from "@/components/Motion";
 import { ServiceCard } from "@/components/ServiceCard";
 import { Container, TextLink } from "@/components/ui";
 import { FaqStructuredData, StructuredData } from "@/components/JsonLd";
 import { industries } from "@/content/industries";
 import { caseStudies, faqs, processSteps, services, servicesInOrder } from "@/lib/data";
+import { LOGO_INTRO_STORAGE_KEY } from "@/lib/logo-intro";
 import { breadcrumbNode, pageMetadata, webPageNode } from "@/lib/seo";
 import { getServices } from "@/lib/sanity";
 
-const LogoIntro = dynamic(() => import("@/components/LogoIntro").then((mod) => mod.LogoIntro));
 const HomeMarquee = dynamic(() => import("@/components/HomeMarquee").then((mod) => mod.HomeMarquee), {
   loading: () => <div className="marquee" aria-hidden="true" />,
 });
@@ -33,12 +35,23 @@ export const metadata = pageMetadata({
 });
 
 export default async function HomePage() {
+  const nonce = (await headers()).get("x-nonce") ?? "";
   const catalog = await getServices();
   const ordered = servicesInOrder(services);
   const loop = [...ordered, ...ordered];
 
+  // Runs before paint so first-visit visitors see a cover immediately (not 2–3s after home content).
+  const introBootScript = `(function(){try{var k=${JSON.stringify(LOGO_INTRO_STORAGE_KEY)};var q=new URLSearchParams(location.search);if(q.get("intro")==="1"){sessionStorage.removeItem(k);document.documentElement.classList.add("qnvo-intro");return;}if(sessionStorage.getItem(k)==="1"){document.documentElement.classList.add("qnvo-intro-skip");return;}if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("qnvo-intro-skip");return;}if(navigator.webdriver){document.documentElement.classList.add("qnvo-intro-skip");return;}var c=navigator.connection;if(c&&(c.saveData||c.effectiveType==="slow-2g"||c.effectiveType==="2g")){document.documentElement.classList.add("qnvo-intro-skip");return;}document.documentElement.classList.add("qnvo-intro");}catch(e){document.documentElement.classList.add("qnvo-intro-skip");}})();`;
+
   return (
     <>
+      <script nonce={nonce || undefined} dangerouslySetInnerHTML={{ __html: introBootScript }} />
+      <div id="qnvo-intro-shell" className="qnvo-intro-shell" aria-hidden="true">
+        <div className="qnvo-intro-shell__core">
+          <p className="qnvo-intro-shell__tag">QNVO Technologies</p>
+          <p className="qnvo-intro-shell__sub">Quality · Next-Gen · Vision · Operations</p>
+        </div>
+      </div>
       <LogoIntro />
       <StructuredData
         data={[

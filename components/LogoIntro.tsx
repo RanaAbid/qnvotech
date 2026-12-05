@@ -2,24 +2,23 @@
 
 import { useEffect, useState } from "react";
 import { LogoGlobe } from "@/components/LogoGlobe";
+import { LOGO_INTRO_STORAGE_KEY } from "@/lib/logo-intro";
 
-const STORAGE_KEY = "qnvo-logo-intro-v3";
+export { LOGO_INTRO_STORAGE_KEY };
 
 function shouldSkipIntro(): boolean {
-  // Manual replay for QA: /?intro=1
   try {
     if (new URLSearchParams(window.location.search).get("intro") === "1") {
-      window.sessionStorage.removeItem(STORAGE_KEY);
+      window.sessionStorage.removeItem(LOGO_INTRO_STORAGE_KEY);
       return false;
     }
   } catch {
     // ignore
   }
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return true;
-  // Lab / automated browsers: keep first paint free for LCP measurement.
   if (navigator.webdriver) return true;
   try {
-    if (window.sessionStorage.getItem(STORAGE_KEY) === "1") return true;
+    if (window.sessionStorage.getItem(LOGO_INTRO_STORAGE_KEY) === "1") return true;
   } catch {
     // Private mode: still allow once for this mount.
   }
@@ -29,48 +28,56 @@ function shouldSkipIntro(): boolean {
   return false;
 }
 
+function clearIntroLock(previousOverflow: string) {
+  document.documentElement.classList.remove("qnvo-intro", "qnvo-intro-ready");
+  document.documentElement.classList.add("qnvo-intro-skip");
+  document.body.style.overflow = previousOverflow;
+  document.getElementById("qnvo-intro-shell")?.setAttribute("hidden", "");
+}
+
 /**
- * First-visit brand intro: QNVO particle globe + solid logo plate.
- * Skips on reduced motion, slow networks, lab tools, and after first show.
+ * First-visit brand intro. A server-rendered shell + blocking script covers first
+ * paint; this component takes over as soon as JS hydrates (no late “boot” delay).
  */
 export function LogoIntro() {
-  const [phase, setPhase] = useState<"boot" | "show" | "out" | "done">("boot");
+  const [phase, setPhase] = useState<"show" | "out" | "done">("show");
 
   useEffect(() => {
-    if (shouldSkipIntro()) {
+    const root = document.documentElement;
+    const previous = document.body.style.overflow;
+    const alreadySkipped = root.classList.contains("qnvo-intro-skip");
+
+    if (alreadySkipped || shouldSkipIntro()) {
+      clearIntroLock(previous);
       setPhase("done");
       return;
     }
 
     let cancelled = false;
     const timers: number[] = [];
-    const previous = document.body.style.overflow;
 
-    // Brief delay so the hero can start LCP work, then run the globe intro.
+    root.classList.add("qnvo-intro", "qnvo-intro-ready");
+    root.classList.remove("qnvo-intro-skip");
+    document.body.style.overflow = "hidden";
+    document.getElementById("qnvo-intro-shell")?.setAttribute("hidden", "");
+    setPhase("show");
+
+    timers.push(
+      window.setTimeout(() => {
+        if (!cancelled) setPhase("out");
+      }, 3000),
+    );
     timers.push(
       window.setTimeout(() => {
         if (cancelled) return;
-        setPhase("show");
-        document.body.style.overflow = "hidden";
-
-        timers.push(
-          window.setTimeout(() => {
-            if (!cancelled) setPhase("out");
-          }, 3200),
-        );
-        timers.push(
-          window.setTimeout(() => {
-            if (cancelled) return;
-            try {
-              window.sessionStorage.setItem(STORAGE_KEY, "1");
-            } catch {
-              // ignore
-            }
-            document.body.style.overflow = previous;
-            setPhase("done");
-          }, 3900),
-        );
-      }, 180),
+        try {
+          window.sessionStorage.setItem(LOGO_INTRO_STORAGE_KEY, "1");
+        } catch {
+          // ignore
+        }
+        clearIntroLock(previous);
+        setPhase("done");
+      }, 3700),
     );
 
     return () => {
@@ -80,7 +87,7 @@ export function LogoIntro() {
     };
   }, []);
 
-  if (phase === "boot" || phase === "done") return null;
+  if (phase === "done") return null;
 
   return (
     <div className={`logo-intro${phase === "out" ? " is-out" : ""}`} role="presentation" aria-hidden="true">
