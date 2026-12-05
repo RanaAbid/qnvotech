@@ -35,12 +35,10 @@ export function isAllowedOrigin(request: Request): boolean {
   }
 }
 
-export async function verifyTurnstile(token: string, ip: string): Promise<"ok" | "skip" | "fail"> {
+export async function verifyTurnstile(token: string, ip: string): Promise<"ok" | "unconfigured" | "fail"> {
   const secret = process.env.TURNSTILE_SECRET_KEY?.trim();
-  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim();
-  // Skip only when Turnstile is not configured at all. If a site key exists without a
-  // secret, fail closed so a half-set deploy cannot be bypassed.
-  if (!secret) return siteKey ? "fail" : "skip";
+  // Never silently accept submissions when captcha is missing — owner must set the secret.
+  if (!secret) return "unconfigured";
   if (!token) return "fail";
 
   const body = new URLSearchParams();

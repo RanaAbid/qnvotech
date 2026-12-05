@@ -20,6 +20,32 @@ declare global {
   }
 }
 
+const SCRIPT_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+
+function loadTurnstileScript(nonce: string): Promise<void> {
+  if (typeof window === "undefined") return Promise.resolve();
+  if (window.turnstile) return Promise.resolve();
+
+  const existing = document.querySelector<HTMLScriptElement>(`script[src="${SCRIPT_SRC}"]`);
+  if (existing) {
+    return new Promise((resolve, reject) => {
+      existing.addEventListener("load", () => resolve(), { once: true });
+      existing.addEventListener("error", () => reject(new Error("Turnstile script failed")), { once: true });
+      if (window.turnstile) resolve();
+    });
+  }
+
+  return new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = SCRIPT_SRC;
+    script.async = true;
+    if (nonce) script.nonce = nonce;
+    script.onload = () => resolve();
+    script.onerror = () => reject(new Error("Turnstile script failed"));
+    document.head.appendChild(script);
+  });
+}
+
 export function TurnstileWidget({
   siteKey,
   onToken,
@@ -33,27 +59,35 @@ export function TurnstileWidget({
     if (!siteKey || !widgetRef.current) return;
     const nonce = document.body.dataset.cspNonce ?? "";
     let widgetId = "";
-    const script = document.createElement("script");
-    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-    script.async = true;
-    if (nonce) script.nonce = nonce;
-    script.onload = () => {
-      if (!widgetRef.current || !window.turnstile) return;
-      widgetId = window.turnstile.render(widgetRef.current, {
-        sitekey: siteKey,
-        callback: (value) => onToken(value),
-        "expired-callback": () => onToken(""),
-        "error-callback": () => onToken(""),
+    let cancelled = false;
+
+    void loadTurnstileScript(nonce)
+      .then(() => {
+        if (cancelled || !widgetRef.current || !window.turnstile) return;
+        widgetId = window.turnstile.render(widgetRef.current, {
+          sitekey: siteKey,
+          callback: (value) => onToken(value),
+          "expired-callback": () => onToken(""),
+          "error-callback": () => onToken(""),
+        });
+      })
+      .catch(() => {
+        onToken("");
       });
-    };
-    document.head.appendChild(script);
+
     return () => {
-      script.remove();
+      cancelled = true;
       if (widgetId && window.turnstile) window.turnstile.remove(widgetId);
     };
   }, [onToken, siteKey]);
 
-  if (!siteKey) return null;
+  if (!siteKey) {
+    return (
+      <p className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-900" role="status">
+        Captcha is not configured — please email info@qnvotech.com
+      </p>
+    );
+  }
+
   return <div ref={widgetRef} className="min-h-16" role="group" aria-label="Spam check" />;
 }
-

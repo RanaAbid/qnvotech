@@ -165,6 +165,11 @@ export function ContactForm({
       focusFirstInvalid(next);
       return;
     }
+    if (siteKey && !token) {
+      setFormError("Complete the spam check before sending.");
+      await notify.error("Spam check required", "Complete the captcha, then submit again.");
+      return;
+    }
     setErrors({});
     setValid({});
     submittingRef.current = true;

@@ -224,12 +224,11 @@ const contactOkOrigin = await request("/api/contact/", {
     turnstileToken: "",
   }),
 });
-// Without Turnstile/Resend in local prod, expect 403 (turnstile fail-closed in production)
-// or 503 unconfigured — never 500.
+// Without a valid Turnstile token: expect 400 (fail) or 503 (secret missing) — never 500.
 results.api.push(
   check(
     "API same-origin handled safely",
-    [200, 403, 429, 503].includes(contactOkOrigin.status) && contactOkOrigin.status !== 500,
+    [200, 400, 403, 429, 503].includes(contactOkOrigin.status) && contactOkOrigin.status !== 500,
     `status=${contactOkOrigin.status} body=${contactOkOrigin.body.slice(0, 120)}`,
   ),
 );

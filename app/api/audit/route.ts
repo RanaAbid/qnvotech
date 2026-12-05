@@ -53,8 +53,11 @@ export async function POST(request: Request) {
   }
 
   const turnstile = await verifyTurnstile(parsed.data.turnstileToken, ip);
+  if (turnstile === "unconfigured") {
+    return json({ ok: false, error: "Captcha is not configured — please email info@qnvotech.com" }, 503);
+  }
   if (turnstile === "fail") {
-    return json({ ok: false, error: "The spam check failed. Try again, or email info@qnvotech.com." }, 403);
+    return json({ ok: false, error: "The spam check failed. Try again, or email info@qnvotech.com." }, 400);
   }
 
   const result = await sendAuditRequest(parsed.data);
