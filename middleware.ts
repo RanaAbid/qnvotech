@@ -8,6 +8,8 @@ function contentSecurityPolicy(nonce: string, isLocal: boolean, mode: "enforce" 
     "https://challenges.cloudflare.com",
     "https://www.googletagmanager.com",
     "https://www.google-analytics.com",
+    "https://*.clarity.ms",
+    "https://c.bing.com",
   ];
   if (process.env.NODE_ENV !== "production") scriptSrc.push("'unsafe-eval'");
 
@@ -28,7 +30,7 @@ function contentSecurityPolicy(nonce: string, isLocal: boolean, mode: "enforce" 
     "form-action 'self'",
     "frame-ancestors 'none'",
     "frame-src https://challenges.cloudflare.com",
-    "connect-src 'self' https://challenges.cloudflare.com https://www.google-analytics.com https://region1.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com",
+    "connect-src 'self' https://challenges.cloudflare.com https://www.google-analytics.com https://region1.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://*.clarity.ms https://c.bing.com",
     "manifest-src 'self'",
     "worker-src 'self'",
     "media-src 'self'",

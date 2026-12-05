@@ -2,13 +2,14 @@ import type { Metadata, Viewport } from "next";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Inter, Sora } from "next/font/google";
 import { headers } from "next/headers";
+import Script from "next/script";
 import { AnalyticsPageViews } from "@/components/Analytics";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { BackToTop } from "@/components/Motion";
 import { StructuredData } from "@/components/JsonLd";
 import { SkipLink } from "@/components/ui";
-import { DEFAULT_GA_MEASUREMENT_ID, resolveAnalyticsConfig } from "@/lib/analytics";
+import { CLARITY_PROJECT_ID, DEFAULT_GA_MEASUREMENT_ID, resolveAnalyticsConfig } from "@/lib/analytics";
 import { organizationNode, websiteNode } from "@/lib/seo";
 import { absoluteUrl, companyName, defaultDescription, siteUrl } from "@/lib/site";
 import "./globals.css";
@@ -110,6 +111,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {!disabled ? <AnalyticsPageViews gaId={gaId} /> : null}
         {/* GA4 via @next/third-parties — nonce required for CSP strict-dynamic. Do not paste raw gtag snippets. */}
         {!disabled ? <GoogleAnalytics gaId={gaId} nonce={nonce || undefined} /> : null}
+        {/* Microsoft Clarity — external tag only (no inline bootstrap). Default input masking stays ON. */}
+        {!disabled ? (
+          <Script
+            id="microsoft-clarity"
+            src={`https://www.clarity.ms/tag/${encodeURIComponent(CLARITY_PROJECT_ID)}`}
+            strategy="afterInteractive"
+            nonce={nonce || undefined}
+          />
+        ) : null}
       </body>
     </html>
   );

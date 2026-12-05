@@ -11,6 +11,9 @@
 /** GA4 property "QNVO Technologies" (owner Measurement ID). */
 export const DEFAULT_GA_MEASUREMENT_ID = "G-74RGST97D7";
 
+/** Microsoft Clarity project "QNVO Technologies" for qnvotech.com (created 2026-12-05). */
+export const CLARITY_PROJECT_ID = "zobhqmddq8";
+
 const GA_PATTERN = /^G-[A-Z0-9]{4,32}$/;
 
 export type AnalyticsConfig = {

@@ -39,6 +39,7 @@ export const privacyPolicy: LegalDocument = {
       heading: "Cookies",
       paragraphs: [
         "Google Analytics 4 may load for site measurement when a measurement ID is configured. Advertising storage stays off in the default tag settings on this site.",
+        "Microsoft Clarity may load for free heatmaps and session recordings. Clarity's default input masking stays on, so form field contents are not recorded.",
         "Essential cookies or similar storage may be needed for security or preference settings. This draft does not claim a finished cookie inventory.",
       ],
       placeholders: [
