@@ -76,8 +76,10 @@ export default async function InsightArticlePage({ params }: { params: Promise<{
               ))}
             </div>
             <p className="mt-12 rounded-2xl bg-offwhite p-6 text-lg leading-relaxed">
-              Related service:{" "}
+              This article is a planning guide — not a service package or quote. For who the work suits and how to start
+              a conversation, see the related service page:{" "}
               <TextLink href={`/services/${article.relatedServiceSlug}/`}>{article.relatedServiceLabel}</TextLink>
+              .
             </p>
           </Container>
         </article>

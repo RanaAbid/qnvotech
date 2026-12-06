@@ -11,7 +11,7 @@ import { contactHref } from "@/lib/contact-links";
 
 const title = "QNVO Products | My POS, Chat, Link, B.R.A.I.N. and more";
 const description =
-  "QNVO Technologies product catalog: My POS, QNVO Chat, QNVO Link, B.R.A.I.N., SecureDesk AI, QNVO Voice, BudgetIQ and Dump. Live apps, demos and mobile releases — no invented prices.";
+  "QNVO product catalog: My POS, Chat, Link, B.R.A.I.N., SecureDesk AI, Voice, BudgetIQ and Dump. Live apps and demos — no invented prices.";
 
 export const metadata = pageMetadata({
   title,

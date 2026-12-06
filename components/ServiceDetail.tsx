@@ -241,7 +241,7 @@ export function ServiceDetail({
                 {relatedInsights.map((insight) => (
                   <span key={insight.slug} className="contents">
                     <span aria-hidden="true">·</span>
-                    <TextLink href={`/insights/${insight.slug}/`}>Further reading: {insight.title}</TextLink>
+                    <TextLink href={`/insights/${insight.slug}/`}>Guide: {insight.title}</TextLink>
                   </span>
                 ))}
               </div>

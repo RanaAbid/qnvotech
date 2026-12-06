@@ -9,7 +9,7 @@ import { contactHref } from "@/lib/contact-links";
 
 const title = "Partner With QNVO Technologies | Engagement Models";
 const description =
-  "How teams work with QNVO Technologies: project engagement, product collaboration and capacity discussions. No invented partner logos, reseller badges or unnamed client brands on this page.";
+  "How teams work with QNVO Technologies: project engagement, product collaboration and capacity talks. No invented partner logos on this page.";
 
 export const metadata = pageMetadata({
   title,

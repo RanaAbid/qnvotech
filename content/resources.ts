@@ -55,7 +55,7 @@ export const resourceGroups: ResourceGroup[] = [
       },
       {
         title: "Pricing scope",
-        body: "AI, web and SEO tiers. Prices marked pending owner confirmation.",
+        body: "USD tiers for AI agents, web development and technical SEO.",
         href: "/pricing/",
         kind: "Scope",
       },

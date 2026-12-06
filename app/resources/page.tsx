@@ -10,7 +10,7 @@ import { contactHref } from "@/lib/contact-links";
 
 const title = "Resources for Technology Projects | QNVO Technologies";
 const description =
-  "QNVO Technologies resources hub: delivery guides, service pages, case studies, insights, technologies and FAQs. Public pages only — no invented downloads or lead magnets.";
+  "QNVO Technologies resources: delivery guides, services, case studies, insights, technologies and FAQs. Public pages only — no fake downloads.";
 
 export const metadata = pageMetadata({
   title,

@@ -11,7 +11,7 @@ import { contactHref } from "@/lib/contact-links";
 
 const title = "Pricing | AI, Web & SEO | QNVO Technologies";
 const description =
-  "USD pricing for QNVO Technologies AI agents, web development and technical SEO — Pakistan delivery rates converted for worldwide clients. Book a consultation to start.";
+  "USD pricing for QNVO Technologies AI agents, web development and technical SEO. Book a consultation to discuss the right tier.";
 
 export const metadata = pageMetadata({
   title,

@@ -14,7 +14,7 @@ import { contactHref } from "@/lib/contact-links";
 
 const title = "How We Deliver Technology Projects | QNVO Technologies";
 const description =
-  "How QNVO Technologies delivers work: discover, write the scope, design and build, hand over, then continue only if a further agreement says so. Applies across AI, web, software, cloud and growth services. No invented fees or SLAs.";
+  "How QNVO Technologies delivers: discover, written scope, build and handover — continue only if agreed. AI, web, software, cloud and growth.";
 
 export const metadata = pageMetadata({
   title,

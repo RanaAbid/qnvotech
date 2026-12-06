@@ -12,7 +12,7 @@ export const extendedServiceCatalog: Service[] = [
     card: "Shopify development company services for storefronts, theme work and app connections for catalogues you can operate after handover.",
     seoTitle: "Shopify Development Company & Store Experts | QNVO Technologies",
     description:
-      "Shopify development company services for Shopify storefronts, theme work and app connections. QNVO Technologies builds Shopify stores you can operate after handover — without revenue guarantees.",
+      "Shopify development for storefronts, themes and apps. QNVO Technologies builds stores you can operate — no revenue guarantees.",
     h1: "Shopify Development Company Services",
     summary:
       "Shopify development company services at QNVO Technologies mean planning and building a Shopify storefront for a catalogue you can describe: theme structure, product templates, checkout considerations and app connections you authorize. It is for teams that can name what they sell, how orders are fulfilled and who will edit products after launch. Contact QNVO Technologies to discuss Shopify store development. This page does not promise revenue, conversion rates, Google rankings or a partner badge. Fees and timelines belong in a written agreement after the scope is clear.",
@@ -94,7 +94,7 @@ export const extendedServiceCatalog: Service[] = [
     card: "WordPress development company services for WordPress sites and WooCommerce stores with clear templates, updates and editor handover.",
     seoTitle: "WordPress Development Company & WooCommerce | QNVO Technologies",
     description:
-      "WordPress development company services for WordPress websites and WooCommerce stores. Themes, plugins and hosting choices are named in a written scope with QNVO Technologies.",
+      "WordPress and WooCommerce development. Themes, plugins and hosting named in a written scope with QNVO Technologies.",
     h1: "WordPress Development Company Services",
     summary:
       "WordPress development company services at QNVO Technologies mean planning and building a WordPress website or WooCommerce store with templates, content structure and plugins you authorize. It is for teams that need editable pages, SEO-friendly structure where scoped, a clear navigation model and a handover their editors can use. Contact QNVO Technologies about the pages or catalogue you need. This page does not promise Google rankings, sales or an unlimited plugin stack. Hosting, licenses and fees belong in a written agreement.",
@@ -175,7 +175,7 @@ export const extendedServiceCatalog: Service[] = [
     card: "Wix website development for sites structured for clear pages, forms and editor handover — without inventing unlimited design retainers.",
     seoTitle: "Wix Website Development Company Services | QNVO Technologies",
     description:
-      "Wix website development services for clear pages, forms and editor handover. Discuss Wix site structure with QNVO Technologies — without inventing unlimited design retainers.",
+      "Wix website development for clear pages, forms and editor handover. Discuss structure with QNVO — no unlimited retainers.",
     h1: "Wix Website Development Company Services",
     summary:
       "Wix development at QNVO Technologies means planning and building a Wix site with a page map, navigation and forms you can operate in the Wix editor after handover. It is for organizations that prefer a hosted editor model and can describe who the site is for. Contact QNVO Technologies with the pages you need. This page does not promise rankings, unlimited redesigns or a fixed public price. Platform billing stays with your Wix account unless the agreement says otherwise.",
@@ -256,7 +256,7 @@ export const extendedServiceCatalog: Service[] = [
     card: "Mobile app development company services for applications with a defined user task, release and store constraints written into the scope.",
     seoTitle: "Mobile App Development Company Services | QNVO Technologies",
     description:
-      "Mobile app development company services for iOS and Android apps with a defined user task, release and store constraints written into scope. Talk to QNVO Technologies.",
+      "Mobile app development for iOS and Android with a defined user task and store constraints in scope. Talk to QNVO Technologies.",
     h1: "Mobile App Development Company Services",
     summary:
       "Mobile app development at QNVO Technologies means designing and building an application for phones or tablets around a user task you can describe, including data, accounts and release constraints you authorize. It is for teams that know who will use the app and what “done” means for the first release. Contact QNVO Technologies to discuss the task. This page does not promise store rankings, download volume or a required native stack. Platform accounts, certificates and fees belong in a written agreement.",
@@ -336,7 +336,7 @@ export const extendedServiceCatalog: Service[] = [
     card: "Cloud DevOps services for cloud environments, deployment pipelines and operational baselines — without invented uptime SLAs on this page.",
     seoTitle: "Cloud DevOps & Cloud Infrastructure Services | QNVO Technologies",
     description:
-      "Cloud DevOps and cloud infrastructure services for environments, deployment pipelines and operational baselines on accounts you authorize. No invented uptime SLAs on this page.",
+      "Cloud DevOps for environments, pipelines and operational baselines on accounts you authorize. No invented uptime SLAs here.",
     h1: "Cloud DevOps and Cloud Infrastructure Services",
     summary:
       "Cloud and DevOps work at QNVO Technologies means helping you set up or improve cloud environments, deployment pipelines and operational baselines for applications you own. It is for teams that can authorize cloud accounts and name who approves production changes. Contact QNVO Technologies about the systems in scope. This page does not publish uptime percentages, infinite scale claims or a required cloud vendor. Fees and change windows belong in a written agreement.",
@@ -417,7 +417,7 @@ export const extendedServiceCatalog: Service[] = [
     card: "Cybersecurity risk management services for security reviews and hardening — without fake grades or compliance guarantees on this page.",
     seoTitle: "Cybersecurity Risk Management Services | QNVO Technologies",
     description:
-      "Cybersecurity and risk management services for security reviews and hardening on systems you authorize. QNVO Technologies does not publish fake grades or compliance guarantees here.",
+      "Cybersecurity and risk reviews plus hardening on systems you authorize. QNVO Technologies — no fake grades or compliance guarantees.",
     h1: "Cybersecurity and Risk Management Company Services",
     summary:
       "Cybersecurity and risk work at QNVO Technologies means reviewing and hardening systems you authorize so common weaknesses are reduced and residual risk is written down. It is for teams that can grant access and name owners for findings. Contact QNVO Technologies about the hosts or applications in scope. This page does not guarantee that you will never be breached, does not sell a compliance certificate on its own and does not invent public letter grades. Fees belong in a written agreement.",
@@ -498,7 +498,7 @@ export const extendedServiceCatalog: Service[] = [
     card: "IT helpdesk support services with named coverage for systems you operate — not invented 24/7 claims on this page.",
     seoTitle: "IT Helpdesk Support Services for Businesses | QNVO Technologies",
     description:
-      "IT helpdesk and IT support services with named coverage and response expectations written into the agreement — not invented 24/7 claims on this QNVO Technologies page.",
+      "IT helpdesk and support with named coverage and response expectations in the agreement — not invented 24/7 claims.",
     h1: "IT Helpdesk and Business IT Support Services",
     summary:
       "IT helpdesk and support at QNVO Technologies means agreed channels for users to report issues on systems you name, with triage and resolution steps written into an agreement. It is for organizations that can define which tools are covered and who may open tickets. Contact QNVO Technologies about coverage. This page does not claim default 24/7 global staffing, unlimited on-site visits or instant resolution for every ticket. Hours, severity definitions and fees belong in a written support schedule.",
@@ -579,7 +579,7 @@ export const extendedServiceCatalog: Service[] = [
     card: "Data backup and protection services for retention and recovery planning — without inventing zero-loss guarantees on this page.",
     seoTitle: "Data Backup & Disaster Recovery Planning | QNVO Technologies",
     description:
-      "Data backup and protection services for retention and recovery planning on data stores you authorize. QNVO Technologies does not invent zero-loss guarantees on this page.",
+      "Data backup and protection: retention and recovery planning on stores you authorize. QNVO Technologies — no zero-loss claims.",
     h1: "Data Backup and Protection Services",
     summary:
       "Data backup and protection at QNVO Technologies means designing or improving backup jobs, retention rules and recovery tests for data stores you authorize. It is for teams that can name what must be recoverable and who may approve restores. Contact QNVO Technologies about the systems in scope. This page does not guarantee zero data loss, unlimited retention or that every ransomware scenario is covered. Objectives and fees belong in a written agreement.",
@@ -660,7 +660,7 @@ export const extendedServiceCatalog: Service[] = [
     card: "AI and machine learning development for a defined prediction or classification task with evaluation data you can provide.",
     seoTitle: "AI and Machine Learning Development Services | QNVO Technologies",
     description:
-      "AI and machine learning development services for defined prediction or classification tasks with evaluation data you can provide. Discuss applied AI with QNVO Technologies.",
+      "AI and machine learning for defined prediction or classification tasks with evaluation data you provide. Discuss applied AI with QNVO.",
     h1: "AI and Machine Learning Development Services",
     summary:
       "AI and machine learning at QNVO Technologies means building or integrating models for a prediction, classification or ranking task you can define, using data you can lawfully provide and an evaluation method you accept. It is for teams that have a clear decision the model should support and a person who owns wrong answers. Contact QNVO Technologies about the task. This page does not guarantee accuracy percentages, autonomous business outcomes or a required model vendor. Agents and workflow automation are covered on related service pages when the need is orchestration rather than model training.",
@@ -741,7 +741,7 @@ export const extendedServiceCatalog: Service[] = [
     card: "Digital marketing services for planning and setup of campaigns you authorize — without guaranteed rankings, leads or revenue on this page.",
     seoTitle: "Digital Marketing Services & Campaign Setup | QNVO Technologies",
     description:
-      "Digital marketing services for campaign planning and setup you authorize. QNVO Technologies does not guarantee Google rankings, leads or revenue on this page.",
+      "Digital marketing campaign planning and setup you authorize. QNVO Technologies — no guaranteed rankings, leads or revenue.",
     h1: "Digital Marketing Services for Business Growth",
     summary:
       "Digital marketing services at QNVO Technologies mean helping you plan and set up marketing channels you authorize — such as on-site conversion paths, analytics and campaign structure for Google Ads or other platforms you own — with measurement you can read. It is for teams that own the brand, the domain and the ad or social accounts involved. Contact QNVO Technologies about the channels in scope. This page does not guarantee Google rankings, lead volume, ROAS or viral reach. Technical SEO for Google crawl and templates remains a related service. Paid media spend stays on your accounts unless the agreement says otherwise.",
@@ -822,7 +822,7 @@ export const extendedServiceCatalog: Service[] = [
     card: "SaaS product development for multi-tenant software with accounts, billing hooks and operational basics named in the written scope.",
     seoTitle: "SaaS Product Development Company Services | QNVO Technologies",
     description:
-      "SaaS development company services for multi-tenant software products with accounts, billing hooks and operational basics named in scope. Discuss SaaS product engineering with QNVO Technologies.",
+      "SaaS development for multi-tenant products with accounts, billing hooks and ops basics in scope. Discuss with QNVO Technologies.",
     h1: "SaaS Product Development Company Services",
     summary:
       "SaaS development at QNVO Technologies means designing and building a software product delivered over the web with accounts, roles and tenant boundaries you define. It is for teams that can describe the subscriber, the core workflow and who will operate the service after launch. Contact QNVO Technologies about the product. This page does not promise subscriber growth, uptime percentages or a required billing vendor. Hosting, compliance and fees belong in a written agreement.",
@@ -903,7 +903,7 @@ export const extendedServiceCatalog: Service[] = [
     card: "API development and system integration for HTTP APIs and connections with auth, error handling and documentation you authorize.",
     seoTitle: "API Development & System Integration Services | QNVO Technologies",
     description:
-      "API development and system integration services for HTTP APIs with auth, error handling and documentation. Connect systems you authorize with QNVO Technologies.",
+      "API development and system integration: HTTP APIs with auth, errors and docs. Connect systems you authorize with QNVO.",
     h1: "API Development and System Integration Services",
     summary:
       "API development and integration at QNVO Technologies means designing or connecting HTTP interfaces so systems you authorize can exchange data safely. It is for teams that can name the systems of record, the events that matter and who owns credentials. Contact QNVO Technologies about the interfaces required. This page does not promise that every third-party API is available or that partners will change their platforms for free. Scope and fees belong in a written agreement.",
@@ -1065,7 +1065,7 @@ export const extendedServiceCatalog: Service[] = [
     card: "UI UX design services for interface structure, wireframes and UI design — without vanity awards or conversion guarantees.",
     seoTitle: "UI UX Design Agency Services for Products | QNVO Technologies",
     description:
-      "UI and UX design services for interface structure, wireframes and UI design for flows you can describe. QNVO Technologies does not promise vanity awards or conversion guarantees.",
+      "UI and UX design for interface structure, wireframes and flows you can describe. QNVO Technologies — no vanity award promises.",
     h1: "UI and UX Design Services for Digital Products",
     summary:
       "UI and UX design at QNVO Technologies means shaping the structure and interface of a product or website flow so people can complete tasks you define. It is for teams that can explain the audience and the job to be done. Contact QNVO Technologies about the flows in scope. This page does not promise conversion lifts, design awards or unlimited revision rounds. Implementation may be a related engineering service. Fees belong in a written agreement.",
@@ -1146,7 +1146,7 @@ export const extendedServiceCatalog: Service[] = [
     card: "IoT solutions for connected device workflows with security and update constraints written into the scope.",
     seoTitle: "IoT Solutions & Connected Device Services | QNVO Technologies",
     description:
-      "IoT solutions and connected device services for device workflows, security and update constraints written into scope. Discuss IoT software with QNVO Technologies.",
+      "IoT and connected-device services for workflows, security and updates in scope. Discuss IoT software with QNVO Technologies.";
     h1: "IoT Solutions and Connected Device Services",
     summary:
       "IoT solutions at QNVO Technologies means planning software and integration for connected devices so you can collect, secure and act on data you are allowed to own. It is for teams that can describe the device, the network path and who maintains firmware or field hardware. Contact QNVO Technologies about the workflow. This page does not promise device volumes, global coverage or that every industrial protocol is already certified. Hardware procurement, certifications and fees belong in a written agreement.",

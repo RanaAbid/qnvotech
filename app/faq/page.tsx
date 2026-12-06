@@ -8,7 +8,7 @@ import { contactHref } from "@/lib/contact-links";
 
 const faqTitle = "FAQ: Services, Regions & Contact | QNVO Technologies";
 const faqDescription =
-  "Answers about QNVO Technologies services, worldwide availability, contact, case studies and what this website does not promise. Email info@qnvotech.com to ask.";
+  "FAQ on QNVO Technologies services, worldwide availability, contact, case studies and what this site does not promise.";
 
 export const metadata = pageMetadata({
   title: faqTitle,

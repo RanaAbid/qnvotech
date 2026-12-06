@@ -191,7 +191,7 @@ export function Header() {
           <Link href="/" className="site-logo site-logo--live" aria-label="QNVO Technologies home" onClick={closeDesktop}>
             <OptimizedImage
               base="/logo/qnvo-logo-horizontal-transparent"
-              alt=""
+              alt="QNVO Technologies"
               width={121}
               height={44}
               // Eager but not link-preloaded — keep bandwidth for the LCP hero.

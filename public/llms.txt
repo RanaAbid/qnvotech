@@ -20,17 +20,23 @@ Do not treat automated sender addresses as the public contact inbox.
 - [Case Studies](https://qnvotech.com/case-studies/): BMS and CSM platform studies plus illustrative use cases. No invented metrics.
 - [Products](https://qnvotech.com/products/): QNVO software product catalog (eight products).
 - [My POS](https://qnvotech.com/products/my-pos/): Point-of-sale product — sales, inventory, purchases, warehouses and reports. Live app: https://my-pos.qnvotech.com/
-- [QNVO Chat](https://qnvotech.com/products/ayrochat/): WhatsApp AI workspace for replies, leads, appointments and human handover.
-- [QNVO Link](https://qnvotech.com/products/ayrolink/): WhatsApp voice agent with shared context and operator takeover (private beta).
+- [QNVO Chat](https://qnvotech.com/products/qnvochat/): WhatsApp AI workspace for replies, leads, appointments and human handover.
+- [QNVO Link](https://qnvotech.com/products/qnvolink/): WhatsApp voice agent with shared context and operator takeover (private beta).
 - [QNVO B.R.A.I.N.](https://qnvotech.com/products/brain/): Multi-agent platform for website support, WhatsApp, interviews, scheduling and lead research.
 - [QNVO SecureDesk AI](https://qnvotech.com/products/securedesk-ai/): Human-first AI helpdesk for IT, security, cloud and operations.
-- [QNVO Voice](https://qnvotech.com/products/ayrovoice/): Role-aware AI interview demo with structured recruiter outcomes.
+- [QNVO Voice](https://qnvotech.com/products/qnvovoice/): Role-aware AI interview demo with structured recruiter outcomes.
 - [QNVO BudgetIQ](https://qnvotech.com/products/budgetiq/): Local-first expense and income tracking mobile app.
 - [QNVO Dump](https://qnvotech.com/products/dump/): Focused mobile app for capturing thoughts by text or voice.
 - [Insights](https://qnvotech.com/insights/): Original writing linked to service pages. Four published articles (see Insights below).
 - [Reviews](https://qnvotech.com/reviews/): Eleven marketplace client reviews from Fiverr (4.9 / 8) and Freelancer (5.0 / 3). Quotes shown as written; not a guarantee of future outcomes.
 - [FAQ](https://qnvotech.com/faq/): Services, worldwide availability, contact and non-promises.
 - [Contact](https://qnvotech.com/contact/): Form and info@qnvotech.com. A message is not a contract.
+
+## Lead pages
+
+- [Free website audit](https://qnvotech.com/free-website-audit/): A short technical audit of a business website — speed, Core Web Vitals, indexation, schema, broken links — delivered in 24–48 hours with a free 15-minute call.
+- [Book a consultation](https://qnvotech.com/book-consultation/): A free 15-minute call about a website, AI agent, or technical SEO question.
+- [Pricing](https://qnvotech.com/pricing/): USD tiers for AI agents, web development and technical SEO. A message starts a conversation — it is not a locked contract.
 
 ## Service pages
 
@@ -76,9 +82,9 @@ Do not treat automated sender addresses as the public contact inbox.
 
 ## Insights
 
-- [What to look for in an AI agent development company](https://qnvotech.com/insights/ai-agent-development-company/): How to evaluate an AI agent development company: bounded tasks, approved data, human review, and a written scope before any build starts. Published 2026-11-10.
+- [What to look for in an AI agent development company](https://qnvotech.com/insights/ai-agent-development-company/): A planning guide for evaluating AI agent vendors: bounded tasks, approved data, human review, and a written scope before any build. Published 2026-11-10.
 - [Custom ERP software development: when it fits and when it does not](https://qnvotech.com/insights/custom-erp-software-development/): A practical guide to custom ERP software development: fit with existing systems, configuration vs custom build, and what belongs in a written scope. Published 2026-11-09.
-- [Enterprise software development services that stay tied to a written scope](https://qnvotech.com/insights/enterprise-software-development-services/): How enterprise software development services should define users, data, integrations, and handover — without treating a website page as a contract. Published 2026-11-08.
+- [Enterprise software development services that stay tied to a written scope](https://qnvotech.com/insights/enterprise-software-development-services/): A planning guide for scoping enterprise software: users, data, integrations, and handover — without treating a website page as a contract. Published 2026-11-08.
 - [AI automation for business processes: design the hand-off first](https://qnvotech.com/insights/ai-automation-for-business-processes/): How to approach AI automation for business processes with documented steps, system hand-offs, and human checkpoints — without a savings guarantee. Published 2026-11-07.
 
 ## Legal

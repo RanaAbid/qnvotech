@@ -219,7 +219,7 @@ export const primaryNav: NavEntry[] = [
           { href: "/insights/", label: "Insights" },
           { href: "/reviews/", label: "Reviews", description: "Fiverr and Freelancer client reviews — quotes as written." },
           { href: "/faq/", label: "FAQ" },
-          { href: "/pricing/", label: "Pricing", description: "Scope tiers — prices pending owner confirmation." },
+          { href: "/pricing/", label: "Pricing", description: "USD tiers for AI agents, web development and technical SEO." },
         ],
       },
       {

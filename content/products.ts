@@ -57,7 +57,7 @@ export const products: Product[] = [
       "QNVO My POS is QNVO Technologies’ point-of-sale product for retail and warehouse-style operations. It covers the POS screen, catalogue, purchases, sales, returns, customers, suppliers, warehouses and operational reports. Access is role-based. Fees, hosting and rollout details belong in a written agreement — not on this page.",
     seoTitle: "QNVO My POS | Point of Sale Product | QNVO Technologies",
     seoDescription:
-      "QNVO My POS is a point-of-sale product from QNVO Technologies for sales, inventory, purchases, customers, warehouses and reports. Open the live app at my-pos.qnvotech.com.",
+      "QNVO My POS: point-of-sale for sales, inventory, purchases, customers, warehouses and reports. Live app at my-pos.qnvotech.com.",
     status: "live",
     statusLabel: "Live product",
     appUrl: "https://my-pos.qnvotech.com/",
@@ -135,7 +135,7 @@ export const products: Product[] = [
       "QNVO Chat is a WhatsApp AI workspace that keeps customer replies and the work around them in one place. It suits teams handling recurring questions, new leads, appointments and follow-ups — with human handover when a person needs to take over.",
     seoTitle: "QNVO Chat | WhatsApp AI Workspace | QNVO Technologies",
     seoDescription:
-      "QNVO Chat is a WhatsApp AI workspace from QNVO Technologies for replies, leads, appointments, follow-ups and human handover. Live product link and setup terms discussed separately.",
+      "QNVO Chat: WhatsApp AI workspace for replies, leads, appointments, follow-ups and human handover. Live product linked from this page.",
     status: "live",
     statusLabel: "Live product",
     appUrl: "https://whatsapp.ayroflow.com/",
@@ -189,7 +189,7 @@ export const products: Product[] = [
       "QNVO Link carries conversation context across live WhatsApp calls, text, images and voice notes. Operators can review conversations, transcripts and call summaries in one workspace. Follow-up calls require opt-in, and approved users can work through authorized MCP clients.",
     seoTitle: "QNVO Link | WhatsApp Voice Agent | QNVO Technologies",
     seoDescription:
-      "QNVO Link is a WhatsApp voice agent product with shared conversation context, operator takeover and authorized MCP client access. Listed as private beta — access is approved by an administrator.",
+      "QNVO Link: WhatsApp voice agent with shared context, operator takeover and authorized MCP access. Private beta — admin-approved access.",
     status: "private-beta",
     statusLabel: "Private beta",
     appUrl: "https://ayrolink.ayroflow.com/",
@@ -236,7 +236,7 @@ export const products: Product[] = [
       "QNVO B.R.A.I.N. is a multi-agent platform for business automation. It brings website and WhatsApp agents together with interview, scheduling and lead research workflows — so you can start with one process and expand when the systems and permissions are ready.",
     seoTitle: "QNVO B.R.A.I.N. Multi-Agent Platform | QNVO Technologies",
     seoDescription:
-      "QNVO B.R.A.I.N. is a multi-agent platform for website support, WhatsApp, interviews, scheduling and lead research. Live product link available; scope and integrations are agreed in writing.",
+      "QNVO B.R.A.I.N.: multi-agent platform for website support, WhatsApp, interviews, scheduling and lead research. Scope agreed in writing.",
     status: "live",
     statusLabel: "Live product",
     appUrl: "https://brain.ayroflow.com/",
@@ -282,7 +282,7 @@ export const products: Product[] = [
       "QNVO SecureDesk AI is an AI-assisted helpdesk for IT, security, cloud and operations teams. It brings email, web requests and chat into a support workflow where people remain responsible for decisions, approvals and audit history.",
     seoTitle: "QNVO SecureDesk AI | Human-First AI Helpdesk | QNVO Technologies",
     seoDescription:
-      "QNVO SecureDesk AI is a human-first AI helpdesk for IT, security, cloud and operations teams — request intake, AI-assisted triage, approvals and audit history. Live product linked from this page.",
+      "QNVO SecureDesk AI: human-first helpdesk for IT, security, cloud and operations — intake, triage, approvals and audit history.",
     status: "live",
     statusLabel: "Live product",
     appUrl: "https://securedesk.ayroflow.com/",
@@ -328,7 +328,7 @@ export const products: Product[] = [
       "QNVO Voice demonstrates role-aware AI interviews. Candidates take part in a natural conversation, and the workflow produces structured outcomes for recruiter review — while hiring decisions stay with people.",
     seoTitle: "QNVO Voice | AI Interview Demo | QNVO Technologies",
     seoDescription:
-      "QNVO Voice is a live demo of role-aware AI interviews that produce structured recruiter-ready outcomes. Production hiring scope is discussed separately — this page does not publish prices.",
+      "QNVO Voice: live demo of role-aware AI interviews with structured recruiter outcomes. Hiring decisions stay with people — no prices here.",
     status: "live-demo",
     statusLabel: "Live demo",
     appUrl: "https://ayrovoice.ayroflow.com/",
@@ -372,7 +372,7 @@ export const products: Product[] = [
       "QNVO BudgetIQ is a mobile app for tracking expenses and income, reviewing spending and planning budgets. AI-assisted voice and chat give people additional ways to work with their records, with local-first record keeping.",
     seoTitle: "QNVO BudgetIQ | Local-First Budget App | QNVO Technologies",
     seoDescription:
-      "QNVO BudgetIQ is a local-first mobile app for expense and income tracking with AI-assisted voice, chat and budget planning. Current store availability belongs on the app listing — not as invented prices here.",
+      "QNVO BudgetIQ: local-first mobile expense and income tracking with AI-assisted voice, chat and budgets. Store details on the listing.",
     status: "mobile",
     statusLabel: "Mobile app",
     appCta: "Discuss BudgetIQ access",
@@ -418,7 +418,7 @@ export const products: Product[] = [
       "QNVO Dump is a focused mobile app for capturing and organizing thoughts through text or voice, with local persistence. It is practical everyday software for people who need a fast place to put an idea.",
     seoTitle: "QNVO Dump | Thought Capture Mobile App | QNVO Technologies",
     seoDescription:
-      "QNVO Dump is a focused mobile app for capturing thoughts through text or voice with local persistence. Current store availability belongs on the app listing.",
+      "QNVO Dump: mobile app for capturing thoughts by text or voice with local persistence. Store availability belongs on the listing.";
     status: "mobile",
     statusLabel: "Mobile app",
     appCta: "Discuss Dump access",

@@ -3,7 +3,7 @@ import { pageMetadata, webPageNode } from "@/lib/seo";
 
 const title = "Web, AI, Cloud and SEO Technologies We Use";
 const description =
-  "QNVO Technologies discusses Next.js, React, Shopify, WordPress, cloud DevOps, cybersecurity, AI agents and technical SEO technologies chosen for the written scope — not a partner badge wall.";
+  "Next.js, React, Shopify, WordPress, cloud DevOps, cybersecurity, AI agents and technical SEO — chosen for the written scope, not badge walls.";
 
 export const metadata = pageMetadata({
   title: "Web, AI, Cloud & SEO Technologies | QNVO Technologies",

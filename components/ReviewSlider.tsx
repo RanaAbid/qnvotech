@@ -42,7 +42,7 @@ function ReviewAvatar({ review }: { review: ClientReview }) {
       <div className="review-card__avatar review-card__avatar--photo">
         <Image
           src={review.avatarSrc}
-          alt=""
+          alt={`${review.authorName} profile photo`}
           width={64}
           height={64}
           className="review-card__avatar-img"

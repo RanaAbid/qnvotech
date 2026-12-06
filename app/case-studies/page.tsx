@@ -11,7 +11,7 @@ import { contactHref } from "@/lib/contact-links";
 
 const title = "Case Studies and Use Cases";
 const description =
-  "QNVO Technologies work examples: BMS and CSM platform case studies, plus illustrative use cases across web, software, cloud, backup and support. No invented metrics.";
+  "QNVO Technologies work: BMS and CSM platform studies plus use cases across web, software, cloud, backup and support. No invented metrics.";
 
 export const metadata = pageMetadata({
   title: "Case Studies and Use Cases | QNVO Technologies",

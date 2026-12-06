@@ -6,7 +6,7 @@ export const contentUpdated = "2026-12-04";
 export const legalPagesIndexable = true;
 
 export const defaultDescription =
-  "QNVO Technologies is a technology services company for AI agent development, web development, ecommerce, Shopify, WordPress, cloud DevOps, cybersecurity and technical SEO for Google — available for organizations worldwide.";
+  "QNVO Technologies: AI agents, web development, ecommerce, cloud, cybersecurity and technical SEO for organizations worldwide.";
 
 const DEFAULT_SITE_URL = "https://qnvotech.com";
 

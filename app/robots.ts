@@ -19,13 +19,11 @@ const agents = [
 export default function robots(): MetadataRoute.Robots {
   const disallow = ["/api/"];
 
+  // Live legal pages (/privacy/, /terms/, /cookies/, /accessibility/) are indexable.
+  // Legacy aliases (privacy-policy, terms-of-use, …) only 308 → those URLs — do not Disallow.
   if (!legalPagesIndexable) {
     disallow.push("/privacy/", "/terms/", "/accessibility/", "/cookies/");
   }
-
-  // Draft insights return 200 with noindex via page metadata — do not Disallow live URLs.
-  // Legacy legal aliases redirect permanently; keep them out of crawl queues.
-  disallow.push("/privacy-policy/", "/terms-of-use/", "/accessibility-statement/");
 
   return {
     rules: agents.map((userAgent) => ({

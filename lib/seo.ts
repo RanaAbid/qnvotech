@@ -40,19 +40,19 @@ const coreServiceSchema: Record<string, { name: string; description: string; ser
   "ai-agent-development": {
     name: "AI Agent Development Company Services",
     description:
-      "AI agent development services for bounded business tasks with approved data and human review. Discuss AI agent software with QNVO Technologies. No autonomous outcome or accuracy guarantees on this page.",
+      "AI agent development for bounded tasks with approved data and human review. Discuss with QNVO Technologies — no accuracy guarantees.",
     serviceType: "AI Agent Development",
   },
   "web-development": {
     name: "Web Development Company Services for Businesses",
     description:
-      "Web development company services for business websites, SEO-friendly structure, accessibility and speed. QNVO Technologies builds sites for organizations worldwide.",
+      "Web development for business sites with SEO-friendly structure, accessibility and speed. QNVO Technologies — worldwide delivery.",
     serviceType: "Web Development",
   },
   "technical-seo": {
     name: "Technical SEO Services for Google and Search Engines",
     description:
-      "Technical SEO services for Google crawlability, metadata, structured data, internal links and page speed. QNVO Technologies does not guarantee rankings, traffic or a Google results position.",
+      "Technical SEO for Google crawlability, metadata, structured data, links and speed. QNVO Technologies — no ranking guarantees.",
     serviceType: "Technical SEO",
   },
 };

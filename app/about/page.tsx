@@ -18,7 +18,7 @@ import { contactHref } from "@/lib/contact-links";
 
 const aboutTitle = "About Our Software and AI Firm | QNVO Technologies";
 const aboutDescription =
-  "About QNVO Technologies — who we are, what makes the approach different, and the standards behind a written scope. No invented client counts or office addresses.";
+  "About QNVO Technologies — approach, standards and written scope. No invented client counts or office addresses on this page.";
 
 export const metadata = pageMetadata({
   title: aboutTitle,

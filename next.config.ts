@@ -48,6 +48,8 @@ const nextConfig: NextConfig = {
       { source: "/security.txt", destination: "/.well-known/security.txt", permanent: true },
       { source: "/process", destination: "/how-we-deliver/", permanent: true },
       { source: "/process/", destination: "/how-we-deliver/", permanent: true },
+      { source: "/services/ai-agents", destination: "/services/ai-agent-development/", permanent: true },
+      { source: "/services/ai-agents/", destination: "/services/ai-agent-development/", permanent: true },
       // Product slug rebrand: ayro* → qnvo*
       { source: "/products/ayrochat", destination: "/products/qnvochat/", permanent: true },
       { source: "/products/ayrochat/", destination: "/products/qnvochat/", permanent: true },

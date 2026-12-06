@@ -20,10 +20,10 @@ export const insights: Insight[] = [
   {
     slug: "ai-agent-development-company",
     title: "What to look for in an AI agent development company",
-    seoTitle: "AI Agent Development Company Guide | QNVO Technologies",
+    seoTitle: "How to Evaluate an AI Agent Development Company | Guide",
     description:
-      "How to evaluate an AI agent development company: bounded tasks, approved data, human review, and a written scope before any build starts.",
-    focusKeyword: "AI agent development company",
+      "A planning guide for evaluating AI agent vendors: bounded tasks, approved data, human review, and a written scope before any build.",
+    focusKeyword: "evaluate AI agent development company",
     publishedAt: "2026-11-10",
     draft: false,
     relatedServiceSlug: "ai-agent-development",
@@ -156,10 +156,10 @@ export const insights: Insight[] = [
   {
     slug: "enterprise-software-development-services",
     title: "Enterprise software development services that stay tied to a written scope",
-    seoTitle: "Scoped Enterprise Software Services | QNVO Technologies",
+    seoTitle: "How to Scope Enterprise Software Work | Guide",
     description:
-      "How enterprise software development services should define users, data, integrations, and handover — without treating a website page as a contract.",
-    focusKeyword: "enterprise software development services",
+      "A planning guide for scoping enterprise software: users, data, integrations, and handover — without treating a website page as a contract.",
+    focusKeyword: "scope enterprise software development",
     publishedAt: "2026-11-08",
     draft: false,
     relatedServiceSlug: "enterprise-software-development",

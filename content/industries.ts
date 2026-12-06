@@ -20,7 +20,7 @@ export const industries: Industry[] = [
     card: "Controls, audit trails and careful change for money-moving workflows.",
     seoTitle: "Banking and Fintech Technology Services | QNVO Technologies",
     description:
-      "Discuss software, security, cloud and support for banking and fintech workflows with QNVO Technologies. Scope is agreed in writing. Compliance certificates are not sold on this page.",
+      "Software, security, cloud and support for banking and fintech with QNVO Technologies. Scope in writing — no compliance certificates sold here.",
     h1: "Technology Services for Banking and Fintech",
     summary:
       "Banking and fintech work at QNVO Technologies means software, integrations and operational controls for workflows that move money or customer financial data. Conversations start with the process, the systems of record and who may approve production changes. This page does not invent client logos, audit outcomes or regulatory certifications.",
@@ -86,7 +86,7 @@ export const industries: Industry[] = [
     card: "Booking, availability and channel integrations with clear failure handling.",
     seoTitle: "Travel and Hospitality Technology Services | QNVO Technologies",
     description:
-      "Discuss booking platforms, channel APIs and guest-facing sites with QNVO Technologies. Uptime SLAs are agreed in writing if at all — not invented on this page.",
+      "Booking platforms, channel APIs and guest sites with QNVO Technologies. Uptime SLAs only if agreed in writing — not invented here.",
     h1: "Technology Services for Travel and Hospitality",
     summary:
       "Travel and hospitality work centers on availability, booking and the hand-off to operations. API contracts, idempotency and partner rate limits matter as much as the guest UI. This page does not invent occupancy metrics or channel-manager endorsements.",
@@ -119,7 +119,7 @@ export const industries: Industry[] = [
     card: "Careful handling of sensitive data, access and change control.",
     seoTitle: "Healthcare Technology Services | QNVO Technologies",
     description:
-      "Discuss software, security and backup for healthcare and pharmaceutical workflows with QNVO Technologies. Clinical claims and certifications are not published on this page.",
+      "Software, security and backup for healthcare and pharma with QNVO Technologies. Clinical claims and certifications are not published here.",
     h1: "Technology Services for Healthcare and Pharmaceuticals",
     summary:
       "Healthcare and pharmaceutical conversations emphasize data classification, access control and auditable change. QNVO Technologies does not practice medicine and does not sell clinical outcomes. Engagements stay inside the systems and environments you authorize.",
@@ -152,7 +152,7 @@ export const industries: Industry[] = [
     card: "Traceable software changes and data platforms around regulated products.",
     seoTitle: "Medical Devices and Diagnostics Software | QNVO Technologies",
     description:
-      "Discuss software and data platforms around medical devices and diagnostics with QNVO Technologies. Device certification and clinical validation are not sold on this website.",
+      "Software and data platforms for medical devices and diagnostics with QNVO Technologies. Device certification is not sold on this site.",
     h1: "Technology Services for Medical Devices and Diagnostics",
     summary:
       "Device and diagnostics adjacent software needs traceable changes, clear ownership of configurations and careful interfaces to instruments or lab systems. QNVO Technologies does not claim to certify devices. Scope stays with the software and data paths you authorize.",
@@ -251,7 +251,7 @@ export const industries: Industry[] = [
     card: "Multi-site systems, migrations and operational tooling around the plant.",
     seoTitle: "Manufacturing Technology Services | QNVO Technologies",
     description:
-      "Discuss industrial software, cloud migration and multi-site networking patterns with QNVO Technologies. Plant uptime warranties are not invented on this page.",
+      "Industrial software, cloud migration and multi-site networking with QNVO Technologies. Plant uptime warranties are not invented here.",
     h1: "Technology Services for Manufacturing and Industrial",
     summary:
       "Manufacturing work connects office systems, plant floors and suppliers. Projects succeed when the workflow and site constraints are written down first. QNVO Technologies does not claim to run your production line; it discusses the software and infrastructure scopes you authorize.",
@@ -350,7 +350,7 @@ export const industries: Industry[] = [
     card: "Accessible, documented systems with clear procurement boundaries.",
     seoTitle: "Public Sector Technology Services | QNVO Technologies",
     description:
-      "Discuss public-sector websites, platforms and security work with QNVO Technologies. Government contract vehicles and clearances are not invented on this page.",
+      "Public-sector websites, platforms and security with QNVO Technologies. Contract vehicles and clearances are not invented on this page.",
     h1: "Technology Services for Government and Public Sector",
     summary:
       "Public-sector engagements emphasize accessibility, documentation and systems the public or staff can trust. The CSM platform case study on the Work page describes one security-management pattern in general terms. This industries page does not claim contract awards or clearances.",
@@ -383,7 +383,7 @@ export const industries: Industry[] = [
     card: "Launch-ready platforms, content sites and scaling patterns for events.",
     seoTitle: "Gaming and Entertainment Technology | QNVO Technologies",
     description:
-      "Discuss entertainment platforms, content sites and launch scaling with QNVO Technologies. Player counts and chart rankings are not promised on this website.",
+      "Entertainment platforms, content sites and launch scaling with QNVO Technologies. Player counts and chart rankings are not promised.",
     h1: "Technology Services for Gaming and Entertainment",
     summary:
       "Gaming and entertainment work often pairs content experiences with backends that must survive launches and spikes. Scope stays honest about what can be load-tested and what depends on third-party stores or CDNs. This page does not invent player metrics.",

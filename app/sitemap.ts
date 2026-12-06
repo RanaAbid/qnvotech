@@ -40,7 +40,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/reviews/", priority: 0.7, changeFrequency: "monthly" },
     { path: "/faq/", priority: 0.6, changeFrequency: "monthly" },
     { path: "/contact/", priority: 0.8, changeFrequency: "monthly" },
-    // Lead pages exist in the repo but package §4c/§6 says do NOT add them yet.
+    { path: "/free-website-audit/", priority: 0.8, changeFrequency: "weekly" },
+    { path: "/book-consultation/", priority: 0.8, changeFrequency: "weekly" },
+    { path: "/pricing/", priority: 0.8, changeFrequency: "weekly" },
   ];
 
   const primary = primaryPaths.map(({ path, priority, changeFrequency }) => ({
