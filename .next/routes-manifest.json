@@ -103,6 +103,18 @@
       "regex": "^(?!/_next)/process/(?:/)?$"
     },
     {
+      "source": "/services/ai-agents",
+      "destination": "/services/ai-agent-development/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/services/ai-agents(?:/)?$"
+    },
+    {
+      "source": "/services/ai-agents/",
+      "destination": "/services/ai-agent-development/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/services/ai-agents/(?:/)?$"
+    },
+    {
       "source": "/products/ayrochat",
       "destination": "/products/qnvochat/",
       "statusCode": 308,

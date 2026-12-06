@@ -358,6 +358,16 @@
         "permanent": true
       },
       {
+        "source": "/services/ai-agents",
+        "destination": "/services/ai-agent-development/",
+        "permanent": true
+      },
+      {
+        "source": "/services/ai-agents/",
+        "destination": "/services/ai-agent-development/",
+        "permanent": true
+      },
+      {
         "source": "/products/ayrochat",
         "destination": "/products/qnvochat/",
         "permanent": true
