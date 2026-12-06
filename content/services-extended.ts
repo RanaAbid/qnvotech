@@ -1146,7 +1146,7 @@ export const extendedServiceCatalog: Service[] = [
     card: "IoT solutions for connected device workflows with security and update constraints written into the scope.",
     seoTitle: "IoT Solutions & Connected Device Services | QNVO Technologies",
     description:
-      "IoT and connected-device services for workflows, security and updates in scope. Discuss IoT software with QNVO Technologies.";
+      "IoT and connected-device services for workflows, security and updates in scope. Discuss IoT software with QNVO Technologies.",
     h1: "IoT Solutions and Connected Device Services",
     summary:
       "IoT solutions at QNVO Technologies means planning software and integration for connected devices so you can collect, secure and act on data you are allowed to own. It is for teams that can describe the device, the network path and who maintains firmware or field hardware. Contact QNVO Technologies about the workflow. This page does not promise device volumes, global coverage or that every industrial protocol is already certified. Hardware procurement, certifications and fees belong in a written agreement.",

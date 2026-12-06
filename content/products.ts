@@ -418,7 +418,7 @@ export const products: Product[] = [
       "QNVO Dump is a focused mobile app for capturing and organizing thoughts through text or voice, with local persistence. It is practical everyday software for people who need a fast place to put an idea.",
     seoTitle: "QNVO Dump | Thought Capture Mobile App | QNVO Technologies",
     seoDescription:
-      "QNVO Dump: mobile app for capturing thoughts by text or voice with local persistence. Store availability belongs on the listing.";
+      "QNVO Dump: mobile app for capturing thoughts by text or voice with local persistence. Store availability belongs on the listing.",
     status: "mobile",
     statusLabel: "Mobile app",
     appCta: "Discuss Dump access",
