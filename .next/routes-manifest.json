@@ -115,6 +115,54 @@
       "regex": "^(?!/_next)/services/ai-agents/(?:/)?$"
     },
     {
+      "source": "/index.html",
+      "destination": "/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/index\\.html(?:/)?$"
+    },
+    {
+      "source": "/about.html",
+      "destination": "/about/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/about\\.html(?:/)?$"
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/contact/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/contact\\.html(?:/)?$"
+    },
+    {
+      "source": "/insights.html",
+      "destination": "/insights/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/insights\\.html(?:/)?$"
+    },
+    {
+      "source": "/services.html",
+      "destination": "/services/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/services\\.html(?:/)?$"
+    },
+    {
+      "source": "/services/calling-agent.html",
+      "destination": "/services/ai-agent-development/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/services/calling-agent\\.html(?:/)?$"
+    },
+    {
+      "source": "/services/websites.html",
+      "destination": "/services/web-development/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/services/websites\\.html(?:/)?$"
+    },
+    {
+      "source": "/services/automation.html",
+      "destination": "/services/ai-automation/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/services/automation\\.html(?:/)?$"
+    },
+    {
       "source": "/products/ayrochat",
       "destination": "/products/qnvochat/",
       "statusCode": 308,
