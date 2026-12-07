@@ -64,20 +64,19 @@ export default function AboutPage() {
         }),
       ]}
     >
-      <section className="about-who bg-white py-14 md:py-20">
-        <Container className="grid items-start gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(16rem,22rem)]">
-          <Reveal variant="left">
+      <section className="about-who about-who--editorial" aria-labelledby="about-who-heading">
+        <Container className="about-who__grid">
+          <Reveal variant="left" className="about-who__copy">
             <p className="anim-eyebrow eyebrow">{aboutIntro.eyebrow}</p>
-            <h2 className="anim-title mt-3 font-display text-[1.75rem] font-bold md:text-[2.35rem]">{aboutIntro.title}</h2>
-            <div className="anim-copy mt-5 grid gap-4 text-lg leading-relaxed">
+            <h2 id="about-who-heading" className="anim-title about-who__title">
+              {aboutIntro.title}
+            </h2>
+            <div className="anim-copy about-who__body">
               {aboutIntro.body.map((paragraph) => (
                 <p key={paragraph.slice(0, 48)}>{paragraph}</p>
               ))}
             </div>
-            <blockquote className="about-quote mt-8">
-              <p>{aboutPullQuote}</p>
-            </blockquote>
-            <p className="anim-cta mt-8 flex flex-wrap gap-x-5 gap-y-2">
+            <p className="anim-cta about-who__links">
               <TextLink href={contactHref({ topic: "about" })} arrow>
                 Discuss a project
               </TextLink>
@@ -86,80 +85,122 @@ export default function AboutPage() {
               </TextLink>
             </p>
           </Reveal>
-          <Reveal variant="right">
-            <div className="about-logo-card soft-card p-5 md:p-6">
+
+          <Reveal variant="right" className="about-who__aside">
+            <aside className="about-brand-panel">
+              <div className="about-brand-panel__mark" aria-hidden="true">
+                <span>Q</span>
+                <span>N</span>
+                <span>V</span>
+                <span>O</span>
+              </div>
               <OptimizedImage
                 base="/logo/qnvo-logo-full-lockup-transparent"
                 alt="QNVO Technologies"
                 width={448}
                 height={280}
-                sizes="(min-width: 1024px) 352px, 100vw"
-                className="h-auto w-full"
+                sizes="(min-width: 1024px) 320px, 100vw"
+                className="about-brand-panel__logo"
               />
-              <p className="mt-4 text-sm leading-relaxed text-slate">{tagline}</p>
+              <p className="about-brand-panel__tagline">{tagline}</p>
+              <p className="about-brand-panel__chip">Written scope first</p>
+            </aside>
+          </Reveal>
+        </Container>
+      </section>
+
+      <section className="about-quote-band" aria-label="Pull quote">
+        <Container>
+          <Reveal variant="blur">
+            <blockquote className="about-quote about-quote--hero">
+              <span className="about-quote__mark" aria-hidden="true" />
+              <p>{aboutPullQuote}</p>
+            </blockquote>
+          </Reveal>
+        </Container>
+      </section>
+
+      <section className="about-name-band" aria-labelledby="about-name-heading">
+        <Container>
+          <Reveal>
+            <div className="about-name-band__intro">
+              <p className="anim-eyebrow eyebrow">The name</p>
+              <h2 id="about-name-heading" className="anim-title about-section-title">
+                What QNVO stands for
+              </h2>
+              <p className="anim-copy about-section-lede">
+                Quality • Next-Gen • Vision • Operations — four words that frame how work is discussed on this site.
+              </p>
             </div>
           </Reveal>
-        </Container>
-      </section>
-
-      <section className="bg-[#e8eef5] py-14 md:py-20" aria-labelledby="about-name-heading">
-        <Container>
-          <Reveal>
-            <p className="anim-eyebrow eyebrow">The name</p>
-            <h2 id="about-name-heading" className="anim-title mt-3 font-display text-[1.75rem] font-bold md:text-[2.25rem]">
-              What QNVO stands for
-            </h2>
-            <p className="anim-copy mt-4 text-lg">Quality • Next-Gen • Vision • Operations — four words that frame how work is discussed on this site.</p>
-          </Reveal>
-          <Reveal className="stagger-host mt-8 grid gap-4 sm:grid-cols-2" variant="scale">
+          <Reveal className="about-letter-rail stagger-host" variant="scale">
             {letters.map((item) => (
-              <article key={item.term} className="soft-card p-5 md:p-6">
-                <p className="step-index text-base">{item.term.slice(0, 1)}</p>
-                <h3 className="mt-3 font-display text-xl font-semibold text-navy">{item.term}</h3>
-                <p className="mt-2 leading-relaxed">{item.detail}</p>
+              <article key={item.term} className="about-letter">
+                <span className="about-letter__glyph" aria-hidden="true">
+                  {item.term.slice(0, 1)}
+                </span>
+                <div className="about-letter__body">
+                  <h3>{item.term}</h3>
+                  <p>{item.detail}</p>
+                </div>
               </article>
             ))}
           </Reveal>
         </Container>
       </section>
 
-      <section className="bg-white py-14 md:py-20" aria-labelledby="about-diff-heading">
+      <section className="about-diff" aria-labelledby="about-diff-heading">
         <Container>
           <Reveal>
-            <p className="anim-eyebrow eyebrow">Approach</p>
-            <h2 id="about-diff-heading" className="anim-title mt-3 font-display text-[1.75rem] font-bold md:text-[2.25rem]">
-              What actually makes this different
-            </h2>
-            <p className="anim-copy mt-4 text-lg">
-              Not a buzzword list — the practices this site commits to in public. None of these items invent headcount, ratings or 24/7 coverage.
-            </p>
+            <div className="about-diff__intro">
+              <p className="anim-eyebrow eyebrow">Approach</p>
+              <h2 id="about-diff-heading" className="anim-title about-section-title">
+                What actually makes this different
+              </h2>
+              <p className="anim-copy about-section-lede">
+                Not a buzzword list — the practices this site commits to in public. None of these items invent
+                headcount, ratings or 24/7 coverage.
+              </p>
+            </div>
           </Reveal>
-          <Reveal className="stagger-host mt-8 grid gap-4 md:grid-cols-2" variant="rise">
+          <Reveal className="about-diff__list stagger-host" variant="rise">
             {aboutDifferentiators.map((item, index) => (
-              <article key={item.title} className="about-pillar soft-card p-6">
-                <p className="font-display text-sm font-bold tracking-[0.14em] text-blue">{String(index + 1).padStart(2, "0")}</p>
-                <h3 className="mt-3 font-display text-xl font-semibold text-navy">{item.title}</h3>
-                <p className="mt-3 leading-relaxed">{item.body}</p>
+              <article key={item.title} className="about-pillar">
+                <span className="about-pillar__index" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.body}</p>
+                </div>
               </article>
             ))}
           </Reveal>
         </Container>
       </section>
 
-      <section className="about-standards py-14 md:py-20" aria-labelledby="about-standards-heading">
-        <Container>
+      <section className="about-standards" aria-labelledby="about-standards-heading">
+        <div className="about-standards__glow" aria-hidden="true" />
+        <Container className="about-standards__inner">
           <Reveal>
             <p className="anim-eyebrow eyebrow text-amber">Standards</p>
-            <h2 id="about-standards-heading" className="anim-title mt-3 font-display text-[1.75rem] font-bold text-white md:text-[2.25rem]">
+            <h2
+              id="about-standards-heading"
+              className="anim-title about-section-title about-section-title--on-dark"
+            >
               The standards we hold the conversation to
             </h2>
-            <p className="anim-copy mt-4 text-lg text-offwhite">
-              These are working rules for how QNVO Technologies talks about delivery — not marketing awards or invented client scores.
+            <p className="anim-copy about-section-lede about-section-lede--on-dark">
+              These are working rules for how QNVO Technologies talks about delivery — not marketing awards or
+              invented client scores.
             </p>
           </Reveal>
-          <Reveal className="stagger-host mt-8 grid gap-4 sm:grid-cols-2" variant="scale">
-            {aboutStandards.map((item) => (
+          <Reveal className="about-standards__grid stagger-host" variant="scale">
+            {aboutStandards.map((item, index) => (
               <article key={item.title} className="about-standard-card">
+                <span className="about-standard-card__index" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
                 <h3>{item.title}</h3>
                 <p>{item.body}</p>
               </article>
@@ -168,25 +209,25 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="bg-offwhite py-14 md:py-20" aria-labelledby="about-practice-heading">
-        <Container className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-          <Reveal variant="left">
+      <section className="about-practice" aria-labelledby="about-practice-heading">
+        <Container className="about-practice__grid">
+          <Reveal variant="left" className="about-practice__copy">
             <p className="anim-eyebrow eyebrow">{aboutPractice.kicker}</p>
-            <h2 id="about-practice-heading" className="anim-title mt-3 font-display text-[1.75rem] font-bold md:text-[2.25rem]">
+            <h2 id="about-practice-heading" className="anim-title about-section-title">
               {aboutPractice.title}
             </h2>
-            <p className="anim-copy mt-4 text-lg leading-relaxed">{aboutPractice.body}</p>
-            <p className="anim-cta mt-6">
+            <p className="anim-copy about-section-lede">{aboutPractice.body}</p>
+            <p className="anim-cta mt-8">
               <Link href="/how-we-deliver/" className="btn btn-blue">
                 How we deliver
               </Link>
             </p>
           </Reveal>
-          <Reveal variant="right">
+          <Reveal variant="right" className="about-practice__steps">
             <ol className="about-process-list">
               {processSteps.map((step, index) => (
                 <li key={step.title}>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
                   <div>
                     <h3>{step.title}</h3>
                     <p>{step.body}</p>
