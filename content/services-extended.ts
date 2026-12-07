@@ -820,7 +820,7 @@ export const extendedServiceCatalog: Service[] = [
     slug: "saas-development",
     title: "SaaS development",
     card: "SaaS product development for multi-tenant software with accounts, billing hooks and operational basics named in the written scope.",
-    seoTitle: "SaaS Product Development Company Services | QNVO Technologies",
+    seoTitle: "SaaS Product Development Services | QNVO Technologies",
     description:
       "SaaS development for multi-tenant products with accounts, billing hooks and ops basics in scope. Discuss with QNVO Technologies.",
     h1: "SaaS Product Development Company Services",
