@@ -57,6 +57,30 @@ const coreServiceSchema: Record<string, { name: string; description: string; ser
   },
 };
 
+/**
+ * Schema Name aligned to shortened `<title>` text (brand suffix removed).
+ * Keeps visible H1 / page copy unchanged — only Service JSON-LD `name`.
+ */
+const alignedServiceSchemaNames: Record<string, string> = {
+  "shopify-development": "Shopify Development Company",
+  "wordpress-development": "WordPress Development Company",
+  "cloud-devops": "Cloud DevOps & Infrastructure",
+  "it-helpdesk-support": "IT Helpdesk Support Services",
+  "ai-machine-learning": "AI & Machine Learning Services",
+  "digital-marketing": "Digital Marketing Services",
+  "saas-development": "SaaS Product Development Services",
+  "api-development-integration": "API Development & Integration",
+  "database-management": "Database Management Services",
+  "ui-ux-design": "UI UX Design Agency Services",
+  "iot-solutions": "IoT Solutions & Device Services",
+  "website-security-optimization": "Website Security & Optimization",
+};
+
+/** Derive schema Name from a page seoTitle by dropping the brand suffix. */
+export function schemaNameFromSeoTitle(seoTitle: string): string {
+  return seoTitle.replace(/\s*\|\s*QNVO Technologies\s*$/i, "").trim();
+}
+
 function normalizeDescription(description: string): string {
   return description.replace(/\s+/g, " ").trim();
 }
@@ -165,7 +189,7 @@ export function serviceNode(service: Service): Record<string, unknown> {
   const core = coreServiceSchema[service.slug];
   return {
     "@type": "Service",
-    name: core?.name ?? service.h1,
+    name: core?.name ?? alignedServiceSchemaNames[service.slug] ?? service.h1,
     description: core?.description ?? service.description,
     provider: { "@id": `${siteUrl}/#organization` },
     areaServed: "Worldwide",

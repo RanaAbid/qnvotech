@@ -4,7 +4,7 @@ import { Cta } from "@/components/Cta";
 import { InnerPage } from "@/components/InnerPage";
 import { Container, TextLink } from "@/components/ui";
 import { getIndustry, industries } from "@/content/industries";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, schemaNameFromSeoTitle } from "@/lib/seo";
 import { absoluteUrl, siteUrl } from "@/lib/site";
 import { contactHref } from "@/lib/contact-links";
 
@@ -30,6 +30,12 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
   const industry = getIndustry(slug);
   if (!industry) notFound();
 
+  // Align Travel & Hospitality schema Name with shortened title; leave other industries unchanged.
+  const schemaName =
+    industry.slug === "travel-hospitality"
+      ? schemaNameFromSeoTitle(industry.seoTitle)
+      : industry.h1;
+
   return (
     <InnerPage
       crumbs={[
@@ -43,7 +49,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
       extraGraph={[
         {
           "@type": "WebPage",
-          name: industry.h1,
+          name: schemaName,
           url: absoluteUrl(`/industries/${industry.slug}/`),
           description: industry.description,
           isPartOf: { "@id": `${siteUrl}/#website` },

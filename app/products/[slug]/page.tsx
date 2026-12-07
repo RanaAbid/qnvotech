@@ -14,7 +14,13 @@ import {
 import { Container, TextLink } from "@/components/ui";
 import { productBySlug, productSlugs, products } from "@/content/products";
 import { services } from "@/lib/data";
-import { faqNode, pageMetadata, softwareApplicationNode, webPageNode } from "@/lib/seo";
+import {
+  faqNode,
+  pageMetadata,
+  schemaNameFromSeoTitle,
+  softwareApplicationNode,
+  webPageNode,
+} from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 import { contactHref } from "@/lib/contact-links";
 
@@ -45,6 +51,9 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
     .filter((service): service is NonNullable<typeof service> => Boolean(service));
 
   const appHost = product.appUrl ? product.appUrl.replace(/^https?:\/\//, "").replace(/\/$/, "") : null;
+  // Align SecureDesk schema Name with shortened title; leave other products unchanged.
+  const schemaName =
+    product.slug === "securedesk-ai" ? schemaNameFromSeoTitle(product.seoTitle) : product.name;
 
   return (
     <InnerPage
@@ -58,12 +67,12 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
       lede={product.tagline}
       extraGraph={[
         webPageNode({
-          name: product.name,
+          name: schemaName,
           description: product.seoDescription,
           path: `/products/${product.slug}/`,
         }),
         softwareApplicationNode({
-          name: product.name,
+          name: schemaName,
           description: product.description,
           path: `/products/${product.slug}/`,
           applicationUrl: product.appUrl ?? absoluteUrl("/contact/"),
