@@ -3,12 +3,11 @@ import { industries } from "@/content/industries";
 import { insights } from "@/content/insights";
 import { products } from "@/content/products";
 import { services } from "@/lib/data";
-import { absoluteUrl, contentUpdated, legalPagesIndexable } from "@/lib/site";
+import { absoluteUrl, legalPagesIndexable } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date(`${contentUpdated}T00:00:00.000Z`);
-  // Package §4c publish date for the four insights (owner-approved 2026-12-04).
-  const insightsPublished = new Date("2026-12-04T00:00:00.000Z");
+  // Build/deploy time — avoids a stale hardcoded lastmod across every URL.
+  const lastModified = new Date();
 
   const primaryPaths: Array<{ path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }> = [
     { path: "/", priority: 1, changeFrequency: "weekly" },
@@ -56,7 +55,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter((article) => !article.draft)
     .map((article) => ({
       url: absoluteUrl(`/insights/${article.slug}/`),
-      lastModified: insightsPublished,
+      lastModified,
       changeFrequency: "monthly" as const,
       priority: 0.7,
     }));

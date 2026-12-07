@@ -84,7 +84,7 @@ export const industries: Industry[] = [
     slug: "travel-hospitality",
     title: "Travel and hospitality",
     card: "Booking, availability and channel integrations with clear failure handling.",
-    seoTitle: "Travel and Hospitality Technology Services | QNVO Technologies",
+    seoTitle: "Travel & Hospitality Technology | QNVO Technologies",
     description:
       "Booking platforms, channel APIs and guest sites with QNVO Technologies. Uptime SLAs only if agreed in writing — not invented here.",
     h1: "Technology Services for Travel and Hospitality",

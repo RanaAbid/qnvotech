@@ -280,7 +280,7 @@ export const products: Product[] = [
     tagline: "Human-first AI helpdesk for IT, security, cloud and operations teams.",
     description:
       "QNVO SecureDesk AI is an AI-assisted helpdesk for IT, security, cloud and operations teams. It brings email, web requests and chat into a support workflow where people remain responsible for decisions, approvals and audit history.",
-    seoTitle: "QNVO SecureDesk AI | Human-First AI Helpdesk | QNVO Technologies",
+    seoTitle: "QNVO SecureDesk AI Helpdesk | QNVO Technologies",
     seoDescription:
       "QNVO SecureDesk AI: human-first helpdesk for IT, security, cloud and operations — intake, triage, approvals and audit history.",
     status: "live",

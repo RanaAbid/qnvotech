@@ -586,7 +586,7 @@ const coreServiceCatalog: Service[] = [
     slug: "website-security-optimization",
     title: "Website security and optimization",
     card: "Website security and performance optimization — headers, forms, dependencies and page weight on a site you authorize us to inspect.",
-    seoTitle: "Website Security & Performance Optimization | QNVO Technologies",
+    seoTitle: "Website Security & Optimization | QNVO Technologies",
     description:
       "Website security and performance: headers, forms, dependencies and page weight on sites you authorize. Discuss hardening with QNVO.",
     h1: "Website Security and Performance Optimization Services",

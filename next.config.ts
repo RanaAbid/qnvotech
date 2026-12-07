@@ -50,6 +50,15 @@ const nextConfig: NextConfig = {
       { source: "/process/", destination: "/how-we-deliver/", permanent: true },
       { source: "/services/ai-agents", destination: "/services/ai-agent-development/", permanent: true },
       { source: "/services/ai-agents/", destination: "/services/ai-agent-development/", permanent: true },
+      // Legacy .html URLs (Search Console 404s)
+      { source: "/index.html", destination: "/", permanent: true },
+      { source: "/about.html", destination: "/about/", permanent: true },
+      { source: "/contact.html", destination: "/contact/", permanent: true },
+      { source: "/insights.html", destination: "/insights/", permanent: true },
+      { source: "/services.html", destination: "/services/", permanent: true },
+      { source: "/services/calling-agent.html", destination: "/services/ai-agent-development/", permanent: true },
+      { source: "/services/websites.html", destination: "/services/web-development/", permanent: true },
+      { source: "/services/automation.html", destination: "/services/ai-automation/", permanent: true },
       // Product slug rebrand: ayro* → qnvo*
       { source: "/products/ayrochat", destination: "/products/qnvochat/", permanent: true },
       { source: "/products/ayrochat/", destination: "/products/qnvochat/", permanent: true },

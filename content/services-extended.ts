@@ -10,7 +10,7 @@ export const extendedServiceCatalog: Service[] = [
     slug: "shopify-development",
     title: "Shopify development",
     card: "Shopify development company services for storefronts, theme work and app connections for catalogues you can operate after handover.",
-    seoTitle: "Shopify Development Company & Store Experts | QNVO Technologies",
+    seoTitle: "Shopify Development Company | QNVO Technologies",
     description:
       "Shopify development for storefronts, themes and apps. QNVO Technologies builds stores you can operate — no revenue guarantees.",
     h1: "Shopify Development Company Services",
@@ -92,7 +92,7 @@ export const extendedServiceCatalog: Service[] = [
     slug: "wordpress-development",
     title: "WordPress development",
     card: "WordPress development company services for WordPress sites and WooCommerce stores with clear templates, updates and editor handover.",
-    seoTitle: "WordPress Development Company & WooCommerce | QNVO Technologies",
+    seoTitle: "WordPress Development Company | QNVO Technologies",
     description:
       "WordPress and WooCommerce development. Themes, plugins and hosting named in a written scope with QNVO Technologies.",
     h1: "WordPress Development Company Services",
@@ -334,7 +334,7 @@ export const extendedServiceCatalog: Service[] = [
     slug: "cloud-devops",
     title: "Cloud and DevOps",
     card: "Cloud DevOps services for cloud environments, deployment pipelines and operational baselines — without invented uptime SLAs on this page.",
-    seoTitle: "Cloud DevOps & Cloud Infrastructure Services | QNVO Technologies",
+    seoTitle: "Cloud DevOps & Infrastructure | QNVO Technologies",
     description:
       "Cloud DevOps for environments, pipelines and operational baselines on accounts you authorize. No invented uptime SLAs here.",
     h1: "Cloud DevOps and Cloud Infrastructure Services",
@@ -496,7 +496,7 @@ export const extendedServiceCatalog: Service[] = [
     slug: "it-helpdesk-support",
     title: "IT helpdesk and support",
     card: "IT helpdesk support services with named coverage for systems you operate — not invented 24/7 claims on this page.",
-    seoTitle: "IT Helpdesk Support Services for Businesses | QNVO Technologies",
+    seoTitle: "IT Helpdesk Support Services | QNVO Technologies",
     description:
       "IT helpdesk and support with named coverage and response expectations in the agreement — not invented 24/7 claims.",
     h1: "IT Helpdesk and Business IT Support Services",
@@ -658,7 +658,7 @@ export const extendedServiceCatalog: Service[] = [
     slug: "ai-machine-learning",
     title: "AI and machine learning",
     card: "AI and machine learning development for a defined prediction or classification task with evaluation data you can provide.",
-    seoTitle: "AI and Machine Learning Development Services | QNVO Technologies",
+    seoTitle: "AI & Machine Learning Services | QNVO Technologies",
     description:
       "AI and machine learning for defined prediction or classification tasks with evaluation data you provide. Discuss applied AI with QNVO.",
     h1: "AI and Machine Learning Development Services",
@@ -739,7 +739,7 @@ export const extendedServiceCatalog: Service[] = [
     slug: "digital-marketing",
     title: "Digital marketing",
     card: "Digital marketing services for planning and setup of campaigns you authorize — without guaranteed rankings, leads or revenue on this page.",
-    seoTitle: "Digital Marketing Services & Campaign Setup | QNVO Technologies",
+    seoTitle: "Digital Marketing Services | QNVO Technologies",
     description:
       "Digital marketing campaign planning and setup you authorize. QNVO Technologies — no guaranteed rankings, leads or revenue.",
     h1: "Digital Marketing Services for Business Growth",
@@ -901,7 +901,7 @@ export const extendedServiceCatalog: Service[] = [
     slug: "api-development-integration",
     title: "API development and integration",
     card: "API development and system integration for HTTP APIs and connections with auth, error handling and documentation you authorize.",
-    seoTitle: "API Development & System Integration Services | QNVO Technologies",
+    seoTitle: "API Development & Integration | QNVO Technologies",
     description:
       "API development and system integration: HTTP APIs with auth, errors and docs. Connect systems you authorize with QNVO.",
     h1: "API Development and System Integration Services",
@@ -982,7 +982,7 @@ export const extendedServiceCatalog: Service[] = [
     slug: "database-management",
     title: "Database management",
     card: "Database management services for design, performance review and operational hygiene for data stores you authorize.",
-    seoTitle: "Database Management & Performance Services | QNVO Technologies",
+    seoTitle: "Database Management Services | QNVO Technologies",
     description:
       "Database management and database optimization services for design, performance review and operational hygiene on data stores you authorize.",
     h1: "Database Management and Optimization Services",
@@ -1063,7 +1063,7 @@ export const extendedServiceCatalog: Service[] = [
     slug: "ui-ux-design",
     title: "UI and UX design",
     card: "UI UX design services for interface structure, wireframes and UI design — without vanity awards or conversion guarantees.",
-    seoTitle: "UI UX Design Agency Services for Products | QNVO Technologies",
+    seoTitle: "UI UX Design Agency Services | QNVO Technologies",
     description:
       "UI and UX design for interface structure, wireframes and flows you can describe. QNVO Technologies — no vanity award promises.",
     h1: "UI and UX Design Services for Digital Products",
@@ -1144,7 +1144,7 @@ export const extendedServiceCatalog: Service[] = [
     slug: "iot-solutions",
     title: "IoT solutions",
     card: "IoT solutions for connected device workflows with security and update constraints written into the scope.",
-    seoTitle: "IoT Solutions & Connected Device Services | QNVO Technologies",
+    seoTitle: "IoT Solutions & Device Services | QNVO Technologies",
     description:
       "IoT and connected-device services for workflows, security and updates in scope. Discuss IoT software with QNVO Technologies.",
     h1: "IoT Solutions and Connected Device Services",
