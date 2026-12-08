@@ -308,6 +308,74 @@ export const insights: Insight[] = [
       },
     ],
   },
+  {
+    slug: "uae-zatca-e-invoicing-erp-deadlines",
+    title: "UAE and Saudi e-invoicing: the 2027 deadlines your ERP has to meet",
+    seoTitle: "UAE & ZATCA E-Invoicing Deadlines | QNVO Technologies",
+    description:
+      "UAE e-invoicing goes live 1 January 2027 and ZATCA Wave 25 integration is due 1 February 2027. What your ERP must do before both deadlines.",
+    focusKeyword: "UAE and Saudi e-invoicing deadlines",
+    publishedAt: "2026-12-08",
+    draft: false,
+    relatedServiceSlug: "erp-solutions",
+    relatedServiceLabel: "ERP solutions",
+    sections: [
+      {
+        heading: "Two deadlines, thirty-one days apart",
+        paragraphs: [
+          "From 1 January 2027, large businesses in the UAE must issue e-invoices. Thirty-one days later, on 1 February 2027, the next wave of Saudi businesses must have their invoicing systems integrated with ZATCA's Fatoora platform. Two countries, two deadlines, one quarter — and the same change behind both: an invoice stops being a document you send and becomes structured data.",
+          "If your ERP issues invoices to customers in the UAE or Saudi Arabia, these dates are now project dates, not news items. The work sits in the system: formats, provider appointments, onboarding, and testing.",
+        ],
+      },
+      {
+        heading: "The UAE deadline: who it catches and when",
+        paragraphs: [
+          "Businesses with annual revenue of AED 50 million or more go first. They had to appoint an Accredited Service Provider (ASP) by 30 October 2026 — that date has already passed — and must issue e-invoices from 1 January 2027. If you are in that group without a provider yet, you are already late on the first step.",
+          "Businesses below AED 50 million follow next: appoint an ASP by 31 March 2027 and go live by 1 July 2027. Government entities go live on 1 October 2027. The mandate covers business-to-business and business-to-government transactions, whether or not the business is VAT-registered. Business-to-consumer sales are excluded for now.",
+          "An e-invoice in the UAE is structured invoice data, reported to the Federal Tax Authority (FTA). A PDF emailed to a customer is not an e-invoice — neither is a Word file, an image, a scan, or an email. The invoice must be a PINT AE document, structured XML built to the UAE's Peppol specification, exchanged over the Peppol network through an Accredited Service Provider, which validates it, sends it to your customer's provider, and reports the tax data to the FTA in near real time. There is no government portal and no direct connection to the FTA. Invoices and credit notes must be issued within 14 days of the transaction, and a system failure must be notified to the FTA within two business days.",
+        ],
+      },
+      {
+        heading: "ZATCA Wave 25: the net now reaches smaller businesses",
+        paragraphs: [
+          "Saudi e-invoicing runs in phases. Phase 1 (Generation), in force since 4 December 2021, requires a compliant solution with the required fields, including a QR code, and bans handwritten and spreadsheet-made invoices. Phase 2 (Integration) rolls out in waves set by VAT-subject revenue.",
+          "On 24 July 2026, ZATCA announced Wave 25: every taxpayer whose revenue subject to VAT exceeded SAR 187,500 in 2022, 2023, 2024 or 2025 must integrate with the Fatoora platform by no later than 1 February 2027. ZATCA notifies the targeted taxpayers directly, at least six months ahead — check your own notification, because the date in it is the one that binds you. Any single year counts: a business that crossed SAR 187,500 in 2022 and fell below it afterwards is still in Wave 25.",
+          "Wave 24 covered revenue above SAR 375,000; Wave 25 halves that figure, reaching businesses averaging about SAR 15,625 a month in taxable sales.",
+          "Phase 2 adds a prescribed invoice format, security elements, and live integration with Fatoora. Invoices go out as XML (or PDF/A-3 with the XML embedded), each carrying a UUID, a hash of the previous invoice, and a cryptographic stamp issued by ZATCA. Every device issuing invoices under your VAT number must be onboarded, and the QR code is required on all invoices.",
+          "Standard tax invoices, mainly business-to-business, go through clearance: ZATCA validates the invoice in real time and returns it stamped before it reaches the buyer. Simplified invoices, mainly to consumers — or to a business customer below SAR 1,000 — reach the customer at once and must be reported within 24 hours. An invoice that fails clearance never reaches the buyer.",
+        ],
+      },
+      {
+        heading: "What your ERP must do before the deadlines",
+        paragraphs: [
+          "Start with scope. Work out which phase or wave catches you: the UAE revenue test and the ZATCA notification, not this year's run rate.",
+          "For the UAE, appoint an Accredited Service Provider if you have not already, and confirm your Peppol endpoint — the electronic address your customers' providers use to reach you. For Saudi Arabia, onboard every solution and device issuing invoices under your VAT number to Fatoora, and confirm the cryptographic stamp is in place. Confirm your ERP outputs the required format for each country: PINT AE XML for the UAE, and ZATCA's XML with UUID, hash chaining, and QR code for Saudi Arabia. An ERP serving both markets needs two configurations, not one — the UAE format carries no QR code.",
+          "Clean your master data before you test anything. Buyer VAT numbers and addresses feed straight into the invoice XML, so a wrong VAT number is now a failed invoice, not a typo on a printout. Test every invoice type — standard, simplified, credit note, debit note — and confirm the clearance and reporting responses. And plan for failure: know how you will notify the FTA within two business days if the UAE system goes down, and how your Saudi setup behaves offline.",
+          "Corrections go through credit and debit notes in the same flow as the original invoice — a posted invoice is never edited in place. And if you issue no more than 1,000 invoices a year, ZATCA offers its own issuing portal for taxpayers with no e-invoicing system; it covers issuing, not the rest of your billing.",
+        ],
+      },
+      {
+        heading: "What happens if you miss it",
+        paragraphs: [
+          "In the UAE, Cabinet Decision 173 of 2026 sets the penalty for failing to implement e-invoicing at AED 5,000 at first, then AED 5,000 a month, capped at AED 50,000 in any 12 consecutive months, with the clock running from your go-live date. In Saudi Arabia, ZATCA's published violations schedule starts the fine for failing to issue electronic invoices at SAR 5,000, and for deleting or amending an e-invoice after issuance at SAR 10,000.",
+          "The operational consequence lands before any fine. In Saudi Arabia, an invoice that fails clearance cannot be sent to the buyer, so a broken integration stops billing on the day. In the UAE, an invoice that never passes through an accredited provider is not one your customer can process.",
+        ],
+      },
+      {
+        heading: "What to check in your ERP this week",
+        paragraphs: [
+          "Check which UAE phase and which ZATCA wave applies to you, and whether the notification or appointment behind it is done. Check whether your ERP produces PINT AE XML for the UAE and ZATCA-compliant XML with UUID, hash, and QR code for Saudi Arabia. Check that every device issuing invoices under your VAT number is onboarded to Fatoora, and that your UAE provider appointment is in place. Check that buyer VAT numbers in your master data are correct. Run one standard invoice and one credit note end to end through each flow, and confirm the responses. If any check fails, that is the work for this week — the deadlines will not move to fit it.",
+        ],
+      },
+      {
+        heading: "How to start",
+        paragraphs: [
+          "If you want a second pair of eyes on the ERP side — the format, the integration, or the checklist above — email info@qnvotech.com, or send your website URL through the free website audit at qnvotech.com/free-website-audit/ and mention e-invoicing.",
+          "This article is general information about the two mandates, not tax advice. Rules change, and your own notification from ZATCA or the UAE Federal Tax Authority is the document that binds you — confirm your obligations with your tax advisor and the official FTA and ZATCA pages before acting.",
+        ],
+      },
+    ],
+  },
 ];
 
 export function insightsNewestFirst(): Insight[] {
