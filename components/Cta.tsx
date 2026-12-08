@@ -24,12 +24,15 @@ export function Cta({
                 {title}
               </h2>
               <p className="anim-copy mt-4 w-full text-lg leading-relaxed text-offwhite">{body}</p>
-              <div className="anim-cta mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link href={contactHref} className="btn btn-blue">
-                  Contact QNVO Technologies
+              <div className="anim-cta mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <Link href="/book-consultation/" className="btn btn-blue">
+                  Book a free consultation
                 </Link>
-                <Link href="/services/" className="btn btn-ghost">
-                  Explore our services
+                <Link href="/free-website-audit/" className="btn btn-white">
+                  Free website audit
+                </Link>
+                <Link href={contactHref} className="btn btn-ghost">
+                  Contact QNVO Technologies
                 </Link>
               </div>
             </div>
