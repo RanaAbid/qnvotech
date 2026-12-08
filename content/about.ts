@@ -11,7 +11,7 @@ export const aboutIntro = {
   title: "A technology services company that starts with a written scope",
   body: [
     "QNVO Technologies publishes this site so organizations can see the service areas, the limits of each page, and how a conversation starts. The name stands for Quality, Next-Gen, Vision and Operations.",
-    "Too many project conversations begin with slogans and end with unclear ownership. Here the opposite is intended: service pages state who they are for, what a typical scope can include, and what this site will not invent — client logos, prices, headcount, rankings or office addresses.",
+    "Too many project conversations begin with slogans and end with unclear ownership. Here the opposite is intended: service pages state who they are for, what a typical scope can include, and what this site will not invent — client logos, headcount, rankings or office addresses. Starter prices are published on /pricing/.",
     "Every engagement that continues past a conversation belongs in a separate agreement. The website, the contact form and a call do not create that agreement.",
   ],
 };

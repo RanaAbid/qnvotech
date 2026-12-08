@@ -13,7 +13,7 @@ export async function InnerPage({
 }: {
   crumbs: Crumb[];
   title: string;
-  lede: string;
+  lede: React.ReactNode;
   eyebrow?: string;
   extraGraph?: Record<string, unknown>[];
   children: React.ReactNode;

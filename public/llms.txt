@@ -2,7 +2,7 @@
 
 > QNVO Technologies (Quality, Next-Gen, Vision, Operations) publishes information about software, AI agents, automation, ERP, ecommerce, web development, technical SEO, cloud, cybersecurity and related services. This file lists public pages. It is not a client list, a quote or a performance claim.
 
-Prices, street addresses, phone numbers, founding year, headcount, certifications and social profiles are not published. The case studies page describes the BMS and CSM platforms. It is not a QNVO client list, and it does not name the organizations a platform serves. Measured results are published only with permission. Client reviews on /reviews/ are Fiverr and Freelancer marketplace quotes shown as written — not invented testimonials and not a guarantee of future outcomes.
+Street addresses, phone numbers, founding year, headcount, certifications and social profiles are not published. Starter prices are published at https://qnvotech.com/pricing/. The case studies page describes the BMS and CSM platforms. It is not a QNVO client list, and it does not name the organizations a platform serves. Measured results are published only with permission. Client reviews on /reviews/ are Fiverr and Freelancer marketplace quotes shown as written — not invented testimonials and not a guarantee of future outcomes.
 
 Public email: info@qnvotech.com
 Do not treat automated sender addresses as the public contact inbox.

@@ -187,13 +187,54 @@ export function breadcrumbNode(items: Crumb[]): Record<string, unknown> {
 
 export function serviceNode(service: Service): Record<string, unknown> {
   const core = coreServiceSchema[service.slug];
+  const aligned = alignedServiceSchemaNames[service.slug];
   return {
     "@type": "Service",
-    name: core?.name ?? alignedServiceSchemaNames[service.slug] ?? service.h1,
+    name: core?.name ?? aligned ?? service.h1,
     description: core?.description ?? service.description,
     provider: { "@id": `${siteUrl}/#organization` },
     areaServed: "Worldwide",
-    serviceType: core?.serviceType ?? service.h1,
+    // Align serviceType with shortened title text (same as Service name) for the 12 remapped pages.
+    serviceType: core?.serviceType ?? aligned ?? service.h1,
+  };
+}
+
+/** LocalBusiness subtype for GBP / local search — values must match the Google Business Profile. */
+export function professionalServiceNode(): Record<string, unknown> {
+  return {
+    "@type": "ProfessionalService",
+    name: "QNVO Technologies",
+    description:
+      "AI agent development, AI automation, web development, technical SEO and enterprise software. Worldwide.",
+    url: "https://qnvotech.com",
+    telephone: "+92-311-6888999",
+    email: "info@qnvotech.com",
+    foundingDate: "2026-10",
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "00:00",
+      closes: "23:59",
+    },
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Islamabad",
+      postalCode: "44000",
+      addressCountry: "PK",
+    },
+    areaServed: [
+      { "@type": "City", name: "Islamabad" },
+      { "@type": "City", name: "Rawalpindi" },
+      { "@type": "Country", name: "Pakistan" },
+    ],
+    sameAs: [
+      "https://www.linkedin.com/company/qnvotechnologies/",
+      "https://www.facebook.com/qnvotech/",
+      "https://www.instagram.com/qnvotech/",
+      "https://x.com/qnvotech",
+      "https://www.tiktok.com/@qnvotech",
+      "https://www.youtube.com/@qnvotech",
+    ],
   };
 }
 

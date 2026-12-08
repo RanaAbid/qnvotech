@@ -3,7 +3,7 @@ import { Cta } from "@/components/Cta";
 import { InnerPage } from "@/components/InnerPage";
 import { Reveal } from "@/components/Motion";
 import { OptimizedImage } from "@/components/OptimizedImage";
-import { Container, TextLink } from "@/components/ui";
+import { Container, LinkedProse, TextLink } from "@/components/ui";
 import {
   aboutDifferentiators,
   aboutIntro,
@@ -54,7 +54,12 @@ export default function AboutPage() {
       ]}
       eyebrow={aboutIntro.eyebrow}
       title="About QNVO Technologies"
-      lede="QNVO Technologies is a technology services company for software, AI, web, ecommerce, cloud and related work. This page states how we talk about that work — without inventing client proof, prices or office addresses."
+      lede={
+        <LinkedProse
+          tone="on-dark"
+          text="QNVO Technologies is a technology services company for software, AI, web, ecommerce, cloud and related work. This page states how we talk about that work — without inventing client proof or office addresses. Starter prices are published on /pricing/."
+        />
+      }
       extraGraph={[
         webPageNode({
           name: "About QNVO Technologies",
@@ -73,7 +78,9 @@ export default function AboutPage() {
             </h2>
             <div className="anim-copy about-who__body">
               {aboutIntro.body.map((paragraph) => (
-                <p key={paragraph.slice(0, 48)}>{paragraph}</p>
+                <p key={paragraph.slice(0, 48)}>
+                  <LinkedProse text={paragraph} />
+                </p>
               ))}
             </div>
             <p className="anim-cta about-who__links">

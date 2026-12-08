@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Cta } from "@/components/Cta";
 import { InnerPage } from "@/components/InnerPage";
 import { Reveal } from "@/components/Motion";
-import { Container, TextLink } from "@/components/ui";
+import { Container, LinkedProse, TextLink } from "@/components/ui";
 import {
   deliveryExpectations,
   deliveryPhases,
@@ -62,7 +62,7 @@ export default function HowWeDeliverPage() {
                   Clarity before code
                 </h2>
                 <p className="mt-4 text-lg leading-relaxed text-slate">
-                  Every engagement follows the same disciplined path — whether the work is an AI agent, a storefront, an ERP change or a hardening review. Timelines and fees live in the agreement, not on this page.
+                  <LinkedProse text="Every engagement follows the same disciplined path — whether the work is an AI agent, a storefront, an ERP change or a hardening review. Starter prices and timelines are published on /pricing/; final fees and timelines are confirmed in an agreement after discovery." />
                 </p>
                 <div className="mt-7 flex flex-wrap gap-3">
                   <Link href={contactHref({ topic: "process" })} className="btn btn-blue">
@@ -128,7 +128,9 @@ export default function HowWeDeliverPage() {
               <Reveal key={item.title} variant="scale">
                 <article className="deliver-expect-card">
                   <h3 className="font-display text-xl font-bold text-navy">{item.title}</h3>
-                  <p className="mt-3 leading-relaxed text-slate">{item.body}</p>
+                  <p className="mt-3 leading-relaxed text-slate">
+                    <LinkedProse text={item.body} />
+                  </p>
                 </article>
               </Reveal>
             ))}

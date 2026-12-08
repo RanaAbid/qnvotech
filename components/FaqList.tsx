@@ -1,4 +1,5 @@
 import type { Faq } from "@/lib/data";
+import { LinkedProse } from "@/components/ui";
 
 export function FaqList({ items }: { items: Faq[] }) {
   return (
@@ -14,7 +15,9 @@ export function FaqList({ items }: { items: Faq[] }) {
               −
             </span>
           </summary>
-          <p className="pb-4 leading-relaxed">{item.answer}</p>
+          <p className="pb-4 leading-relaxed">
+            <LinkedProse text={item.answer} />
+          </p>
         </details>
       ))}
     </div>

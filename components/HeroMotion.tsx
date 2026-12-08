@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { LogoStage } from "@/components/LogoStage";
 import { PictureFill } from "@/components/OptimizedImage";
+import { LinkedProse } from "@/components/ui";
 
 type HeroSlide = {
   id: string;
@@ -24,7 +25,7 @@ const slides: HeroSlide[] = [
     eyebrow: "AI, web development and SEO company",
     title: "AI Agent, Web Development & Technology Services Company",
     line: "Enterprise software, ERP and automation shaped around a written scope.",
-    copy: "QNVO Technologies is a technology services company for AI, web development, ecommerce, cloud, cybersecurity and technical SEO. Contact us to discuss a project. This site does not publish client names, prices or guaranteed search rankings.",
+    copy: "QNVO Technologies is a technology services company for AI, web development, ecommerce, cloud, cybersecurity and technical SEO. Contact us to discuss a project. Starter prices are published on /pricing/. This site does not publish client names or guaranteed search rankings.",
     primary: { href: "/contact/", label: "Discuss your project" },
     secondary: { href: "/services/", label: "Explore our services" },
     base: "/images/hero-systems",
@@ -190,7 +191,9 @@ export function HeroPanel() {
                   {slide.title}
                 </TitleTag>
                 <p className="hero-line mt-3 text-base font-semibold text-white sm:mt-4 sm:text-lg">{slide.line}</p>
-                <p className="hero-body mt-3 text-base leading-relaxed text-offwhite sm:mt-4 sm:text-lg">{slide.copy}</p>
+                <p className="hero-body mt-3 text-base leading-relaxed text-offwhite sm:mt-4 sm:text-lg">
+                  <LinkedProse text={slide.copy} tone="on-dark" />
+                </p>
                 <div className="hero-cta-row mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row">
                   <Link href={slide.primary.href} className="btn btn-blue" tabIndex={isOn ? undefined : -1}>
                     {slide.primary.label}

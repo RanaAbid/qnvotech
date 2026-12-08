@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CookiePreferencesButton } from "@/components/CookiePreferencesButton";
 import { OptimizedImage } from "@/components/OptimizedImage";
-import { Container } from "@/components/ui";
+import { Container, LinkedProse } from "@/components/ui";
 import { services, servicesInOrder } from "@/lib/data";
 import { contentUpdated, publicEmail, tagline } from "@/lib/site";
 
@@ -170,7 +170,10 @@ export function Footer() {
       <div className="site-footer-bar relative z-10">
         <Container className="site-footer-bar-inner">
           <p className="site-footer-copy">
-            © {copyrightYear} QNVO Technologies. No client names, prices or office addresses are published on this site.
+            <LinkedProse
+              tone="on-dark"
+              text={`© ${copyrightYear} QNVO Technologies. No client names or office addresses are published on this site. Prices are published on /pricing/.`}
+            />
           </p>
           <nav className="site-footer-legal" aria-label="Legal">
             {legal.map((item) => (

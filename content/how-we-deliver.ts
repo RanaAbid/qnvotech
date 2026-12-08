@@ -70,7 +70,7 @@ export const deliveryExpectations: DeliveryExpect[] = [
   },
   {
     title: "Honest non-promises",
-    body: "This site does not publish fees, rankings, uptime SLAs or invented client lists. Those belong in verified writing.",
+    body: "Starter prices are published on /pricing/. Rankings, uptime SLAs and invented client lists are not published as promises here — those belong in verified writing.",
   },
   {
     title: "Service-aware delivery",

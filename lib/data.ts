@@ -136,7 +136,7 @@ export const faqs: Faq[] = [
   {
     question: "Do you publish client names, prices or case studies?",
     answer:
-      "Prices, team size, founding year and testimonials are not published. The Work page presents BMS and CSM as platform case studies, plus illustrative use-case patterns. They are not framed as named QNVO client wins, and measured results are published only when they are real and permissioned.",
+      "Starter prices are published on /pricing/. Testimonials are published on /reviews/. Team size and founding year are not published. The Work page presents BMS and CSM as platform case studies, plus illustrative use-case patterns. They are not framed as named QNVO client wins, and measured results are published only when they are real and permissioned.",
   },
   {
     question: "Will you guarantee rankings, revenue or compliance?",

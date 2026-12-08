@@ -9,7 +9,7 @@ import { BackToTop } from "@/components/Motion";
 import { StructuredData } from "@/components/JsonLd";
 import { SkipLink } from "@/components/ui";
 import { DEFAULT_GA_MEASUREMENT_ID, resolveAnalyticsConfig } from "@/lib/analytics";
-import { organizationNode, websiteNode } from "@/lib/seo";
+import { organizationNode, professionalServiceNode, websiteNode } from "@/lib/seo";
 import { absoluteUrl, companyName, defaultDescription, siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -97,7 +97,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               "@media (max-width:1099px){.site-nav-bar{position:relative}.site-nav-desktop{display:none!important}.site-nav-inner{display:flex!important;align-items:center;width:100%;min-height:4rem;padding-right:4.25rem}.site-nav-actions{position:absolute!important;right:1rem;top:50%;z-index:5;transform:translateY(-50%);margin:0!important}.site-topline-inner{display:flex;flex-direction:column;align-items:flex-start;gap:.12rem}.site-topline-inner p{flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}}",
           }}
         />
-        <StructuredData data={[organizationNode(), websiteNode()]} />
+        <StructuredData data={[organizationNode(), websiteNode(), professionalServiceNode()]} />
         <div className="flex min-h-screen flex-col">
           <SkipLink />
           <Header />

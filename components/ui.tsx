@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Fragment } from "react";
 
 export function SkipLink() {
   return (
@@ -53,5 +54,39 @@ export function TextLink({ href, children, className = "", tone = "default", arr
     <Link href={href} className={classes}>
       {children}
     </Link>
+  );
+}
+
+const PATH_LINK_RE = /(\/pricing\/|\/reviews\/)/g;
+const PATH_LINK_LABELS: Record<string, string> = {
+  "/pricing/": "the pricing page",
+  "/reviews/": "the reviews page",
+};
+
+/** Turn /pricing/ and /reviews/ path tokens in prose into TextLinks. */
+export function LinkedProse({
+  text,
+  tone = "default",
+  className = "",
+}: {
+  text: string;
+  tone?: TextLinkProps["tone"];
+  className?: string;
+}) {
+  const parts = text.split(PATH_LINK_RE);
+  return (
+    <span className={className}>
+      {parts.map((part, index) => {
+        const label = PATH_LINK_LABELS[part];
+        if (label) {
+          return (
+            <TextLink key={`${part}-${index}`} href={part} tone={tone}>
+              {label}
+            </TextLink>
+          );
+        }
+        return <Fragment key={`t-${index}`}>{part}</Fragment>;
+      })}
+    </span>
   );
 }

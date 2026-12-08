@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { Cta } from "@/components/Cta";
 import { InnerPage } from "@/components/InnerPage";
 import { StructuredData } from "@/components/JsonLd";
-import { Container, TextLink } from "@/components/ui";
+import { Container, LinkedProse, TextLink } from "@/components/ui";
 import {
   formatInsightDate,
   getInsight,
@@ -69,7 +69,7 @@ export default async function InsightArticlePage({ params }: { params: Promise<{
                   <h2 className="font-display text-[1.75rem] font-bold text-navy md:text-[2rem]">{section.heading}</h2>
                   {section.paragraphs.map((paragraph) => (
                     <p key={paragraph} className="mt-4 text-lg leading-relaxed">
-                      {paragraph}
+                      <LinkedProse text={paragraph} />
                     </p>
                   ))}
                 </section>

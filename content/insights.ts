@@ -144,7 +144,7 @@ export const insights: Insight[] = [
         heading: "How to start a conversation",
         paragraphs: [
           "Bring a short map of the current process, the systems involved, and the failure that happens most often. That package helps a vendor say whether the work is configuration, integration, or a larger build.",
-          "Do not expect a fixed price from a website page. Fees and timelines belong in an agreement after the workflows are clear enough to estimate.",
+          "Starter prices are published on /pricing/. Final fees and timelines belong in an agreement after the workflows are clear enough to estimate.",
           "If you need help deciding the next step, describe the workflow and the ERP you use or plan to choose. A conversation can end without a project when the fit is poor, and that outcome is still useful.",
           "QNVO Technologies can discuss ERP solutions in that framing: defined workflows, clear integrations, and a written scope before delivery promises are made.",
           "Bring sample screenshots of the current workaround if you can share them safely. Concrete examples shorten discovery more than abstract statements about “complex processes.”",
