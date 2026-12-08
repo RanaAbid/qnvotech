@@ -27,7 +27,7 @@ Do not treat automated sender addresses as the public contact inbox.
 - [QNVO Voice](https://qnvotech.com/products/qnvovoice/): Role-aware AI interview demo with structured recruiter outcomes.
 - [QNVO BudgetIQ](https://qnvotech.com/products/budgetiq/): Local-first expense and income tracking mobile app.
 - [QNVO Dump](https://qnvotech.com/products/dump/): Focused mobile app for capturing thoughts by text or voice.
-- [Insights](https://qnvotech.com/insights/): Original writing linked to service pages. Four published articles (see Insights below).
+- [Insights](https://qnvotech.com/insights/): Original writing linked to service pages. Five published articles (see Insights below).
 - [Reviews](https://qnvotech.com/reviews/): Eleven marketplace client reviews from Fiverr (4.9 / 8) and Freelancer (5.0 / 3). Quotes shown as written; not a guarantee of future outcomes.
 - [FAQ](https://qnvotech.com/faq/): Services, worldwide availability, contact and non-promises.
 - [Contact](https://qnvotech.com/contact/): Form and info@qnvotech.com. A message is not a contract.
@@ -86,6 +86,7 @@ Do not treat automated sender addresses as the public contact inbox.
 - [Custom ERP software development: when it fits and when it does not](https://qnvotech.com/insights/custom-erp-software-development/): A practical guide to custom ERP software development: fit with existing systems, configuration vs custom build, and what belongs in a written scope. Published 2026-11-09.
 - [Enterprise software development services that stay tied to a written scope](https://qnvotech.com/insights/enterprise-software-development-services/): A planning guide for scoping enterprise software: users, data, integrations, and handover — without treating a website page as a contract. Published 2026-11-08.
 - [AI automation for business processes: design the hand-off first](https://qnvotech.com/insights/ai-automation-for-business-processes/): How to approach AI automation for business processes with documented steps, system hand-offs, and human checkpoints — without a savings guarantee. Published 2026-11-07.
+- [UAE & ZATCA E-Invoicing Deadlines](https://qnvotech.com/insights/uae-zatca-e-invoicing-erp-deadlines/): UAE and ZATCA e-invoicing deadlines and what they mean for ERP timelines. Published 2026-12-08.
 
 ## Legal
 
