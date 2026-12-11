@@ -9,7 +9,7 @@ const coreServiceCatalog: Service[] = [
     seoTitle: "Enterprise Software Development Company | QNVO Technologies",
     description:
       "Custom enterprise software for internal tools, portals and integrations. QNVO Technologies — worldwide; fees agreed in writing.",
-    h1: "Enterprise Software Development Company Services",
+    h1: "Enterprise Software Development Company",
     summary:
       "Enterprise software development at QNVO Technologies means designing and building custom systems for a defined business workflow, such as an internal tool, a portal or a connection to software you already run. It is for teams that can describe who will use the system, what data it must hold and which existing products it must respect. Contact QNVO Technologies to discuss requirements. Deliverables, fees and timelines are set in a project agreement, not on this page. This page describes the shape of the work. It is not a fixed package, a product license or a public price list.",
     problem:
@@ -93,7 +93,7 @@ const coreServiceCatalog: Service[] = [
       "AI agent development for bounded business tasks with approved data and human review. No autonomous outcomes or accuracy guarantees.",
     description:
       "AI agent development for bounded tasks with approved data and human review. Discuss with QNVO Technologies — no accuracy guarantees.",
-    h1: "AI Agent Development Company Services",
+    h1: "AI Agent Development Company & Services",
     summary:
       "AI agent development company services at QNVO Technologies mean software that can carry out a bounded task using instructions, approved data and tools you allow, then return a result a person can check. It is for teams with a repeatable task, known inputs and a clear definition of done. Contact QNVO Technologies to discuss AI agent software for business workflows. QNVO Technologies does not claim an agent that runs a business on its own, does not guarantee accuracy and does not publish a required model vendor on this website. Fees and timelines belong in a written agreement after the task boundary is clear.",
     problem:
@@ -257,7 +257,7 @@ const coreServiceCatalog: Service[] = [
     seoTitle: "ERP Solutions & ERP Integration Services | QNVO Technologies",
     description:
       "ERP solutions and integration for finance, inventory and operations. QNVO Technologies configures the ERP you use or choose.",
-    h1: "ERP Solutions and ERP Integration Services",
+    h1: "ERP Solutions & ERP Integration Services",
     summary:
       "ERP work at QNVO Technologies covers discussion, configuration and integration of enterprise resource planning workflows such as finance, inventory or operations. It is for organizations that already use an ERP or are choosing one and can describe the process the product must support. Contact QNVO Technologies before assuming a product fit. We do not claim to be a vendor partner on this website, do not name one product as the only option and do not publish migration guarantees or price lists here. Product choice, modules and fees belong in a written scope.",
     problem:
@@ -339,7 +339,7 @@ const coreServiceCatalog: Service[] = [
     seoTitle: "Ecommerce Website Development Company | QNVO Technologies",
     description:
       "Ecommerce development for catalogues, checkout and payments. QNVO Technologies builds stores you can operate after handover.",
-    h1: "Ecommerce Website Development Services",
+    h1: "Ecommerce Website Development Company",
     summary:
       "Ecommerce development covers the website and purchasing flow for selling online: catalogue structure, product information, checkout considerations and connections you specify, such as payment or shipping providers you already use. It is for businesses that can describe what they sell, where they sell and how an order should be handled after payment. Contact QNVO Technologies to discuss the catalogue. We do not promise revenue, conversion rates or a required store platform on this website. Platform choice, providers and fees belong in a written scope.",
     problem:
@@ -423,7 +423,7 @@ const coreServiceCatalog: Service[] = [
       "Web development company services for business websites — SEO-friendly structure, accessibility and speed. Built for organizations worldwide.",
     description:
       "Web development for business sites with SEO-friendly structure, accessibility and speed. QNVO Technologies — worldwide delivery.",
-    h1: "Web Development Company Services for Businesses",
+    h1: "Web Development Company for Businesses",
     summary:
       "Web development company services at QNVO Technologies mean planning and building a business website with server-rendered content, SEO-friendly structure, clear navigation and attention to accessibility and speed. It is for organizations that need a site people and search engines such as Google can read, with pages and forms you can operate after handover. Contact QNVO Technologies with the pages you need. This website describes the approach. It is not a client case study, a Lighthouse score promise, a Google ranking guarantee or an unlimited content engagement. Fees and timelines belong in a written agreement.",
     problem:
@@ -507,7 +507,7 @@ const coreServiceCatalog: Service[] = [
       "Technical SEO services for Google crawlability, metadata, structured data, internal links and page speed. No ranking guarantee.",
     description:
       "Technical SEO for Google crawlability, metadata, structured data, links and speed. QNVO Technologies — no ranking guarantees.",
-    h1: "Technical SEO Services for Google and Search Engines",
+    h1: "Technical SEO Services for Google",
     summary:
       "Technical SEO services for Google and other search engines make a website easier to crawl, understand and load. That includes indexation, metadata, structured data, internal links and performance on a domain you control — including Google Search Console properties you authorize. It is for teams that already have a site or are building one and can grant access to templates and hosting. Contact QNVO Technologies about the domain you control. QNVO Technologies does not guarantee Google rankings, traffic or a results position, does not buy links and does not invent reviews or schema that visitors cannot see. Fees belong in a written agreement.",
     problem:
@@ -589,7 +589,7 @@ const coreServiceCatalog: Service[] = [
     seoTitle: "Website Security & Optimization | QNVO Technologies",
     description:
       "Website security and performance: headers, forms, dependencies and page weight on sites you authorize. Discuss hardening with QNVO.",
-    h1: "Website Security and Performance Optimization Services",
+    h1: "Website Security & Optimization",
     summary:
       "Website security and optimization means reviewing how a site is exposed and how it performs, including transport, headers, form handling, dependencies and page weight, then agreeing what to change. It is for organizations that own a website and can provide review access to defined hosts and paths. Contact QNVO Technologies about the site you control. This is not a certification, a penetration-test badge, an uptime promise or a legal compliance guarantee. Scope and fees belong in a written agreement before fixes are treated as committed.",
     problem:

@@ -109,9 +109,11 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                   Watch demo
                 </a>
               ) : null}
-              <Link href={contactHref({ product: product.slug })} className="btn btn-outline">
-                Discuss access
-              </Link>
+              {product.appUrl ? (
+                <Link href={contactHref({ product: product.slug })} className="btn btn-outline">
+                  Discuss access
+                </Link>
+              ) : null}
             </div>
             {appHost ? (
               <p className="mt-4 text-sm text-slate">

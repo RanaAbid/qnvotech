@@ -13,7 +13,7 @@ export const extendedServiceCatalog: Service[] = [
     seoTitle: "Shopify Development Company | QNVO Technologies",
     description:
       "Shopify development for storefronts, themes and apps. QNVO Technologies builds stores you can operate — no revenue guarantees.",
-    h1: "Shopify Development Company Services",
+    h1: "Shopify Development Company",
     summary:
       "Shopify development company services at QNVO Technologies mean planning and building a Shopify storefront for a catalogue you can describe: theme structure, product templates, checkout considerations and app connections you authorize. It is for teams that can name what they sell, how orders are fulfilled and who will edit products after launch. Contact QNVO Technologies to discuss Shopify store development. This page does not promise revenue, conversion rates, Google rankings or a partner badge. Fees and timelines belong in a written agreement after the scope is clear.",
     problem:
@@ -95,7 +95,7 @@ export const extendedServiceCatalog: Service[] = [
     seoTitle: "WordPress Development Company | QNVO Technologies",
     description:
       "WordPress and WooCommerce development. Themes, plugins and hosting named in a written scope with QNVO Technologies.",
-    h1: "WordPress Development Company Services",
+    h1: "WordPress Development Company",
     summary:
       "WordPress development company services at QNVO Technologies mean planning and building a WordPress website or WooCommerce store with templates, content structure and plugins you authorize. It is for teams that need editable pages, SEO-friendly structure where scoped, a clear navigation model and a handover their editors can use. Contact QNVO Technologies about the pages or catalogue you need. This page does not promise Google rankings, sales or an unlimited plugin stack. Hosting, licenses and fees belong in a written agreement.",
     problem:
@@ -823,7 +823,7 @@ export const extendedServiceCatalog: Service[] = [
     seoTitle: "SaaS Product Development Services | QNVO Technologies",
     description:
       "SaaS development for multi-tenant products with accounts, billing hooks and ops basics in scope. Discuss with QNVO Technologies.",
-    h1: "SaaS Product Development Company Services",
+    h1: "SaaS Product Development Services",
     summary:
       "SaaS development at QNVO Technologies means designing and building a software product delivered over the web with accounts, roles and tenant boundaries you define. It is for teams that can describe the subscriber, the core workflow and who will operate the service after launch. Contact QNVO Technologies about the product. This page does not promise subscriber growth, uptime percentages or a required billing vendor. Hosting, compliance and fees belong in a written agreement.",
     problem:

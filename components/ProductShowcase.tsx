@@ -216,7 +216,7 @@ export function ProductCard({ product }: { product: Product }) {
                 {product.appCta}
               </a>
             ) : (
-              <Link href={contactHref({ topic: "products" })} className="btn btn-outline">
+              <Link href={contactHref({ product: product.slug })} className="btn btn-outline">
                 {product.appCta}
               </Link>
             )}

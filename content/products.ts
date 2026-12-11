@@ -135,11 +135,10 @@ export const products: Product[] = [
       "QNVO Chat is a WhatsApp AI workspace that keeps customer replies and the work around them in one place. It suits teams handling recurring questions, new leads, appointments and follow-ups — with human handover when a person needs to take over.",
     seoTitle: "QNVO Chat | WhatsApp AI Workspace | QNVO Technologies",
     seoDescription:
-      "QNVO Chat: WhatsApp AI workspace for replies, leads, appointments, follow-ups and human handover. Live product linked from this page.",
+      "QNVO Chat: WhatsApp AI workspace for replies, leads, appointments, follow-ups and human handover. Access discussed with QNVO Technologies.",
     status: "live",
     statusLabel: "Live product",
-    appUrl: "https://whatsapp.ayroflow.com/",
-    appCta: "Open QNVO Chat",
+    appCta: "Discuss access",
     demoVideo: "/videos/qnvo-chat-demo.mp4",
     demoVideoTitle: "QNVO Chat product walkthrough",
     heroImage: "/images/product-ayrochat",
@@ -176,7 +175,7 @@ export const products: Product[] = [
       {
         question: "Where do I open QNVO Chat?",
         answer:
-          "The live product is linked from this page. Account connection, WhatsApp requirements and commercial terms are confirmed with QNVO Technologies — not created by visiting the marketing site.",
+          "Use Discuss access on this page or the contact form. Account connection, WhatsApp requirements and commercial terms are confirmed with QNVO Technologies — not created by visiting the marketing site.",
       },
     ],
   },
@@ -192,8 +191,7 @@ export const products: Product[] = [
       "QNVO Link: WhatsApp voice agent with shared context, operator takeover and authorized MCP access. Private beta — admin-approved access.",
     status: "private-beta",
     statusLabel: "Private beta",
-    appUrl: "https://ayrolink.ayroflow.com/",
-    appCta: "Request QNVO Link access",
+    appCta: "Discuss access",
     heroImage: "/images/product-ayrolink",
     heroAlt: "Headset and laptop showing a live voice-agent call workspace",
     gallery: [
@@ -218,7 +216,7 @@ export const products: Product[] = [
       {
         question: "How do I join the private beta?",
         answer:
-          "Request access from the QNVO Link product link. An administrator approves access before you can link a WhatsApp account and use the agent.",
+          "Use Discuss access on this page or the contact form. An administrator approves access before you can link a WhatsApp account and use the agent.",
       },
       {
         question: "Does every call happen automatically?",
@@ -239,8 +237,7 @@ export const products: Product[] = [
       "QNVO B.R.A.I.N.: multi-agent platform for website support, WhatsApp, interviews, scheduling and lead research. Scope agreed in writing.",
     status: "live",
     statusLabel: "Live product",
-    appUrl: "https://brain.ayroflow.com/",
-    appCta: "Open B.R.A.I.N.",
+    appCta: "Discuss access",
     heroImage: "/images/product-brain",
     heroAlt: "Operations desk with multiple agent workflow screens",
     gallery: [
@@ -269,7 +266,7 @@ export const products: Product[] = [
       {
         question: "Where do I explore the platform?",
         answer:
-          "Open the live B.R.A.I.N. product link from this page. Tailored implementation still needs the workflow and systems written into a conversation with QNVO Technologies.",
+          "Use Discuss access on this page or the contact form. Tailored implementation still needs the workflow and systems written into a conversation with QNVO Technologies.",
       },
     ],
   },
@@ -285,8 +282,7 @@ export const products: Product[] = [
       "QNVO SecureDesk AI: human-first helpdesk for IT, security, cloud and operations — intake, triage, approvals and audit history.",
     status: "live",
     statusLabel: "Live product",
-    appUrl: "https://securedesk.ayroflow.com/",
-    appCta: "Open SecureDesk AI",
+    appCta: "Discuss access",
     heroImage: "/images/product-securedesk",
     heroAlt: "IT operations helpdesk with ticket queues on dual monitors",
     gallery: [
@@ -331,8 +327,7 @@ export const products: Product[] = [
       "QNVO Voice: live demo of role-aware AI interviews with structured recruiter outcomes. Hiring decisions stay with people — no prices here.",
     status: "live-demo",
     statusLabel: "Live demo",
-    appUrl: "https://ayrovoice.ayroflow.com/",
-    appCta: "Open QNVO Voice demo",
+    appCta: "Discuss access",
     heroImage: "/images/product-ayrovoice",
     heroAlt: "Interview desk with headset and structured candidate review screen",
     gallery: [
