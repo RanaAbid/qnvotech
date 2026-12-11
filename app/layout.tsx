@@ -109,7 +109,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <BackToTop />
         <CookieConsent />
         {/* GA4 + Clarity load only after analytics cookie consent (see Cookie Policy). */}
-        {!disabled ? <ConsentAnalytics gaId={gaId} /> : null}
+        {!disabled ? <ConsentAnalytics gaId={gaId} nonce={nonce} /> : null}
       </body>
     </html>
   );
