@@ -199,7 +199,7 @@ export function serviceNode(service: Service): Record<string, unknown> {
   };
 }
 
-/** LocalBusiness subtype for GBP / local search — values must match the Google Business Profile. */
+/** LocalBusiness subtype for local search. Phone is intentionally omitted — not published on the website. */
 export function professionalServiceNode(): Record<string, unknown> {
   return {
     "@type": "ProfessionalService",
@@ -207,7 +207,6 @@ export function professionalServiceNode(): Record<string, unknown> {
     description:
       "AI agent development, AI automation, web development, technical SEO and enterprise software. Worldwide.",
     url: "https://qnvotech.com",
-    telephone: "+92-311-6888999",
     email: "info@qnvotech.com",
     foundingDate: "2026-10",
     openingHoursSpecification: {
