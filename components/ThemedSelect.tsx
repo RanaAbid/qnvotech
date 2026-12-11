@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  useCallback,
   useEffect,
   useId,
   useLayoutEffect,
@@ -95,7 +96,7 @@ export function ThemedSelect({
   const selected = flat.find((item) => item.value === value);
   const display = selected?.label ?? placeholder;
 
-  function updatePanelBox() {
+  const updatePanelBox = useCallback(() => {
     const trigger = triggerRef.current;
     if (!trigger) return;
     const rect = trigger.getBoundingClientRect();
@@ -106,7 +107,7 @@ export function ThemedSelect({
       left: Math.max(8, left),
       width,
     });
-  }
+  }, [variant]);
 
   useLayoutEffect(() => {
     if (!open) {
@@ -121,7 +122,7 @@ export function ThemedSelect({
       window.removeEventListener("resize", onReposition);
       window.removeEventListener("scroll", onReposition, true);
     };
-  }, [open, variant]);
+  }, [open, updatePanelBox]);
 
   useEffect(() => {
     if (!open) return;
@@ -336,7 +337,9 @@ export function ThemedSelect({
         className={`field themed-select-trigger${invalid ? " is-invalid" : valid ? " is-valid" : ""}${
           !selected ? " is-placeholder" : ""
         }`}
+        role="combobox"
         aria-haspopup="listbox"
+        aria-autocomplete="list"
         aria-expanded={open}
         aria-controls={listId}
         aria-invalid={invalid || undefined}
