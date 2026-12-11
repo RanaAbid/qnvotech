@@ -101,14 +101,17 @@ export default function AboutPage() {
                 <span>V</span>
                 <span>O</span>
               </div>
-              <OptimizedImage
-                base="/logo/qnvo-logo-full-lockup-transparent"
-                alt="QNVO Technologies"
-                width={448}
-                height={280}
-                sizes="(min-width: 1024px) 320px, 100vw"
-                className="about-brand-panel__logo"
-              />
+              <div className="about-brand-panel__logo-wrap">
+                <OptimizedImage
+                  base="/logo/qnvo-logo-full-lockup-transparent"
+                  alt="QNVO Technologies"
+                  width={448}
+                  height={280}
+                  sizes="(min-width: 1024px) 320px, 100vw"
+                  className="about-brand-panel__logo"
+                  style={{ width: "100%", height: "100%" }}
+                />
+              </div>
               <p className="about-brand-panel__tagline">{tagline}</p>
               <p className="about-brand-panel__chip">Written scope first</p>
             </aside>
@@ -117,7 +120,14 @@ export default function AboutPage() {
       </section>
 
       <section className="about-quote-band" aria-label="Pull quote">
-        <Container>
+        <div className="about-quote-band__stage" aria-hidden="true">
+          <span className="about-quote-band__orb about-quote-band__orb--a" />
+          <span className="about-quote-band__orb about-quote-band__orb--b" />
+          <span className="about-quote-band__orb about-quote-band__orb--c" />
+          <span className="about-quote-band__sheen" />
+          <span className="about-quote-band__grid" />
+        </div>
+        <Container className="about-quote-band__inner">
           <Reveal variant="blur">
             <blockquote className="about-quote about-quote--hero">
               <span className="about-quote__mark" aria-hidden="true" />
@@ -128,7 +138,12 @@ export default function AboutPage() {
       </section>
 
       <section className="about-name-band" aria-labelledby="about-name-heading">
-        <Container>
+        <div className="about-name-band__stage" aria-hidden="true">
+          <span className="about-name-band__orb about-name-band__orb--a" />
+          <span className="about-name-band__orb about-name-band__orb--b" />
+          <span className="about-name-band__orb about-name-band__orb--c" />
+        </div>
+        <Container className="about-name-band__inner">
           <Reveal>
             <div className="about-name-band__intro">
               <p className="anim-eyebrow eyebrow">The name</p>
@@ -140,9 +155,10 @@ export default function AboutPage() {
               </p>
             </div>
           </Reveal>
-          <Reveal className="about-letter-rail stagger-host" variant="scale">
+          <Reveal className="about-letter-rail stagger-host" variant="rise">
             {letters.map((item) => (
               <article key={item.term} className="about-letter">
+                <span className="about-letter__glow" aria-hidden="true" />
                 <span className="about-letter__glyph" aria-hidden="true">
                   {item.term.slice(0, 1)}
                 </span>
@@ -187,10 +203,16 @@ export default function AboutPage() {
       </section>
 
       <section className="about-standards" aria-labelledby="about-standards-heading">
-        <div className="about-standards__glow" aria-hidden="true" />
+        <div className="about-standards__stage" aria-hidden="true">
+          <span className="about-standards__orb about-standards__orb--a" />
+          <span className="about-standards__orb about-standards__orb--b" />
+          <span className="about-standards__orb about-standards__orb--c" />
+          <span className="about-standards__sheen" />
+          <span className="about-standards__grid-fx" />
+        </div>
         <Container className="about-standards__inner">
           <Reveal>
-            <p className="anim-eyebrow eyebrow text-amber">Standards</p>
+            <p className="anim-eyebrow eyebrow about-standards__eyebrow">Standards</p>
             <h2
               id="about-standards-heading"
               className="anim-title about-section-title about-section-title--on-dark"
@@ -202,7 +224,7 @@ export default function AboutPage() {
               invented client scores.
             </p>
           </Reveal>
-          <Reveal className="about-standards__grid stagger-host" variant="scale">
+          <Reveal className="about-standards__grid stagger-host" variant="rise">
             {aboutStandards.map((item, index) => (
               <article key={item.title} className="about-standard-card">
                 <span className="about-standard-card__index" aria-hidden="true">
