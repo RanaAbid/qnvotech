@@ -105,9 +105,10 @@ export default function AboutPage() {
                 <OptimizedImage
                   base="/logo/qnvo-logo-full-lockup-transparent"
                   alt="QNVO Technologies"
-                  width={448}
-                  height={280}
-                  sizes="(min-width: 1024px) 320px, 100vw"
+                  width={720}
+                  height={450}
+                  sizes="(min-width: 1024px) 320px, min(720px, 92vw)"
+                  unoptimized
                   className="about-brand-panel__logo"
                   style={{ width: "100%", height: "100%" }}
                 />

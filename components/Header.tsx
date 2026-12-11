@@ -198,6 +198,7 @@ export function Header() {
               loading="eager"
               fetchPriority="high"
               sizes="121px"
+              unoptimized
               className="h-9 w-auto sm:h-10 md:h-11"
             />
           </Link>

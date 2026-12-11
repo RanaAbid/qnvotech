@@ -167,6 +167,7 @@ export function LogoGlobe({ className = "" }: { className?: string }) {
             width={320}
             height={116}
             sizes="(max-width: 700px) 200px, 260px"
+            unoptimized
             className="logo-globe-mark"
             priority={false}
           />

@@ -29,7 +29,7 @@ export function TeamCard({ member, variant = "compact", index = 0 }: Props) {
               slug={member.slug}
               name={member.name}
               facePosition={member.facePosition}
-              sizes="(min-width: 1024px) 180px, 40vw"
+              sizes="(min-width: 1024px) 180px, min(40vw, 280px)"
               priority
               className="transition duration-700 ease-out group-hover:scale-[1.06]"
             />

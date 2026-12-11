@@ -135,6 +135,7 @@ export function Footer() {
               width={121}
               height={44}
               sizes="121px"
+              unoptimized
               className="h-9 w-auto"
             />
           </Link>
