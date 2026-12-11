@@ -74,7 +74,7 @@ export const technologyGroups: TechnologyGroup[] = [
     title: "Cloud and delivery",
     shortTitle: "Cloud",
     summary: "Environments and pipelines on accounts you control — vendor-neutral in public copy.",
-    accent: "white",
+    accent: "deep",
     items: [
       "Public cloud accounts you already use or can contract with",
       "Infrastructure as code for reviewable changes",
