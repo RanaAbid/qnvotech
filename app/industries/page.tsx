@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Cta } from "@/components/Cta";
+import { IndustriesCatalog } from "@/components/IndustriesCatalog";
 import { InnerPage } from "@/components/InnerPage";
-import { Container, TextLink } from "@/components/ui";
 import { industries } from "@/content/industries";
 import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl, siteUrl } from "@/lib/site";
@@ -60,31 +60,13 @@ export default function IndustriesPage() {
         },
       ]}
     >
-      <section className="bg-[#e8eef5] py-16 md:py-24">
-        <Container>
-          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {industries.map((item) => (
-              <article key={item.slug} className="soft-card flex h-full flex-col p-6 md:p-8">
-                <h2 className="font-display text-xl font-semibold text-navy">
-                  <Link href={`/industries/${item.slug}/`} className="hover:text-blue">
-                    {item.title}
-                  </Link>
-                </h2>
-                <p className="mt-3 flex-1 leading-relaxed">{item.card}</p>
-                <p className="mt-6">
-                  <TextLink href={`/industries/${item.slug}/`} arrow>
-                    Read industry details
-                  </TextLink>
-                </p>
-              </article>
-            ))}
-          </div>
-          <p className="mt-12 text-lg leading-relaxed">
-            Do not see your sector listed? Describe the workflow on the{" "}
-            <TextLink href={contactHref({ topic: "industries" })}>contact page</TextLink>. A message starts a conversation — it is not a quote.
-          </p>
-        </Container>
-      </section>
+      <IndustriesCatalog
+        items={industries.map((item) => ({
+          slug: item.slug,
+          title: item.title,
+          card: item.card,
+        }))}
+      />
       <Cta
         title="Tell us about your sector."
         body="Share the systems, constraints and what is not working today. QNVO Technologies will say whether it fits a service area on this site."
