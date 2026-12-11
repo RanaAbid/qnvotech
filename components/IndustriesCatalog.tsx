@@ -119,7 +119,7 @@ function IndustryIcon({ slug }: { slug: string }) {
 
 function IndustryCard({ item, index }: { item: IndustryCatalogItem; index: number }) {
   const ref = useRef<HTMLAnchorElement>(null);
-  const tone = (index % 6) + 1;
+  const tone = (index % 3) + 1;
 
   function onMove(event: ReactPointerEvent<HTMLAnchorElement>) {
     const node = ref.current;

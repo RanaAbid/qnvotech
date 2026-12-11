@@ -18,7 +18,7 @@ export const technologyGroups: TechnologyGroup[] = [
     title: "Web and product interfaces",
     shortTitle: "Web & product",
     summary: "Server-rendered and component-driven interfaces when a custom web product is in scope.",
-    accent: "navy",
+    accent: "mist",
     items: [
       "TypeScript and JavaScript application code",
       "React and Next.js App Router sites",
@@ -36,7 +36,7 @@ export const technologyGroups: TechnologyGroup[] = [
     title: "Commerce and content platforms",
     shortTitle: "Commerce & CMS",
     summary: "Store and CMS platforms you can license and operate — chosen in the written scope.",
-    accent: "mist",
+    accent: "white",
     items: [
       "Shopify Online Store and theme workflows",
       "WordPress and WooCommerce",
@@ -55,7 +55,7 @@ export const technologyGroups: TechnologyGroup[] = [
     title: "APIs, data and automation",
     shortTitle: "APIs & data",
     summary: "Integrations and data paths with auth, retries and ownership made explicit.",
-    accent: "white",
+    accent: "mist",
     items: [
       "HTTP JSON APIs and webhooks",
       "OAuth, API keys or mutual TLS as named in scope",
@@ -74,7 +74,7 @@ export const technologyGroups: TechnologyGroup[] = [
     title: "Cloud and delivery",
     shortTitle: "Cloud",
     summary: "Environments and pipelines on accounts you control — vendor-neutral in public copy.",
-    accent: "deep",
+    accent: "white",
     items: [
       "Public cloud accounts you already use or can contract with",
       "Infrastructure as code for reviewable changes",
@@ -111,7 +111,7 @@ export const technologyGroups: TechnologyGroup[] = [
     title: "AI, mobile and connected devices",
     shortTitle: "AI & mobile",
     summary: "Applied only when the task, data boundary and device constraints are written down.",
-    accent: "navy",
+    accent: "white",
     items: [
       "Bounded AI agents with human review steps",
       "Model APIs or open models you can license",
