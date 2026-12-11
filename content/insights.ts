@@ -26,6 +26,8 @@ export type Insight = {
   draft: boolean;
   relatedServiceSlug: string;
   relatedServiceLabel: string;
+  /** Optional short anchor when linked from the related service page. */
+  serviceLinkLabel?: string;
   /** Lead paragraphs before the first H2. */
   intro?: string[];
   /** Optional bullets rendered after the first intro paragraph. */
@@ -37,6 +39,140 @@ export type Insight = {
 };
 
 export const insights: Insight[] = [
+  {
+    slug: "ai-agent-development-cost",
+    title: "AI agent development cost in 2026: an honest breakdown",
+    seoTitle: "AI Agent Development Cost in 2026 | QNVO Technologies",
+    description:
+      "What an AI agent really costs in 2026: published market ranges, what drives the price, running costs, build vs buy vs no-code, and QNVO's published tiers.",
+    focusKeyword: "AI agent development cost",
+    publishedAt: "2026-12-11",
+    updatedAt: "2026-12-11",
+    draft: false,
+    relatedServiceSlug: "ai-agent-development",
+    relatedServiceLabel: "AI agent development",
+    serviceLinkLabel: "what an AI agent costs",
+    intro: [
+      "Search \"AI agent development cost\" and you will find quotes from a few thousand dollars to several hundred thousand. Both ends exist, and neither helps you budget. This guide sets out what published 2026 pricing actually says, what drives an agent's price up or down, what it costs to run one after launch, and — because we publish our own prices — exactly where QNVO's tiers sit against those ranges.",
+    ],
+    sections: [
+      {
+        heading: "The short answer: published 2026 ranges",
+        paragraphs: [
+          "A 2026 benchmark comparing 44 published price pages from 39 companies found the median agency range for a **single-workflow AI agent is $20,000–$70,000**, with the lowest published MVP range at **$12,000–$22,000**. Other published 2026 tiering from AI development firms breaks it down by scope:",
+          "For context, Clutch's 2026 pricing data puts the typical AI project at $10,000–$49,999. Simple FAQ chatbots sit below agents (median published range $9,000–$30,000) because they answer from fixed content instead of deciding and acting in your systems. If a quote lands far outside these bands, the scope — not the label — is what differs.",
+        ],
+        table: {
+          headers: ["What you are building", "Typical published build range", "Typical timeline"],
+          rows: [
+            ["Proof of concept on one workflow", "$15,000–$40,000", "4–8 weeks"],
+            ["Narrow production agent (one job, a few tools, real users)", "$20,000–$45,000", "6–10 weeks"],
+            ["Agent that works from your documents and data (retrieval/RAG)", "$45,000–$100,000", "10–16 weeks"],
+            ["Advanced multi-agent system", "$100,000–$200,000", "4–7 months"],
+            ["Regulated or enterprise multi-agent system", "$180,000–$350,000+", "6–12+ months"],
+          ],
+        },
+      },
+      {
+        heading: "What you are actually paying for",
+        paragraphs: [
+          "An AI agent's bill has three parts, and only the first is the one most quotes talk about:",
+        ],
+        numbered: [
+          "**Build** — the harness around the model: tool integrations, knowledge preparation, approval rules, evaluation tests, logging, and the channel it lives in (website, WhatsApp, helpdesk, internal tool). You are mostly paying for connections and guardrails, not for the model itself.",
+          "**Run** — model usage per task, tool/search fees, hosting, and any vector store. This scales with volume: a five-step task on a mid-tier model can cost cents, so monthly run cost is tasks × cost per task, not a fixed licence.",
+          "**Upkeep** — model and price changes, re-running evaluations, monitoring failure cases, and fixes. Published guidance commonly puts maintenance at roughly 15–22% of the build price per year. Budget for it or the agent quietly degrades.",
+        ],
+      },
+      {
+        heading: "What drives the price up — and down",
+        paragraphs: [
+          "**Price goes up with:** the number of systems the agent must read from and especially write to; how much it may do without a person's approval; messy or permissioned data (retrieval over documents with access rules is its own project); multiple languages; compliance and audit-trail requirements; and a custom product UI instead of an existing channel.",
+          "**Price comes down with:** one bounded workflow instead of \"an agent for everything\"; approved knowledge instead of open-ended answers; human review on the risky steps, which shrinks the guardrail engineering; existing channels (your current helpdesk or messaging) instead of a new app; and a written scope agreed before build, so discovery does not leak into the build invoice.",
+          "The single biggest lever is autonomy. An assisted agent that drafts and a person approves is a different product — and a different price — from one that refunds, books, or writes records unsupervised.",
+        ],
+      },
+      {
+        heading: "Running costs after launch",
+        paragraphs: [
+          "Published 2026 guidance puts monthly running costs roughly at **$150–$600** for an assisted agent a person supervises, **$1,200–$5,500** for a semi-autonomous agent, and **$7,000–$15,000 or more** for fully autonomous multi-agent systems — before upkeep. Per-outcome platforms price differently again (around $1–$2 per resolved outcome or conversation on published 2026 platform pricing), which is cheap at low volume and expensive at high volume. Whichever model you choose, ask for the cost per task and the cost at your expected monthly volume, in writing.",
+        ],
+      },
+      {
+        heading: "Build, buy, or no-code?",
+        bullets: [
+          "**Buy a platform agent** when your workflow is standard (support deflection, FAQ, appointment reminders) and per-outcome pricing fits your volume. You trade control for speed.",
+          "**Use no-code automation** when the steps are fixed and no judgement is needed. If a flowchart describes it completely, you may not need an agent at all — see [AI automation](/services/ai-automation/).",
+          "**Build custom** when the agent must act inside your systems with your rules: your data, your approval checkpoints, your audit trail. That is the work described on our [AI agent development](/services/ai-agent-development/) page, and the vendor-evaluation checklist in [what to look for in an AI agent development company](/insights/ai-agent-development-company/) applies whoever you hire.",
+        ],
+      },
+      {
+        heading: "Where QNVO's published prices sit",
+        paragraphs: [
+          "We publish starter prices because \"contact us for a quote\" helps no one budget. Our AI tiers on [the pricing page](/pricing/) are:",
+          "Be clear-eyed about why these sit below the published market ranges above: QNVO is a young company (founded October 2026) pricing its first engagements to win reference work, not a large agency carrying large overheads. The tiers cover bounded, single-workflow agents with human review — not enterprise multi-agent programmes, and we will say so in Discovery if your scope needs more. Our first three clients also get 40% off any one service under the founding-client offer on the pricing page, in exchange for a testimonial, a Clutch review, and case-study permission.",
+        ],
+        bullets: [
+          "**Discovery — $549.** A written scope: use-case workshop notes, data and tool boundaries, human-review checkpoints, risks and out-of-scope list. About 1–2 weeks. This is the step most quotes bury inside a five-figure build.",
+          "**Build — $2,499.** Agreed agent flows in staging, tool and API wiring listed in the scope, logging for review handoff. Final scope and timeline are confirmed in writing after Discovery.",
+          "**Operate — $449/month.** Ongoing prompt and tool updates inside scope, monitoring of agreed failure cases, a monthly written summary, and a change log.",
+        ],
+      },
+      {
+        heading: "How to get a quote you can compare",
+        paragraphs: [
+          "Ask every provider — including us — the same five questions:",
+          "A provider who answers all five in writing is quoting a product. One who answers none is quoting a demo.",
+        ],
+        numbered: [
+          "What exactly is in the written scope, and what is explicitly out?",
+          "Which systems will the agent write to, and what needs human approval?",
+          "What does one task cost to run, and what is the monthly cost at our volume?",
+          "What evaluation tests prove it works, and who re-runs them when models change?",
+          "What does upkeep cost per year, and what happens if we stop paying it?",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How much does it cost to build an AI agent in 2026?",
+        answer:
+          "Published 2026 ranges: a proof of concept $15,000–$40,000; a narrow production agent $20,000–$45,000; an agent working from your documents $45,000–$100,000; advanced or regulated systems $100,000 and up. A benchmark of 44 published price pages puts the median single-workflow agent at $20,000–$70,000, with the lowest published MVP range at $12,000–$22,000. QNVO's published Build tier is $2,499 for a bounded single-workflow agent after a $549 Discovery — founding-stage pricing, explained above.",
+      },
+      {
+        question: "Why do AI agent quotes vary so much?",
+        answer:
+          "Because \"AI agent\" covers everything from a supervised drafting assistant to an unsupervised multi-agent system writing to many tools. The price drivers are integrations, autonomy, data complexity, languages, and compliance — not the model. Compare written scopes, not labels.",
+      },
+      {
+        question: "What does an AI agent cost to run each month?",
+        answer:
+          "Published guidance: roughly $150–$600/month for an assisted agent, $1,200–$5,500 for semi-autonomous, $7,000–$15,000+ for fully autonomous multi-agent systems, plus upkeep commonly estimated at 15–22% of build price per year. Per-outcome platforms charge around $1–$2 per outcome instead. QNVO's Operate tier is $449/month for updates, monitoring, and a monthly summary inside an agreed scope.",
+      },
+      {
+        question: "Is a chatbot cheaper than an AI agent?",
+        answer:
+          "Usually, yes — median published range $9,000–$30,000 for a simple chatbot — because it answers from fixed content. An agent decides and acts in your systems, which is where the integration and guardrail cost lives. If fixed answers solve your problem, buy the chatbot.",
+      },
+      {
+        question: "Can we start small?",
+        answer:
+          "Yes, and you should. One bounded workflow with human review proves value and produces the evaluation data a bigger build needs. That is what our Discovery tier exists for: a written scope and honest fit check before any build money is spent.",
+      },
+      {
+        question: "Do you guarantee results or savings?",
+        answer:
+          "No. We guarantee a written scope, agreed checkpoints, and honest reporting — not revenue, savings, or ranking outcomes. Any provider guaranteeing those from an agent build is selling certainty they do not control.",
+      },
+    ],
+    outro: {
+      heading: "Start with the scope, not the build",
+      paragraphs: [
+        "If you want a number for your workflow rather than a market range, start with [Discovery on the pricing page](/pricing/) or book a [free consultation](/book-consultation/) and bring the workflow you have in mind. A conversation can end without a project when the fit is poor, and that outcome is still useful.",
+        "This article is a planning guide based on published 2026 pricing sources — not a quote. Final fees and timelines belong in a written agreement after Discovery.",
+      ],
+    },
+  },
   {
     slug: "ai-agent-development-company",
     title: "What to look for in an AI agent development company",
