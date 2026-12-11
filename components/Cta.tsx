@@ -6,10 +6,13 @@ export function Cta({
   title = "Discuss your project",
   body = "Tell us what you are building. A message starts a conversation. It is not a quote or a contract.",
   contactHref = "/contact/",
+  foundingNote = false,
 }: {
   title?: string;
   body?: string;
   contactHref?: string;
+  /** Homepage only: one-line founding-client mention with link to /pricing/. */
+  foundingNote?: boolean;
 }) {
   return (
     <section className="bg-offwhite px-4 py-8 md:py-12" aria-labelledby="cta-heading">
@@ -24,6 +27,15 @@ export function Cta({
                 {title}
               </h2>
               <p className="anim-copy mt-4 w-full text-lg leading-relaxed text-offwhite">{body}</p>
+              {foundingNote ? (
+                <p className="anim-copy mt-4 w-full text-base leading-relaxed text-offwhite">
+                  Founding clients: our first three clients get 40% off any one service.{" "}
+                  <Link href="/pricing/" className="font-semibold text-amber underline decoration-amber/70 underline-offset-[0.18em]">
+                    See pricing
+                  </Link>
+                  .
+                </p>
+              ) : null}
               <div className="anim-cta mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Link href="/book-consultation/" className="btn btn-blue">
                   Book a free consultation

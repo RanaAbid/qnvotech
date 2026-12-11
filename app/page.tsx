@@ -185,7 +185,7 @@ export default async function HomePage() {
       <ReviewsShowcase variant="home" />
 
       <HomeFaq />
-      <Cta />
+      <Cta foundingNote />
     </>
   );
 }

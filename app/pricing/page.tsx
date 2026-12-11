@@ -189,7 +189,31 @@ export default function PricingPage() {
             ))}
           </div>
 
-          <Reveal className="mt-16" variant="scale">
+          <Reveal className="mt-16" variant="rise">
+            <aside className="lead-price-founding" aria-labelledby="founding-offer-heading">
+              <div className="lead-price-founding__glow" aria-hidden="true" />
+              <p className="lead-price-founding__eyebrow">Limited offer</p>
+              <h2 id="founding-offer-heading" className="lead-price-founding__title">
+                Founding clients: 40% off your first service
+              </h2>
+              <p className="lead-price-founding__copy">
+                We are taking on our first three clients at 40% off any one service — AI agents, web development, or
+                technical SEO. In return we ask for an honest testimonial, a review on Clutch, and permission to publish a
+                short case study with your logo. Published prices stay as listed above; the discount is applied in your
+                written quote. When the three spots are filled, this offer closes.
+              </p>
+              <div className="lead-price-founding__actions">
+                <Link href="/book-consultation/" className="btn btn-blue">
+                  Claim a founding spot
+                </Link>
+              </div>
+              <p className="lead-price-founding__note">
+                One discounted service per client. Scope and discount confirmed in writing before work starts.
+              </p>
+            </aside>
+          </Reveal>
+
+          <Reveal className="mt-10" variant="scale">
             <div className="lead-price-close">
               <div className="lead-price-close__glow" aria-hidden="true" />
               <p className="lead-price-close__eyebrow">Next step</p>
