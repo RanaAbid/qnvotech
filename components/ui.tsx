@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Fragment } from "react";
+import { Fragment, type ReactNode } from "react";
 
 export function SkipLink() {
   return (
@@ -62,6 +62,26 @@ const PATH_LINK_LABELS: Record<string, string> = {
   "/pricing/": "the pricing page",
   "/reviews/": "the reviews page",
 };
+const MD_LINK_RE = /\[([^\]]+)\]\((\/[^)\s]+)\)/g;
+const BOLD_RE = /\*\*([^*]+)\*\*/g;
+
+function renderInlineMarks(text: string, keyPrefix: string): ReactNode[] {
+  const nodes: ReactNode[] = [];
+  let last = 0;
+  let match: RegExpExecArray | null;
+  const re = new RegExp(BOLD_RE.source, "g");
+  while ((match = re.exec(text)) !== null) {
+    if (match.index > last) nodes.push(text.slice(last, match.index));
+    nodes.push(
+      <strong key={`${keyPrefix}-b-${match.index}`} className="font-semibold text-navy">
+        {match[1]}
+      </strong>,
+    );
+    last = match.index + match[0].length;
+  }
+  if (last < text.length) nodes.push(text.slice(last));
+  return nodes;
+}
 
 /** Turn /pricing/ and /reviews/ path tokens in prose into TextLinks. */
 export function LinkedProse({
@@ -89,4 +109,41 @@ export function LinkedProse({
       })}
     </span>
   );
+}
+
+/** Insight body prose: markdown links `[label](/path/)`, `**bold**`, and legacy path tokens. */
+export function InsightProse({
+  text,
+  tone = "default",
+  className = "",
+}: {
+  text: string;
+  tone?: TextLinkProps["tone"];
+  className?: string;
+}) {
+  const withPaths = text.replace(PATH_LINK_RE, (path) => {
+    const label = PATH_LINK_LABELS[path];
+    return label ? `[${label}](${path})` : path;
+  });
+
+  const nodes: ReactNode[] = [];
+  let last = 0;
+  let match: RegExpExecArray | null;
+  const re = new RegExp(MD_LINK_RE.source, "g");
+  while ((match = re.exec(withPaths)) !== null) {
+    if (match.index > last) {
+      nodes.push(...renderInlineMarks(withPaths.slice(last, match.index), `t-${last}`));
+    }
+    nodes.push(
+      <TextLink key={`l-${match.index}`} href={match[2]} tone={tone}>
+        {match[1]}
+      </TextLink>,
+    );
+    last = match.index + match[0].length;
+  }
+  if (last < withPaths.length) {
+    nodes.push(...renderInlineMarks(withPaths.slice(last), `t-${last}`));
+  }
+
+  return <span className={className}>{nodes}</span>;
 }

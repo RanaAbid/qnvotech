@@ -1,6 +1,17 @@
 export type InsightSection = {
   heading: string;
-  paragraphs: string[];
+  paragraphs?: string[];
+  bullets?: string[];
+  numbered?: string[];
+  table?: {
+    headers: string[];
+    rows: string[][];
+  };
+};
+
+export type InsightFaq = {
+  question: string;
+  answer: string;
 };
 
 export type Insight = {
@@ -10,10 +21,19 @@ export type Insight = {
   description: string;
   focusKeyword: string;
   publishedAt: string;
+  /** ISO date (YYYY-MM-DD). When set, used for Article dateModified / OG modifiedTime. */
+  updatedAt?: string;
   draft: boolean;
   relatedServiceSlug: string;
   relatedServiceLabel: string;
+  /** Lead paragraphs before the first H2. */
+  intro?: string[];
+  /** Optional bullets rendered after the first intro paragraph. */
+  introBullets?: string[];
   sections: InsightSection[];
+  faqs?: InsightFaq[];
+  /** Closing section after FAQs (e.g. How to start). */
+  outro?: InsightSection;
 };
 
 export const insights: Insight[] = [
@@ -86,72 +106,148 @@ export const insights: Insight[] = [
   },
   {
     slug: "custom-erp-software-development",
-    title: "Custom ERP software development: when it fits and when it does not",
-    seoTitle: "When Custom ERP Development Fits | QNVO Technologies",
+    title: "Custom ERP development: build vs buy, cost and fit",
+    seoTitle: "Custom ERP Development: Build vs Buy | QNVO Technologies",
     description:
-      "A practical guide to custom ERP software development: fit with existing systems, configuration vs custom build, and what belongs in a written scope.",
-    focusKeyword: "custom ERP software development",
+      "Custom ERP development explained: build vs buy vs extend, what drives cost and timeline, modules, migration and common mistakes, plus a scope checklist.",
+    focusKeyword: "custom ERP development",
     publishedAt: "2026-11-09",
+    updatedAt: "2026-12-11",
     draft: false,
     relatedServiceSlug: "erp-solutions",
     relatedServiceLabel: "ERP solutions",
+    intro: [
+      "Custom ERP development means building or reshaping enterprise resource planning software around how one company actually operates, instead of bending every workflow to fit a packaged product. The label covers three very different kinds of work, and naming which one you need is the first decision:",
+      "Most companies do not need a greenfield ERP. They need finance, inventory, or operations workflows to match how people already work, with integrations to the software they already run. If a provider leads with a rebuild before asking about your current product and processes, treat that as a warning: custom work should earn its place against simpler options.",
+      "QNVO Technologies discusses ERP work as configuration and integration for defined workflows. Partnership with a specific ERP vendor is not claimed on this site. The right product choice belongs in discovery, not in a slogan. See [ERP solutions](/services/erp-solutions/) for how that work is framed.",
+    ],
+    introBullets: [
+      "**Configuration** — staying inside a commercial product's settings: fields, roles, approval chains, document types.",
+      "**Extension** — adding adjacent modules or services that talk to the ERP through supported APIs, while the product keeps the core ledger.",
+      "**Custom build** — creating a narrower operations system, or a full ERP, on your own data model and codebase.",
+    ],
     sections: [
       {
-        heading: "What “custom ERP” usually means",
+        heading: "Build, buy, or extend: how to decide",
         paragraphs: [
-          "Custom ERP software development can mean configuring a commercial product, building modules around it, or creating a narrower operations system when a full suite is the wrong fit. The label is broad. The first job is to say which meaning applies.",
-          "Many teams do not need a greenfield ERP. They need finance, inventory, or operations workflows to match how people already work, with integrations to software they already run. Naming that target early prevents a project from drifting into an endless rebuild.",
-          "QNVO Technologies discusses ERP work as configuration and integration for defined workflows. Partnership with a specific ERP vendor is not claimed on this site. The right product choice belongs in discovery, not in a slogan.",
-          "If a provider leads with a rebuild before asking about your current product and processes, treat that as a warning. Custom work should earn its place against simpler options.",
+          "The honest answer for most mid-sized companies is buy or extend, not build from zero. Custom development earns its cost in a narrower set of cases. Work through these signals:",
+          "**Buy and configure when** your processes are fairly standard (quoting, invoicing, inventory, accounting follow common patterns), speed matters more than perfect fit, and you want vendor support and upgrades handled for you.",
+          "**Extend when** the core product is fine but one or two workflows are genuinely yours — a scheduling rule, a settlement calculation, a regulated approval step the base product cannot record. Building only the unique piece and integrating it usually costs a fraction of a full build.",
+          "**Build custom when** a core workflow is your competitive edge and no package models it without painful workarounds, when per-seat licensing becomes punishing at your user count, when compliance or data-residency rules exceed what configuration allows, or when you need a subset of ERP (for example inventory plus orders) and a full suite is overkill.",
+          "Two quick tests before commissioning anything:",
+        ],
+        numbered: [
+          "Write down the three workflows that hurt most. If none of them touches a transaction people complete every day, pause — a quarterly pain rarely justifies the same investment as a daily operations path.",
+          "Check whether the pain is really software. If it is mainly training, unclear ownership, or missing reports, fix that first. Changing the ERP core for a report is usually more expensive than fixing the reporting path.",
+        ],
+        table: {
+          headers: ["Path", "Upfront cost shape", "Time to value", "Process fit", "Ongoing cost"],
+          rows: [
+            ["Buy + configure", "Implementation project", "Months", "Good if standard", "Per-seat licences, grows with headcount"],
+            ["Extend (hybrid)", "Smaller build on top of a platform", "Weeks to a few months", "Exact where it matters", "Licences plus maintaining the extension"],
+            ["Full custom build", "Largest upfront build", "Many months", "Exact by definition", "Hosting plus maintenance you own"],
+          ],
+        },
+      },
+      {
+        heading: "What custom ERP development costs",
+        paragraphs: [
+          "Published 2026 guides from ERP development firms put a full custom ERP build for a small-to-mid-sized business broadly in the **$50,000–$250,000** range, with enterprise systems running higher and multi-year total cost of ownership deciding the real comparison: off-the-shelf licences grow with every seat, while a custom build front-loads cost and then flattens to hosting and maintenance. Treat any single number with suspicion — the range is wide because the scope is wide. What actually drives the price:",
+          "QNVO publishes starter prices for its service lines on [the pricing page](/pricing/); ERP work itself is scoped in writing after discovery, because an honest fixed price needs the workflows named first. One current note: our first three clients get 40% off any one service under the founding-client offer described on the pricing page.",
+        ],
+        bullets: [
+          "**Number of modules** (see the list below) and how many of them are standard versus unique to you.",
+          "**Integrations** — every system that must exchange data (e-commerce, CRM, banking, tax/e-invoicing, warehouse hardware) adds build and testing time.",
+          "**Data migration** — cleaning customers, items, chart of accounts, and locations, and deciding which history moves. Migration is often the longest path, not the screens.",
+          "**Users, roles, and business units** — approval chains and multi-unit boundaries multiply test cases.",
+          "**Compliance steps** — recorded reviews, audit trails, and regional e-invoicing rules.",
+          "**Upgrade path** — custom work that ignores product upgrades creates a private fork that is expensive to maintain. Ask how proposed changes survive upgrades and who owns regression testing.",
         ],
       },
       {
-        heading: "Signals that customization is warranted",
+        heading: "How long it takes",
         paragraphs: [
-          "Customization makes sense when a standard screen forces people into workarounds that create bad data, when two systems must share a process that neither supports cleanly, or when a regulated step needs a recorded review that the base product does not provide.",
-          "It is a weaker fit when the pain is mainly training, unclear ownership, or missing reports that could be built without changing core transactions. Changing the ERP core for a report is often more expensive than fixing the reporting path.",
-          "Write down the three workflows that hurt most. If none of them touches a transaction people must complete every day, pause before commissioning custom modules.",
-          "Also note how many people touch each workflow and how often. A painful process that runs once a quarter may not justify the same investment as a daily operations path.",
+          "Timeline follows the same drivers as cost. Configuration projects move fastest. An extension on an existing platform is typically weeks to a few months. A full custom build is a many-month programme, and published guides commonly describe 6–12 months for a small-to-mid-sized custom ERP, longer for enterprise scope. Phasing shortens time to value: launch the core modules first (often orders and inventory), prove them with real users, then add finance or HR. A phased boundary is easier to estimate — and to stop — than an unspoken ambition to cover every unit at once.",
         ],
       },
       {
-        heading: "Configuration, extension, and replacement",
+        heading: "Modules a custom ERP usually covers",
         paragraphs: [
-          "Configuration stays inside product settings: fields, roles, approval chains, and document types. Extension adds adjacent apps or services that talk to the ERP through supported APIs. Replacement rebuilds a major process outside the product.",
-          "A careful plan prefers configuration, then extension, then replacement. Each step raises cost and long-term ownership. Ask vendors which layer they are proposing and why the lighter layer is not enough.",
-          "Custom ERP software development that ignores upgrade paths creates a private fork that is hard to maintain. Ask how proposed changes survive product upgrades and who owns regression testing.",
-          "When an extension is chosen, define the system of record for each field. Dual maintenance between the ERP and a side application is a common source of quiet errors.",
+          "Not every business needs all of these, and needing only a subset is itself an argument for a narrower build:",
+          "For each module, decide the system of record. Dual maintenance between the ERP and a side application is a common source of quiet errors.",
+        ],
+        bullets: [
+          "**Finance** — general ledger, invoicing, payments, tax handling.",
+          "**Inventory and warehouse** — stock levels, locations, picking, valuation.",
+          "**Orders and procurement** — quotes, sales orders, purchasing, approvals.",
+          "**CRM** — customers, pipeline, service history.",
+          "**HR and payroll** — employees, attendance, pay runs (often left in a specialist product).",
+          "**Manufacturing or operations scheduling** — the workflow most likely to be unique to you.",
+          "**Reporting** — the dashboards and exports people actually open every week.",
         ],
       },
       {
-        heading: "Master data and cutover discipline",
+        heading: "Integration and migration: where projects actually stall",
         paragraphs: [
-          "Custom screens cannot fix unclean customers, items, chart of accounts, or location records. Plan a data quality pass before any cutover date is treated as firm.",
-          "Decide which historical transactions must move and which can stay archived in the old system. Moving everything “just in case” often delays go-live without helping daily work.",
-          "Run a rehearsal in a non-production environment with the same import tools and the same people who will perform the real cutover. Surprises found in rehearsal are cheaper than surprises found on Monday morning.",
+          "Custom screens cannot fix unclean master data. Plan a data-quality pass before any cutover date is treated as firm, decide which historical transactions must move and which can stay archived, and run a rehearsal cutover in a non-production environment with the same import tools and the same people who will do the real one. Surprises found in rehearsal are cheaper than surprises found on Monday morning.",
+          "For integrations, define for every field which system owns it, how often data moves, and what happens when a sync fails. \"The systems will talk to each other\" is not an integration plan.",
+        ],
+      },
+      {
+        heading: "Common mistakes",
+        bullets: [
+          "**Rebuilding the standard 80%.** Ledgers and inventory tables are solved problems; spend custom effort only on the workflows that make you different.",
+          "**Scoping screens instead of workflows.** A scope that names pages but not roles, approvals, and exceptions will drift.",
+          "**Silence about what will not change.** If inventory valuation, tax engines, or payroll stay out of scope, say so in writing.",
+          "**Treating go-live as the finish.** Hypercare, backlog triage, and later enhancements are not free by default — support after go-live belongs in the agreement.",
+          "**Choosing on demo polish.** Judge on how the provider handles your ugliest workflow, your data quality, and your upgrade path.",
         ],
       },
       {
         heading: "What belongs in the written scope",
         paragraphs: [
-          "A useful scope names the company codes, warehouses, or business units in play; the roles that approve each step; the systems that must exchange data; and the environments used for build and review.",
-          "It also names what will not change. If inventory valuation, tax engines, or payroll stay out of scope, say so. Silence invites assumptions.",
-          "Data migration deserves its own checklist: which records move, who cleans them, and how duplicates are handled. Migration is often the longest path, not the screens.",
-          "Support after go-live should be written separately. Hypercare, backlog triage, and later enhancements are not free by default.",
-        ],
-      },
-      {
-        heading: "How to start a conversation",
-        paragraphs: [
-          "Bring a short map of the current process, the systems involved, and the failure that happens most often. That package helps a vendor say whether the work is configuration, integration, or a larger build.",
-          "Starter prices are published on /pricing/. Final fees and timelines belong in an agreement after the workflows are clear enough to estimate.",
-          "If you need help deciding the next step, describe the workflow and the ERP you use or plan to choose. A conversation can end without a project when the fit is poor, and that outcome is still useful.",
-          "QNVO Technologies can discuss ERP solutions in that framing: defined workflows, clear integrations, and a written scope before delivery promises are made.",
-          "Bring sample screenshots of the current workaround if you can share them safely. Concrete examples shorten discovery more than abstract statements about “complex processes.”",
-          "If multiple business units share the ERP, say which unit is in the first release. A phased boundary is easier to estimate than an unspoken ambition to cover every unit at once.",
+          "A useful scope names the company codes, warehouses, or business units in play; the roles that approve each step; the systems that must exchange data; the environments used for build and review; the migration checklist (which records move, who cleans them, how duplicates are handled); and what will not change. If multiple business units share the ERP, it names which unit is in the first release.",
         ],
       },
     ],
+    faqs: [
+      {
+        question: "What is custom ERP development?",
+        answer:
+          "Building or reshaping ERP software around one company's workflows. It ranges from configuring a commercial product, to extending it with custom modules and integrations, to building a system from scratch. The three paths differ sharply in cost, timeline, and ownership.",
+      },
+      {
+        question: "How much does custom ERP development cost?",
+        answer:
+          "Published 2026 guides put a full custom build for a small-to-mid-sized business broadly at $50,000–$250,000, with enterprise systems higher. Configuration and extension projects cost far less. The real comparison is multi-year total cost: per-seat licences versus owning and maintaining your own system. Any provider quoting a firm price before naming your workflows is guessing.",
+      },
+      {
+        question: "How long does a custom ERP take?",
+        answer:
+          "Configuration is fastest; an extension is typically weeks to a few months; a full custom build is commonly 6–12 months for a small-to-mid-sized scope, longer for enterprise. Phasing core modules first shortens time to value.",
+      },
+      {
+        question: "Build or buy: which is right for us?",
+        answer:
+          "Buy and configure if your processes are standard and speed matters. Extend if the core product works but one or two workflows are uniquely yours. Build custom when a core workflow is your edge, licensing at your user count is punishing, or compliance needs exceed configuration. Most mid-sized companies land on buy or extend.",
+      },
+      {
+        question: "Can you customize our existing ERP instead of replacing it?",
+        answer:
+          "That is usually the first option to test. QNVO's ERP work is framed as configuration and integration for defined workflows; whether your current product can carry the change is a discovery question, answered against your actual workflows before any build is proposed.",
+      },
+      {
+        question: "What should we bring to a first conversation?",
+        answer:
+          "A short map of the current process, the systems involved, and the failure that happens most often — plus sample screenshots of the current workaround if you can share them safely. That package lets a provider say whether the work is configuration, integration, or a larger build. A conversation can end without a project when the fit is poor, and that outcome is still useful.",
+      },
+    ],
+    outro: {
+      heading: "How to start",
+      paragraphs: [
+        "Bring the workflow map above to a [free consultation](/book-consultation/), or start with the [ERP solutions](/services/erp-solutions/) service page. Starter prices are published on [the pricing page](/pricing/); final fees and timelines belong in a written agreement after the workflows are clear enough to estimate. If you are not sure whether the problem is the ERP or the website around it, a [free website audit](/free-website-audit/) is a smaller first step.",
+      ],
+    },
   },
   {
     slug: "enterprise-software-development-services",
@@ -412,12 +508,32 @@ export function insightsForService(serviceSlug: string): Insight[] {
   });
 }
 
+function countWords(value: string): number {
+  const trimmed = value.trim();
+  return trimmed ? trimmed.split(/\s+/).length : 0;
+}
+
 export function insightWordCount(article: Insight): number {
-  return article.sections.reduce((total, section) => {
-    const headingWords = section.heading.trim().split(/\s+/).length;
-    const bodyWords = section.paragraphs.reduce((sum, paragraph) => sum + paragraph.trim().split(/\s+/).length, 0);
-    return total + headingWords + bodyWords;
-  }, article.title.trim().split(/\s+/).length);
+  const introWords = (article.intro ?? []).reduce((sum, paragraph) => sum + countWords(paragraph), 0);
+  const introBulletWords = (article.introBullets ?? []).reduce((sum, item) => sum + countWords(item), 0);
+  const faqWords = (article.faqs ?? []).reduce(
+    (sum, item) => sum + countWords(item.question) + countWords(item.answer),
+    0,
+  );
+  function sectionWordCount(section: InsightSection): number {
+    const headingWords = countWords(section.heading);
+    const bodyWords = (section.paragraphs ?? []).reduce((sum, paragraph) => sum + countWords(paragraph), 0);
+    const bulletWords = (section.bullets ?? []).reduce((sum, item) => sum + countWords(item), 0);
+    const numberedWords = (section.numbered ?? []).reduce((sum, item) => sum + countWords(item), 0);
+    const tableWords = section.table
+      ? [...section.table.headers, ...section.table.rows.flat()].reduce((sum, cell) => sum + countWords(cell), 0)
+      : 0;
+    return headingWords + bodyWords + bulletWords + numberedWords + tableWords;
+  }
+
+  const sectionWords = article.sections.reduce((total, section) => total + sectionWordCount(section), 0);
+  const outroWords = article.outro ? sectionWordCount(article.outro) : 0;
+  return countWords(article.title) + introWords + introBulletWords + sectionWords + faqWords + outroWords;
 }
 
 export function insightReadingMinutes(article: Insight): number {

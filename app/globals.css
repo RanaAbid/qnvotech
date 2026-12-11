@@ -12064,3 +12064,105 @@ main h3 + p,
   max-width: none !important;
   width: 100% !important;
 }
+
+/* ===== Insight long-form article ===== */
+.insight-body {
+  max-width: 48rem;
+}
+
+.insight-section {
+  margin-top: 2.75rem;
+}
+
+.insight-list {
+  margin: 1.15rem 0 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.65rem;
+  color: #2b4473;
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+.insight-list--numbered {
+  list-style: decimal;
+}
+
+.insight-list:not(.insight-list--numbered) {
+  list-style: disc;
+}
+
+.insight-table-wrap {
+  margin-top: 1.5rem;
+  overflow-x: auto;
+  border: 1px solid rgba(2, 40, 95, 0.12);
+  border-radius: 1rem;
+  background: #f4f8fc;
+}
+
+.insight-table {
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+.insight-table th,
+.insight-table td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(2, 40, 95, 0.1);
+}
+
+.insight-table th {
+  background: #02285f;
+  color: #ffffff;
+  font-family: var(--font-sora), sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.insight-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.insight-table td {
+  color: #2b4473;
+  background: #ffffff;
+}
+
+.insight-table tbody tr:nth-child(even) td {
+  background: #f7fafc;
+}
+
+.insight-faq {
+  margin-top: 1.25rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.insight-faq__item {
+  border: 1px solid rgba(2, 40, 95, 0.1);
+  border-radius: 1rem;
+  background: #f4f8fc;
+  padding: 1.15rem 1.2rem 1.2rem;
+}
+
+.insight-faq__q {
+  margin: 0;
+  font-family: var(--font-sora), sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #02285f;
+}
+
+.insight-faq__a {
+  margin: 0.55rem 0 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #2b4473;
+}

@@ -289,7 +289,7 @@ export function articleNode(article: Insight): Record<string, unknown> {
     author: { "@id": `${siteUrl}/#organization` },
     publisher: { "@id": `${siteUrl}/#organization` },
     datePublished: article.publishedAt,
-    dateModified: article.publishedAt,
+    dateModified: article.updatedAt ?? article.publishedAt,
     mainEntityOfPage: absoluteUrl(`/insights/${article.slug}/`),
     inLanguage: "en",
   };
