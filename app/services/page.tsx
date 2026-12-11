@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Cta } from "@/components/Cta";
 import { InnerPage } from "@/components/InnerPage";
 import { ServicesCatalog } from "@/components/ServicesCatalog";
@@ -35,7 +36,20 @@ export default async function ServicesPage() {
       ]}
       eyebrow="Services"
       title="AI, web, SEO and software services"
-      lede={`Twenty-three practice areas across AI, web, commerce, platforms, cloud, security and growth. Each page states who it suits, what a typical scope can include, and how to start a conversation — never a quote or a guaranteed ranking.`}
+      lede={
+        <>
+          Twenty-three practice areas across AI, web, commerce, platforms, cloud, security and growth. Each page states who
+          it suits, what a typical scope can include, and how to start a conversation — never a quote or a guaranteed
+          ranking. Finance and operations workflows are covered under{" "}
+          <Link
+            href="/services/erp-solutions/"
+            className="font-semibold text-amber underline decoration-amber/70 underline-offset-[0.18em]"
+          >
+            ERP development services
+          </Link>
+          .
+        </>
+      }
       extraGraph={[
         {
           "@type": "CollectionPage",

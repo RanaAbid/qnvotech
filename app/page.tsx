@@ -121,7 +121,12 @@ export default async function HomePage() {
               AI services first, then web, software and operations
             </h2>
             <p className="anim-copy mt-4 text-lg">
-              Every page says who the service is for, what a typical scope can include, and what QNVO Technologies does not promise. The full catalog includes Shopify, WordPress, Wix and related capability areas.
+              Every page says who the service is for, what a typical scope can include, and what QNVO Technologies does not
+              promise. The catalog covers AI, web, software and{" "}
+              <Link href="/insights/custom-erp-software-development/" className="font-semibold text-blue underline decoration-blue/40 underline-offset-[0.18em]">
+                custom ERP development
+              </Link>
+              , plus Shopify, WordPress, Wix and related capability areas.
             </p>
           </Reveal>
           <Reveal className="stagger-host mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-3" variant="scale">

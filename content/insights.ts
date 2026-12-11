@@ -255,7 +255,7 @@ export const insights: Insight[] = [
     intro: [
       "Custom ERP development means building or reshaping enterprise resource planning software around how one company actually operates, instead of bending every workflow to fit a packaged product. The label covers three very different kinds of work, and naming which one you need is the first decision:",
       "Most companies do not need a greenfield ERP. They need finance, inventory, or operations workflows to match how people already work, with integrations to the software they already run. If a provider leads with a rebuild before asking about your current product and processes, treat that as a warning: custom work should earn its place against simpler options.",
-      "QNVO Technologies discusses ERP work as configuration and integration for defined workflows. Partnership with a specific ERP vendor is not claimed on this site. The right product choice belongs in discovery, not in a slogan. See [ERP solutions](/services/erp-solutions/) for how that work is framed.",
+      "QNVO Technologies discusses ERP work as configuration and integration for defined workflows. Partnership with a specific ERP vendor is not claimed on this site. The right product choice belongs in discovery, not in a slogan. See [ERP development services](/services/erp-solutions/) for how that work is framed.",
     ],
     introBullets: [
       "**Configuration** — staying inside a commercial product's settings: fields, roles, approval chains, document types.",
@@ -448,6 +448,7 @@ export const insights: Insight[] = [
           "Ask who will be accountable for architecture decisions and who will be available for reviews. Named roles matter more than a large, anonymous bench claim.",
           "When you are ready to talk, describe the users, the data, and the systems that must connect. That is enough to start a useful conversation without inventing a finished specification in advance.",
           "QNVO Technologies discusses enterprise software development services in that shape: a defined workflow, a written scope, and an honest list of what the first agreement will not cover.",
+          "When the workflow is finance, inventory or operations across teams, read the [custom ERP development guide](/insights/custom-erp-software-development/) before assuming a greenfield rebuild is required.",
           "Ask for a sample of the discovery output format before you sign. You should know what decisions the discovery phase is expected to produce.",
           "Prefer providers who can explain trade-offs in plain language. If every answer requires a proprietary framework diagram, the operational team that must live with the system may never own it.",
         ],

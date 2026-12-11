@@ -26,7 +26,21 @@ export default function IndustriesPage() {
       ]}
       eyebrow="Industries"
       title={title}
-      lede="Every sector brings different constraints: compliance language, change windows, peak traffic or public accessibility. These pages describe how QNVO Technologies service areas can apply — not a claim that we publish client lists or guaranteed outcomes for each industry."
+      lede={
+        <>
+          Every sector brings different constraints: compliance language, change windows, peak traffic or public
+          accessibility. These pages describe how QNVO Technologies service areas can apply — not a claim that we publish
+          client lists or guaranteed outcomes for each industry. When operations need a shared system of record, see our
+          notes on{" "}
+          <Link
+            href="/insights/custom-erp-software-development/"
+            className="font-semibold text-amber underline decoration-amber/70 underline-offset-[0.18em]"
+          >
+            custom ERP software
+          </Link>
+          .
+        </>
+      }
       extraGraph={[
         {
           "@type": "CollectionPage",
