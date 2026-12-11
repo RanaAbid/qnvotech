@@ -1,19 +1,38 @@
+import Link from "next/link";
 import { Cta } from "@/components/Cta";
 import { InnerPage } from "@/components/InnerPage";
+import { Reveal } from "@/components/Motion";
 import { AbstractGraphic } from "@/components/Shapes";
 import { Container, TextLink } from "@/components/ui";
-import { formatInsightDate, insightReadingMinutes, insightsNewestFirst } from "@/content/insights";
+import {
+  formatInsightDate,
+  insightReadingMinutes,
+  publishedInsights,
+  type Insight,
+} from "@/content/insights";
 import { pageMetadata } from "@/lib/seo";
 import { contactHref } from "@/lib/contact-links";
 
-const articles = insightsNewestFirst();
+const articles = publishedInsights();
+const featured = articles[0];
+const rest = articles.slice(1);
 
 export const metadata = pageMetadata({
   title: "Insights on Software & AI Work | QNVO Technologies",
   description:
-    "Original writing on AI agents, ERP, enterprise software and AI automation — four published articles linked to the service pages.",
+    "Original writing on AI agents, ERP, enterprise software and AI automation — published articles linked to the service pages.",
   path: "/insights/",
 });
+
+function MetaRow({ article }: { article: Insight }) {
+  return (
+    <div className="insights-meta">
+      <time dateTime={article.publishedAt}>{formatInsightDate(article.publishedAt)}</time>
+      <span aria-hidden="true">·</span>
+      <span>{insightReadingMinutes(article)} min read</span>
+    </div>
+  );
+}
 
 export default function InsightsPage() {
   if (!articles.length) {
@@ -32,7 +51,8 @@ export default function InsightsPage() {
             <div className="soft-card p-8">
               <h2 className="font-display text-[1.75rem] font-bold md:text-[2.25rem]">Coming when there is something to say</h2>
               <p className="mt-4 text-lg">
-                This page is not filled with generated posts, sample headlines or borrowed statistics. An insight is added when QNVO Technologies has a finished article.
+                This page is not filled with generated posts, sample headlines or borrowed statistics. An insight is
+                added when QNVO Technologies has a finished article.
               </p>
               <p className="mt-8">
                 <TextLink href="/services/" arrow>
@@ -57,31 +77,103 @@ export default function InsightsPage() {
       title="Insights"
       lede="Original writing on the services QNVO Technologies discusses. Each article links to a related service page."
     >
-      <section className="bg-[#e8eef5] py-16 md:py-20">
-        <Container className="grid gap-6">
-          {articles.map((article) => (
-            <article key={article.slug} className="soft-card p-6 md:p-8">
-              <div className="flex flex-wrap items-center gap-3 text-sm font-semibold uppercase tracking-[0.12em] text-slate">
-                <span>{formatInsightDate(article.publishedAt)}</span>
-                <span aria-hidden="true">·</span>
-                <span>{insightReadingMinutes(article)} min read</span>
+      <section className="insights-hub" aria-labelledby="insights-hub-heading">
+        <Container>
+          <Reveal>
+            <div className="insights-hub__intro">
+              <div>
+                <p className="eyebrow">Published writing</p>
+                <h2 id="insights-hub-heading" className="insights-hub__heading">
+                  Practical notes from the work we sell
+                </h2>
+                <p className="insights-hub__lede">
+                  Cost guides, buying checklists and delivery context — linked to a service page, not filler posts.
+                </p>
               </div>
-              <h2 className="mt-4 font-display text-[1.75rem] font-bold text-navy md:text-[2rem]">
-                <TextLink href={`/insights/${article.slug}/`}>{article.title}</TextLink>
-              </h2>
-              <p className="mt-3 text-lg leading-relaxed">{article.description}</p>
-              <p className="mt-5">
-                <TextLink href={`/services/${article.relatedServiceSlug}/`}>Related: {article.relatedServiceLabel}</TextLink>
-                {" · "}
-                <TextLink href={`/insights/${article.slug}/`} arrow>
-                  Read article
-                </TextLink>
-              </p>
-            </article>
-          ))}
+              <div className="insights-hub__stats" aria-label="Publication summary">
+                <p>
+                  <span>{articles.length}</span>
+                  Articles
+                </p>
+                <p>
+                  <span>{new Set(articles.map((a) => a.relatedServiceSlug)).size}</span>
+                  Service topics
+                </p>
+              </div>
+            </div>
+          </Reveal>
+
+          {featured ? (
+            <Reveal className="insights-feature-wrap">
+              <article className="insights-feature">
+                <div className="insights-feature__visual" aria-hidden="true">
+                  <div className="insights-feature__orb insights-feature__orb--a" />
+                  <div className="insights-feature__orb insights-feature__orb--b" />
+                  <div className="insights-feature__grid" />
+                  <p className="insights-feature__mark">Latest</p>
+                  <p className="insights-feature__index">01</p>
+                </div>
+                <div className="insights-feature__body">
+                  <MetaRow article={featured} />
+                  <h3 className="insights-feature__title">
+                    <Link href={`/insights/${featured.slug}/`}>{featured.title}</Link>
+                  </h3>
+                  <p className="insights-feature__summary">{featured.description}</p>
+                  <div className="insights-feature__actions">
+                    <TextLink href={`/services/${featured.relatedServiceSlug}/`} tone="on-dark">
+                      Related: {featured.relatedServiceLabel}
+                    </TextLink>
+                    <TextLink href={`/insights/${featured.slug}/`} tone="on-dark" arrow>
+                      Read article
+                    </TextLink>
+                  </div>
+                </div>
+              </article>
+            </Reveal>
+          ) : null}
+
+          {rest.length ? (
+            <div className="insights-rail">
+              <Reveal>
+                <div className="insights-rail__head">
+                  <p className="eyebrow">Archive</p>
+                  <h3 className="insights-rail__title">More published articles</h3>
+                </div>
+              </Reveal>
+              <ul className="insights-grid">
+                {rest.map((article, index) => (
+                  <li key={article.slug}>
+                    <Reveal variant={index % 2 === 0 ? "rise" : "scale"}>
+                      <article className="insights-card">
+                        <div className="insights-card__top">
+                          <span className="insights-card__num" aria-hidden="true">
+                            {String(index + 2).padStart(2, "0")}
+                          </span>
+                          <MetaRow article={article} />
+                        </div>
+                        <h3 className="insights-card__title">
+                          <Link href={`/insights/${article.slug}/`}>{article.title}</Link>
+                        </h3>
+                        <p className="insights-card__summary">{article.description}</p>
+                        <div className="insights-card__foot">
+                          <TextLink href={`/services/${article.relatedServiceSlug}/`}>
+                            Related: {article.relatedServiceLabel}
+                          </TextLink>
+                          <TextLink href={`/insights/${article.slug}/`} arrow>
+                            Read article
+                          </TextLink>
+                        </div>
+                        <span className="insights-card__accent" aria-hidden="true" />
+                      </article>
+                    </Reveal>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
         </Container>
       </section>
-      <Cta />
+      <Cta contactHref={contactHref({ topic: "insights" })} />
     </InnerPage>
   );
 }
