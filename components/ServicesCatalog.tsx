@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Reveal } from "@/components/Motion";
 import { Container, TextLink } from "@/components/ui";
 import { contactHref } from "@/lib/contact-links";
@@ -63,6 +63,22 @@ function CatalogCard({
 
 export function ServicesCatalog({ groups, total }: { groups: CatalogGroup[]; total: number }) {
   const [active, setActive] = useState(groups[0]?.id ?? "");
+  const railRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const apply = () => {
+      document.documentElement.style.setProperty("--svc-rail-offset", `${rail.offsetHeight}px`);
+    };
+    apply();
+    const observer = new ResizeObserver(apply);
+    observer.observe(rail);
+    return () => {
+      observer.disconnect();
+      document.documentElement.style.removeProperty("--svc-rail-offset");
+    };
+  }, []);
 
   useEffect(() => {
     const nodes = groups
@@ -104,7 +120,7 @@ export function ServicesCatalog({ groups, total }: { groups: CatalogGroup[]; tot
         </Container>
       </section>
 
-      <div className="svc-rail-wrap">
+      <div ref={railRef} className="svc-rail-wrap">
         <Container>
           <nav className="svc-rail" aria-label="Service groups">
             <div className="svc-rail__meta">
