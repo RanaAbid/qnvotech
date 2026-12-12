@@ -5603,9 +5603,8 @@ select.field optgroup {
 }
 
 .svc-rail-wrap {
-  position: sticky;
-  top: 4.75rem;
-  z-index: 30;
+  position: relative;
+  z-index: 2;
   padding: 0.7rem 0 0.85rem;
   background:
     linear-gradient(180deg, rgba(232, 238, 245, 0.94) 0%, rgba(243, 246, 250, 0.97) 100%);
@@ -5833,6 +5832,7 @@ select.field optgroup {
   position: relative;
   overflow: hidden;
   padding: 3.75rem 0 4.25rem;
+  scroll-margin-top: 7.5rem;
 }
 
 .svc-group__wash {
