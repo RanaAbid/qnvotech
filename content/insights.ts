@@ -174,6 +174,147 @@ export const insights: Insight[] = [
     },
   },
   {
+    slug: "technical-seo-audit-cost",
+    title: "Technical SEO audit cost: what you pay and what you get",
+    seoTitle: "Technical SEO Audit Cost in 2026 | QNVO Technologies",
+    description:
+      "What a technical SEO audit costs in 2026: published market ranges, what a real audit covers, free vs paid, red flags, and QNVO's published $50 audit.",
+    focusKeyword: "technical SEO audit cost",
+    publishedAt: "2026-12-15",
+    updatedAt: "2026-12-15",
+    draft: false,
+    relatedServiceSlug: "technical-seo",
+    relatedServiceLabel: "Technical SEO",
+    serviceLinkLabel: "what a technical SEO audit costs",
+    intro: [
+      "Search \"technical SEO audit cost\" and you will find everything from free automated reports to five-figure agency engagements. Both ends exist, and neither tells you what your site actually needs. This guide sets out what published 2026 pricing says, what a real audit covers, what drives the price, and — because we publish our own prices — exactly where QNVO's audit sits against those ranges.",
+    ],
+    sections: [
+      {
+        heading: "The short answer: published 2026 ranges",
+        paragraphs: [
+          "Published pricing checked in late 2026 puts a one-time technical SEO audit anywhere from about **$500 for a small fixed-price audit to $8,600 or more for a large agency audit**, with fixed-scope mid-market audits commonly published at **$5,000–$15,000** and enterprise work above that. Broader market guides break it down by provider type:",
+          "These are typical market ranges from published sources, not quotes for your site. The spread is wide because site size and complexity drive the hours: a 30-page business site and a 50,000-URL store are not the same job, even though both are called \"an audit.\"",
+        ],
+        table: {
+          headers: ["Who does the audit", "Typical published range", "What you usually get"],
+          rows: [
+            ["Free automated tool", "$0", "A crawl, a score, a list of issues. No judgement"],
+            ["Marketplace gig", "$50–$300", "A tool export in a branded template"],
+            ["Freelancer", "$500–$2,500", "A real review of a small or mid-size site, with priorities"],
+            ["Consultant or small agency", "$2,500–$7,500", "Technical, on-page and link review, written report, walk-through"],
+            ["Large agency / complex site", "$7,500–$30,000+", "Several weeks: log analysis, templates, international setup, migrations"],
+          ],
+        },
+      },
+      {
+        heading: "What a technical SEO audit actually covers",
+        paragraphs: [
+          "A real audit is a diagnosis, not a score. The work falls into six areas:",
+          "The deliverable should be a prioritised list: what is broken, why it matters, what to fix first, and what each fix involves. A 200-page tool export with no priorities is data, not an audit.",
+        ],
+        numbered: [
+          "**Crawlability and indexing** — can search engines reach every important page, and are the right pages indexed? This covers robots.txt, sitemaps, canonical tags, redirect chains, duplicate URLs, and pages stuck as \"discovered, not indexed.\"",
+          "**Site structure and internal linking** — whether important pages are buried, orphaned, or competing with each other, and whether link equity flows to the pages that make you money.",
+          "**Speed and Core Web Vitals** — loading performance on real devices, image weight, render-blocking resources, and the specific fixes that move the numbers, not generic advice.",
+          "**On-page technicals** — title tags, headings, meta descriptions, image alt text, and whether each page targets one clear topic.",
+          "**Structured data (schema)** — whether your pages carry valid schema that search engines and AI systems can read, and whether it matches what is visible on the page.",
+          "**Content and duplication signals** — thin pages, duplicated templates, and cannibalisation where several pages chase the same search.",
+        ],
+      },
+      {
+        heading: "What drives the price up — and down",
+        paragraphs: [
+          "**Price goes up with:** the number of indexable URLs; multiple languages or regions; JavaScript-heavy rendering; ecommerce facets and filters; a recent or planned migration; log-file analysis; and whether fixes are included or the report is handed over for your team to implement.",
+          "**Price comes down with:** a small, bounded site; one language; a standard platform; a fixed written scope; and separating the audit from the fix work, so you can see what the diagnosis costs before committing to implementation.",
+          "The single biggest lever is site size. Most published pricing steps up by URL count, which is why honest providers ask how big your site is before quoting.",
+        ],
+      },
+      {
+        heading: "Free audit vs paid audit",
+        paragraphs: [
+          "A free automated report is a useful first look: it crawls your site and lists issues a tool can detect. What it cannot do is judge. It cannot tell you which of the 400 warnings matter, whether your indexing problem is a canonical mistake or a crawl-budget problem, or what to fix first with a limited budget. It also cannot see your Search Console data, your analytics, or your business priorities.",
+          "That is why we offer both. Our [free website audit](/free-website-audit/) gives you the automated first look at no cost. The paid audit adds human review: we check the tool findings against your actual indexing, speed and structure, remove the noise, and hand you a prioritised fix list. If the free report already answers your question, you do not need the paid one — and we will say so.",
+        ],
+      },
+      {
+        heading: "Red flags when buying an audit",
+        bullets: [
+          "**Guaranteed rankings or traffic.** No auditor controls Google. Anyone guaranteeing positions is selling certainty they do not own.",
+          "**A score with no priorities.** \"Your site scored 62/100\" without a fix order is a sales document, not a diagnosis.",
+          "**No access requests.** A serious audit asks for Search Console and analytics access. Without them, half the picture is missing.",
+          "**Vague scope.** If the proposal does not list what will be checked, you cannot compare it with another quote.",
+          "**The audit is free but only if you sign a retainer.** Then it is not an audit; it is a sales call with a PDF attached.",
+        ],
+      },
+      {
+        heading: "Where QNVO's published prices sit",
+        paragraphs: [
+          "We publish starter prices because \"contact us for a quote\" helps no one budget. Our technical SEO tiers on [the pricing page](/pricing/) are:",
+          "Be clear-eyed about why these sit below the published market ranges above: QNVO is a young company (founded October 2026) pricing its first engagements to win reference work, not a large agency carrying large overheads. The audit tier covers a typical small-to-mid-size business site — not an enterprise crawl of a hundred thousand URLs, and we will say so before taking the job if your site needs more. Our first three clients also get 40% off any one service under the founding-client offer on the pricing page, in exchange for a testimonial, a Clutch review, and case-study permission.",
+        ],
+        bullets: [
+          "**Audit — $50.** A human-reviewed technical audit of a typical business site: indexing, structure, speed, on-page technicals and schema, delivered as a prioritised fix list. Final scope is confirmed in writing before work starts; very large or complex sites are quoted separately and honestly.",
+          "**Fix pass — $250.** We implement the priority fixes from the audit: the technical corrections that unblock crawling, indexing and speed.",
+          "**Monitor — $100/month.** Ongoing checks so new pages, redirects and indexing problems are caught before they cost traffic, with a monthly written summary.",
+        ],
+      },
+      {
+        heading: "How to choose an auditor",
+        paragraphs: [
+          "Ask every provider — including us — the same five questions:",
+          "A provider who answers all five in writing is selling a diagnosis. One who answers none is selling a score.",
+        ],
+        numbered: [
+          "What exactly will you check, and what is explicitly out of scope?",
+          "Will you use our Search Console and analytics data?",
+          "How will fixes be prioritised, and will you separate quick wins from structural work?",
+          "Are fixes included, or is this report-only? What does implementation cost?",
+          "What will you not promise? (The honest answer includes rankings.)",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How much does a technical SEO audit cost in 2026?",
+        answer:
+          "Published 2026 ranges run from about $500 for a small fixed-price audit to $8,600 or more for a large agency audit, with fixed-scope mid-market audits commonly at $5,000–$15,000 and enterprise work above that. Freelancers typically publish $500–$2,500. QNVO's published audit is $50 for a typical business site — founding-stage pricing, explained above.",
+      },
+      {
+        question: "What does a technical SEO audit include?",
+        answer:
+          "Crawlability and indexing checks, site structure and internal linking, speed and Core Web Vitals, on-page technicals, structured data, and duplication signals — delivered as a prioritised fix list, not just a tool export.",
+      },
+      {
+        question: "Is a free SEO audit enough?",
+        answer:
+          "For a first look, often yes — that is why we offer a free website audit. A paid audit adds human judgement: which issues matter, in what order, and what each fix involves, checked against your Search Console data.",
+      },
+      {
+        question: "How long does an audit take?",
+        answer:
+          "Published timelines range from a few days for a small site to four to six weeks for a large fixed-scope agency audit. Site size is the main driver; your scope agreement should state the timeline in writing.",
+      },
+      {
+        question: "Does an audit include fixing the problems?",
+        answer:
+          "Usually not — most providers sell the report and the fixes separately, and some bundle them into monthly plans. At QNVO the audit ($50) and the fix pass ($250) are separate, so you see the diagnosis before committing to implementation.",
+      },
+      {
+        question: "Do you guarantee rankings after the audit?",
+        answer:
+          "No. We guarantee a written scope, a prioritised fix list, and honest reporting — not positions or traffic. Any provider guaranteeing rankings is promising something Google controls, not them.",
+      },
+    ],
+    outro: {
+      heading: "Start with the free look",
+      paragraphs: [
+        "If you want to know where your site stands before spending anything, start with the [free website audit](/free-website-audit/). If the findings need a human to prioritise them, the [technical SEO audit](/services/technical-seo/) and the rest of our published tiers are on [the pricing page](/pricing/).",
+        "This article is a planning guide based on published 2026 pricing sources — not a quote. Final scope and fees belong in a written agreement before work starts.",
+      ],
+    },
+  },
+  {
     slug: "ai-agent-development-company",
     title: "What to look for in an AI agent development company",
     seoTitle: "How to Evaluate an AI Agent Development Company | Guide",
