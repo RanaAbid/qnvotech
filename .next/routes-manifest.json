@@ -115,6 +115,18 @@
       "regex": "^(?!/_next)/services/ai-agents/(?:/)?$"
     },
     {
+      "source": "/services/erp-development",
+      "destination": "/services/erp-solutions/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/services/erp-development(?:/)?$"
+    },
+    {
+      "source": "/services/erp-development/",
+      "destination": "/services/erp-solutions/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/services/erp-development/(?:/)?$"
+    },
+    {
       "source": "/index.html",
       "destination": "/",
       "statusCode": 308,

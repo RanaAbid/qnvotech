@@ -367,6 +367,16 @@
         "permanent": true
       },
       {
+        "source": "/services/erp-development",
+        "destination": "/services/erp-solutions/",
+        "permanent": true
+      },
+      {
+        "source": "/services/erp-development/",
+        "destination": "/services/erp-solutions/",
+        "permanent": true
+      },
+      {
         "source": "/index.html",
         "destination": "/",
         "permanent": true
