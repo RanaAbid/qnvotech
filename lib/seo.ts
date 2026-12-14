@@ -188,7 +188,7 @@ export function breadcrumbNode(items: Crumb[]): Record<string, unknown> {
 export function serviceNode(service: Service): Record<string, unknown> {
   const core = coreServiceSchema[service.slug];
   const aligned = alignedServiceSchemaNames[service.slug];
-  return {
+  const node: Record<string, unknown> = {
     "@type": "Service",
     name: core?.name ?? aligned ?? service.h1,
     description: core?.description ?? service.description,
@@ -197,6 +197,18 @@ export function serviceNode(service: Service): Record<string, unknown> {
     // Align serviceType with shortened title text (same as Service name) for the 12 remapped pages.
     serviceType: core?.serviceType ?? aligned ?? service.h1,
   };
+  if (service.startingPrice) {
+    node.offers = {
+      "@type": "Offer",
+      name: service.startingPrice.headline,
+      description: service.startingPrice.note,
+      price: service.startingPrice.priceUsd,
+      priceCurrency: "USD",
+      url: absoluteUrl(`/services/${service.slug}/`),
+      availability: "https://schema.org/OnlineOnly",
+    };
+  }
+  return node;
 }
 
 /** LocalBusiness subtype for local search. Phone is intentionally omitted — not published on the website. */

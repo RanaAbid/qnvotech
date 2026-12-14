@@ -91,6 +91,12 @@ export function ServiceDetail({
                   <ArrowIcon />
                 </Link>
               </div>
+              {service.startingPrice ? (
+                <p className="svc-detail-price anim-copy">
+                  <strong>{service.startingPrice.headline}</strong>
+                  <span>{service.startingPrice.note}</span>
+                </p>
+              ) : null}
               <nav className="svc-detail-jump" aria-label="On this page">
                 {sections.map((section) => (
                   <a key={section.id} href={`#${section.id}`} className="svc-detail-jump-link">
@@ -116,6 +122,12 @@ export function ServiceDetail({
                   <span>Tools that can be discussed</span>
                 </li>
               </ul>
+              {service.startingPrice ? (
+                <p className="svc-detail-panel-price">
+                  <strong>{service.startingPrice.headline}</strong>
+                  <span>{service.startingPrice.note}</span>
+                </p>
+              ) : null}
               <p className="svc-detail-panel-note">
                 Counts describe this page&apos;s outline — not fees, timelines or results. Those belong in a written agreement.
               </p>

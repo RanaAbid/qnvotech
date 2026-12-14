@@ -259,7 +259,12 @@ const coreServiceCatalog: Service[] = [
       "ERP solutions and integration for finance, inventory and operations. QNVO Technologies configures the ERP you use or choose.",
     h1: "ERP Solutions & ERP Integration Services",
     summary:
-      "ERP work at QNVO Technologies covers discussion, configuration and integration of enterprise resource planning workflows such as finance, inventory or operations. It is for organizations that already use an ERP or are choosing one and can describe the process the product must support. Contact QNVO Technologies before assuming a product fit. We do not claim to be a vendor partner on this website, do not name one product as the only option and do not publish migration guarantees or price lists here. Product choice, modules and fees belong in a written scope.",
+      "ERP work at QNVO Technologies covers discussion, configuration and integration of enterprise resource planning workflows such as finance, inventory or operations. It is for organizations that already use an ERP or are choosing one and can describe the process the product must support. Contact QNVO Technologies before assuming a product fit. We do not claim to be a vendor partner on this website and do not name one product as the only option. Custom ERP development starts from $800; final price depends on modules and scope agreed in writing. Product choice and cutover dates belong in that written scope.",
+    startingPrice: {
+      headline: "Custom ERP development from $800",
+      note: "Final price depends on modules and scope agreed in writing.",
+      priceUsd: 800,
+    },
     problem:
       "Finance, inventory and operations teams often need the ERP to match how work actually runs: approvals, locations, item data, costing and hand-offs to other systems. Out-of-the-box screens can force workarounds that create bad data — duplicate items, informal approvals outside the system or reports that nobody trusts. Spreadsheets then become the real system of record. A full rebuild is not always the answer; unsupported custom forks can also make upgrades painful. Reporting requests sometimes get solved by changing core transactions when a cleaner reporting path would have been enough. This service focuses on the process first, then configuration and integration in the ERP you use or choose. It does so without claiming a reseller relationship, a preferred vendor logo or a single required product on this website. Cutover dates stay contingent on data readiness and access, not on a marketing timeline.",
     audience:
@@ -326,7 +331,7 @@ const coreServiceCatalog: Service[] = [
       {
         question: "Do you publish ERP project prices or fixed go-live dates here?",
         answer:
-          "No. Fees and dates depend on product access, data readiness and the written scope. Public numbers on this page would be invented; they are not provided.",
+          "A starting price is published: custom ERP development from $800. Final fees and go-live dates still depend on product access, data readiness, modules and the written scope — they are not fixed on this page.",
       },
     ],
     related: ["enterprise-software-development", "ai-automation"],

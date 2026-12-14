@@ -222,6 +222,29 @@ export const pricingLines: PricingLine[] = [
       },
     ],
   },
+  {
+    id: "erp-solutions",
+    title: "ERP Solutions",
+    summary: "Configuration and integration for finance, inventory or operations workflows — starting from $800.",
+    href: "/services/erp-solutions/",
+    accent: "blue",
+    tiers: [
+      {
+        name: "Starting",
+        priceLabel: "$800",
+        priceUsd: 800,
+        billing: "one-time",
+        delivery: "Scoped after modules and workflows are named in writing",
+        revisions: "As listed in the written agreement",
+        includes: [
+          "Custom ERP development from $800",
+          "Configuration and integration for agreed modules",
+          "Process summary tied to the workflows in scope",
+          "Final price confirmed after discovery",
+        ],
+      },
+    ],
+  },
 ];
 
 export const auditFaqs = [

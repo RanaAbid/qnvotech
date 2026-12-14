@@ -289,7 +289,7 @@ export const insights: Insight[] = [
         heading: "What custom ERP development costs",
         paragraphs: [
           "Published 2026 guides from ERP development firms put a full custom ERP build for a small-to-mid-sized business broadly in the **$50,000–$250,000** range, with enterprise systems running higher and multi-year total cost of ownership deciding the real comparison: off-the-shelf licences grow with every seat, while a custom build front-loads cost and then flattens to hosting and maintenance. Treat any single number with suspicion — the range is wide because the scope is wide. What actually drives the price:",
-          "QNVO publishes starter prices for its service lines on [the pricing page](/pricing/); ERP work itself is scoped in writing after discovery, because an honest fixed price needs the workflows named first. One current note: our first three clients get 40% off any one service under the founding-client offer described on the pricing page.",
+          "QNVO [ERP development services](/services/erp-solutions/) start from $800; final price depends on modules and scope agreed in writing. Starter prices for other service lines are on [the pricing page](/pricing/). One current note: our first three clients get 40% off any one service under the founding-client offer described on the pricing page.",
         ],
         bullets: [
           "**Number of modules** (see the list below) and how many of them are standard versus unique to you.",

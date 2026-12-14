@@ -22,6 +22,12 @@ export type Service = {
   faqs: Faq[];
   related: string[];
   icon: string;
+  /** Optional published starting price (USD). Visible copy and Offer schema must match. */
+  startingPrice?: {
+    headline: string;
+    note: string;
+    priceUsd: number;
+  };
 };
 
 export function servicesInOrder(list: Service[]): Service[] {

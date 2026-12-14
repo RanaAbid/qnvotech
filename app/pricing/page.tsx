@@ -11,7 +11,7 @@ import { contactHref } from "@/lib/contact-links";
 
 const title = "Pricing | AI, Web & SEO | QNVO Technologies";
 const description =
-  "USD pricing for QNVO Technologies AI agents, web development and technical SEO. Book a consultation to discuss the right tier.";
+  "USD pricing for QNVO Technologies AI agents, web development, technical SEO and ERP solutions. Book a consultation to discuss the right tier.";
 
 export const metadata = pageMetadata({
   title,
@@ -37,7 +37,7 @@ export default function PricingPage() {
       ]}
       eyebrow="USD pricing"
       title="Clear tiers. Written scope."
-      lede="Pick a service line, compare the three tiers, then book a consultation. Delivery, revisions and inclusions are listed before you message us."
+      lede="Pick a service line, compare the published tiers, then book a consultation. Delivery, revisions and inclusions are listed before you message us."
       extraGraph={[
         webPageNode({
           name: "Pricing",
@@ -78,7 +78,7 @@ export default function PricingPage() {
             <div className="lead-price-hero">
               <div className="lead-price-hero__copy">
                 <p className="lead-stage__eyebrow">How to use this page</p>
-                <h2 className="lead-price-hero__title">Three service lines. Three tiers each.</h2>
+                <h2 className="lead-price-hero__title">Published service lines. Clear starting prices.</h2>
                 <p className="lead-price-hero__lede">
                   Jump to a line, scan delivery and inclusions, then book the tier that matches your written scope. A message starts a conversation — it is not a locked contract.
                 </p>
@@ -139,7 +139,7 @@ export default function PricingPage() {
 
                   <div className="lead-price-tiers">
                     {line.tiers.map((tier, tierIndex) => {
-                      const featured = tierIndex === 1;
+                      const featured = line.tiers.length === 1 || tierIndex === 1;
                       return (
                         <div
                           key={tier.name}
