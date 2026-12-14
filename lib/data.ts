@@ -22,12 +22,8 @@ export type Service = {
   faqs: Faq[];
   related: string[];
   icon: string;
-  /** Optional published starting price (USD). Visible copy and Offer schema must match. */
-  startingPrice?: {
-    headline: string;
-    note: string;
-    priceUsd: number;
-  };
+  /** Links this service to a published pricing line in content/leads.ts (cards + Offer schema). */
+  pricingLineId?: string;
 };
 
 export function servicesInOrder(list: Service[]): Service[] {

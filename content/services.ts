@@ -167,6 +167,7 @@ const coreServiceCatalog: Service[] = [
     ],
     related: ["ai-automation", "enterprise-software-development"],
     icon: "/icons/icon-ai-agents.svg",
+    pricingLineId: "ai-agents",
   },
   {
     slug: "ai-automation",
@@ -259,12 +260,8 @@ const coreServiceCatalog: Service[] = [
       "ERP solutions and integration for finance, inventory and operations. QNVO Technologies configures the ERP you use or choose.",
     h1: "ERP Solutions & ERP Integration Services",
     summary:
-      "ERP work at QNVO Technologies covers discussion, configuration and integration of enterprise resource planning workflows such as finance, inventory or operations. It is for organizations that already use an ERP or are choosing one and can describe the process the product must support. Contact QNVO Technologies before assuming a product fit. We do not claim to be a vendor partner on this website and do not name one product as the only option. Custom ERP development starts from $800; final price depends on modules and scope agreed in writing. Product choice and cutover dates belong in that written scope.",
-    startingPrice: {
-      headline: "Custom ERP development from $800",
-      note: "Final price depends on modules and scope agreed in writing.",
-      priceUsd: 800,
-    },
+      "ERP work at QNVO Technologies covers discussion, configuration and integration of enterprise resource planning workflows such as finance, inventory or operations. It is for organizations that already use an ERP or are choosing one and can describe the process the product must support. Contact QNVO Technologies before assuming a product fit. We do not claim to be a vendor partner on this website and do not name one product as the only option. Published options: ERP as a Service from $80, ERP as a Product from $200, and Custom ERP Solutions from $500, plus maintenance at $100/month. Final price depends on modules and scope agreed in writing.",
+    pricingLineId: "erp-solutions",
     problem:
       "Finance, inventory and operations teams often need the ERP to match how work actually runs: approvals, locations, item data, costing and hand-offs to other systems. Out-of-the-box screens can force workarounds that create bad data — duplicate items, informal approvals outside the system or reports that nobody trusts. Spreadsheets then become the real system of record. A full rebuild is not always the answer; unsupported custom forks can also make upgrades painful. Reporting requests sometimes get solved by changing core transactions when a cleaner reporting path would have been enough. This service focuses on the process first, then configuration and integration in the ERP you use or choose. It does so without claiming a reseller relationship, a preferred vendor logo or a single required product on this website. Cutover dates stay contingent on data readiness and access, not on a marketing timeline.",
     audience:
@@ -331,7 +328,7 @@ const coreServiceCatalog: Service[] = [
       {
         question: "Do you publish ERP project prices or fixed go-live dates here?",
         answer:
-          "A starting price is published: custom ERP development from $800. Final fees and go-live dates still depend on product access, data readiness, modules and the written scope — they are not fixed on this page.",
+          "Yes — three published options: ERP as a Service from $80, ERP as a Product from $200, and Custom ERP Solutions from $500, plus maintenance at $100/month. Final fees and go-live dates still depend on product access, data readiness, modules and the written scope.",
       },
     ],
     related: ["enterprise-software-development", "ai-automation"],
@@ -502,6 +499,7 @@ const coreServiceCatalog: Service[] = [
     ],
     related: ["wordpress-development", "wix-development", "mobile-app-development", "ecommerce-development"],
     icon: "/icons/icon-web-development.svg",
+    pricingLineId: "web-development",
   },
   {
     slug: "technical-seo",
@@ -586,6 +584,7 @@ const coreServiceCatalog: Service[] = [
     ],
     related: ["digital-marketing", "web-development", "website-security-optimization"],
     icon: "/icons/icon-technical-seo.svg",
+    pricingLineId: "technical-seo",
   },
   {
     slug: "website-security-optimization",

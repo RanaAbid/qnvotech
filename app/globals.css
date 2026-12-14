@@ -6917,6 +6917,59 @@ select.field optgroup {
   color: rgba(244, 247, 250, 0.82);
 }
 
+.svc-detail-pricing {
+  padding: 3.5rem 0 1rem;
+  background: #f3f6fa;
+  border-bottom: 1px solid rgba(2, 40, 95, 0.08);
+}
+
+.svc-detail-pricing__head {
+  display: grid;
+  gap: 0.65rem;
+  margin-bottom: 1.75rem;
+  max-width: 46rem;
+}
+
+.svc-detail-pricing__head h2 {
+  margin: 0;
+  font-size: clamp(1.55rem, 2.4vw, 2.1rem);
+}
+
+.svc-detail-pricing__head p {
+  margin: 0;
+  color: #2b4473;
+  line-height: 1.65;
+}
+
+.svc-detail-pricing__tiers {
+  margin-top: 0.5rem;
+}
+
+.svc-detail-pricing__maintenance,
+.lead-price-band__maintenance {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 1.25rem;
+  padding: 1rem 1.15rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(2, 40, 95, 0.1);
+  background: #ffffff;
+  box-shadow: 0 10px 24px rgba(2, 40, 95, 0.05);
+}
+
+.svc-detail-pricing__maintenance strong,
+.lead-price-band__maintenance strong {
+  font-family: var(--font-sora), sans-serif;
+  font-size: 1.02rem;
+  color: #02285f;
+}
+
+.svc-detail-pricing__maintenance span,
+.lead-price-band__maintenance span {
+  color: #2b4473;
+  line-height: 1.5;
+}
+
 .svc-detail-price {
   display: grid;
   gap: 0.28rem;

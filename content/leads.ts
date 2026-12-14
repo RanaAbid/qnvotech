@@ -45,7 +45,7 @@ export const auditDeliverables = [
 
 export type PricingTier = {
   name: string;
-  /** Display string, e.g. "$549" or "$449 / month" */
+  /** Display string, e.g. "$50" or "$100 / month" */
   priceLabel: string;
   /** Numeric USD amount for schema (omit unit for monthly in display only). */
   priceUsd: number;
@@ -62,12 +62,16 @@ export type PricingLine = {
   href: string;
   accent: "blue" | "teal" | "cyan";
   tiers: PricingTier[];
+  /** Optional add-on shown under the tier cards (e.g. ERP maintenance). */
+  maintenance?: {
+    label: string;
+    priceLabel: string;
+    priceUsd: number;
+    note: string;
+  };
 };
 
-/**
- * Pakistan-market agency ranges (PKR) converted to USD (~280 PKR = $1),
- * rounded to clean offer points for worldwide quoting.
- */
+/** Published USD pricing — owner-confirmed 2026-12-15. */
 export const pricingLines: PricingLine[] = [
   {
     id: "ai-agents",
@@ -78,8 +82,8 @@ export const pricingLines: PricingLine[] = [
     tiers: [
       {
         name: "Discovery",
-        priceLabel: "$549",
-        priceUsd: 549,
+        priceLabel: "$50",
+        priceUsd: 50,
         billing: "one-time",
         delivery: "Written scope and architecture notes (about 1–2 weeks)",
         revisions: "One written revision of the scope",
@@ -92,8 +96,8 @@ export const pricingLines: PricingLine[] = [
       },
       {
         name: "Build",
-        priceLabel: "$2,499",
-        priceUsd: 2499,
+        priceLabel: "$200",
+        priceUsd: 200,
         billing: "one-time",
         delivery: "Agreed agent flows in staging (timeline in the written scope)",
         revisions: "Two rounds of functional revisions inside the written scope",
@@ -106,8 +110,8 @@ export const pricingLines: PricingLine[] = [
       },
       {
         name: "Operate",
-        priceLabel: "$449 / month",
-        priceUsd: 449,
+        priceLabel: "$100 / month",
+        priceUsd: 100,
         billing: "month",
         delivery: "Ongoing changes under a written continue agreement",
         revisions: "As listed in the continue agreement",
@@ -128,9 +132,9 @@ export const pricingLines: PricingLine[] = [
     accent: "teal",
     tiers: [
       {
-        name: "Landing",
-        priceLabel: "$349",
-        priceUsd: 349,
+        name: "Landing page",
+        priceLabel: "$50",
+        priceUsd: 50,
         billing: "one-time",
         delivery: "One primary conversion page plus shared chrome",
         revisions: "Two design/content revision rounds",
@@ -143,8 +147,8 @@ export const pricingLines: PricingLine[] = [
       },
       {
         name: "Marketing site",
-        priceLabel: "$1,199",
-        priceUsd: 1199,
+        priceLabel: "$150",
+        priceUsd: 150,
         billing: "one-time",
         delivery: "Multi-page marketing site from the written sitemap",
         revisions: "Two revision rounds per agreed milestone",
@@ -157,8 +161,8 @@ export const pricingLines: PricingLine[] = [
       },
       {
         name: "Product UI",
-        priceLabel: "$2,799",
-        priceUsd: 2799,
+        priceLabel: "$300",
+        priceUsd: 300,
         billing: "one-time",
         delivery: "Authenticated or app surfaces listed in the scope",
         revisions: "As defined per milestone in the agreement",
@@ -180,8 +184,8 @@ export const pricingLines: PricingLine[] = [
     tiers: [
       {
         name: "Audit",
-        priceLabel: "$249",
-        priceUsd: 249,
+        priceLabel: "$50",
+        priceUsd: 50,
         billing: "one-time",
         delivery: "Written technical findings within the agreed window",
         revisions: "One clarification pass on the written report",
@@ -194,8 +198,8 @@ export const pricingLines: PricingLine[] = [
       },
       {
         name: "Fix pass",
-        priceLabel: "$699",
-        priceUsd: 699,
+        priceLabel: "$250",
+        priceUsd: 250,
         billing: "one-time",
         delivery: "Implementation of items selected from the audit",
         revisions: "One verification pass after deploy",
@@ -208,8 +212,8 @@ export const pricingLines: PricingLine[] = [
       },
       {
         name: "Monitor",
-        priceLabel: "$199 / month",
-        priceUsd: 199,
+        priceLabel: "$100 / month",
+        priceUsd: 100,
         billing: "month",
         delivery: "Recurring technical checks under a continue agreement",
         revisions: "As listed in the continue agreement",
@@ -225,27 +229,69 @@ export const pricingLines: PricingLine[] = [
   {
     id: "erp-solutions",
     title: "ERP Solutions",
-    summary: "Configuration and integration for finance, inventory or operations workflows — starting from $800.",
+    summary: "Ready ERP as a service or product, or custom ERP built around your processes — final price depends on modules and scope agreed in writing.",
     href: "/services/erp-solutions/",
     accent: "blue",
     tiers: [
       {
-        name: "Starting",
-        priceLabel: "$800",
-        priceUsd: 800,
+        name: "ERP as a Service",
+        priceLabel: "$80",
+        priceUsd: 80,
         billing: "one-time",
-        delivery: "Scoped after modules and workflows are named in writing",
+        delivery: "Ready-made ERP provided as a service",
         revisions: "As listed in the written agreement",
         includes: [
-          "Custom ERP development from $800",
+          "Our ready ERP, run for you as a service",
+          "Access and setup for agreed modules",
+          "Handover notes for administrators you name",
+          "Final scope confirmed in writing",
+        ],
+      },
+      {
+        name: "ERP as a Product",
+        priceLabel: "$200",
+        priceUsd: 200,
+        billing: "one-time",
+        delivery: "Ready-made ERP product, one-time",
+        revisions: "As listed in the written agreement",
+        includes: [
+          "Ready ERP product for your team to operate",
+          "Agreed modules and access setup",
+          "Admin handover notes",
+          "Final scope confirmed in writing",
+        ],
+      },
+      {
+        name: "Custom ERP Solutions",
+        priceLabel: "$500",
+        priceUsd: 500,
+        billing: "one-time",
+        delivery: "ERP built around your business processes",
+        revisions: "As listed in the written agreement",
+        includes: [
+          "Custom build around named workflows",
           "Configuration and integration for agreed modules",
           "Process summary tied to the workflows in scope",
           "Final price confirmed after discovery",
         ],
       },
     ],
+    maintenance: {
+      label: "Maintenance",
+      priceLabel: "$100 / month",
+      priceUsd: 100,
+      note: "Updates, support and fixes under a written continue agreement.",
+    },
   },
 ];
+
+export function pricingLineById(id: string): PricingLine | undefined {
+  return pricingLines.find((line) => line.id === id);
+}
+
+export function pricingLineForServiceSlug(slug: string): PricingLine | undefined {
+  return pricingLines.find((line) => line.href === `/services/${slug}/`);
+}
 
 export const auditFaqs = [
   {

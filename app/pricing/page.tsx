@@ -55,18 +55,39 @@ export default function PricingPage() {
           hasOfferCatalog: {
             "@type": "OfferCatalog",
             name: `${line.title} tiers`,
-            itemListElement: line.tiers.map((tier, index) => ({
-              "@type": "Offer",
-              position: index + 1,
-              name: tier.name,
-              price: tier.priceUsd,
-              priceCurrency: "USD",
-              description: `${tier.delivery}. ${tier.revisions}. Includes: ${tier.includes.join("; ")}.`,
-              url: absoluteUrl("/book-consultation/"),
-              ...(tier.billing === "month"
-                ? { priceSpecification: { "@type": "UnitPriceSpecification", price: tier.priceUsd, priceCurrency: "USD", unitText: "MONTH" } }
-                : {}),
-            })),
+            itemListElement: [
+              ...line.tiers.map((tier, index) => ({
+                "@type": "Offer",
+                position: index + 1,
+                name: tier.name,
+                price: tier.priceUsd,
+                priceCurrency: "USD",
+                description: `${tier.delivery}. ${tier.revisions}. Includes: ${tier.includes.join("; ")}.`,
+                url: absoluteUrl("/book-consultation/"),
+                ...(tier.billing === "month"
+                  ? { priceSpecification: { "@type": "UnitPriceSpecification", price: tier.priceUsd, priceCurrency: "USD", unitText: "MONTH" } }
+                  : {}),
+              })),
+              ...(line.maintenance
+                ? [
+                    {
+                      "@type": "Offer",
+                      position: line.tiers.length + 1,
+                      name: line.maintenance.label,
+                      price: line.maintenance.priceUsd,
+                      priceCurrency: "USD",
+                      description: line.maintenance.note,
+                      url: absoluteUrl("/book-consultation/"),
+                      priceSpecification: {
+                        "@type": "UnitPriceSpecification",
+                        price: line.maintenance.priceUsd,
+                        priceCurrency: "USD",
+                        unitText: "MONTH",
+                      },
+                    },
+                  ]
+                : []),
+            ],
           },
         })),
       ]}
@@ -184,6 +205,14 @@ export default function PricingPage() {
                       );
                     })}
                   </div>
+                  {line.maintenance ? (
+                    <p className="lead-price-band__maintenance">
+                      <strong>
+                        {line.maintenance.label}: {line.maintenance.priceLabel}
+                      </strong>
+                      <span>{line.maintenance.note}</span>
+                    </p>
+                  ) : null}
                 </article>
               </Reveal>
             ))}

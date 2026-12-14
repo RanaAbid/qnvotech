@@ -33,9 +33,10 @@ Pakistan delivery market converted at ~PKR 280 = $1, rounded for worldwide quoti
 
 | Line | Tiers (USD) |
 | --- | --- |
-| AI agents | Discovery $549 · Build $2,499 · Operate $449/mo |
-| Web development | Landing $349 · Marketing site $1,199 · Product UI $2,799 |
-| Technical SEO | Audit $249 · Fix pass $699 · Monitor $199/mo |
+| AI agents | Discovery $50 · Build $200 · Operate $100/mo |
+| Web development | Landing page $50 · Marketing site $150 · Product UI $300 |
+| Technical SEO | Audit $50 · Fix pass $250 · Monitor $100/mo |
+| ERP Solutions | Service $80 · Product $200 · Custom $500 · Maintenance $100/mo |
 
 A form submission still starts a conversation — not a locked contract.
 

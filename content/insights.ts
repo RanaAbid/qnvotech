@@ -113,9 +113,9 @@ export const insights: Insight[] = [
           "Be clear-eyed about why these sit below the published market ranges above: QNVO is a young company (founded October 2026) pricing its first engagements to win reference work, not a large agency carrying large overheads. The tiers cover bounded, single-workflow agents with human review — not enterprise multi-agent programmes, and we will say so in Discovery if your scope needs more. Our first three clients also get 40% off any one service under the founding-client offer on the pricing page, in exchange for a testimonial, a Clutch review, and case-study permission.",
         ],
         bullets: [
-          "**Discovery — $549.** A written scope: use-case workshop notes, data and tool boundaries, human-review checkpoints, risks and out-of-scope list. About 1–2 weeks. This is the step most quotes bury inside a five-figure build.",
-          "**Build — $2,499.** Agreed agent flows in staging, tool and API wiring listed in the scope, logging for review handoff. Final scope and timeline are confirmed in writing after Discovery.",
-          "**Operate — $449/month.** Ongoing prompt and tool updates inside scope, monitoring of agreed failure cases, a monthly written summary, and a change log.",
+          "**Discovery — $50.** A written scope: use-case workshop notes, data and tool boundaries, human-review checkpoints, risks and out-of-scope list. About 1–2 weeks. This is the step most quotes bury inside a larger build.",
+          "**Build — $200.** Agreed agent flows in staging, tool and API wiring listed in the scope, logging for review handoff. Final scope and timeline are confirmed in writing after Discovery.",
+          "**Operate — $100/month.** Ongoing prompt and tool updates inside scope, monitoring of agreed failure cases, a monthly written summary, and a change log.",
         ],
       },
       {
@@ -137,7 +137,7 @@ export const insights: Insight[] = [
       {
         question: "How much does it cost to build an AI agent in 2026?",
         answer:
-          "Published 2026 ranges: a proof of concept $15,000–$40,000; a narrow production agent $20,000–$45,000; an agent working from your documents $45,000–$100,000; advanced or regulated systems $100,000 and up. A benchmark of 44 published price pages puts the median single-workflow agent at $20,000–$70,000, with the lowest published MVP range at $12,000–$22,000. QNVO's published Build tier is $2,499 for a bounded single-workflow agent after a $549 Discovery — founding-stage pricing, explained above.",
+          "Published 2026 ranges: a proof of concept $15,000–$40,000; a narrow production agent $20,000–$45,000; an agent working from your documents $45,000–$100,000; advanced or regulated systems $100,000 and up. A benchmark of 44 published price pages puts the median single-workflow agent at $20,000–$70,000, with the lowest published MVP range at $12,000–$22,000. QNVO's published Build tier is $200 for a bounded single-workflow agent after a $50 Discovery — founding-stage pricing, explained above.",
       },
       {
         question: "Why do AI agent quotes vary so much?",
@@ -147,7 +147,7 @@ export const insights: Insight[] = [
       {
         question: "What does an AI agent cost to run each month?",
         answer:
-          "Published guidance: roughly $150–$600/month for an assisted agent, $1,200–$5,500 for semi-autonomous, $7,000–$15,000+ for fully autonomous multi-agent systems, plus upkeep commonly estimated at 15–22% of build price per year. Per-outcome platforms charge around $1–$2 per outcome instead. QNVO's Operate tier is $449/month for updates, monitoring, and a monthly summary inside an agreed scope.",
+          "Published guidance: roughly $150–$600/month for an assisted agent, $1,200–$5,500 for semi-autonomous, $7,000–$15,000+ for fully autonomous multi-agent systems, plus upkeep commonly estimated at 15–22% of build price per year. Per-outcome platforms charge around $1–$2 per outcome instead. QNVO's Operate tier is $100/month for updates, monitoring, and a monthly summary inside an agreed scope.",
       },
       {
         question: "Is a chatbot cheaper than an AI agent?",
@@ -289,7 +289,7 @@ export const insights: Insight[] = [
         heading: "What custom ERP development costs",
         paragraphs: [
           "Published 2026 guides from ERP development firms put a full custom ERP build for a small-to-mid-sized business broadly in the **$50,000–$250,000** range, with enterprise systems running higher and multi-year total cost of ownership deciding the real comparison: off-the-shelf licences grow with every seat, while a custom build front-loads cost and then flattens to hosting and maintenance. Treat any single number with suspicion — the range is wide because the scope is wide. What actually drives the price:",
-          "QNVO [ERP development services](/services/erp-solutions/) start from $800; final price depends on modules and scope agreed in writing. Starter prices for other service lines are on [the pricing page](/pricing/). One current note: our first three clients get 40% off any one service under the founding-client offer described on the pricing page.",
+          "QNVO [ERP development services](/services/erp-solutions/) publish three options: ERP as a Service from $80, ERP as a Product from $200, and Custom ERP Solutions from $500, plus maintenance at $100/month; final price depends on modules and scope agreed in writing. Starter prices for other service lines are on [the pricing page](/pricing/). One current note: our first three clients get 40% off any one service under the founding-client offer described on the pricing page.",
         ],
         bullets: [
           "**Number of modules** (see the list below) and how many of them are standard versus unique to you.",

@@ -8,11 +8,12 @@ import { Reveal } from "@/components/Motion";
 import { ServiceCard } from "@/components/ServiceCard";
 import { Container, TextLink } from "@/components/ui";
 import type { Insight } from "@/content/insights";
+import { pricingLineById } from "@/content/leads";
 import type { Service } from "@/lib/data";
 import { serviceGroups, servicesForGroup } from "@/lib/data";
 import { breadcrumbNode, serviceNode } from "@/lib/seo";
 
-const sections = [
+const baseSections = [
   { id: "problem", label: "Problem" },
   { id: "audience", label: "Who it is for" },
   { id: "scope", label: "Scope" },
@@ -56,10 +57,14 @@ export function ServiceDetail({
   crumbs: Crumb[];
 }) {
   const group = groupForService(service, catalog);
+  const pricing = service.pricingLineId ? pricingLineById(service.pricingLineId) : undefined;
+  const sections = pricing
+    ? [{ id: "pricing", label: "Pricing" }, ...baseSections]
+    : [...baseSections];
 
   return (
     <>
-      <StructuredData data={[breadcrumbNode(crumbs), serviceNode(service)]} />
+      <StructuredData data={[breadcrumbNode(crumbs), serviceNode(service, pricing)]} />
       <FaqStructuredData items={service.faqs} />
 
       <div className="svc-detail-hero page-banner-enter">
@@ -91,10 +96,13 @@ export function ServiceDetail({
                   <ArrowIcon />
                 </Link>
               </div>
-              {service.startingPrice ? (
+              {pricing ? (
                 <p className="svc-detail-price anim-copy">
-                  <strong>{service.startingPrice.headline}</strong>
-                  <span>{service.startingPrice.note}</span>
+                  <strong>
+                    From {pricing.tiers[0]?.priceLabel.replace(/ \/ month$/, "")}
+                    {pricing.tiers[0]?.billing === "month" ? "/mo" : ""}
+                  </strong>
+                  <span>Published tiers below — final price depends on scope agreed in writing.</span>
                 </p>
               ) : null}
               <nav className="svc-detail-jump" aria-label="On this page">
@@ -122,10 +130,13 @@ export function ServiceDetail({
                   <span>Tools that can be discussed</span>
                 </li>
               </ul>
-              {service.startingPrice ? (
+              {pricing ? (
                 <p className="svc-detail-panel-price">
-                  <strong>{service.startingPrice.headline}</strong>
-                  <span>{service.startingPrice.note}</span>
+                  <strong>
+                    From {pricing.tiers[0]?.priceLabel.replace(/ \/ month$/, "")}
+                    {pricing.tiers[0]?.billing === "month" ? "/mo" : ""}
+                  </strong>
+                  <span>{pricing.tiers.map((tier) => `${tier.name} ${tier.priceLabel}`).join(" · ")}</span>
                 </p>
               ) : null}
               <p className="svc-detail-panel-note">
@@ -142,6 +153,80 @@ export function ServiceDetail({
           </div>
         </Container>
       </div>
+
+      {pricing ? (
+        <section id="pricing" className="svc-detail-pricing" aria-labelledby="svc-pricing-heading">
+          <Container>
+            <Reveal variant="blur">
+              <div className="svc-detail-pricing__head">
+                <p className="svc-detail-section-kicker">Published pricing</p>
+                <h2 id="svc-pricing-heading">{pricing.title} — USD tiers</h2>
+                <p>
+                  {pricing.summary} Final price depends on modules and scope agreed in writing.{" "}
+                  <TextLink href="/pricing/" arrow>
+                    Compare all service lines
+                  </TextLink>
+                </p>
+              </div>
+              <div className={`lead-price-tiers svc-detail-pricing__tiers lead-price-band--${pricing.accent}`}>
+                {pricing.tiers.map((tier, tierIndex) => {
+                  const featured = pricing.tiers.length === 1 || tierIndex === 1;
+                  return (
+                    <div
+                      key={tier.name}
+                      className={`lead-price-tier${featured ? " lead-price-tier--featured" : ""}`}
+                      style={{ ["--tier-i" as string]: tierIndex }}
+                    >
+                      <div className="lead-price-tier__shine" aria-hidden="true" />
+                      <div className="lead-price-tier__top">
+                        <h3 className="lead-price-tier__name">{tier.name}</h3>
+                        <p className="lead-price-tier__price">
+                          <span>{tier.priceLabel.replace(/ \/ month$/, "")}</span>
+                          <em>{tier.billing === "month" ? "/ mo · USD" : "USD"}</em>
+                        </p>
+                      </div>
+                      <div className="lead-price-tier__facts">
+                        <p className="lead-price-tier__meta">
+                          <strong>Delivery</strong>
+                          {tier.delivery}
+                        </p>
+                        <p className="lead-price-tier__meta">
+                          <strong>Revisions</strong>
+                          {tier.revisions}
+                        </p>
+                      </div>
+                      <ul className="lead-price-tier__list">
+                        {tier.includes.map((item) => (
+                          <li key={item}>
+                            <span className="lead-price-tier__check">
+                              <CheckIcon />
+                            </span>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <Link
+                        href="/book-consultation/"
+                        className={`btn lead-price-tier__cta ${featured ? "btn-blue" : "btn-outline"}`}
+                      >
+                        Book {tier.name}
+                      </Link>
+                    </div>
+                  );
+                })}
+              </div>
+              {pricing.maintenance ? (
+                <p className="svc-detail-pricing__maintenance">
+                  <strong>
+                    {pricing.maintenance.label}: {pricing.maintenance.priceLabel}
+                  </strong>
+                  <span>{pricing.maintenance.note}</span>
+                </p>
+              ) : null}
+            </Reveal>
+          </Container>
+        </section>
+      ) : null}
 
       <section className="svc-detail-body">
         <Container className="svc-detail-layout">

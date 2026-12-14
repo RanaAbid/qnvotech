@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { PricingLine } from "@/content/leads";
 import type { Insight } from "@/content/insights";
 import type { Faq, Service } from "@/lib/data";
 import { absoluteUrl, companyName, defaultDescription, publicEmail, siteUrl } from "@/lib/site";
@@ -185,7 +186,7 @@ export function breadcrumbNode(items: Crumb[]): Record<string, unknown> {
   };
 }
 
-export function serviceNode(service: Service): Record<string, unknown> {
+export function serviceNode(service: Service, pricingLine?: PricingLine): Record<string, unknown> {
   const core = coreServiceSchema[service.slug];
   const aligned = alignedServiceSchemaNames[service.slug];
   const node: Record<string, unknown> = {
@@ -197,15 +198,48 @@ export function serviceNode(service: Service): Record<string, unknown> {
     // Align serviceType with shortened title text (same as Service name) for the 12 remapped pages.
     serviceType: core?.serviceType ?? aligned ?? service.h1,
   };
-  if (service.startingPrice) {
-    node.offers = {
-      "@type": "Offer",
-      name: service.startingPrice.headline,
-      description: service.startingPrice.note,
-      price: service.startingPrice.priceUsd,
-      priceCurrency: "USD",
-      url: absoluteUrl(`/services/${service.slug}/`),
-      availability: "https://schema.org/OnlineOnly",
+  if (pricingLine?.tiers.length) {
+    const offers: Record<string, unknown>[] = pricingLine.tiers.map((tier) => {
+      const offer: Record<string, unknown> = {
+        "@type": "Offer",
+        name: tier.name,
+        price: tier.priceUsd,
+        priceCurrency: "USD",
+        description: `${tier.delivery}. ${tier.revisions}.`,
+        url: absoluteUrl(`/services/${service.slug}/`),
+        availability: "https://schema.org/OnlineOnly",
+      };
+      if (tier.billing === "month") {
+        offer.priceSpecification = {
+          "@type": "UnitPriceSpecification",
+          price: tier.priceUsd,
+          priceCurrency: "USD",
+          unitText: "MONTH",
+        };
+      }
+      return offer;
+    });
+    if (pricingLine.maintenance) {
+      offers.push({
+        "@type": "Offer",
+        name: pricingLine.maintenance.label,
+        price: pricingLine.maintenance.priceUsd,
+        priceCurrency: "USD",
+        description: pricingLine.maintenance.note,
+        url: absoluteUrl(`/services/${service.slug}/`),
+        availability: "https://schema.org/OnlineOnly",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: pricingLine.maintenance.priceUsd,
+          priceCurrency: "USD",
+          unitText: "MONTH",
+        },
+      });
+    }
+    node.hasOfferCatalog = {
+      "@type": "OfferCatalog",
+      name: `${pricingLine.title} pricing`,
+      itemListElement: offers,
     };
   }
   return node;
