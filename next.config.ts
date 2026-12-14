@@ -52,6 +52,9 @@ const nextConfig: NextConfig = {
       { source: "/process/", destination: "/how-we-deliver/", permanent: true },
       { source: "/services/ai-agents", destination: "/services/ai-agent-development/", permanent: true },
       { source: "/services/ai-agents/", destination: "/services/ai-agent-development/", permanent: true },
+      // GSC impressions on a removed ERP slug (live page is erp-solutions)
+      { source: "/services/erp-development", destination: "/services/erp-solutions/", permanent: true },
+      { source: "/services/erp-development/", destination: "/services/erp-solutions/", permanent: true },
       // Legacy .html URLs (Search Console 404s)
       { source: "/index.html", destination: "/", permanent: true },
       { source: "/about.html", destination: "/about/", permanent: true },
