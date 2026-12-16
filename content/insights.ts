@@ -40,6 +40,153 @@ export type Insight = {
 
 export const insights: Insight[] = [
   {
+    slug: "erp-cost",
+    title: "ERP Cost: What You Pay and What You Get",
+    seoTitle: "ERP Cost in 2026 | QNVO Technologies",
+    description:
+      "What an ERP system costs in 2026: typical published market ranges, what drives the price, build vs buy, red flags, and QNVO's published ERP starter prices.",
+    focusKeyword: "ERP cost",
+    publishedAt: "2026-12-16",
+    updatedAt: "2026-12-16",
+    draft: false,
+    relatedServiceSlug: "erp-solutions",
+    relatedServiceLabel: "ERP solutions",
+    serviceLinkLabel: "what an ERP system costs",
+    intro: [
+      "Search \"ERP cost\" and you will find everything from a low monthly subscription to a six-figure implementation programme. Both can be real. The difference is rarely the software alone — it is the number of users, modules, locations, integrations, and how much of your current process has to change to fit the system. This guide sets out typical published 2026 ranges, what actually drives the price, where building your own makes sense, and — because we publish our own prices — exactly where QNVO's ERP starter tiers sit against those ranges.",
+    ],
+    sections: [
+      {
+        heading: "The short answer: typical published 2026 ranges",
+        paragraphs: [
+          "Published 2026 pricing and implementation guides put ERP costs in very different bands depending on what you buy:",
+          "These are typical market ranges from published sources, not quotes for your business. Two warnings matter more than any single number. First, the subscription is usually only part of the bill: implementation, data migration, training, and integrations often cost more than the first year of licences. Second, a range that looks cheap per user can become expensive at scale, while a custom build that looks expensive upfront can be cheaper over several years if seat fees would keep growing.",
+        ],
+        table: {
+          headers: ["Route", "Typical published range", "What you usually get"],
+          rows: [
+            ["Entry-level cloud ERP subscription", "About $15–$50 per user/month", "Core modules, standard processes, limited customisation"],
+            ["Mid-market cloud ERP subscription", "About $80–$300 per user/month", "Broader modules, stronger reporting, partner ecosystem"],
+            ["Small-business implementation", "About $25,000–$150,000 one-time", "Setup, configuration, data migration, training for a small team"],
+            ["Mid-market implementation", "About $150,000–$750,000 one-time", "Multiple departments or locations, integrations, heavier change work"],
+            ["Custom ERP build", "Varies widely with scope", "Software shaped around your workflows; you own the result"],
+          ],
+        },
+      },
+      {
+        heading: "What an ERP budget actually covers",
+        paragraphs: [
+          "A realistic ERP budget has six parts, and honest quotes separate them:",
+          "If a proposal shows only the licence or only the build, you are not looking at the full cost. Ask what is excluded before you compare it with another quote.",
+        ],
+        numbered: [
+          "**Software** — subscription per user, or the build cost if the system is developed for you.",
+          "**Implementation** — configuring modules, roles, approvals, taxes, and document formats such as invoices and purchase orders.",
+          "**Data migration** — cleaning and moving customers, products, stock, opening balances, and history. Dirty data is where timelines quietly double.",
+          "**Integrations** — accounting, ecommerce, payment, shipping, CRM, or industry tools that must exchange data with the ERP.",
+          "**Training and change** — teaching each role its daily screens, and agreeing who owns each process after go-live.",
+          "**Ongoing support** — fixes, small changes, backups, updates, and someone to call when month-end will not close.",
+        ],
+      },
+      {
+        heading: "What drives the price up — and down",
+        paragraphs: [
+          "**Price goes up with:** more users and locations; more modules (inventory, manufacturing, HR, projects, service); multiple currencies, tax regimes, or legal entities; integrations with other systems; custom workflows that differ from standard practice; migrating years of messy history; and reporting that needs data from several departments in one view.",
+          "**Price comes down with:** one location and a small team; standard processes you are willing to adopt instead of recreate; clean data prepared before migration; a phased rollout — finance and inventory first, the rest later; and a written scope that names what is in, what is out, and what phase two will cost.",
+          "The single biggest lever is scope discipline. Most ERP overruns are not caused by the software being expensive; they are caused by every department adding \"just one more requirement\" after the price was agreed.",
+        ],
+      },
+      {
+        heading: "Buy, subscribe, or build?",
+        paragraphs: [
+          "**Subscribe to an established ERP** when your processes are fairly standard, you want vendor updates handled for you, and per-user pricing still makes sense at your team size. This is the right default for many businesses.",
+          "**Use an open or entry-level platform with implementation help** when budget is tight, your needs are core — sales, purchasing, inventory, invoicing — and you can accept standard workflows.",
+          "**Build custom** when your workflow is genuinely your advantage, when per-seat fees punish growth, when you need the system to fit existing tools rather than replace them, or when a focused system covering only your core operations is enough. A custom ERP does not have to mean rebuilding a giant suite; the sensible version starts with the modules that run your day and grows in phases.",
+          "Whichever route you choose, compare five-year cost, not first-month cost: subscriptions, implementation, training, integrations, and support on one side; build, hosting, maintenance, and phased additions on the other.",
+        ],
+      },
+      {
+        heading: "Red flags when buying an ERP",
+        bullets: [
+          "**A licence quote with no implementation cost.** The software is not the project; making it work in your business is.",
+          "**\"Unlimited customisation\" with no scope.** Unlimited usually means unpriced. Every change should be listed and costed.",
+          "**No data-migration plan.** If nobody asks about your current data quality, the migration will surprise you later.",
+          "**Guaranteed savings or ROI figures.** A vendor can model savings; nobody can guarantee your team's adoption.",
+          "**Go-live dates promised before discovery.** A date given before anyone has seen your processes and data is a sales date, not a plan.",
+          "**No exit terms.** Ask how you export your data if you ever leave. Your records should never be hostage.",
+        ],
+      },
+      {
+        heading: "Where QNVO's published prices sit",
+        paragraphs: [
+          "We publish starter prices because \"contact us for a quote\" helps no one budget. Our ERP tiers on [the pricing page](/pricing/) are:",
+          "Be clear-eyed about why these sit far below the published market ranges above: QNVO is a young company (founded October 2026) pricing its first engagements to win reference work, and these tiers cover small, tightly scoped starting points — not a multi-location, multi-entity enterprise rollout. If your requirement is larger, we will say so before taking the job and quote the real scope in writing. Our first three clients also get 40% off any one service under the founding-client offer on the pricing page, in exchange for a testimonial, a Clutch review, and case-study permission.",
+          "You can see how the service itself is structured on our [ERP solutions page](/services/erp-solutions/).",
+        ],
+        bullets: [
+          "**ERP as a Service — $80.** A starter ERP setup for a small operation, scoped in writing before work begins.",
+          "**ERP as a Product — $200.** A product-style ERP package for businesses that want a defined system rather than an open-ended project.",
+          "**Custom ERP Solutions — $500.** A custom-scoped starting point for workflows that standard packages do not fit.",
+          "**Maintenance — $100/month.** Ongoing support so fixes, small changes, and questions have an owner after launch.",
+        ],
+      },
+      {
+        heading: "How to choose an ERP partner",
+        paragraphs: [
+          "Ask every provider — including us — the same six questions:",
+          "A provider who answers all six in writing is selling a system. One who answers none is selling a licence.",
+        ],
+        numbered: [
+          "What exactly is included, and what is explicitly out of scope?",
+          "What will implementation, data migration, and training cost on top of the software?",
+          "Which of our processes must change to fit the system, and which will the system adapt to?",
+          "What does year two cost — subscriptions, support, and likely additions?",
+          "How do we export all of our data if we ever leave?",
+          "What will you not promise? (The honest answer includes guaranteed savings and a go-live date before discovery.)",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How much does an ERP system cost in 2026?",
+        answer:
+          "Typical published ranges run from about $15–$50 per user/month for entry-level cloud ERP and $80–$300 per user/month for mid-market systems, with small-business implementation commonly published at $25,000–$150,000 one-time. QNVO's published ERP starter tiers are $80, $200, and $500 with $100/month maintenance — founding-stage pricing for small, tightly scoped starting points, explained above.",
+      },
+      {
+        question: "What is included in ERP implementation cost?",
+        answer:
+          "Configuration of modules, roles and approvals, data migration, integrations, training, and go-live support. Licence or subscription fees are usually separate, and implementation often costs more than the first year of software.",
+      },
+      {
+        question: "Is custom ERP cheaper than subscribing?",
+        answer:
+          "It can be over several years if per-seat fees would grow with your team or your workflows do not fit standard packages. Compare five-year total cost — build, hosting, and maintenance against subscriptions, implementation, and support — rather than the first invoice.",
+      },
+      {
+        question: "How long does ERP implementation take?",
+        answer:
+          "Published timelines range from a few weeks for a small, standard setup to several months for multi-department or multi-location projects. Data quality and scope changes are the usual causes of delay, so the timeline belongs in the written scope.",
+      },
+      {
+        question: "What are the hidden costs of ERP?",
+        answer:
+          "Data cleaning and migration, integrations, training time, report customisation, additional user seats, and support after go-live. A complete quote lists each of these or states clearly that it is excluded.",
+      },
+      {
+        question: "Do you guarantee savings after implementing ERP?",
+        answer:
+          "No. We guarantee a written scope, published starter prices, and honest reporting — not savings, which depend on adoption inside your business. Any provider guaranteeing ROI is promising something your team controls, not them.",
+      },
+    ],
+    outro: {
+      heading: "Start with a scoped conversation",
+      paragraphs: [
+        "If you are weighing ERP options, start with the [ERP solutions page](/services/erp-solutions/) and the published tiers on [the pricing page](/pricing/). Bring your user count, locations, current tools, and the process that hurts most — that is enough for an honest first scope.",
+        "This article is a planning guide based on typical published 2026 pricing ranges — not a quote. Final scope and fees belong in a written agreement before work starts.",
+      ],
+    },
+  },
+  {
     slug: "ai-agent-development-cost",
     title: "AI agent development cost in 2026: an honest breakdown",
     seoTitle: "AI Agent Development Cost in 2026 | QNVO Technologies",

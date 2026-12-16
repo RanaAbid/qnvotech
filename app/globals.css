@@ -10952,6 +10952,14 @@ select.field optgroup {
   line-height: 1.65;
 }
 
+.lead-price-band__links {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0;
+}
+
 .lead-price-tiers {
   display: grid;
   gap: 1.1rem;

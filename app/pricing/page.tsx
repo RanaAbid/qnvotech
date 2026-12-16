@@ -152,9 +152,17 @@ export default function PricingPage() {
                       <p className="lead-price-band__kicker">Service line</p>
                       <h2 className="lead-price-band__title">{line.title}</h2>
                       <p className="lead-price-band__summary">{line.summary}</p>
-                      <TextLink href={line.href} arrow>
-                        Read the full service page
-                      </TextLink>
+                      <p className="lead-price-band__links">
+                        <TextLink href={line.href} arrow>
+                          Read the full service page
+                        </TextLink>
+                        {line.id === "erp-solutions" ? (
+                          <>
+                            <span aria-hidden="true"> · </span>
+                            <TextLink href="/insights/erp-cost/">what an ERP system costs</TextLink>
+                          </>
+                        ) : null}
+                      </p>
                     </div>
                   </header>
 
