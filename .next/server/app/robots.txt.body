@@ -46,5 +46,4 @@ User-Agent: ChatGPT-User
 Allow: /
 Disallow: /api/
 
-Host: https://qnvotech.com
 Sitemap: https://qnvotech.com/sitemap.xml
