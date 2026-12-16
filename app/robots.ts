@@ -32,7 +32,7 @@ export default function robots(): MetadataRoute.Robots {
       disallow,
     })),
     // Sitemap path must not get a trailing slash (absoluteUrl adds one for HTML routes).
+    // No Host: line — Bing (and Google) do not support that robots directive.
     sitemap: `${siteUrl}/sitemap.xml`,
-    host: siteUrl,
   };
 }
