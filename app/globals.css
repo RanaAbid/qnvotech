@@ -12283,7 +12283,8 @@ main h3 + p,
 
 /* ===== Insight long-form article ===== */
 .insight-body {
-  max-width: 48rem;
+  max-width: none;
+  width: 100%;
 }
 
 .insight-section {
