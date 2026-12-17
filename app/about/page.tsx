@@ -5,6 +5,7 @@ import { Reveal } from "@/components/Motion";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { Container, LinkedProse, TextLink } from "@/components/ui";
 import {
+  aboutCertifications,
   aboutDifferentiators,
   aboutIntro,
   aboutPractice,
@@ -235,6 +236,53 @@ export default function AboutPage() {
                 <p>{item.body}</p>
               </article>
             ))}
+          </Reveal>
+        </Container>
+      </section>
+
+      <section className="about-certs" aria-labelledby="about-certs-heading">
+        <Container>
+          <Reveal>
+            <div className="about-certs__intro">
+              <p className="anim-eyebrow eyebrow">{aboutCertifications.eyebrow}</p>
+              <h2 id="about-certs-heading" className="anim-title about-section-title">
+                {aboutCertifications.title}
+              </h2>
+              <p className="anim-copy about-section-lede">{aboutCertifications.intro}</p>
+              <p className="anim-cta about-certs__profile">
+                <a
+                  href={aboutCertifications.profileUrl}
+                  className="about-certs__profile-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  referrerPolicy="no-referrer"
+                >
+                  {aboutCertifications.profileLabel}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </p>
+            </div>
+          </Reveal>
+          <Reveal className="about-certs__list stagger-host" variant="rise">
+            <ul className="about-certs__chips">
+              {aboutCertifications.badges.map((badge) => (
+                <li key={badge.href}>
+                  <a
+                    href={badge.href}
+                    className="about-certs__chip"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    referrerPolicy="no-referrer"
+                  >
+                    <span className="about-certs__chip-name">{badge.name}</span>
+                    <span className="about-certs__chip-meta">
+                      {badge.issuer}, {badge.year}
+                    </span>
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </Reveal>
         </Container>
       </section>
