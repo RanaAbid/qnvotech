@@ -31,7 +31,7 @@ const organizationSameAs = [
   "https://www.youtube.com/@qnvotech",
   "https://x.com/qnvotech",
   "https://www.instagram.com/qnvotech/",
-  "https://www.facebook.com/qnvotech/",
+  "https://www.facebook.com/qnvotech",
   "https://www.linkedin.com/company/qnvotechnologies/",
   "https://www.tiktok.com/@qnvotech",
 ];
@@ -42,7 +42,7 @@ export const socialProfiles = [
   { label: "Instagram", href: "https://www.instagram.com/qnvotech/" },
   { label: "X", href: "https://x.com/qnvotech" },
   { label: "YouTube", href: "https://www.youtube.com/@qnvotech" },
-  { label: "Facebook", href: "https://www.facebook.com/qnvotech/" },
+  { label: "Facebook", href: "https://www.facebook.com/qnvotech" },
   { label: "TikTok", href: "https://www.tiktok.com/@qnvotech" },
 ] as const;
 
@@ -287,7 +287,7 @@ export function professionalServiceNode(): Record<string, unknown> {
     ],
     sameAs: [
       "https://www.linkedin.com/company/qnvotechnologies/",
-      "https://www.facebook.com/qnvotech/",
+      "https://www.facebook.com/qnvotech",
       "https://www.instagram.com/qnvotech/",
       "https://x.com/qnvotech",
       "https://www.tiktok.com/@qnvotech",

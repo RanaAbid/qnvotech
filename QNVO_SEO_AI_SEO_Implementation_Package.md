@@ -351,7 +351,7 @@ When the 3 lead pages are built, add them the same way (`weekly`, priority `0.8`
     "https://www.youtube.com/@qnvotech",
     "https://x.com/qnvotech",
     "https://www.instagram.com/qnvotech/",
-    "https://www.facebook.com/qnvotech/",
+    "https://www.facebook.com/qnvotech",
     "https://www.linkedin.com/company/qnvotechnologies/",
     "https://www.tiktok.com/@qnvotech"
   ]
