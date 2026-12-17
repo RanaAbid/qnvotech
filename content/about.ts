@@ -62,65 +62,80 @@ export const aboutPractice = {
 
 /** Team-level Credly badges (no personal names or photos on the About page). */
 export const aboutCertifications = {
-  eyebrow: "Certified Expertise",
+  eyebrow: "Credentials",
   title: "Certified Expertise",
   intro: "Our team holds verified certifications from Microsoft, IBM and PMI.",
   profileLabel: "View verified badges on Credly",
   profileUrl: "https://www.credly.com/users/abid-nazir.8929fa4b",
+  issuers: [
+    { id: "Microsoft" as const, label: "Microsoft", mark: "MS" },
+    { id: "IBM" as const, label: "IBM", mark: "IBM" },
+    { id: "PMI" as const, label: "PMI", mark: "PMI" },
+  ],
   badges: [
     {
       name: "Microsoft IQ – Proficient",
-      issuer: "Microsoft",
+      issuer: "Microsoft" as const,
       year: "2026",
       href: "https://www.credly.com/badges/86e37ae3-b55c-4ff1-8d67-0c83cf280e2f/public_url",
     },
     {
       name: "IBM watsonx.data Technical Sales Intermediate",
-      issuer: "IBM",
+      issuer: "IBM" as const,
       year: "2026",
       href: "https://www.credly.com/badges/9209eb2f-746a-4848-887b-d18190220adf",
     },
     {
       name: "IBM watsonx.data Sales Foundation",
-      issuer: "IBM",
+      issuer: "IBM" as const,
       year: "2026",
       href: "https://www.credly.com/badges/aadbdff7-baa1-4e99-aab3-f570a7fb33ea",
     },
     {
       name: "IBM watsonx.ai Generative AI Models Technical Sales Intermediate",
-      issuer: "IBM",
+      issuer: "IBM" as const,
       year: "2025",
       href: "https://www.credly.com/badges/ae9e09b3-fbb6-4254-83bd-9e140cdfc26c",
     },
     {
       name: "IBM watsonx.ai Generative AI Models Sales Foundation",
-      issuer: "IBM",
+      issuer: "IBM" as const,
       year: "2025",
       href: "https://www.credly.com/badges/c565e4c3-c565-411d-b16b-c3652682c0da",
     },
     {
       name: "PMI Fundamentals of Agile Project Management",
-      issuer: "PMI",
+      issuer: "PMI" as const,
       year: "2023",
       href: "https://www.credly.com/badges/93f5fac1-8408-4c74-843f-63f4c9279060",
     },
     {
       name: "PMI Fundamentals of Predictive Project Management",
-      issuer: "PMI",
+      issuer: "PMI" as const,
       year: "2023",
       href: "https://www.credly.com/badges/3e06dd12-3e18-4961-a55e-3e2765b94183",
     },
     {
       name: "IBM Watson Studio Dashboard Essentials",
-      issuer: "IBM",
+      issuer: "IBM" as const,
       year: "2022",
       href: "https://www.credly.com/badges/1e8c42de-e0e4-461e-80fc-09a651a53db0",
     },
     {
       name: "IBM Cloud Essentials",
-      issuer: "IBM",
+      issuer: "IBM" as const,
       year: "2020",
       href: "https://www.credly.com/badges/9631f027-e60d-4dc8-8a9d-22ee3d6dc02f",
     },
-  ] as const,
+  ],
 };
+
+const issuerMark: Record<(typeof aboutCertifications.issuers)[number]["id"], string> = {
+  Microsoft: "MS",
+  IBM: "IBM",
+  PMI: "PMI",
+};
+
+export function certificationMark(issuer: (typeof aboutCertifications.badges)[number]["issuer"]): string {
+  return issuerMark[issuer];
+}

@@ -11,6 +11,7 @@ import {
   aboutPractice,
   aboutPullQuote,
   aboutStandards,
+  certificationMark,
 } from "@/content/about";
 import { processSteps } from "@/lib/data";
 import { pageMetadata, webPageNode } from "@/lib/seo";
@@ -241,42 +242,80 @@ export default function AboutPage() {
       </section>
 
       <section className="about-certs" aria-labelledby="about-certs-heading">
-        <Container>
+        <div className="about-certs__stage" aria-hidden="true">
+          <span className="about-certs__orb about-certs__orb--a" />
+          <span className="about-certs__orb about-certs__orb--b" />
+          <span className="about-certs__grid-fx" />
+        </div>
+        <Container className="about-certs__inner">
           <Reveal>
-            <div className="about-certs__intro">
-              <p className="anim-eyebrow eyebrow">{aboutCertifications.eyebrow}</p>
-              <h2 id="about-certs-heading" className="anim-title about-section-title">
-                {aboutCertifications.title}
-              </h2>
-              <p className="anim-copy about-section-lede">{aboutCertifications.intro}</p>
-              <p className="anim-cta about-certs__profile">
+            <div className="about-certs__header">
+              <div className="about-certs__copy">
+                <p className="anim-eyebrow eyebrow">{aboutCertifications.eyebrow}</p>
+                <h2 id="about-certs-heading" className="anim-title about-section-title">
+                  {aboutCertifications.title}
+                </h2>
+                <p className="anim-copy about-section-lede">{aboutCertifications.intro}</p>
+              </div>
+              <p className="anim-cta about-certs__cta">
                 <a
                   href={aboutCertifications.profileUrl}
-                  className="about-certs__profile-link"
+                  className="about-certs__cta-link"
                   target="_blank"
                   rel="noopener noreferrer"
                   referrerPolicy="no-referrer"
                 >
                   {aboutCertifications.profileLabel}
+                  <span aria-hidden="true" className="about-certs__cta-arrow">
+                    ↗
+                  </span>
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </p>
             </div>
           </Reveal>
+
+          <Reveal className="about-certs__issuers stagger-host" variant="rise">
+            <ul className="about-certs__issuer-row">
+              {aboutCertifications.issuers.map((issuer) => (
+                <li key={issuer.id}>
+                  <span className={`about-certs__issuer about-certs__issuer--${issuer.id.toLowerCase()}`}>
+                    <span className="about-certs__issuer-mark" aria-hidden="true">
+                      {issuer.mark}
+                    </span>
+                    <span>{issuer.label}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+
           <Reveal className="about-certs__list stagger-host" variant="rise">
-            <ul className="about-certs__chips">
+            <ul className="about-certs__grid">
               {aboutCertifications.badges.map((badge) => (
                 <li key={badge.href}>
                   <a
                     href={badge.href}
-                    className="about-certs__chip"
+                    className={`about-certs__card about-certs__card--${badge.issuer.toLowerCase()}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     referrerPolicy="no-referrer"
                   >
-                    <span className="about-certs__chip-name">{badge.name}</span>
-                    <span className="about-certs__chip-meta">
-                      {badge.issuer}, {badge.year}
+                    <span className="about-certs__card-mark" aria-hidden="true">
+                      {certificationMark(badge.issuer)}
+                    </span>
+                    <span className="about-certs__card-body">
+                      <span className="about-certs__card-top">
+                        <span className="about-certs__card-issuer">{badge.issuer}</span>
+                        <span className="about-certs__card-year">{badge.year}</span>
+                      </span>
+                      <span className="about-certs__card-name">{badge.name}</span>
+                      <span className="about-certs__card-hint">
+                        Verified on Credly
+                        <span aria-hidden="true" className="about-certs__card-arrow">
+                          →
+                        </span>
+                      </span>
                     </span>
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>
