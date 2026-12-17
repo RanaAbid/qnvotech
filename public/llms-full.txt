@@ -1,0 +1,82 @@
+# QNVO Technologies — llms-full.txt
+
+> Expanded site summary for AI systems. Facts only from the public website. Not a quote, client list, or performance claim.
+
+Public email: info@qnvotech.com
+Canonical site: https://qnvotech.com/
+Compact index: https://qnvotech.com/llms.txt
+
+## How we deliver
+- Discover: Understand the system, users and constraints before proposing build work. You describe the audience, the current tools and the constraint that matters most. QNVO Technologies confirms whether it fits a published service area. A conversation can end here without a project.
+- Write the scope: Deliverables, access, timeline and fees belong in a written agreement. The website, the contact form and a call do not create an agreement. Scope names what will be designed, built, reviewed and handed over — and what is out of scope.
+- Design and build: Implementation follows the written scope with named review checkpoints. Work proceeds against the agreement, not an assumed calendar on this site. Reviews happen at the checkpoints that agreement names so changes stay visible.
+- Hand over: Access notes, documentation or a walkthrough when those items are in scope. Handover can include credentials paths you authorize, editor notes or a walkthrough. Items that were not agreed are not implied by launch day.
+- Continue only if written: Support, retainers and later optimization start when they are written down. Ongoing helpdesk hours, retainers and optimization are separate from the first conversation. They begin when a further agreement names them — not when a launch happens.
+
+## Pricing (published starter tiers, USD)
+- [AI agents](https://qnvotech.com/services/ai-agent-development/): Discovery $50 / Build $200 / Operate $100 / month. Bounded agent workflows with approved data, tool access and human review.
+- [Web development](https://qnvotech.com/services/web-development/): Landing page $50 / Marketing site $150 / Product UI $300. Public sites and product UIs with a written scope — no invented launch dates.
+- [Technical SEO](https://qnvotech.com/services/technical-seo/): Audit $50 / Fix pass $250 / Monitor $100 / month. Crawl, metadata, structured data and speed work — no ranking guarantee.
+- [ERP Solutions](https://qnvotech.com/services/erp-solutions/): ERP as a Service $80 / ERP as a Product $200 / Custom ERP Solutions $500 + Maintenance $100 / month. Ready ERP as a service or product, or custom ERP built around your processes — final price depends on modules and scope agreed in writing.
+
+## Services (23)
+- [Enterprise software](https://qnvotech.com/services/enterprise-software-development/): Custom enterprise software development for defined workflows, portals and integrations with systems you already run.
+- [AI agent development](https://qnvotech.com/services/ai-agent-development/): AI agent development for bounded tasks that use approved data and tools, then return a result a person can review.
+- [AI automation](https://qnvotech.com/services/ai-automation/): AI business process automation that connects documented steps so routine hand-offs need less manual copying between systems.
+- [ERP solutions](https://qnvotech.com/services/erp-solutions/): ERP solutions and integration for finance, inventory or operations workflows in the ERP you use or choose.
+- [Ecommerce development](https://qnvotech.com/services/ecommerce-development/): Ecommerce website development for catalogue structure, purchasing flow and connections to payment or shipping providers you already use.
+- [Web development](https://qnvotech.com/services/web-development/): Business web development company services for server-rendered websites with clear navigation, accessibility and page speed.
+- [Technical SEO](https://qnvotech.com/services/technical-seo/): Technical SEO for Google and search engines: crawl, metadata, structured data, internal links and page speed. Rankings are not guaranteed.
+- [Website security and optimization](https://qnvotech.com/services/website-security-optimization/): Website security and performance optimization — headers, forms, dependencies and page weight on a site you authorize us to inspect.
+- [Shopify development](https://qnvotech.com/services/shopify-development/): Shopify development company services for storefronts, theme work and app connections for catalogues you can operate after handover.
+- [WordPress development](https://qnvotech.com/services/wordpress-development/): WordPress development company services for WordPress sites and WooCommerce stores with clear templates, updates and editor handover.
+- [Wix development](https://qnvotech.com/services/wix-development/): Wix website development for sites structured for clear pages, forms and editor handover — without inventing unlimited design retainers.
+- [Mobile app development](https://qnvotech.com/services/mobile-app-development/): Mobile app development company services for applications with a defined user task, release and store constraints written into the scope.
+- [Cloud and DevOps](https://qnvotech.com/services/cloud-devops/): Cloud DevOps services for cloud environments, deployment pipelines and operational baselines — without invented uptime SLAs on this page.
+- [Cybersecurity and risk](https://qnvotech.com/services/cybersecurity-risk-management/): Cybersecurity risk management services for security reviews and hardening — without fake grades or compliance guarantees on this page.
+- [IT helpdesk and support](https://qnvotech.com/services/it-helpdesk-support/): IT helpdesk support services with named coverage for systems you operate — not invented 24/7 claims on this page.
+- [Data backup and protection](https://qnvotech.com/services/data-backup-protection/): Data backup and protection services for retention and recovery planning — without inventing zero-loss guarantees on this page.
+- [AI and machine learning](https://qnvotech.com/services/ai-machine-learning/): AI and machine learning development for a defined prediction or classification task with evaluation data you can provide.
+- [Digital marketing](https://qnvotech.com/services/digital-marketing/): Digital marketing services for planning and setup of campaigns you authorize — without guaranteed rankings, leads or revenue on this page.
+- [SaaS development](https://qnvotech.com/services/saas-development/): SaaS product development for multi-tenant software with accounts, billing hooks and operational basics named in the written scope.
+- [API development and integration](https://qnvotech.com/services/api-development-integration/): API development and system integration for HTTP APIs and connections with auth, error handling and documentation you authorize.
+- [Database management](https://qnvotech.com/services/database-management/): Database management services for design, performance review and operational hygiene for data stores you authorize.
+- [UI and UX design](https://qnvotech.com/services/ui-ux-design/): UI UX design services for interface structure, wireframes and UI design — without vanity awards or conversion guarantees.
+- [IoT solutions](https://qnvotech.com/services/iot-solutions/): IoT solutions for connected device workflows with security and update constraints written into the scope.
+
+## FAQ (site FAQ page)
+### What does QNVO Technologies do?
+QNVO Technologies discusses software, AI, cloud, security, web, ecommerce, CMS platforms such as Shopify, WordPress and Wix, and related digital services across multiple industries. Each engagement is defined in writing. The Work page presents platform case studies and illustrative use cases. Measured results are published only when they are real and permissioned.
+
+### Which industries do you write for?
+The Industries pages cover sectors such as banking, retail, travel, healthcare, energy, telecoms, manufacturing, logistics, education, public sector, gaming and SaaS. Listing a sector is not a claim of named clients or guaranteed outcomes in that sector.
+
+### Where do you work?
+QNVO Technologies works with organizations worldwide. Engagements are remote by default and defined in writing. This site does not publish office addresses, a registered office or a claim that a local branch exists in every country.
+
+### How do I start a project conversation?
+Use the contact form or email info@qnvotech.com. A form submission is a request to talk. It is not a contract, a quote or a commitment by either side. Scope, fees and timelines belong in a separate agreement.
+
+### Do you publish client names, prices or case studies?
+Starter prices are published on /pricing/. Testimonials are published on /reviews/. Team size and founding year are not published. The Work page presents BMS and CSM as platform case studies, plus illustrative use-case patterns. They are not framed as named QNVO client wins, and measured results are published only when they are real and permissioned.
+
+### Will you guarantee rankings, revenue or compliance?
+No. Technical SEO, performance and security work depends on the site, the access you provide and the written scope. QNVO Technologies does not promise rankings, revenue, uptime or legal compliance on this website.
+
+### How is the contact form protected?
+Submissions are checked for length and format, a hidden field is left empty by visitors, and submissions are rate limited. When Cloudflare Turnstile is configured, the server verifies that token before email is sent. Messages go to the business inbox only when email delivery is configured. You can also write directly to info@qnvotech.com.
+
+## Insights
+- [ERP Cost: What You Pay and What You Get](https://qnvotech.com/insights/erp-cost/): What an ERP system costs in 2026: typical published market ranges, what drives the price, build vs buy, red flags, and QNVO's published ERP starter prices. Published 2026-12-16.
+- [Technical SEO audit cost: what you pay and what you get](https://qnvotech.com/insights/technical-seo-audit-cost/): What a technical SEO audit costs in 2026: published market ranges, what a real audit covers, free vs paid, red flags, and QNVO's published $50 audit. Published 2026-12-15.
+- [AI agent development cost in 2026: an honest breakdown](https://qnvotech.com/insights/ai-agent-development-cost/): What an AI agent really costs in 2026: published market ranges, what drives the price, running costs, build vs buy vs no-code, and QNVO's published tiers. Published 2026-12-11.
+- [UAE and Saudi e-invoicing: the 2027 deadlines your ERP has to meet](https://qnvotech.com/insights/uae-zatca-e-invoicing-erp-deadlines/): UAE e-invoicing goes live 1 January 2027 and ZATCA Wave 25 integration is due 1 February 2027. What your ERP must do before both deadlines. Published 2026-12-08.
+- [What to look for in an AI agent development company](https://qnvotech.com/insights/ai-agent-development-company/): A planning guide for evaluating AI agent vendors: bounded tasks, approved data, human review, and a written scope before any build. Published 2026-11-10.
+- [Custom ERP development: build vs buy, cost and fit](https://qnvotech.com/insights/custom-erp-software-development/): Custom ERP development explained: build vs buy vs extend, what drives cost and timeline, modules, migration and common mistakes, plus a scope checklist. Published 2026-11-09.
+- [Enterprise software development services that stay tied to a written scope](https://qnvotech.com/insights/enterprise-software-development-services/): A planning guide for scoping enterprise software: users, data, integrations, and handover — without treating a website page as a contract. Published 2026-11-08.
+- [AI automation for business processes: design the hand-off first](https://qnvotech.com/insights/ai-automation-for-business-processes/): How to approach AI automation for business processes with documented steps, system hand-offs, and human checkpoints — without a savings guarantee. Published 2026-11-07.
+
+## Notes
+- No phone number is published.
+- Rankings, revenue, uptime SLAs and invented client lists are not promised on this site.
+- Final fees and timelines belong in a written agreement.
