@@ -164,6 +164,7 @@ export function LogoGlobe({ className = "" }: { className?: string }) {
           <OptimizedImage
             base="/logo/qnvo-logo-horizontal-transparent"
             alt=""
+            aria-hidden="true"
             width={320}
             height={116}
             sizes="(max-width: 700px) 200px, 260px"

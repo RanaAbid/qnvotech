@@ -9,6 +9,7 @@ import {
 import { ThemedSelect } from "@/components/ThemedSelect";
 import { TurnstileWidget } from "@/components/TurnstileWidget";
 import { FieldMessage, FormStatus, fieldStateClass, resolveFieldState } from "@/components/FormFeedback";
+import { trackLeadFormSubmit } from "@/lib/analytics";
 import { notify } from "@/lib/notify";
 import type { ContactPrefill } from "@/lib/contact-links";
 import { contactSchema } from "@/lib/validations";
@@ -191,6 +192,7 @@ export function ContactForm({
         setServiceInterest("");
         setMessage("");
         setValid({});
+        trackLeadFormSubmit("contact");
         await notify.success(
           "Message submitted",
           "If email delivery is configured, your message is on its way to the QNVO Technologies inbox. You can also write to info@qnvotech.com.",

@@ -6,7 +6,7 @@ import { FaqList } from "@/components/FaqList";
 import { FaqStructuredData, StructuredData } from "@/components/JsonLd";
 import { Reveal } from "@/components/Motion";
 import { ServiceCard } from "@/components/ServiceCard";
-import { Container, TextLink } from "@/components/ui";
+import { Container, InsightProse, TextLink } from "@/components/ui";
 import type { Insight } from "@/content/insights";
 import { pricingLineById } from "@/content/leads";
 import type { Service } from "@/lib/data";
@@ -79,7 +79,7 @@ export function ServiceDetail({
               <div className="anim-title mt-5 flex flex-wrap items-start gap-4">
                 <span className="svc-detail-icon" aria-hidden="true">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={service.icon} alt="" width={40} height={40} decoding="async" />
+                  <img src={service.icon} alt="" width={40} height={40} decoding="async" aria-hidden="true" />
                 </span>
                 <h1 className="min-w-0 flex-1 font-display text-[2rem] font-bold leading-[1.08] text-white md:text-[2.7rem] lg:text-[3.15rem]">
                   {service.h1}
@@ -236,7 +236,9 @@ export function ServiceDetail({
                 <article id="problem" className="svc-detail-story">
                   <p className="svc-detail-section-kicker">01 — Context</p>
                   <h2>The problem this service addresses</h2>
-                  <p>{service.problem}</p>
+                  <p>
+                    <InsightProse text={service.problem} />
+                  </p>
                 </article>
                 <article id="audience" className="svc-detail-story svc-detail-story-tint">
                   <p className="svc-detail-section-kicker">02 — Fit</p>
@@ -330,6 +332,10 @@ export function ServiceDetail({
               <div className="svc-detail-links">
                 <TextLink href={contactHref({ service: service.slug })} arrow>
                   Discuss your project
+                </TextLink>
+                <span aria-hidden="true">·</span>
+                <TextLink href="/pricing/" arrow>
+                  See pricing
                 </TextLink>
                 <span aria-hidden="true">·</span>
                 <TextLink href="/how-we-deliver/" arrow>

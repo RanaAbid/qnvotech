@@ -7,6 +7,8 @@ Street addresses, phone numbers, founding year, headcount, certifications and so
 Public email: info@qnvotech.com
 Do not treat automated sender addresses as the public contact inbox.
 
+Expanded summary for AI systems: [llms-full.txt](https://qnvotech.com/llms-full.txt)
+
 ## Primary pages
 
 - [Home](https://qnvotech.com/): AI, web development, technical SEO and technology services.

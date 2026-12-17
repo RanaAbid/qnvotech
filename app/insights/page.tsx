@@ -11,6 +11,7 @@ import {
   type Insight,
 } from "@/content/insights";
 import { pageMetadata } from "@/lib/seo";
+import { companyName } from "@/lib/site";
 import { contactHref } from "@/lib/contact-links";
 
 const articles = publishedInsights();
@@ -30,6 +31,8 @@ function MetaRow({ article }: { article: Insight }) {
       <time dateTime={article.publishedAt}>{formatInsightDate(article.publishedAt)}</time>
       <span aria-hidden="true">·</span>
       <span>{insightReadingMinutes(article)} min read</span>
+      <span aria-hidden="true">·</span>
+      <span>By {companyName}</span>
     </div>
   );
 }

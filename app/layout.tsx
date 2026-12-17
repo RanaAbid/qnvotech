@@ -47,6 +47,7 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description: defaultDescription,
+  alternates: { canonical: absoluteUrl("/") },
   applicationName: companyName,
   authors: [{ name: companyName, url: absoluteUrl("/") }],
   creator: companyName,

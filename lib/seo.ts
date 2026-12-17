@@ -36,6 +36,19 @@ const organizationSameAs = [
   "https://www.tiktok.com/@qnvotech",
 ];
 
+/** Public social profile URLs — same set as Organization `sameAs` (footer + schema). */
+export const socialProfiles = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/qnvotechnologies/" },
+  { label: "Instagram", href: "https://www.instagram.com/qnvotech/" },
+  { label: "X", href: "https://x.com/qnvotech" },
+  { label: "YouTube", href: "https://www.youtube.com/@qnvotech" },
+  { label: "Facebook", href: "https://www.facebook.com/qnvotech/" },
+  { label: "TikTok", href: "https://www.tiktok.com/@qnvotech" },
+] as const;
+
+/** Public Clutch profile — text link only; no badge or rating claimed. */
+export const clutchProfileUrl = "https://clutch.co/profile/qnvo-technologies";
+
 /** Package §4e Service overrides for the three core pages (Name + Description + serviceType). */
 const coreServiceSchema: Record<string, { name: string; description: string; serviceType: string }> = {
   "ai-agent-development": {

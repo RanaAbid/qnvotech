@@ -8,6 +8,8 @@
  * qnvotech and double-tagged an inaccessible GA property. Measurement is GA4-only.
  */
 
+import { readConsent } from "@/lib/consent";
+
 /** GA4 property "QNVO Technologies" (owner Measurement ID). */
 export const DEFAULT_GA_MEASUREMENT_ID = "G-74RGST97D7";
 
@@ -49,4 +51,16 @@ export function resolveAnalyticsConfig(): AnalyticsConfig {
 
 export function isGaId(id: string): boolean {
   return GA_PATTERN.test(id);
+}
+
+/**
+ * Fire a GA4 lead event after a successful form submit — only when analytics
+ * consent is accepted and gtag is present. No-op otherwise.
+ */
+export function trackLeadFormSubmit(formId: string): void {
+  if (typeof window === "undefined") return;
+  if (readConsent() !== "accepted") return;
+  const w = window as Window & { gtag?: (...args: unknown[]) => void };
+  if (typeof w.gtag !== "function") return;
+  w.gtag("event", "generate_lead", { form_id: formId });
 }

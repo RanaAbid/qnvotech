@@ -47,6 +47,20 @@ export default async function ServicesPage() {
           >
             ERP development services
           </Link>
+          ; multi-tenant product work is covered under{" "}
+          <Link
+            href="/services/saas-development/"
+            className="font-semibold text-amber underline decoration-amber/70 underline-offset-[0.18em]"
+          >
+            SaaS development
+          </Link>
+          . Starter prices for published tiers are on the{" "}
+          <Link
+            href="/pricing/"
+            className="font-semibold text-amber underline decoration-amber/70 underline-offset-[0.18em]"
+          >
+            pricing page
+          </Link>
           .
         </>
       }

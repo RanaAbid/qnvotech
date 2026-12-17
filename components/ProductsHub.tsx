@@ -181,6 +181,7 @@ export function ProductsHub({ products }: { products: Product[] }) {
               <PictureFill
                 base="/images/product-generic-suite"
                 alt=""
+                aria-hidden="true"
                 sizes="(max-width: 900px) 100vw, 1100px"
                 width={1600}
                 height={900}

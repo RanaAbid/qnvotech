@@ -3,6 +3,7 @@ import { CookiePreferencesButton } from "@/components/CookiePreferencesButton";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { Container, LinkedProse } from "@/components/ui";
 import { services, servicesInOrder } from "@/lib/data";
+import { clutchProfileUrl, socialProfiles } from "@/lib/seo";
 import { contentUpdated, publicEmail, tagline } from "@/lib/site";
 
 const copyrightYear = Math.max(
@@ -140,6 +141,26 @@ export function Footer() {
             />
           </Link>
           <p className="site-footer-tagline">{tagline}</p>
+          <ul className="site-footer-social" aria-label="QNVO Technologies on social media">
+            {socialProfiles.map((profile) => (
+              <li key={profile.href}>
+                <a
+                  href={profile.href}
+                  className="site-footer-social__link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${profile.label} (opens in a new tab)`}
+                >
+                  {profile.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="site-footer-clutch">
+            <a href={clutchProfileUrl} target="_blank" rel="noopener noreferrer">
+              Find us on Clutch
+            </a>
+          </p>
           <Link href="/contact/" className="site-footer-cta">
             Discuss a project
           </Link>

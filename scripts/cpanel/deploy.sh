@@ -37,6 +37,9 @@ if [ -f .env ]; then /bin/cp -f .env "$APPDIR/.env"; fi
 touch "$APPDIR/.htaccess"
 grep -q "QNVO-NEXT-STATIC" "$APPDIR/.htaccess" || printf '\n# QNVO-NEXT-STATIC\nOptions -MultiViews\n<IfModule mod_rewrite.c>\nRewriteEngine On\nRewriteRule ^_next/static/(.*)$ .next/static/$1 [L]\n</IfModule>\n' >> "$APPDIR/.htaccess"
 
+# Canonical host: force HTTPS apex (no www). Append-only so Passenger lines stay intact.
+grep -q "QNVO-CANONICAL-HOST" "$APPDIR/.htaccess" || printf '\n# QNVO-CANONICAL-HOST\n<IfModule mod_rewrite.c>\nRewriteEngine On\nRewriteCond %%{HTTPS} !=on [OR]\nRewriteCond %%{HTTP_HOST} ^www\\.qnvotech\\.com$ [NC]\nRewriteRule ^ https://qnvotech.com%%{REQUEST_URI} [L,R=301]\n</IfModule>\n' >> "$APPDIR/.htaccess"
+
 echo "==> Restarting app"
 # Passenger reloads when tmp/restart.txt changes.
 /bin/touch "$APPDIR/tmp/restart.txt"

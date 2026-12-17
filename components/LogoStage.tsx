@@ -77,6 +77,7 @@ export function LogoStage({ size = "hero", className = "" }: Props) {
                 : "/logo/qnvo-logo-stage-mark"
             }
             alt=""
+            aria-hidden="true"
             width={size === "intro" ? 320 : 180}
             height={size === "intro" ? 116 : 112}
             sizes={size === "intro" ? "220px" : "180px"}

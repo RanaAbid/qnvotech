@@ -45,7 +45,15 @@ function CatalogCard({
       <span className="svc-tile__top">
         <span className="svc-tile__icon" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={service.icon} alt="" width={28} height={28} decoding="async" loading="lazy" />
+          <img
+            src={service.icon}
+            alt=""
+            width={28}
+            height={28}
+            decoding="async"
+            loading="lazy"
+            aria-hidden="true"
+          />
         </span>
         <span className="svc-tile__index">{String(index + 1).padStart(2, "0")}</span>
       </span>

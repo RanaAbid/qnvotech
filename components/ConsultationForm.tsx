@@ -5,6 +5,7 @@ import { useId, useRef, useState, type FormEvent } from "react";
 import { consultationServices } from "@/content/leads";
 import { TurnstileWidget } from "@/components/TurnstileWidget";
 import { FieldMessage, FormStatus, fieldStateClass, resolveFieldState } from "@/components/FormFeedback";
+import { trackLeadFormSubmit } from "@/lib/analytics";
 import { consultationSchema } from "@/lib/validations";
 
 type FieldErrors = Record<string, string>;
@@ -142,6 +143,7 @@ export function ConsultationForm({ siteKey }: { siteKey: string }) {
       }
       setDone(true);
       setToken("");
+      trackLeadFormSubmit("book-consultation");
     } catch {
       setFormError("Network error. Email info@qnvotech.com instead.");
     }

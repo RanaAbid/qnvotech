@@ -45,12 +45,17 @@ export function middleware(request: NextRequest) {
   const host = request.nextUrl.hostname;
   const isLocal = host === "localhost" || host === "127.0.0.1";
 
-  // HSTS preload prerequisite: never serve the site over plain HTTP behind a proxy.
+  // Canonical host + HTTPS: apex https://qnvotech.com (no www, no plain HTTP).
   // Skip on loopback so local `next start` is not forced onto broken https://localhost.
-  if (!isLocal && request.headers.get("x-forwarded-proto") === "http") {
-    const requestHost = request.headers.get("host") ?? request.nextUrl.host;
-    const { pathname, search } = request.nextUrl;
-    return NextResponse.redirect(`https://${requestHost}${pathname}${search}`, 301);
+  if (!isLocal) {
+    const rawHost = (request.headers.get("host") ?? request.nextUrl.host).split(":")[0].toLowerCase();
+    const proto = request.headers.get("x-forwarded-proto");
+    const needsHttps = proto === "http";
+    const needsApex = rawHost === "www.qnvotech.com";
+    if (needsHttps || needsApex) {
+      const { pathname, search } = request.nextUrl;
+      return NextResponse.redirect(`https://qnvotech.com${pathname}${search}`, 301);
+    }
   }
 
   const nonce = btoa(crypto.randomUUID());

@@ -5,6 +5,7 @@ import { useId, useRef, useState, type FormEvent } from "react";
 import { TurnstileWidget } from "@/components/TurnstileWidget";
 import { FieldMessage, FormStatus, fieldStateClass, resolveFieldState } from "@/components/FormFeedback";
 import { auditProblems } from "@/content/leads";
+import { trackLeadFormSubmit } from "@/lib/analytics";
 import { auditSchema } from "@/lib/validations";
 
 type FieldErrors = Record<string, string>;
@@ -142,6 +143,7 @@ export function AuditForm({ siteKey }: { siteKey: string }) {
       }
       setDone(true);
       setToken("");
+      trackLeadFormSubmit("free-website-audit");
     } catch {
       setFormError("Network error. Email info@qnvotech.com instead.");
     }

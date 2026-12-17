@@ -9,3 +9,11 @@ Options -MultiViews
   AddType text/javascript .js
   AddType text/javascript .mjs
 </IfModule>
+
+# Canonical host for assets served directly from /public (belt-and-suspenders with middleware).
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\.qnvotech\.com$ [NC]
+  RewriteRule ^ https://qnvotech.com%{REQUEST_URI} [L,R=301]
+</IfModule>
