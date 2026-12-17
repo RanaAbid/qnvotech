@@ -58,9 +58,13 @@ export function ServiceDetail({
 }) {
   const group = groupForService(service, catalog);
   const pricing = service.pricingLineId ? pricingLineById(service.pricingLineId) : undefined;
-  const sections = pricing
-    ? [{ id: "pricing", label: "Pricing" }, ...baseSections]
-    : [...baseSections];
+  const contentSections = service.contentSections ?? [];
+  const sections = [
+    ...(pricing ? [{ id: "pricing", label: "Pricing" }] : []),
+    ...baseSections.slice(0, 3),
+    ...contentSections.map((section) => ({ id: section.id, label: section.heading })),
+    ...baseSections.slice(3),
+  ];
 
   return (
     <>
@@ -271,10 +275,45 @@ export function ServiceDetail({
               </div>
             </Reveal>
 
+            {contentSections.map((section, sectionIndex) => (
+              <Reveal key={section.id} className="mt-14" variant={sectionIndex % 2 === 0 ? "left" : "right"}>
+                <div id={section.id} className="svc-detail-block">
+                  <div className="svc-detail-block-head">
+                    <p className="svc-detail-section-kicker">
+                      {String(4 + sectionIndex).padStart(2, "0")} — Focus
+                    </p>
+                    <h2>{section.heading}</h2>
+                  </div>
+                  <div className="svc-detail-story space-y-4">
+                    {section.paragraphs.map((paragraph) => (
+                      <p key={paragraph.slice(0, 48)}>
+                        <InsightProse text={paragraph} />
+                      </p>
+                    ))}
+                  </div>
+                  {section.bullets?.length ? (
+                    <ul className="svc-detail-check-grid mt-6">
+                      {section.bullets.map((item, index) => (
+                        <li key={item}>
+                          <span className="svc-detail-check-index">{String(index + 1).padStart(2, "0")}</span>
+                          <span className="svc-detail-check-mark" aria-hidden="true">
+                            <CheckIcon />
+                          </span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </div>
+              </Reveal>
+            ))}
+
             <Reveal className="mt-14" variant="left">
               <div id="approach" className="svc-detail-block">
                 <div className="svc-detail-block-head">
-                  <p className="svc-detail-section-kicker">04 — Approach</p>
+                  <p className="svc-detail-section-kicker">
+                    {String(4 + contentSections.length).padStart(2, "0")} — Approach
+                  </p>
                   <h2>How the work is approached</h2>
                 </div>
                 <ol className="svc-detail-approach">
@@ -291,7 +330,9 @@ export function ServiceDetail({
             <Reveal className="mt-14" variant="right">
               <div id="process" className="svc-detail-block svc-detail-process-wrap">
                 <div className="svc-detail-block-head">
-                  <p className="svc-detail-section-kicker">05 — Delivery</p>
+                  <p className="svc-detail-section-kicker">
+                    {String(5 + contentSections.length).padStart(2, "0")} — Delivery
+                  </p>
                   <h2>Delivery process</h2>
                   <p className="svc-detail-block-lede">
                     A practical sequence for this service area. Checkpoints and owners are confirmed in the agreement for your project.
@@ -313,7 +354,9 @@ export function ServiceDetail({
             <Reveal className="mt-14" variant="blur">
               <div id="technologies" className="svc-detail-block">
                 <div className="svc-detail-block-head">
-                  <p className="svc-detail-section-kicker">06 — Stack</p>
+                  <p className="svc-detail-section-kicker">
+                    {String(6 + contentSections.length).padStart(2, "0")} — Stack
+                  </p>
                   <h2>Technologies and tools</h2>
                   <p className="svc-detail-block-lede">
                     Only tools that fit the written scope are used. This list describes technologies QNVO Technologies can discuss for this

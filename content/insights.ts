@@ -78,7 +78,7 @@ export const insights: Insight[] = [
       {
         heading: "QNVO published ERP tiers",
         paragraphs: [
-          "We publish starter prices because \"contact us for a quote\" helps no one budget. These sit far below the market ranges above because QNVO is a young company (founded October 2026) pricing first engagements for small, tightly scoped starting points — not a multi-location enterprise rollout. Larger requirements are quoted in writing before work starts. First three clients get 40% off any one service under the founding-client offer on [the pricing page](/pricing/).",
+          "We publish starter prices because \"contact us for a quote\" helps no one budget. These sit far below the market ranges above because QNVO is a young company (founded October 2026) pricing first engagements for small, tightly scoped starting points — not a multi-location enterprise rollout. Larger requirements are quoted in writing before work starts. First three clients get 40% off any one service under the founding-client offer on /pricing/.",
         ],
         table: {
           headers: ["QNVO tier", "Published price", "What you get"],
@@ -220,7 +220,7 @@ export const insights: Insight[] = [
     outro: {
       heading: "Start with a scoped conversation",
       paragraphs: [
-        "If you are weighing options, start with [custom ERP development services](/services/erp-solutions/), the [custom ERP development guide](/insights/custom-erp-software-development/), and the published tiers on [the pricing page](/pricing/). Bring your user count, locations, current tools, and the process that hurts most.",
+        "If you are weighing options, start with [custom ERP development services](/services/erp-solutions/), the [custom ERP development guide](/insights/custom-erp-software-development/), and the published tiers on /pricing/. Bring your user count, locations, current tools, and the process that hurts most.",
         "This article is a planning guide based on typical published 2026 pricing ranges — not a quote. Final scope and fees belong in a written agreement before work starts.",
       ],
     },
@@ -295,7 +295,7 @@ export const insights: Insight[] = [
       {
         heading: "Where QNVO's published prices sit",
         paragraphs: [
-          "We publish starter prices because \"contact us for a quote\" helps no one budget. Our AI tiers on [the pricing page](/pricing/) are:",
+          "We publish starter prices because \"contact us for a quote\" helps no one budget. Our AI tiers on /pricing/ are:",
           "Be clear-eyed about why these sit below the published market ranges above: QNVO is a young company (founded October 2026) pricing its first engagements to win reference work, not a large agency carrying large overheads. The tiers cover bounded, single-workflow agents with human review — not enterprise multi-agent programmes, and we will say so in Discovery if your scope needs more. Our first three clients also get 40% off any one service under the founding-client offer on the pricing page, in exchange for a testimonial, a Clutch review, and case-study permission.",
         ],
         bullets: [
@@ -354,7 +354,7 @@ export const insights: Insight[] = [
     outro: {
       heading: "Start with the scope, not the build",
       paragraphs: [
-        "If you want a number for your workflow rather than a market range, start with [Discovery on the pricing page](/pricing/) or book a [free consultation](/book-consultation/) and bring the workflow you have in mind. A conversation can end without a project when the fit is poor, and that outcome is still useful.",
+        "If you want a number for your workflow rather than a market range, start with Discovery on /pricing/ or book a [free consultation](/book-consultation/) and bring the workflow you have in mind. A conversation can end without a project when the fit is poor, and that outcome is still useful.",
         "This article is a planning guide based on published 2026 pricing sources — not a quote. Final fees and timelines belong in a written agreement after Discovery.",
       ],
     },
@@ -379,7 +379,7 @@ export const insights: Insight[] = [
       {
         heading: "QNVO technical SEO audit price (published)",
         paragraphs: [
-          "We publish starter prices so you can budget before a call. These are QNVO tiers on [the pricing page](/pricing/) — not market averages:",
+          "We publish starter prices so you can budget before a call. These are QNVO tiers on /pricing/ — not market averages:",
           "Large or complex sites are quoted separately in writing. Our first three clients get 40% off any one service under the founding-client offer on the pricing page, in exchange for a testimonial, a Clutch review, and case-study permission.",
         ],
         table: {
@@ -535,7 +535,7 @@ export const insights: Insight[] = [
     outro: {
       heading: "Start with the free look",
       paragraphs: [
-        "If you want to know where your site stands before spending anything, start with the [free website audit](/free-website-audit/). If the findings need a human to prioritise them, see [technical SEO services](/services/technical-seo/) and the published tiers on [the pricing page](/pricing/).",
+        "If you want to know where your site stands before spending anything, start with the [free website audit](/free-website-audit/). If the findings need a human to prioritise them, see [technical SEO services](/services/technical-seo/) and the published tiers on /pricing/.",
         "This article is a planning guide based on published 2026 pricing sources — not a quote. Final scope and fees belong in a written agreement before work starts.",
       ],
     },
@@ -669,7 +669,7 @@ export const insights: Insight[] = [
         heading: "What drives custom ERP development cost",
         paragraphs: [
           "Published 2026 guides put a full custom ERP build for a small-to-mid-sized business broadly in the **$50,000–$250,000** range, with enterprise systems higher. Off-the-shelf licences grow with every seat; a custom build front-loads cost and then flattens to hosting and maintenance. Treat any single number with suspicion — the range is wide because the scope is wide. A fuller breakdown of market ranges and QNVO tiers is in [ERP cost / custom ERP software development cost](/insights/erp-cost/).",
-          "QNVO [custom ERP development services](/services/erp-solutions/) publish ERP as a Service from $80, ERP as a Product from $200, and Custom ERP Solutions from $500, plus maintenance at $100/month; final price depends on modules and scope agreed in writing. Starter prices for other lines are on [the pricing page](/pricing/). First three clients get 40% off any one service under the founding-client offer on that page.",
+          "QNVO [custom ERP development services](/services/erp-solutions/) publish ERP as a Service from $80, ERP as a Product from $200, and Custom ERP Solutions from $500, plus maintenance at $100/month; final price depends on modules and scope agreed in writing. Starter prices for other lines are on /pricing/. First three clients get 40% off any one service under the founding-client offer on that page.",
         ],
         bullets: [
           "**Number of modules** and how many are standard versus unique to you.",
@@ -772,7 +772,7 @@ export const insights: Insight[] = [
     outro: {
       heading: "How to start",
       paragraphs: [
-        "This page is the planning guide. To hire QNVO, use [custom ERP development services](/services/erp-solutions/). For budget context, read [ERP cost](/insights/erp-cost/). Bring a workflow map to a [free consultation](/book-consultation/); starter prices are on [the pricing page](/pricing/). Final fees and timelines belong in a written agreement after the workflows are clear enough to estimate.",
+        "This page is the planning guide. To hire QNVO, use [custom ERP development services](/services/erp-solutions/). For budget context, read [ERP cost](/insights/erp-cost/). Bring a workflow map to a [free consultation](/book-consultation/); starter prices are on /pricing/. Final fees and timelines belong in a written agreement after the workflows are clear enough to estimate.",
       ],
     },
   },

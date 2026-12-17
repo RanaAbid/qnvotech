@@ -121,9 +121,14 @@ export function InsightProse({
   tone?: TextLinkProps["tone"];
   className?: string;
 }) {
-  const withPaths = text.replace(PATH_LINK_RE, (path) => {
-    const label = PATH_LINK_LABELS[path];
-    return label ? `[${label}](${path})` : path;
+  // Bare /pricing/ or /reviews/ → markdown links. Skip when already the href of [label](/path/).
+  // replace callback arity: (match, capture, offset, string) because PATH_LINK_RE has a group.
+  const withPaths = text.replace(PATH_LINK_RE, (match, _capture, offset, full) => {
+    if (typeof offset === "number" && typeof full === "string" && full.slice(Math.max(0, offset - 2), offset) === "](") {
+      return match;
+    }
+    const label = PATH_LINK_LABELS[match];
+    return label ? `[${label}](${match})` : match;
   });
 
   const nodes: ReactNode[] = [];

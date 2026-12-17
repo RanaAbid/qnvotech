@@ -118,6 +118,22 @@ const coreServiceCatalog: Service[] = [
       "Prefer read-only or draft outputs until review and rollback are agreed in writing",
       "Scope voice and calling agents as bounded scripts with approved knowledge — not open-ended conversation without an owner",
     ],
+    contentSections: [
+      {
+        id: "ai-calling-voice-agents",
+        heading: "AI Calling & Voice Agents",
+        paragraphs: [
+          "When the written scope includes voice, an AI calling or voice agent follows the same bounded-task rules as a text agent: a defined job, approved knowledge, and a clear hand-off to a person when the call leaves the script. It is not an open-ended autonomous caller, and this page does not guarantee call outcomes, conversion rates or accuracy.",
+          "Typical use cases we discuss include routine inbound questions with a scripted answer path, appointment or callback scheduling within rules you set, and outbound follow-ups that stay inside a short approved script. Support, sales follow-up and operations teams often own these jobs — only when inputs, escalation and review are clear.",
+          "Human handoff is part of the design: when the caller’s request is outside the script, when consent or recording rules require a person, or when a wrong answer would affect money or compliance, the agent escalates rather than improvising. Published AI agent tiers (Discovery $50, Build $200, Operate $100/month) are on /pricing/; final fees follow the written scope.",
+        ],
+        bullets: [
+          "Scripted inbound or outbound jobs with approved knowledge only",
+          "Escalation to a human when the call leaves the bounded path",
+          "Consent, recording and channel rules named in the agreement before go-live",
+        ],
+      },
+    ],
     process: [
       "Write the job in plain language: trigger, inputs, allowed tools, channel (text, ticket, or voice), non-goals and review owner.",
       "Confirm which systems may be read or updated, starting with the least privilege needed.",

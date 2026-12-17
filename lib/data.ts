@@ -3,6 +3,13 @@ export type Faq = {
   answer: string;
 };
 
+export type ServiceContentSection = {
+  id: string;
+  heading: string;
+  paragraphs: string[];
+  bullets?: string[];
+};
+
 export type Service = {
   slug: string;
   title: string;
@@ -19,6 +26,8 @@ export type Service = {
   approach: string[];
   process: string[];
   technologies: string[];
+  /** Optional mid-page H2 blocks (e.g. voice agents) rendered with existing service detail styles. */
+  contentSections?: ServiceContentSection[];
   faqs: Faq[];
   related: string[];
   icon: string;
