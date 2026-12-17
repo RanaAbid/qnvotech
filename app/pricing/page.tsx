@@ -159,7 +159,21 @@ export default function PricingPage() {
                         {line.id === "erp-solutions" ? (
                           <>
                             <span aria-hidden="true"> · </span>
-                            <TextLink href="/insights/erp-cost/">what an ERP system costs</TextLink>
+                            <TextLink href="/insights/erp-cost/">ERP cost and custom ERP software development cost</TextLink>
+                            <span aria-hidden="true"> · </span>
+                            <TextLink href="/insights/custom-erp-software-development/">custom ERP development guide</TextLink>
+                          </>
+                        ) : null}
+                        {line.id === "technical-seo" ? (
+                          <>
+                            <span aria-hidden="true"> · </span>
+                            <TextLink href="/insights/technical-seo-audit-cost/">technical SEO audit price</TextLink>
+                          </>
+                        ) : null}
+                        {line.id === "ai-agents" ? (
+                          <>
+                            <span aria-hidden="true"> · </span>
+                            <TextLink href="/insights/ai-agent-development-cost/">AI agent development cost</TextLink>
                           </>
                         ) : null}
                       </p>

@@ -126,6 +126,11 @@ export default async function HomePage() {
               <Link href="/insights/custom-erp-software-development/" className="font-semibold text-blue underline decoration-blue/40 underline-offset-[0.18em]">
                 custom ERP development
               </Link>
+              {" "}
+              and{" "}
+              <Link href="/services/erp-solutions/" className="font-semibold text-blue underline decoration-blue/40 underline-offset-[0.18em]">
+                custom ERP development services
+              </Link>
               , plus Shopify, WordPress, Wix and related capability areas.
             </p>
           </Reveal>

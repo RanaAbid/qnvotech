@@ -41,35 +41,52 @@ export type Insight = {
 export const insights: Insight[] = [
   {
     slug: "erp-cost",
-    title: "ERP Cost: What You Pay and What You Get",
-    seoTitle: "ERP Cost in 2026 | QNVO Technologies",
+    title: "ERP Cost and Custom ERP Software Development Cost",
+    seoTitle: "ERP Cost & Custom ERP Software Development Cost | QNVO",
     description:
-      "What an ERP system costs in 2026: typical published market ranges, what drives the price, build vs buy, red flags, and QNVO's published ERP starter prices.",
-    focusKeyword: "ERP cost",
+      "ERP cost and custom ERP software development cost in 2026: market range tables, QNVO tiers, cost drivers, timeline vs cost, maintenance, and illustrative scenarios.",
+    focusKeyword: "custom ERP software development cost",
     publishedAt: "2026-12-16",
-    updatedAt: "2026-12-16",
+    updatedAt: "2026-12-17",
     draft: false,
     relatedServiceSlug: "erp-solutions",
-    relatedServiceLabel: "ERP solutions",
-    serviceLinkLabel: "what an ERP system costs",
+    relatedServiceLabel: "Custom ERP development services",
+    serviceLinkLabel: "ERP cost and custom ERP software development cost",
     intro: [
-      "Search \"ERP cost\" and you will find everything from a low monthly subscription to a six-figure implementation programme. Both can be real. The difference is rarely the software alone — it is the number of users, modules, locations, integrations, and how much of your current process has to change to fit the system. This guide sets out typical published 2026 ranges, what actually drives the price, where building your own makes sense, and — because we publish our own prices — exactly where QNVO's ERP starter tiers sit against those ranges.",
+      "Search \"ERP cost\" or \"custom ERP software development cost\" and you will find everything from a low monthly subscription to a six-figure implementation programme. Both can be real. The difference is rarely the software alone — it is users, modules, locations, integrations, and how much of your process must change. This guide covers both ERP cost and custom ERP software development cost: published 2026 market ranges, QNVO's starter tiers, what drives the bill, timeline versus cost, and maintenance after go-live.",
+      "For the build-versus-buy decision in more depth, read the [custom ERP development guide](/insights/custom-erp-software-development/). To hire QNVO, see [custom ERP development services](/services/erp-solutions/).",
     ],
     sections: [
       {
-        heading: "The short answer: typical published 2026 ranges",
+        heading: "Market ranges: small, mid, and enterprise (labelled)",
         paragraphs: [
-          "Published 2026 pricing and implementation guides put ERP costs in very different bands depending on what you buy:",
-          "These are typical market ranges from published sources, not quotes for your business. Two warnings matter more than any single number. First, the subscription is usually only part of the bill: implementation, data migration, training, and integrations often cost more than the first year of licences. Second, a range that looks cheap per user can become expensive at scale, while a custom build that looks expensive upfront can be cheaper over several years if seat fees would keep growing.",
+          "These are typical market ranges from published sources — not quotes for your business. Off-the-shelf and custom sit in different shapes of spend:",
+          "Two warnings matter more than any single number. First, the subscription is usually only part of the bill: implementation, data migration, training, and integrations often cost more than the first year of licences. Second, a range that looks cheap per user can become expensive at scale, while a custom build that looks expensive upfront can be cheaper over several years if seat fees would keep growing.",
         ],
         table: {
-          headers: ["Route", "Typical published range", "What you usually get"],
+          headers: ["Size / route", "Typical published range (market)", "What you usually get"],
           rows: [
-            ["Entry-level cloud ERP subscription", "About $15–$50 per user/month", "Core modules, standard processes, limited customisation"],
-            ["Mid-market cloud ERP subscription", "About $80–$300 per user/month", "Broader modules, stronger reporting, partner ecosystem"],
-            ["Small-business implementation", "About $25,000–$150,000 one-time", "Setup, configuration, data migration, training for a small team"],
-            ["Mid-market implementation", "About $150,000–$750,000 one-time", "Multiple departments or locations, integrations, heavier change work"],
-            ["Custom ERP build", "Varies widely with scope", "Software shaped around your workflows; you own the result"],
+            ["Small — entry cloud ERP (off-the-shelf)", "About $15–$50 per user/month", "Core modules, standard processes, limited customisation"],
+            ["Small — implementation (off-the-shelf)", "About $25,000–$150,000 one-time", "Setup, configuration, migration, training for a small team"],
+            ["Mid — cloud ERP (off-the-shelf)", "About $80–$300 per user/month", "Broader modules, stronger reporting, partner ecosystem"],
+            ["Mid — implementation (off-the-shelf)", "About $150,000–$750,000 one-time", "Multiple departments or locations, integrations, heavier change"],
+            ["Small–mid — custom ERP build", "About $50,000–$250,000 (published guides)", "Software shaped around your workflows; you own the result"],
+            ["Enterprise — custom or large suite", "Often higher / multi-year programmes", "Multi-entity, heavy integrations, longer change programmes"],
+          ],
+        },
+      },
+      {
+        heading: "QNVO published ERP tiers",
+        paragraphs: [
+          "We publish starter prices because \"contact us for a quote\" helps no one budget. These sit far below the market ranges above because QNVO is a young company (founded October 2026) pricing first engagements for small, tightly scoped starting points — not a multi-location enterprise rollout. Larger requirements are quoted in writing before work starts. First three clients get 40% off any one service under the founding-client offer on [the pricing page](/pricing/).",
+        ],
+        table: {
+          headers: ["QNVO tier", "Published price", "What you get"],
+          rows: [
+            ["ERP as a Service", "$80", "Starter ERP setup for a small operation, scoped in writing"],
+            ["ERP as a Product", "$200", "Product-style ERP package with a defined system boundary"],
+            ["Custom ERP Solutions", "$500", "Custom-scoped starting point when packages do not fit"],
+            ["Maintenance", "$100/month", "Fixes, small changes, and an owner after launch"],
           ],
         },
       },
@@ -89,11 +106,42 @@ export const insights: Insight[] = [
         ],
       },
       {
-        heading: "What drives the price up — and down",
+        heading: "Cost-driver checklist",
         paragraphs: [
-          "**Price goes up with:** more users and locations; more modules (inventory, manufacturing, HR, projects, service); multiple currencies, tax regimes, or legal entities; integrations with other systems; custom workflows that differ from standard practice; migrating years of messy history; and reporting that needs data from several departments in one view.",
-          "**Price comes down with:** one location and a small team; standard processes you are willing to adopt instead of recreate; clean data prepared before migration; a phased rollout — finance and inventory first, the rest later; and a written scope that names what is in, what is out, and what phase two will cost.",
-          "The single biggest lever is scope discipline. Most ERP overruns are not caused by the software being expensive; they are caused by every department adding \"just one more requirement\" after the price was agreed.",
+          "Use this checklist before you compare quotes. Each item either raises or lowers custom ERP software development cost and overall ERP cost:",
+        ],
+        bullets: [
+          "**Users and locations** — more seats and sites multiply licences and test cases.",
+          "**Modules** — inventory, manufacturing, HR, projects, and service each add scope.",
+          "**Currencies, tax regimes, legal entities** — multi-entity work is rarely a small add-on.",
+          "**Integrations** — every system that must exchange data adds build and testing time.",
+          "**Custom workflows** — anything that differs from standard practice is priced as custom.",
+          "**Data quality** — dirty history is where timelines and fees quietly double.",
+          "**Phasing** — finance and inventory first, the rest later, usually lowers risk and first invoice.",
+          "**Written out-of-scope** — unnamed \"nice to haves\" become overruns after the price was agreed.",
+        ],
+      },
+      {
+        heading: "Timeline versus cost",
+        paragraphs: [
+          "Faster is not always cheaper. Compressing a go-live without clean data or a rehearsal cutover usually creates rework that costs more than a longer, phased plan. Published timelines range from a few weeks for a small standard setup to several months for multi-department work, and 6–12 months for many small-to-mid custom builds. Paying for a longer discovery often reduces the custom ERP software development cost that shows up later as change orders.",
+        ],
+      },
+      {
+        heading: "Maintenance costs after go-live",
+        paragraphs: [
+          "Budget year two, not only launch. Off-the-shelf routes keep subscriptions and often a partner support line. Custom routes keep hosting, security updates, small enhancements, and someone who knows the codebase. QNVO publishes maintenance at $100/month for scoped ongoing support after launch. Whatever you buy, ask what happens when month-end will not close and who owns the fix.",
+        ],
+      },
+      {
+        heading: "Illustrative scenarios (labelled illustrative)",
+        paragraphs: [
+          "These scenarios are illustrative planning examples — not quotes, client results, or promises:",
+        ],
+        bullets: [
+          "**Illustrative — small trading firm.** Off-the-shelf cloud ERP for a handful of users, one warehouse, standard invoicing: budget for subscription plus a small implementation and clean customer/item data. Custom build is usually unnecessary.",
+          "**Illustrative — mid-size with unique scheduling.** Keep a commercial finance core; extend or custom-build only the scheduling or settlement workflow that packages cannot record. Compare five-year seat fees against the extension cost.",
+          "**Illustrative — operations-first custom.** A focused custom system for orders and inventory first, finance later: higher upfront than a tiny SaaS plan, but clearer fit when per-seat fees would grow with every warehouse user.",
         ],
       },
       {
@@ -101,8 +149,8 @@ export const insights: Insight[] = [
         paragraphs: [
           "**Subscribe to an established ERP** when your processes are fairly standard, you want vendor updates handled for you, and per-user pricing still makes sense at your team size. This is the right default for many businesses.",
           "**Use an open or entry-level platform with implementation help** when budget is tight, your needs are core — sales, purchasing, inventory, invoicing — and you can accept standard workflows.",
-          "**Build custom** when your workflow is genuinely your advantage, when per-seat fees punish growth, when you need the system to fit existing tools rather than replace them, or when a focused system covering only your core operations is enough. A custom ERP does not have to mean rebuilding a giant suite; the sensible version starts with the modules that run your day and grows in phases.",
-          "Whichever route you choose, compare five-year cost, not first-month cost: subscriptions, implementation, training, integrations, and support on one side; build, hosting, maintenance, and phased additions on the other.",
+          "**Build custom** when your workflow is genuinely your advantage, when per-seat fees punish growth, when you need the system to fit existing tools rather than replace them, or when a focused system covering only your core operations is enough. See the [custom ERP development guide](/insights/custom-erp-software-development/) for fit signals.",
+          "Whichever route you choose, compare five-year cost, not first-month cost.",
         ],
       },
       {
@@ -114,20 +162,6 @@ export const insights: Insight[] = [
           "**Guaranteed savings or ROI figures.** A vendor can model savings; nobody can guarantee your team's adoption.",
           "**Go-live dates promised before discovery.** A date given before anyone has seen your processes and data is a sales date, not a plan.",
           "**No exit terms.** Ask how you export your data if you ever leave. Your records should never be hostage.",
-        ],
-      },
-      {
-        heading: "Where QNVO's published prices sit",
-        paragraphs: [
-          "We publish starter prices because \"contact us for a quote\" helps no one budget. Our ERP tiers on [the pricing page](/pricing/) are:",
-          "Be clear-eyed about why these sit far below the published market ranges above: QNVO is a young company (founded October 2026) pricing its first engagements to win reference work, and these tiers cover small, tightly scoped starting points — not a multi-location, multi-entity enterprise rollout. If your requirement is larger, we will say so before taking the job and quote the real scope in writing. Our first three clients also get 40% off any one service under the founding-client offer on the pricing page, in exchange for a testimonial, a Clutch review, and case-study permission.",
-          "You can see how the service itself is structured on our [ERP solutions page](/services/erp-solutions/).",
-        ],
-        bullets: [
-          "**ERP as a Service — $80.** A starter ERP setup for a small operation, scoped in writing before work begins.",
-          "**ERP as a Product — $200.** A product-style ERP package for businesses that want a defined system rather than an open-ended project.",
-          "**Custom ERP Solutions — $500.** A custom-scoped starting point for workflows that standard packages do not fit.",
-          "**Maintenance — $100/month.** Ongoing support so fixes, small changes, and questions have an owner after launch.",
         ],
       },
       {
@@ -150,7 +184,12 @@ export const insights: Insight[] = [
       {
         question: "How much does an ERP system cost in 2026?",
         answer:
-          "Typical published ranges run from about $15–$50 per user/month for entry-level cloud ERP and $80–$300 per user/month for mid-market systems, with small-business implementation commonly published at $25,000–$150,000 one-time. QNVO's published ERP starter tiers are $80, $200, and $500 with $100/month maintenance — founding-stage pricing for small, tightly scoped starting points, explained above.",
+          "Typical published market ranges run from about $15–$50 per user/month for entry-level cloud ERP and $80–$300 per user/month for mid-market systems, with small-business implementation commonly published at $25,000–$150,000 one-time. QNVO publishes ERP starter tiers at $80, $200, and $500 with $100/month maintenance — founding-stage pricing for small, tightly scoped starting points.",
+      },
+      {
+        question: "How much does custom ERP software development cost?",
+        answer:
+          "Published 2026 guides often place a full custom build for a small-to-mid-sized business around $50,000–$250,000, with enterprise programmes higher. Configuration and extension cost far less. QNVO's Custom ERP Solutions starter is $500 for a tightly scoped starting point; final fees follow modules and a written scope.",
       },
       {
         question: "What is included in ERP implementation cost?",
@@ -165,7 +204,7 @@ export const insights: Insight[] = [
       {
         question: "How long does ERP implementation take?",
         answer:
-          "Published timelines range from a few weeks for a small, standard setup to several months for multi-department or multi-location projects. Data quality and scope changes are the usual causes of delay, so the timeline belongs in the written scope.",
+          "Published timelines range from a few weeks for a small, standard setup to several months for multi-department or multi-location projects, and longer for full custom builds. Data quality and scope changes are the usual causes of delay.",
       },
       {
         question: "What are the hidden costs of ERP?",
@@ -175,13 +214,13 @@ export const insights: Insight[] = [
       {
         question: "Do you guarantee savings after implementing ERP?",
         answer:
-          "No. We guarantee a written scope, published starter prices, and honest reporting — not savings, which depend on adoption inside your business. Any provider guaranteeing ROI is promising something your team controls, not them.",
+          "No. We guarantee a written scope, published starter prices, and honest reporting — not savings, which depend on adoption inside your business.",
       },
     ],
     outro: {
       heading: "Start with a scoped conversation",
       paragraphs: [
-        "If you are weighing ERP options, start with the [ERP solutions page](/services/erp-solutions/) and the published tiers on [the pricing page](/pricing/). Bring your user count, locations, current tools, and the process that hurts most — that is enough for an honest first scope.",
+        "If you are weighing options, start with [custom ERP development services](/services/erp-solutions/), the [custom ERP development guide](/insights/custom-erp-software-development/), and the published tiers on [the pricing page](/pricing/). Bring your user count, locations, current tools, and the process that hurts most.",
         "This article is a planning guide based on typical published 2026 pricing ranges — not a quote. Final scope and fees belong in a written agreement before work starts.",
       ],
     },
@@ -322,26 +361,40 @@ export const insights: Insight[] = [
   },
   {
     slug: "technical-seo-audit-cost",
-    title: "Technical SEO audit cost: what you pay and what you get",
-    seoTitle: "Technical SEO Audit Cost in 2026 | QNVO Technologies",
+    title: "Technical SEO Audit Price: What You Pay and What You Get",
+    seoTitle: "Technical SEO Audit Price in 2026 | QNVO Technologies",
     description:
-      "What a technical SEO audit costs in 2026: published market ranges, what a real audit covers, free vs paid, red flags, and QNVO's published $50 audit.",
-    focusKeyword: "technical SEO audit cost",
+      "Technical SEO audit price in 2026: QNVO Audit $50, Fix pass $250, Monitor $100/mo, plus published market ranges, free vs paid, and what a real audit delivers.",
+    focusKeyword: "technical SEO audit price",
     publishedAt: "2026-12-15",
-    updatedAt: "2026-12-15",
+    updatedAt: "2026-12-17",
     draft: false,
     relatedServiceSlug: "technical-seo",
     relatedServiceLabel: "Technical SEO",
-    serviceLinkLabel: "what a technical SEO audit costs",
+    serviceLinkLabel: "technical SEO audit price",
     intro: [
-      "Search \"technical SEO audit cost\" and you will find everything from free automated reports to five-figure agency engagements. Both ends exist, and neither tells you what your site actually needs. This guide sets out what published 2026 pricing says, what a real audit covers, what drives the price, and — because we publish our own prices — exactly where QNVO's audit sits against those ranges.",
+      "Search \"technical SEO audit price\" or \"technical SEO audit cost\" and you will find everything from free automated reports to five-figure agency engagements. Both ends exist, and neither tells you what your site actually needs. This guide sets out the price QNVO publishes, what published 2026 market ranges say, what a real audit covers, and how to read a quote without buying a score.",
     ],
     sections: [
       {
-        heading: "The short answer: published 2026 ranges",
+        heading: "QNVO technical SEO audit price (published)",
         paragraphs: [
-          "Published pricing checked in late 2026 puts a one-time technical SEO audit anywhere from about **$500 for a small fixed-price audit to $8,600 or more for a large agency audit**, with fixed-scope mid-market audits commonly published at **$5,000–$15,000** and enterprise work above that. Broader market guides break it down by provider type:",
-          "These are typical market ranges from published sources, not quotes for your site. The spread is wide because site size and complexity drive the hours: a 30-page business site and a 50,000-URL store are not the same job, even though both are called \"an audit.\"",
+          "We publish starter prices so you can budget before a call. These are QNVO tiers on [the pricing page](/pricing/) — not market averages:",
+          "Large or complex sites are quoted separately in writing. Our first three clients get 40% off any one service under the founding-client offer on the pricing page, in exchange for a testimonial, a Clutch review, and case-study permission.",
+        ],
+        table: {
+          headers: ["QNVO tier", "Published price", "What you get"],
+          rows: [
+            ["Audit", "$50", "Human-reviewed technical audit: indexing, structure, speed, on-page technicals, schema — prioritised fix list"],
+            ["Fix pass", "$250", "Implementation of agreed priority fixes from the audit"],
+            ["Monitor", "$100/month", "Ongoing checks plus a monthly written summary"],
+          ],
+        },
+      },
+      {
+        heading: "Published market ranges (not a QNVO quote)",
+        paragraphs: [
+          "Published pricing checked in late 2026 puts a one-time technical SEO audit anywhere from about **$500 for a small fixed-price audit to $8,600 or more for a large agency audit**, with fixed-scope mid-market audits commonly published at **$5,000–$15,000** and enterprise work above that. These are typical market ranges from published sources, not quotes for your site:",
         ],
         table: {
           headers: ["Who does the audit", "Typical published range", "What you usually get"],
@@ -353,6 +406,44 @@ export const insights: Insight[] = [
             ["Large agency / complex site", "$7,500–$30,000+", "Several weeks: log analysis, templates, international setup, migrations"],
           ],
         },
+      },
+      {
+        heading: "How site size changes the technical SEO audit price",
+        paragraphs: [
+          "The same word \"audit\" covers very different hours. Use this as a planning lens — still not a quote:",
+        ],
+        table: {
+          headers: ["Site type (illustrative)", "What usually drives hours", "Price pressure"],
+          rows: [
+            ["Small business site (~30–100 URLs)", "Templates, redirects, basics", "Lower — often fits a fixed starter audit"],
+            ["Marketing or content site (hundreds of URLs)", "Structure, cannibalisation, CWV", "Mid — more templates and priorities"],
+            ["Ecommerce / large catalogue", "Facets, duplicates, crawl budget", "Higher — complexity, not just page count"],
+            ["Enterprise / multi-locale", "Logs, international, migrations", "Highest — weeks of specialist work"],
+          ],
+        },
+      },
+      {
+        heading: "Included vs excluded in a paid audit",
+        paragraphs: [
+          "Honest scopes separate diagnosis from implementation:",
+        ],
+        bullets: [
+          "**Usually included:** crawl/index review, structure notes, Core Web Vitals samples, on-page technical checks, schema validity, a prioritised fix list.",
+          "**Usually excluded unless named:** unlimited copywriting, link buying, ranking guarantees, full redesign, and implementing every backlog item.",
+          "**At QNVO:** the $50 audit is report-first; the $250 fix pass is optional implementation of agreed priorities.",
+        ],
+      },
+      {
+        heading: "Sample deliverable outline",
+        paragraphs: [
+          "A useful audit package looks like this — not a 200-page dump with no order:",
+        ],
+        numbered: [
+          "Executive summary: what is broken and what to fix first with limited budget.",
+          "Indexing and crawl findings with evidence (Search Console when access is granted).",
+          "Structure, speed, on-page technicals and schema — each with priority.",
+          "Fix list: quick wins vs structural work, and whether QNVO or your team implements.",
+        ],
       },
       {
         heading: "What a technical SEO audit actually covers",
@@ -395,18 +486,6 @@ export const insights: Insight[] = [
         ],
       },
       {
-        heading: "Where QNVO's published prices sit",
-        paragraphs: [
-          "We publish starter prices because \"contact us for a quote\" helps no one budget. Our technical SEO tiers on [the pricing page](/pricing/) are:",
-          "Be clear-eyed about why these sit below the published market ranges above: QNVO is a young company (founded October 2026) pricing its first engagements to win reference work, not a large agency carrying large overheads. The audit tier covers a typical small-to-mid-size business site — not an enterprise crawl of a hundred thousand URLs, and we will say so before taking the job if your site needs more. Our first three clients also get 40% off any one service under the founding-client offer on the pricing page, in exchange for a testimonial, a Clutch review, and case-study permission.",
-        ],
-        bullets: [
-          "**Audit — $50.** A human-reviewed technical audit of a typical business site: indexing, structure, speed, on-page technicals and schema, delivered as a prioritised fix list. Final scope is confirmed in writing before work starts; very large or complex sites are quoted separately and honestly.",
-          "**Fix pass — $250.** We implement the priority fixes from the audit: the technical corrections that unblock crawling, indexing and speed.",
-          "**Monitor — $100/month.** Ongoing checks so new pages, redirects and indexing problems are caught before they cost traffic, with a monthly written summary.",
-        ],
-      },
-      {
         heading: "How to choose an auditor",
         paragraphs: [
           "Ask every provider — including us — the same five questions:",
@@ -423,29 +502,29 @@ export const insights: Insight[] = [
     ],
     faqs: [
       {
-        question: "How much does a technical SEO audit cost in 2026?",
+        question: "How much should a technical SEO audit cost?",
         answer:
-          "Published 2026 ranges run from about $500 for a small fixed-price audit to $8,600 or more for a large agency audit, with fixed-scope mid-market audits commonly at $5,000–$15,000 and enterprise work above that. Freelancers typically publish $500–$2,500. QNVO's published audit is $50 for a typical business site — founding-stage pricing, explained above.",
+          "Published 2026 market ranges run from about $500 for a small fixed-price audit to $8,600 or more for a large agency audit, with mid-market fixed scopes commonly at $5,000–$15,000. Freelancers often publish $500–$2,500. QNVO publishes Audit $50, Fix pass $250, and Monitor $100/month for typical business sites — founding-stage pricing, not an enterprise crawl.",
+      },
+      {
+        question: "What affects technical SEO audit price?",
+        answer:
+          "Indexable URL count, languages or regions, JavaScript rendering, ecommerce facets, migrations, log analysis, and whether fixes are bundled. Site size is the biggest lever. Separating diagnosis from implementation usually lowers the first invoice.",
+      },
+      {
+        question: "How long does a technical SEO audit take?",
+        answer:
+          "Published timelines range from a few days for a small site to four to six weeks for a large fixed-scope agency audit. Your written scope should state the timeline. QNVO confirms timing when the site size and access are clear.",
       },
       {
         question: "What does a technical SEO audit include?",
         answer:
-          "Crawlability and indexing checks, site structure and internal linking, speed and Core Web Vitals, on-page technicals, structured data, and duplication signals — delivered as a prioritised fix list, not just a tool export.",
+          "Crawlability and indexing, site structure and internal linking, speed and Core Web Vitals, on-page technicals, structured data, and duplication signals — delivered as a prioritised fix list, not only a tool export.",
       },
       {
         question: "Is a free SEO audit enough?",
         answer:
-          "For a first look, often yes — that is why we offer a free website audit. A paid audit adds human judgement: which issues matter, in what order, and what each fix involves, checked against your Search Console data.",
-      },
-      {
-        question: "How long does an audit take?",
-        answer:
-          "Published timelines range from a few days for a small site to four to six weeks for a large fixed-scope agency audit. Site size is the main driver; your scope agreement should state the timeline in writing.",
-      },
-      {
-        question: "Does an audit include fixing the problems?",
-        answer:
-          "Usually not — most providers sell the report and the fixes separately, and some bundle them into monthly plans. At QNVO the audit ($50) and the fix pass ($250) are separate, so you see the diagnosis before committing to implementation.",
+          "For a first look, often yes — that is why we offer a free website audit. A paid audit adds human judgement: which issues matter, in what order, and what each fix involves, checked against Search Console when you grant access.",
       },
       {
         question: "Do you guarantee rankings after the audit?",
@@ -456,7 +535,7 @@ export const insights: Insight[] = [
     outro: {
       heading: "Start with the free look",
       paragraphs: [
-        "If you want to know where your site stands before spending anything, start with the [free website audit](/free-website-audit/). If the findings need a human to prioritise them, the [technical SEO audit](/services/technical-seo/) and the rest of our published tiers are on [the pricing page](/pricing/).",
+        "If you want to know where your site stands before spending anything, start with the [free website audit](/free-website-audit/). If the findings need a human to prioritise them, see [technical SEO services](/services/technical-seo/) and the published tiers on [the pricing page](/pricing/).",
         "This article is a planning guide based on published 2026 pricing sources — not a quote. Final scope and fees belong in a written agreement before work starts.",
       ],
     },
@@ -530,20 +609,21 @@ export const insights: Insight[] = [
   },
   {
     slug: "custom-erp-software-development",
-    title: "Custom ERP development: build vs buy, cost and fit",
-    seoTitle: "Custom ERP Development: Build vs Buy | QNVO Technologies",
+    title: "Custom ERP Development: Build vs Buy, Cost and Fit",
+    seoTitle: "Custom ERP Development Guide | QNVO Technologies",
     description:
-      "Custom ERP development explained: build vs buy vs extend, what drives cost and timeline, modules, migration and common mistakes, plus a scope checklist.",
+      "Custom ERP development explained: definition, build vs buy vs extend, modules, process and timeline, cost factors, migration, and when to hire QNVO.",
     focusKeyword: "custom ERP development",
     publishedAt: "2026-11-09",
-    updatedAt: "2026-12-11",
+    updatedAt: "2026-12-17",
     draft: false,
     relatedServiceSlug: "erp-solutions",
-    relatedServiceLabel: "ERP solutions",
+    relatedServiceLabel: "Custom ERP development services",
+    serviceLinkLabel: "custom ERP development guide",
     intro: [
-      "Custom ERP development means building or reshaping enterprise resource planning software around how one company actually operates, instead of bending every workflow to fit a packaged product. The label covers three very different kinds of work, and naming which one you need is the first decision:",
+      "Custom ERP development is the work of building or reshaping enterprise resource planning software around how one company actually operates, instead of bending every workflow to fit a packaged product. Search the phrase and you will see everything from light configuration to a full rebuild — this guide keeps the build-versus-buy angle clear so you can name which path you need before anyone quotes a rebuild.",
       "Most companies do not need a greenfield ERP. They need finance, inventory, or operations workflows to match how people already work, with integrations to the software they already run. If a provider leads with a rebuild before asking about your current product and processes, treat that as a warning: custom work should earn its place against simpler options.",
-      "QNVO Technologies discusses ERP work as configuration and integration for defined workflows. Partnership with a specific ERP vendor is not claimed on this site. The right product choice belongs in discovery, not in a slogan. See [ERP development services](/services/erp-solutions/) for how that work is framed.",
+      "QNVO Technologies discusses ERP work as configuration and integration for defined workflows. Partnership with a specific ERP vendor is not claimed on this site. For hiring QNVO, see [custom ERP development services](/services/erp-solutions/). For budget ranges, see [ERP cost and custom ERP software development cost](/insights/erp-cost/).",
     ],
     introBullets: [
       "**Configuration** — staying inside a commercial product's settings: fields, roles, approval chains, document types.",
@@ -551,6 +631,12 @@ export const insights: Insight[] = [
       "**Custom build** — creating a narrower operations system, or a full ERP, on your own data model and codebase.",
     ],
     sections: [
+      {
+        heading: "What custom ERP development means",
+        paragraphs: [
+          "In plain terms: software that plans and records resources — money, stock, people, orders — shaped around your company rather than only around a vendor's default screens. The label is broad. Naming configuration, extension, or custom build early prevents you from comparing a settings project with a multi-month rebuild as if they were the same purchase.",
+        ],
+      },
       {
         heading: "Build, buy, or extend: how to decide",
         paragraphs: [
@@ -564,51 +650,68 @@ export const insights: Insight[] = [
           "Write down the three workflows that hurt most. If none of them touches a transaction people complete every day, pause — a quarterly pain rarely justifies the same investment as a daily operations path.",
           "Check whether the pain is really software. If it is mainly training, unclear ownership, or missing reports, fix that first. Changing the ERP core for a report is usually more expensive than fixing the reporting path.",
         ],
+      },
+      {
+        heading: "Custom vs off-the-shelf comparison",
+        paragraphs: [
+          "Use this as a planning table — not a quote. Market ranges and ownership differ sharply:",
+        ],
         table: {
           headers: ["Path", "Upfront cost shape", "Time to value", "Process fit", "Ongoing cost"],
           rows: [
-            ["Buy + configure", "Implementation project", "Months", "Good if standard", "Per-seat licences, grows with headcount"],
+            ["Off-the-shelf + configure", "Implementation project", "Months", "Good if standard", "Per-seat licences, grows with headcount"],
             ["Extend (hybrid)", "Smaller build on top of a platform", "Weeks to a few months", "Exact where it matters", "Licences plus maintaining the extension"],
             ["Full custom build", "Largest upfront build", "Many months", "Exact by definition", "Hosting plus maintenance you own"],
           ],
         },
       },
       {
-        heading: "What custom ERP development costs",
+        heading: "What drives custom ERP development cost",
         paragraphs: [
-          "Published 2026 guides from ERP development firms put a full custom ERP build for a small-to-mid-sized business broadly in the **$50,000–$250,000** range, with enterprise systems running higher and multi-year total cost of ownership deciding the real comparison: off-the-shelf licences grow with every seat, while a custom build front-loads cost and then flattens to hosting and maintenance. Treat any single number with suspicion — the range is wide because the scope is wide. What actually drives the price:",
-          "QNVO [ERP development services](/services/erp-solutions/) publish three options: ERP as a Service from $80, ERP as a Product from $200, and Custom ERP Solutions from $500, plus maintenance at $100/month; final price depends on modules and scope agreed in writing. Starter prices for other service lines are on [the pricing page](/pricing/). One current note: our first three clients get 40% off any one service under the founding-client offer described on the pricing page.",
+          "Published 2026 guides put a full custom ERP build for a small-to-mid-sized business broadly in the **$50,000–$250,000** range, with enterprise systems higher. Off-the-shelf licences grow with every seat; a custom build front-loads cost and then flattens to hosting and maintenance. Treat any single number with suspicion — the range is wide because the scope is wide. A fuller breakdown of market ranges and QNVO tiers is in [ERP cost / custom ERP software development cost](/insights/erp-cost/).",
+          "QNVO [custom ERP development services](/services/erp-solutions/) publish ERP as a Service from $80, ERP as a Product from $200, and Custom ERP Solutions from $500, plus maintenance at $100/month; final price depends on modules and scope agreed in writing. Starter prices for other lines are on [the pricing page](/pricing/). First three clients get 40% off any one service under the founding-client offer on that page.",
         ],
         bullets: [
-          "**Number of modules** (see the list below) and how many of them are standard versus unique to you.",
-          "**Integrations** — every system that must exchange data (e-commerce, CRM, banking, tax/e-invoicing, warehouse hardware) adds build and testing time.",
-          "**Data migration** — cleaning customers, items, chart of accounts, and locations, and deciding which history moves. Migration is often the longest path, not the screens.",
-          "**Users, roles, and business units** — approval chains and multi-unit boundaries multiply test cases.",
-          "**Compliance steps** — recorded reviews, audit trails, and regional e-invoicing rules.",
-          "**Upgrade path** — custom work that ignores product upgrades creates a private fork that is expensive to maintain. Ask how proposed changes survive upgrades and who owns regression testing.",
+          "**Number of modules** and how many are standard versus unique to you.",
+          "**Integrations** — ecommerce, CRM, banking, tax/e-invoicing, warehouse hardware.",
+          "**Data migration** — cleaning customers, items, chart of accounts, and which history moves.",
+          "**Users, roles, and business units** — approval chains multiply test cases.",
+          "**Compliance steps** — recorded reviews, audit trails, e-invoicing rules.",
+          "**Upgrade path** — custom forks that ignore upgrades are expensive to maintain.",
         ],
       },
       {
-        heading: "How long it takes",
+        heading: "Process and timeline",
         paragraphs: [
-          "Timeline follows the same drivers as cost. Configuration projects move fastest. An extension on an existing platform is typically weeks to a few months. A full custom build is a many-month programme, and published guides commonly describe 6–12 months for a small-to-mid-sized custom ERP, longer for enterprise scope. Phasing shortens time to value: launch the core modules first (often orders and inventory), prove them with real users, then add finance or HR. A phased boundary is easier to estimate — and to stop — than an unspoken ambition to cover every unit at once.",
+          "A workable process looks like this, whether you configure, extend, or build:",
+          "Configuration moves fastest. An extension on an existing platform is typically weeks to a few months. A full custom build is a many-month programme; published guides commonly describe 6–12 months for a small-to-mid-sized custom ERP, longer for enterprise scope. Phasing shortens time to value: prove core modules with real users before adding the rest.",
+        ],
+        numbered: [
+          "Map the workflows in pain and name the modules they touch; leave the rest out of scope.",
+          "Choose configuration, extension, or custom build in writing — and say what will not change.",
+          "Clean master data and agree migration rules before any cutover date is treated as firm.",
+          "Rehearse imports and integrations in a non-production environment when access allows.",
+          "Launch a first phase (often orders and inventory), then add finance or other modules.",
+          "Separate go-live hypercare from later enhancements so silent expansion is harder.",
         ],
       },
       {
         heading: "Modules a custom ERP usually covers",
         paragraphs: [
-          "Not every business needs all of these, and needing only a subset is itself an argument for a narrower build:",
-          "For each module, decide the system of record. Dual maintenance between the ERP and a side application is a common source of quiet errors.",
+          "Not every business needs all of these. Needing only a subset is itself an argument for a narrower build. For each module, decide the system of record — dual maintenance between the ERP and a side app is a common source of quiet errors.",
         ],
-        bullets: [
-          "**Finance** — general ledger, invoicing, payments, tax handling.",
-          "**Inventory and warehouse** — stock levels, locations, picking, valuation.",
-          "**Orders and procurement** — quotes, sales orders, purchasing, approvals.",
-          "**CRM** — customers, pipeline, service history.",
-          "**HR and payroll** — employees, attendance, pay runs (often left in a specialist product).",
-          "**Manufacturing or operations scheduling** — the workflow most likely to be unique to you.",
-          "**Reporting** — the dashboards and exports people actually open every week.",
-        ],
+        table: {
+          headers: ["Module", "Typical scope", "Often custom?"],
+          rows: [
+            ["Finance", "Ledger, invoicing, payments, tax", "Rarely — usually configure"],
+            ["Inventory and warehouse", "Stock, locations, picking, valuation", "Sometimes for unusual locations"],
+            ["Orders and procurement", "Quotes, sales orders, purchasing, approvals", "When approval chains are unique"],
+            ["CRM", "Customers, pipeline, service history", "Often left in a specialist product"],
+            ["HR and payroll", "Employees, attendance, pay runs", "Often left in a specialist product"],
+            ["Manufacturing / ops scheduling", "Production or field scheduling", "Most likely to be unique"],
+            ["Reporting", "Dashboards and exports used weekly", "Often cheaper as reporting, not core edits"],
+          ],
+        },
       },
       {
         heading: "Integration and migration: where projects actually stall",
@@ -643,10 +746,10 @@ export const insights: Insight[] = [
       {
         question: "How much does custom ERP development cost?",
         answer:
-          "Published 2026 guides put a full custom build for a small-to-mid-sized business broadly at $50,000–$250,000, with enterprise systems higher. Configuration and extension projects cost far less. The real comparison is multi-year total cost: per-seat licences versus owning and maintaining your own system. Any provider quoting a firm price before naming your workflows is guessing.",
+          "Published 2026 guides put a full custom build for a small-to-mid-sized business broadly at $50,000–$250,000, with enterprise systems higher. Configuration and extension cost far less. See the ERP cost guide for market ranges and QNVO's published $80 / $200 / $500 tiers plus $100/month maintenance. Any firm price before naming workflows is a guess.",
       },
       {
-        question: "How long does a custom ERP take?",
+        question: "How long does custom ERP development take?",
         answer:
           "Configuration is fastest; an extension is typically weeks to a few months; a full custom build is commonly 6–12 months for a small-to-mid-sized scope, longer for enterprise. Phasing core modules first shortens time to value.",
       },
@@ -658,18 +761,18 @@ export const insights: Insight[] = [
       {
         question: "Can you customize our existing ERP instead of replacing it?",
         answer:
-          "That is usually the first option to test. QNVO's ERP work is framed as configuration and integration for defined workflows; whether your current product can carry the change is a discovery question, answered against your actual workflows before any build is proposed.",
+          "That is usually the first option to test. QNVO's custom ERP development services are framed as configuration and integration for defined workflows; whether your current product can carry the change is a discovery question before any build is proposed.",
       },
       {
         question: "What should we bring to a first conversation?",
         answer:
-          "A short map of the current process, the systems involved, and the failure that happens most often — plus sample screenshots of the current workaround if you can share them safely. That package lets a provider say whether the work is configuration, integration, or a larger build. A conversation can end without a project when the fit is poor, and that outcome is still useful.",
+          "A short map of the current process, the systems involved, and the failure that happens most often — plus sample screenshots of the current workaround if you can share them safely. That package lets a provider say whether the work is configuration, integration, or a larger build.",
       },
     ],
     outro: {
       heading: "How to start",
       paragraphs: [
-        "Bring the workflow map above to a [free consultation](/book-consultation/), or start with the [ERP solutions](/services/erp-solutions/) service page. Starter prices are published on [the pricing page](/pricing/); final fees and timelines belong in a written agreement after the workflows are clear enough to estimate. If you are not sure whether the problem is the ERP or the website around it, a [free website audit](/free-website-audit/) is a smaller first step.",
+        "This page is the planning guide. To hire QNVO, use [custom ERP development services](/services/erp-solutions/). For budget context, read [ERP cost](/insights/erp-cost/). Bring a workflow map to a [free consultation](/book-consultation/); starter prices are on [the pricing page](/pricing/). Final fees and timelines belong in a written agreement after the workflows are clear enough to estimate.",
       ],
     },
   },

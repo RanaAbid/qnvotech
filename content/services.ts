@@ -87,47 +87,50 @@ const coreServiceCatalog: Service[] = [
   {
     slug: "ai-agent-development",
     title: "AI agent development",
-    card: "AI agent development for bounded tasks that use approved data and tools, then return a result a person can review.",
+    card: "AI agent development company services for bounded tasks — including voice and calling agents — with approved data and human review.",
     seoTitle: "AI Agent Development Company & Services | QNVO Technologies",
     metaDescription:
-      "AI agent development for bounded business tasks with approved data and human review. No autonomous outcomes or accuracy guarantees.",
+      "AI agent development company for bounded business tasks, voice and calling agents, approved data and human review. Discovery $50 / Build $200 / Operate $100/mo.",
     description:
-      "AI agent development for bounded tasks with approved data and human review. Discuss with QNVO Technologies — no accuracy guarantees.",
+      "AI agent development company for bounded tasks, voice agents and human review. Discuss with QNVO Technologies — no accuracy guarantees.",
     h1: "AI Agent Development Company & Services",
     summary:
-      "AI agent development company services at QNVO Technologies mean software that can carry out a bounded task using instructions, approved data and tools you allow, then return a result a person can check. It is for teams with a repeatable task, known inputs and a clear definition of done. Contact QNVO Technologies to discuss AI agent software for business workflows. QNVO Technologies does not claim an agent that runs a business on its own, does not guarantee accuracy and does not publish a required model vendor on this website. Fees and timelines belong in a written agreement after the task boundary is clear.",
+      "AI agent development company services at QNVO Technologies mean software that can carry out a bounded task using instructions, approved data and tools you allow, then return a result a person can check — including text workflows and, when scoped, AI calling or voice agents that follow a scripted job with a clear hand-off to a human. It is for teams with a repeatable task, known inputs and a clear definition of done. Published pricing: Discovery $50, Build $200, Operate $100/month. QNVO Technologies does not claim an agent that runs a business on its own, does not guarantee accuracy and does not publish a required model vendor on this website. Fees and timelines belong in a written agreement after the task boundary is clear.",
     problem:
-      "Organizations try AI agents when people spend time on repeatable work that still needs judgment at the end: drafting from approved sources, preparing a queue item, classifying a request or gathering facts before a human decides. The risk is an unbounded agent with too much access and no review step. Wrong answers then look like finished work, especially when the agent can write to production systems or invent sources it was never given. Tool sprawl makes this worse: chat interfaces, tickets and documents all become places where an incomplete answer can be copied forward. This service focuses on a bounded task, an allow-list of data and tools, sample evaluation cases and a person who reviews the result before it is used. Model choice, if any, comes after that boundary is written — not before. The engagement is about task design and safe limits. It is not a claim of autonomous operations, guaranteed savings or a particular accuracy rate.",
+      "Organizations try AI agents when people spend time on repeatable work that still needs judgment at the end: drafting from approved sources, preparing a queue item, classifying a request, gathering facts before a human decides, or handling routine inbound calls with a scripted outcome. The risk is an unbounded agent with too much access and no review step. Wrong answers then look like finished work, especially when the agent can write to production systems, invent sources it was never given, or speak to a customer without an escape path to a person. Tool sprawl makes this worse: chat interfaces, tickets, voice channels and documents all become places where an incomplete answer can be copied forward. This AI agent development company engagement focuses on a bounded task, an allow-list of data and tools, sample evaluation cases and a person who reviews the result before it is used. Voice and calling agents follow the same rule: a defined job, approved knowledge, and a human hand-off when the call leaves the script. Model choice, if any, comes after that boundary is written — not before.",
     audience:
-      "Teams that can point to a task with known inputs, allowed sources and a person who reviews the output before it affects customers, money or compliance records. Product, operations and risk owners should be able to name what “good enough to try” means and what must never happen. An agent is a poor fit when the task is undefined, when nobody owns review, when write access is demanded on day one without a rollback plan, or when a wrong answer would be acted on with no human checkpoint.",
+      "Teams that can point to a task with known inputs, allowed sources and a person who reviews the output before it affects customers, money or compliance records — including operations, support, sales follow-up, internal research and industry workflows in trading, professional services, ecommerce support and similar settings. Product, operations and risk owners should name what “good enough to try” means and what must never happen. An agent is a poor fit when the task is undefined, when nobody owns review, when write access or live calls are demanded on day one without a rollback plan, or when a wrong answer would be acted on with no human checkpoint.",
     deliverables: [
       "A written description of the task, inputs, limits, failure modes and review step",
       "An allow-list of data sources and tools the agent may use, plus explicit non-goals",
+      "When in scope: voice or AI calling agent design — scripted job, escalation path and recording/consent notes you require",
       "An agent design that stays inside those limits, including least-privilege access notes",
       "An implementation of that design, if you agree a build scope after the boundary is clear",
       "Notes on how a person checks the result before it is used in a live process",
-      "A simple failure path when a tool times out, a source is missing or the answer is incomplete",
+      "A simple failure path when a tool times out, a source is missing, a call fails or the answer is incomplete",
       "Sample evaluation cases used to judge readiness for a wider trial",
     ],
     approach: [
       "Define the task and the definition of done before choosing a model, vendor or orchestration tool",
       "List the data and actions the agent may use, and what it must not do under any prompt",
-      "Keep a human checkpoint where the outcome matters to customers, money or compliance",
+      "Keep a human checkpoint where the outcome matters to customers, money or compliance — including live call escalation for voice agents",
       "Treat evaluation cases and failure paths as part of the scope, not an afterthought",
       "Prefer read-only or draft outputs until review and rollback are agreed in writing",
+      "Scope voice and calling agents as bounded scripts with approved knowledge — not open-ended conversation without an owner",
     ],
     process: [
-      "Write the job in plain language: trigger, inputs, allowed tools, non-goals and review owner.",
+      "Write the job in plain language: trigger, inputs, allowed tools, channel (text, ticket, or voice), non-goals and review owner.",
       "Confirm which systems may be read or updated, starting with the least privilege needed.",
-      "Agree sample tasks used to judge whether the agent is ready for a wider trial.",
+      "Agree sample tasks — and sample call scripts when voice is in scope — used to judge readiness for a wider trial.",
       "Document how prompts, tools and sources will be versioned so changes are reviewable.",
-      "Build only after the task boundary and review step are written down.",
-      "Run the sample set, capture misses, and decide whether to widen, narrow or stop.",
-      "Hand over configuration ownership and a way to disable the agent if something goes wrong.",
+      "Build only after the task boundary and review step are written down (Discovery $50 when that is the first paid step).",
+      "Run the sample set, capture misses, and decide whether to widen, narrow or stop (Build $200 when implementation is agreed).",
+      "Hand over configuration ownership, Operate $100/month when ongoing monitoring is scoped, and a way to disable the agent if something goes wrong.",
     ],
     technologies: [
       "Task and policy definitions owned by your team, stored outside opaque chat history when possible",
       "Approved data sources and tools reached only through access you authorize",
+      "Voice or calling channels only when the agreement names the provider, consent and escalation path",
       "Human review states in a UI or ticket workflow when included in scope",
       "Logging of tool calls and review decisions when the agreement requires an audit trail",
       "Application interfaces built with TypeScript and Next.js when a custom review UI is in scope",
@@ -140,19 +143,29 @@ const coreServiceCatalog: Service[] = [
           "No. The service is scoped as software that prepares or carries out a defined task and returns something a person can review. Authority to act stays with your organization unless a separate agreement says otherwise. Marketing language about “autonomous AI” is not part of this engagement.",
       },
       {
+        question: "Do you build AI calling or voice agents?",
+        answer:
+          "Yes, when the written scope names a bounded calling job, approved knowledge, consent or recording rules you require, and a human escalation path. Voice agents are not sold as open-ended autonomous callers on this page.",
+      },
+      {
+        question: "What does AI agent development cost at QNVO?",
+        answer:
+          "Published tiers are Discovery $50, Build $200, and Operate $100/month. Final fees follow the written scope. For market context and cost drivers, read the AI agent development cost insight and compare tiers on Pricing.",
+      },
+      {
         question: "Do you guarantee accuracy?",
         answer:
-          "No. Model output can be wrong or incomplete. The engagement is about the task design, the allowed data and the review step. It is not a promise of accuracy, savings, uptime or a particular model. Evaluation samples show how the agent behaves on those cases; they are not a public performance claim.",
+          "No. Model output can be wrong or incomplete. The engagement is about the task design, the allowed data and the review step. It is not a promise of accuracy, savings, uptime or a particular model.",
       },
       {
         question: "Which AI model do you require?",
         answer:
-          "This website does not mandate a model vendor or orchestration product. Model choice belongs in the written scope after the task, data limits and review step are clear. Naming a specific model or reseller relationship on this page would require owner confirmation and is not invented here.",
+          "This website does not mandate a model vendor or orchestration product. Model choice belongs in the written scope after the task, data limits and review step are clear.",
       },
       {
         question: "Can the agent write to production systems on day one?",
         answer:
-          "Write access should wait until the review path and rollback plan are agreed. Early trials often stay read-only or produce drafts for a person to apply. Production writes without a disable switch and an owner are out of line with how this service is described.",
+          "Write access should wait until the review path and rollback plan are agreed. Early trials often stay read-only or produce drafts for a person to apply. Live calls without an escalation path are out of line with how this service is described.",
       },
       {
         question: "Is this the same as AI automation?",
@@ -162,7 +175,7 @@ const coreServiceCatalog: Service[] = [
       {
         question: "Will you train a private model on our confidential data by default?",
         answer:
-          "No default training claim is made on this page. Any use of your data with a model provider, including retention settings and whether fine-tuning is in scope, must be written into the agreement after you authorize it. Secrets and customer data stay out of tickets and chat threads.",
+          "No default training claim is made on this page. Any use of your data with a model provider must be written into the agreement after you authorize it. Secrets and customer data stay out of tickets and chat threads.",
       },
     ],
     related: ["ai-automation", "enterprise-software-development"],
@@ -253,27 +266,30 @@ const coreServiceCatalog: Service[] = [
   },
   {
     slug: "erp-solutions",
-    title: "ERP solutions",
-    card: "ERP solutions and integration for finance, inventory or operations workflows in the ERP you use or choose.",
-    seoTitle: "ERP Solutions & ERP Integration Services | QNVO Technologies",
+    title: "Custom ERP development services",
+    card: "Custom ERP development services for finance, inventory or operations — configuration, integration and scoped custom work.",
+    seoTitle: "Custom ERP Development Services | QNVO Technologies",
+    metaDescription:
+      "Custom ERP development services from QNVO: configuration, integration and custom modules for finance, inventory and operations. Published tiers from $80.",
     description:
-      "ERP solutions and integration for finance, inventory and operations. QNVO Technologies configures the ERP you use or choose.",
-    h1: "ERP Solutions & ERP Integration Services",
+      "Custom ERP development services for finance, inventory and operations. QNVO configures, integrates or custom-scopes the ERP you use or choose.",
+    h1: "Custom ERP Development Services",
     summary:
-      "ERP work at QNVO Technologies covers discussion, configuration and integration of enterprise resource planning workflows such as finance, inventory or operations. It is for organizations that already use an ERP or are choosing one and can describe the process the product must support. Contact QNVO Technologies before assuming a product fit. We do not claim to be a vendor partner on this website and do not name one product as the only option. Published options: ERP as a Service from $80, ERP as a Product from $200, and Custom ERP Solutions from $500, plus maintenance at $100/month. Final price depends on modules and scope agreed in writing.",
+      "Custom ERP development services at QNVO Technologies mean discussion, configuration and integration of enterprise resource planning workflows — finance, inventory, orders, warehouse or operations — in the ERP you use or choose. Integration is secondary to a clear process fit. Industries we commonly discuss include trading, distribution, manufacturing-style operations and professional services teams that can describe approvals, locations and master data. Published engagement models: ERP as a Service from $80, ERP as a Product from $200, and Custom ERP Solutions from $500, plus maintenance at $100/month. Final price depends on modules and scope agreed in writing. We do not claim a vendor partnership on this website. This page is how to hire QNVO; the planning guide lives at custom ERP development on Insights.",
     pricingLineId: "erp-solutions",
     problem:
-      "Finance, inventory and operations teams often need the ERP to match how work actually runs: approvals, locations, item data, costing and hand-offs to other systems. Out-of-the-box screens can force workarounds that create bad data — duplicate items, informal approvals outside the system or reports that nobody trusts. Spreadsheets then become the real system of record. A full rebuild is not always the answer; unsupported custom forks can also make upgrades painful. Reporting requests sometimes get solved by changing core transactions when a cleaner reporting path would have been enough. This service focuses on the process first, then configuration and integration in the ERP you use or choose. It does so without claiming a reseller relationship, a preferred vendor logo or a single required product on this website. Cutover dates stay contingent on data readiness and access, not on a marketing timeline.",
+      "Finance, inventory and operations teams often need the ERP to match how work actually runs: approvals, locations, item data, costing and hand-offs to other systems. Out-of-the-box screens can force workarounds that create bad data — duplicate items, informal approvals outside the system or reports that nobody trusts. Spreadsheets then become the real system of record. A full rebuild is not always the answer; unsupported custom forks can also make upgrades painful. Reporting requests sometimes get solved by changing core transactions when a cleaner reporting path would have been enough. Custom ERP development services here focus on the process first, then configuration and integration in the ERP you use or choose — without claiming a reseller relationship or a single required product. Cutover dates stay contingent on data readiness and access. For build-versus-buy planning before you hire, read the [custom ERP development guide](/insights/custom-erp-software-development/) and [ERP cost](/insights/erp-cost/).",
     audience:
-      "Finance, operations and IT leads who can describe the process they need the ERP to support and who can grant access to the product they use or plan to use. Controllers, warehouse or project leads and administrators who will live with the configuration after go-live should be reachable during discovery. The service is a poor fit when no product is licensed or choosable, when master data has no owner, or when every historical transaction is assumed to migrate without a written rule set.",
+      "Finance, operations and IT leads who can describe the process they need the ERP to support and who can grant access to the product they use or plan to use — across trading, distribution, manufacturing-style operations, project-based firms and similar industries with clear modules in mind (finance, inventory, orders, warehouse, reporting). Controllers, warehouse or project leads and administrators who will live with the configuration after go-live should be reachable during discovery. The service is a poor fit when no product is licensed or choosable, when master data has no owner, or when every historical transaction is assumed to migrate without a written rule set.",
     deliverables: [
-      "A process summary tied to the ERP areas and modules actually in scope",
+      "A process summary tied to the ERP areas and modules actually in scope (finance, inventory, orders, warehouse, reporting as agreed)",
+      "An engagement model choice in writing: Service, Product, or Custom — with what is out of scope",
       "A configuration or integration plan for the product you select, including environments",
       "Confirmed license constraints, roles and access limits before build work",
-      "The agreed configuration, import or integration work — not an implied full-suite rollout",
+      "The agreed configuration, import, integration or custom module work — not an implied full-suite rollout",
       "Handover notes for the administrators you name, including what changed and why",
       "A cutover checklist when data movement is part of the scope, with rollback notes where agreed",
-      "A written split between go-live hypercare and later enhancements",
+      "A written split between go-live hypercare, support/maintenance, and later enhancements",
     ],
     approach: [
       "Start with the business process, then the product screens, master data and reports",
@@ -281,15 +297,16 @@ const coreServiceCatalog: Service[] = [
       "Prefer configuration, then supported extension, then replacement — and write which layer you chose",
       "Change configuration in the environment the agreement names, with a rehearsal when access allows",
       "Document what was changed so your administrators can support upgrades later",
+      "Treat timeline as contingent on data readiness: weeks for tight configuration, longer for custom modules",
     ],
     process: [
       "Name the workflows in pain and the modules those workflows touch; leave others out of scope.",
+      "Select the engagement model (Service $80, Product $200, or Custom $500 starter) and write what is excluded.",
       "Prefer configuration, then extension, then replacement — and write which layer you are choosing.",
       "Clean master data before treating any cutover date as firm.",
       "Rehearse imports and integrations in a non-production environment when access allows.",
       "Document configuration changes for administrators who will support the system after go-live.",
-      "Separate go-live hypercare from later enhancements in writing so silent expansion is harder.",
-      "Confirm residual manual steps that remain outside the ERP so they are not treated as defects.",
+      "Separate go-live hypercare from maintenance ($100/month when scoped) and later enhancements in writing.",
     ],
     technologies: [
       "The ERP product and modules you already license or choose in the written scope",
@@ -301,34 +318,39 @@ const coreServiceCatalog: Service[] = [
     ],
     faqs: [
       {
-        question: "Are you a reseller for a specific ERP?",
+        question: "What are custom ERP development services at QNVO?",
         answer:
-          "This website does not claim a reseller agreement, a vendor partnership or a preferred product. If a project uses a named ERP, that product is the one you already have or the one you choose in the scope. Any partnership badge or certified-partner claim would need owner confirmation and is not stated here.",
+          "Configuration, integration and scoped custom work for finance, inventory or operations workflows in the ERP you use or choose. This service page is how to hire QNVO. The Insights article is a planning guide for build versus buy — not a substitute for a written scope.",
       },
       {
-        question: "Can every module be included?",
+        question: "Are you a reseller for a specific ERP?",
         answer:
-          "No. Finance, inventory, projects and other modules are included only when they are written into the scope. A general ERP conversation does not mean every module is in the engagement. Expanding modules later needs its own change note.",
+          "This website does not claim a reseller agreement, a vendor partnership or a preferred product. If a project uses a named ERP, that product is the one you already have or the one you choose in the scope.",
+      },
+      {
+        question: "What engagement models and prices do you publish?",
+        answer:
+          "ERP as a Service from $80, ERP as a Product from $200, and Custom ERP Solutions from $500, plus maintenance at $100/month. Final fees depend on modules, access, data readiness and the written scope. First three clients get 40% off any one service under the founding-client offer on the pricing page.",
+      },
+      {
+        question: "How long does a typical engagement take?",
+        answer:
+          "Tight configuration can move in weeks once access and data are ready. Extensions and custom modules take longer and follow the written scope. Go-live dates are not promised before discovery.",
       },
       {
         question: "Do you migrate all historical transactions by default?",
         answer:
-          "No. Migration scope lists which records move and which stay archived. Moving everything “just in case” often delays go-live without helping daily work. Field mapping and cleanup rules belong in writing before cutover is treated as firm.",
+          "No. Migration scope lists which records move and which stay archived. Field mapping and cleanup rules belong in writing before cutover is treated as firm.",
       },
       {
-        question: "Will customizations survive product upgrades?",
+        question: "What support and maintenance look like after go-live?",
         answer:
-          "That depends on whether the change uses supported configuration and extension points. Unsupported forks raise long-term cost and should be called out before they are chosen. This page does not promise upgrade immunity for any customization style.",
+          "Hypercare around go-live is separated from later enhancements in writing. Ongoing maintenance is published at $100/month when you want an owner for fixes and small changes after launch.",
       },
       {
-        question: "Can you fix reporting without changing core transactions?",
+        question: "Where should I read about cost before hiring?",
         answer:
-          "Often that is the better first path. Changing core ERP behavior for a report alone can be more expensive than fixing the reporting path, and that trade-off belongs in discovery before anyone edits posting rules.",
-      },
-      {
-        question: "Do you publish ERP project prices or fixed go-live dates here?",
-        answer:
-          "Yes — three published options: ERP as a Service from $80, ERP as a Product from $200, and Custom ERP Solutions from $500, plus maintenance at $100/month. Final fees and go-live dates still depend on product access, data readiness, modules and the written scope.",
+          "Use the ERP cost insight for market ranges and custom ERP software development cost context, and the custom ERP development guide for build-versus-buy. Then return here to discuss a scoped engagement.",
       },
     ],
     related: ["enterprise-software-development", "ai-automation"],
@@ -512,9 +534,9 @@ const coreServiceCatalog: Service[] = [
       "Technical SEO for Google crawlability, metadata, structured data, links and speed. QNVO Technologies — no ranking guarantees.",
     h1: "Technical SEO Services for Google",
     summary:
-      "Technical SEO services for Google and other search engines make a website easier to crawl, understand and load. That includes indexation, metadata, structured data, internal links and performance on a domain you control — including Google Search Console properties you authorize. It is for teams that already have a site or are building one and can grant access to templates and hosting. Contact QNVO Technologies about the domain you control. QNVO Technologies does not guarantee Google rankings, traffic or a results position, does not buy links and does not invent reviews or schema that visitors cannot see. Fees belong in a written agreement.",
+      "Technical SEO services for Google and other search engines make a website easier to crawl, understand and load. That includes indexation, metadata, structured data, internal links and performance on a domain you control — including Google Search Console properties you authorize. Published tiers: Audit $50, Fix pass $250, Monitor $100/month. It is for teams that already have a site or are building one and can grant access to templates and hosting. Contact QNVO Technologies about the domain you control. QNVO Technologies does not guarantee Google rankings, traffic or a results position, does not buy links and does not invent reviews or schema that visitors cannot see. Fees belong in a written agreement.",
     problem:
-      "Search engines cannot help visitors if pages are blocked from crawling, duplicated without a clear canonical, missing meaningful metadata, trapped behind client-only rendering or too heavy to load. Teams often chase rankings while templates still send mixed signals: conflicting titles, thin placeholders, orphan URLs or sitemaps that list pages robots cannot fetch. Structured data sometimes describes prices, reviews or organizations that are not visible on the page. Link buying and unverified promotional claims create a different kind of risk and are outside this service. Technical SEO removes crawl and understanding barriers on a domain you authorize. It does not buy links, invent reviews, publish fake ratings or promise a results position. Content strategy and paid media are separate conversations unless the written scope adds them.",
+      "Search engines cannot help visitors if pages are blocked from crawling, duplicated without a clear canonical, missing meaningful metadata, trapped behind client-only rendering or too heavy to load. Teams often chase rankings while templates still send mixed signals: conflicting titles, thin placeholders, orphan URLs or sitemaps that list pages robots cannot fetch. Structured data sometimes describes prices, reviews or organizations that are not visible on the page. Link buying and unverified promotional claims create a different kind of risk and are outside this service. Technical SEO removes crawl and understanding barriers on a domain you authorize. It does not buy links, invent reviews, publish fake ratings or promise a results position. For how technical SEO audit price is set — QNVO tiers and market ranges — see the [technical SEO audit price](/insights/technical-seo-audit-cost/) guide. Content strategy and paid media are separate conversations unless the written scope adds them.",
     audience:
       "Marketing and engineering leads who can provide access to the site, the sitemap and the search-console property for the domain they own. Someone must be able to approve template or header changes and to confirm which environments may be edited. The work does not include buying links, publishing unverified claims or working on hosts you do not control. It is a poor fit when ownership of the domain is unclear or when the only request is “get us to page one” without access to fix templates.",
     deliverables: [

@@ -45,7 +45,7 @@ export default async function ServicesPage() {
             href="/services/erp-solutions/"
             className="font-semibold text-amber underline decoration-amber/70 underline-offset-[0.18em]"
           >
-            ERP development services
+            Custom ERP development services
           </Link>
           ; multi-tenant product work is covered under{" "}
           <Link
