@@ -24,6 +24,12 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   // Local preview often opens via 127.0.0.1 while the app listens on localhost (and vice versa).
   allowedDevOrigins: ["127.0.0.1", "localhost"],
+  // Root layout calls headers() for CSP nonces, so App Router streams metadata into <body>
+  // and relocates it with a client script. Googlebot is NOT in Next's default HTML-limited
+  // list, which left GSC with user-declared canonical = None. Match every UA so title,
+  // description, canonical, and OG/Twitter are always in the initial <head> (no relocation).
+  // Replaces the default list entirely — see next.config docs for htmlLimitedBots.
+  htmlLimitedBots: /.*/,
   images: {
     formats: ["image/avif", "image/webp"],
     // Cap at 1200: heroes/products use static PictureFill, not the optimizer.

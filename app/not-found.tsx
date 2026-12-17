@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   description:
     "This page is not on the QNVO Technologies website. Go back to the homepage, browse services, or contact info@qnvotech.com about a project.",
   robots: { index: false, follow: false },
+  // No alternates.canonical — 404 must not declare a self-URL or inherit the home canonical.
 };
 
 export default function NotFound() {
