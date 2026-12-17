@@ -1,9 +1,9 @@
 {
   "version": 1,
   "functions": {
-    "/api/audit": {},
     "/api/consultation": {},
-    "/api/contact": {},
-    "/api/csp-report": {}
+    "/api/audit": {},
+    "/api/csp-report": {},
+    "/api/contact": {}
   }
 }
