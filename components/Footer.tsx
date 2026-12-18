@@ -161,6 +161,22 @@ export function Footer() {
               Find us on Clutch
             </a>
           </p>
+          <p className="site-footer-techbehemoths">
+            <a
+              href="https://techbehemoths.com/company/qnvo-technologies"
+              target="_blank"
+              rel="noopener"
+              data-techbehemoths-verification
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element -- verification badge must keep the exact CDN img src */}
+              <img
+                src="https://cdn.techbehemoths.com/public/static/validation/tb-verified-logo.svg"
+                alt="TechBehemoths Verification"
+                width={160}
+                height={30}
+              />
+            </a>
+          </p>
           <Link href="/contact/" className="site-footer-cta">
             Discuss a project
           </Link>

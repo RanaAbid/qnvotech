@@ -23,7 +23,7 @@ function contentSecurityPolicy(nonce: string, isLocal: boolean, mode: "enforce" 
     "script-src-attr 'none'",
     styleSrc,
     // GA4 + Clarity pixels (c.clarity.ms/c.gif) and Bing helper hosts used by Clarity.
-    "img-src 'self' blob: data: https://www.google-analytics.com https://www.googletagmanager.com https://*.google-analytics.com https://*.googletagmanager.com https://*.analytics.google.com https://*.clarity.ms https://clarity.ms https://c.bing.com https://*.bing.com",
+    "img-src 'self' blob: data: https://www.google-analytics.com https://www.googletagmanager.com https://*.google-analytics.com https://*.googletagmanager.com https://*.analytics.google.com https://*.clarity.ms https://clarity.ms https://c.bing.com https://*.bing.com https://cdn.techbehemoths.com",
     "font-src 'self'",
     "object-src 'none'",
     "base-uri 'self'",
@@ -37,9 +37,7 @@ function contentSecurityPolicy(nonce: string, isLocal: boolean, mode: "enforce" 
   ];
   // Enforce only — Report-Only must not include upgrade-insecure-requests (Lighthouse Best Practices).
   if (!isLocal && mode === "enforce") directives.push("upgrade-insecure-requests");
-  // Report-Only collects violations without doubling POSTs from the enforce header.
-  // (Browsers / blockers often log net::ERR_FAILED on report-uri; that noise is harmless.)
-  if (mode === "report") directives.push("report-uri /api/csp-report");
+  directives.push("report-uri /api/csp-report");
   return directives.join("; ");
 }
 
