@@ -367,7 +367,7 @@ export const products: Product[] = [
       "QNVO BudgetIQ is a mobile app for tracking expenses and income, reviewing spending and planning budgets. AI-assisted voice and chat give people additional ways to work with their records, with local-first record keeping.",
     seoTitle: "QNVO BudgetIQ | Local-First Budget App | QNVO Technologies",
     seoDescription:
-      "QNVO BudgetIQ: local-first mobile expense and income tracking with AI-assisted voice, chat and budgets. Store details on the listing.",
+      "QNVO BudgetIQ: local-first mobile expense and income tracking with AI-assisted voice, chat and budgets. Request access via contact.",
     status: "mobile",
     statusLabel: "Mobile app",
     appCta: "Discuss BudgetIQ access",
@@ -378,29 +378,30 @@ export const products: Product[] = [
       { base: "/images/product-generic-suite", alt: "Multi-device software workspace on a desk" },
     ],
     whoFor:
-      "People who want everyday expense and income tracking with optional voice and chat assistance, without this marketing page quoting store prices.",
+      "People who want everyday expense and income tracking with optional voice and chat assistance, without this page quoting prices.",
     prepNote:
-      "Check the current app store listing for device requirements and purchase information before installing. Review privacy and terms for the app before use.",
-    notClaimed: noPrices,
+      "Request access by email or the contact form. This page does not publish App Store or Google Play links. Review privacy and terms before use.",
+    notClaimed:
+      "This page does not publish prices, license tiers, customer counts, uptime SLAs or named client logos. Those belong in a verified agreement. Access is requested through contact — this page does not publish store links.",
     relatedServiceSlugs: ["mobile-app-development", "ai-agent-development", "saas-development"],
     capabilities: [
       { title: "Expense and income tracking", body: "Record everyday money movement in a focused mobile workflow." },
       { title: "AI-assisted voice and chat", body: "Optional voice and chat interactions for working with records when typing is slower." },
       { title: "Spending summaries", body: "Summaries that help people review where money went — without invented savings claims." },
       { title: "Budget planning", body: "Budget planning tools for people who want a plan next to their records." },
-      { title: "Local-first records", body: "Local-first record keeping as described for the product — confirm current store details before install." },
+      { title: "Local-first records", body: "Local-first record keeping as described for the product — confirm access details with QNVO before install." },
     ],
     modules: ["Expenses", "Income", "Voice capture", "Chat assist", "Spending summaries", "Budget plans", "Local records"],
     faqs: [
       {
         question: "Where is current pricing?",
         answer:
-          "Use the current app store listing for availability and purchase information. This overview does not quote subscription prices.",
+          "This overview does not quote subscription prices. Email info@qnvotech.com or use the contact form to ask about access and pricing.",
       },
       {
         question: "How do I get access?",
         answer:
-          "Email info@qnvotech.com or use the contact form if you need help finding the current listing or discussing a related build.",
+          "Email info@qnvotech.com or use the contact form to request access or discuss a related build. This page does not link a public store listing.",
       },
     ],
   },
@@ -413,7 +414,7 @@ export const products: Product[] = [
       "QNVO Dump is a focused mobile app for capturing and organizing thoughts through text or voice, with local persistence. It is practical everyday software for people who need a fast place to put an idea.",
     seoTitle: "QNVO Dump | Thought Capture Mobile App | QNVO Technologies",
     seoDescription:
-      "QNVO Dump: mobile app for capturing thoughts by text or voice with local persistence. Store availability belongs on the listing.",
+      "QNVO Dump: mobile app for capturing thoughts by text or voice with local persistence. Request access via contact.",
     status: "mobile",
     statusLabel: "Mobile app",
     appCta: "Discuss Dump access",
@@ -425,21 +426,22 @@ export const products: Product[] = [
     ],
     whoFor: "Anyone who wants a simple place to capture thoughts by text or voice and keep them organized on the device.",
     prepNote:
-      "Visit the current app store listing for availability and device requirements. Review the app’s privacy practices before use.",
-    notClaimed: noPrices,
+      "Request access by email or the contact form. This page does not publish App Store or Google Play links. Review the app’s privacy practices before use.",
+    notClaimed:
+      "This page does not publish prices, license tiers, customer counts, uptime SLAs or named client logos. Those belong in a verified agreement. Access is requested through contact — this page does not publish store links.",
     relatedServiceSlugs: ["mobile-app-development", "ui-ux-design"],
     capabilities: [
       { title: "Text capture", body: "Capture a thought in text when typing is the fastest option." },
       { title: "Voice capture", body: "Use voice when speaking is easier than typing." },
       { title: "Organize thoughts", body: "Keep and organize captured thoughts in a focused mobile workflow." },
-      { title: "Local persistence", body: "Local persistence for captured notes as described for the product — confirm store details before install." },
+      { title: "Local persistence", body: "Local persistence for captured notes as described for the product — confirm access details with QNVO." },
     ],
     modules: ["Text notes", "Voice notes", "Organize", "Local persistence"],
     faqs: [
       {
-        question: "Where do I download Dump?",
+        question: "How do I get access to Dump?",
         answer:
-          "Use the current app store listing for availability. Contact info@qnvotech.com if you need help locating it or discussing a related build.",
+          "Email info@qnvotech.com or use the contact form to request access or discuss a related build. This page does not link a public store listing.",
       },
       {
         question: "Is Dump an AI agent platform?",
