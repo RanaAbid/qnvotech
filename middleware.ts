@@ -22,22 +22,24 @@ function contentSecurityPolicy(nonce: string, isLocal: boolean, mode: "enforce" 
     `script-src ${scriptSrc.join(" ")}`,
     "script-src-attr 'none'",
     styleSrc,
-    // GA4 may hit www / region / analytics hostnames for pixels and collect beacons.
-    "img-src 'self' blob: data: https://www.google-analytics.com https://www.googletagmanager.com https://*.google-analytics.com https://*.googletagmanager.com https://*.analytics.google.com",
+    // GA4 + Clarity pixels (c.clarity.ms/c.gif) and Bing helper hosts used by Clarity.
+    "img-src 'self' blob: data: https://www.google-analytics.com https://www.googletagmanager.com https://*.google-analytics.com https://*.googletagmanager.com https://*.analytics.google.com https://*.clarity.ms https://clarity.ms https://c.bing.com https://*.bing.com",
     "font-src 'self'",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
     "frame-ancestors 'none'",
     "frame-src https://challenges.cloudflare.com",
-    "connect-src 'self' https://challenges.cloudflare.com https://www.google-analytics.com https://region1.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://*.clarity.ms https://c.bing.com",
+    "connect-src 'self' https://challenges.cloudflare.com https://www.google-analytics.com https://region1.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://*.clarity.ms https://clarity.ms https://c.bing.com https://*.bing.com",
     "manifest-src 'self'",
     "worker-src 'self'",
     "media-src 'self'",
   ];
   // Enforce only — Report-Only must not include upgrade-insecure-requests (Lighthouse Best Practices).
   if (!isLocal && mode === "enforce") directives.push("upgrade-insecure-requests");
-  directives.push("report-uri /api/csp-report");
+  // Report-Only collects violations without doubling POSTs from the enforce header.
+  // (Browsers / blockers often log net::ERR_FAILED on report-uri; that noise is harmless.)
+  if (mode === "report") directives.push("report-uri /api/csp-report");
   return directives.join("; ");
 }
 

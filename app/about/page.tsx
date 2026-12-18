@@ -133,8 +133,13 @@ export default function AboutPage() {
         <Container className="about-quote-band__inner">
           <Reveal variant="blur">
             <blockquote className="about-quote about-quote--hero">
-              <span className="about-quote__mark" aria-hidden="true" />
-              <p>{aboutPullQuote}</p>
+              <span className="about-quote__glyph" aria-hidden="true">
+                “
+              </span>
+              <div className="about-quote__content">
+                <p className="about-quote__eyebrow">How we talk about work</p>
+                <p className="about-quote__text">{aboutPullQuote}</p>
+              </div>
             </blockquote>
           </Reveal>
         </Container>
