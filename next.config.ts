@@ -101,7 +101,7 @@ const nextConfig: NextConfig = {
     ];
 
     // More specific Cache-Control rules come after `/:path*` so they win when Next serves the file.
-    // LiteSpeed may still serve /images and /icons directly — see public/images|icons/.htaccess.
+    // LiteSpeed may still serve /images, /icons and /_next/static directly — see public/images|icons/.htaccess and cpanel-root.htaccess / cpanel-next-static.htaccess.
     return [
       { source: "/:path*", headers: html },
       {

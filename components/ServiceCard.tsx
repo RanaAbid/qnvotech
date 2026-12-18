@@ -17,12 +17,11 @@ export function ServiceCard({ service, heading = "h3", featured = false }: { ser
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={service.icon}
-          alt=""
+          alt={service.title}
           width={32}
           height={32}
           decoding="async"
           loading="lazy"
-          aria-hidden="true"
         />
       </span>
       <Title className={`relative mt-5 font-display font-semibold ${featured ? "text-3xl text-white" : "text-xl text-navy"}`}>{service.title}</Title>

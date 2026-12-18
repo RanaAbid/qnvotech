@@ -1,0 +1,6 @@
+# Directory rule for hashed Next assets. Copied to _next/static/.htaccess on cPanel.
+# LiteSpeed serves these files directly; Next.js Cache-Control headers do not apply.
+<IfModule mod_headers.c>
+  Header always set Cache-Control "public, max-age=31536000, immutable"
+  Header set X-Content-Type-Options "nosniff"
+</IfModule>

@@ -72,6 +72,15 @@ if (existsSync(noMultiViews)) {
   cpSync(noMultiViews, join(appDir, "_next", ".htaccess"));
   cpSync(noMultiViews, join(appDir, "public", "_next", ".htaccess"));
 }
+const staticCache = join(root, "cpanel-next-static.htaccess");
+if (existsSync(staticCache)) {
+  mkdirSync(join(appDir, "_next", "static"), { recursive: true });
+  mkdirSync(join(appDir, "public", "_next", "static"), { recursive: true });
+  mkdirSync(join(appDir, ".next", "static"), { recursive: true });
+  cpSync(staticCache, join(appDir, "_next", "static", ".htaccess"));
+  cpSync(staticCache, join(appDir, "public", "_next", "static", ".htaccess"));
+  cpSync(staticCache, join(appDir, ".next", "static", ".htaccess"));
+}
 
 // cPanel servers are Linux x64: replace whatever native sharp binaries the local build traced.
 const imgDir = join(appDir, "node_modules", "@img");
