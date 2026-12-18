@@ -3,7 +3,7 @@
   "functions": {
     "/api/audit": {},
     "/api/consultation": {},
-    "/api/contact": {},
-    "/api/csp-report": {}
+    "/api/csp-report": {},
+    "/api/contact": {}
   }
 }
