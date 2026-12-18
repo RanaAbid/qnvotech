@@ -78,8 +78,8 @@ export function LogoStage({ size = "hero", className = "" }: Props) {
             }
             alt=""
             aria-hidden="true"
-            width={size === "intro" ? 320 : 180}
-            height={size === "intro" ? 116 : 112}
+            width={size === "intro" ? 1600 : 512}
+            height={size === "intro" ? 581 : 512}
             sizes={size === "intro" ? "220px" : "180px"}
             unoptimized
             className="logo-stage-mark"

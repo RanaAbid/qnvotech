@@ -165,8 +165,8 @@ export function LogoGlobe({ className = "" }: { className?: string }) {
             base="/logo/qnvo-logo-horizontal-transparent"
             alt=""
             aria-hidden="true"
-            width={320}
-            height={116}
+            width={1600}
+            height={581}
             sizes="(max-width: 700px) 200px, 260px"
             unoptimized
             className="logo-globe-mark"

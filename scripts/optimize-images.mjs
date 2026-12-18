@@ -13,8 +13,10 @@ const heroes = [
 ];
 
 const logos = [
-  { input: "public/logo/qnvo-logo-horizontal-transparent.png", base: "public/logo/qnvo-logo-horizontal-transparent", maxWidth: 484 },
-  { input: "public/logo/qnvo-logo-full-lockup-transparent.png", base: "public/logo/qnvo-logo-full-lockup-transparent", maxWidth: 720 },
+  { input: "public/logo/qnvo-logo-horizontal-transparent.png", base: "public/logo/qnvo-logo-horizontal-transparent", maxWidth: 1600 },
+  { input: "public/logo/qnvo-logo-full-lockup-transparent.png", base: "public/logo/qnvo-logo-full-lockup-transparent", maxWidth: 1600 },
+  { input: "public/logo/qnvo-logo-stage-mark.png", base: "public/logo/qnvo-logo-stage-mark", maxWidth: 512 },
+  { input: "public/logo/qnvo-logo-horizontal-dark.png", base: "public/logo/qnvo-logo-horizontal-dark", maxWidth: 1600 },
 ];
 
 async function writeVariants(input, base, widths, { webpQuality = 74, avifQuality = 48 } = {}) {

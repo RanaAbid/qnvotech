@@ -137,7 +137,7 @@ export function pageMetadata({
   };
 }
 
-/** Package §4e Organization — no logo, foundingDate, address or phone. */
+/** Package §4e Organization — logo from the current square mark; no foundingDate, address or phone. */
 export function organizationNode(): Record<string, unknown> {
   return {
     "@type": "Organization",
@@ -147,6 +147,7 @@ export function organizationNode(): Record<string, unknown> {
     url: absoluteUrl("/"),
     email: publicEmail,
     description: organizationDescription,
+    logo: `${siteUrl}/android-chrome-512x512.png`,
     areaServed: "Worldwide",
     sameAs: organizationSameAs,
   };

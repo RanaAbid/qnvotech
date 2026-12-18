@@ -133,9 +133,9 @@ export function Footer() {
             <OptimizedImage
               base="/logo/qnvo-logo-horizontal-transparent"
               alt="QNVO Technologies"
-              width={121}
-              height={44}
-              sizes="121px"
+              width={1600}
+              height={581}
+              sizes="99px"
               unoptimized
               className="h-9 w-auto"
             />

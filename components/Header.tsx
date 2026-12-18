@@ -192,8 +192,8 @@ export function Header() {
             <OptimizedImage
               base="/logo/qnvo-logo-horizontal-transparent"
               alt="QNVO Technologies"
-              width={121}
-              height={44}
+              width={1600}
+              height={581}
               // Eager but not link-preloaded — keep bandwidth for the LCP hero.
               loading="eager"
               fetchPriority="high"

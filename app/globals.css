@@ -2113,7 +2113,7 @@ nextjs-portal > * {
   z-index: 4;
   right: 50%;
   bottom: 8%;
-  /* Match served logo-stage-mark (180×112) — avoid upscaling a larger source. */
+  /* Match served logo-stage-mark (512×512 Q mark) — avoid upscaling a larger source. */
   width: min(52vw, 11.25rem);
   transform: translateX(50%);
   pointer-events: none;
@@ -2942,7 +2942,6 @@ html.qnvo-intro-skip .logo-intro {
   display: block;
   width: 100%;
   height: auto;
-  filter: brightness(0) invert(1);
 }
 
 .about-brand-panel__tagline {
