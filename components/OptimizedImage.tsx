@@ -27,9 +27,9 @@ type PictureFillProps = {
   responsive?: boolean;
 };
 
-function srcSet(base: string, ext: "avif" | "webp", responsive: boolean): string {
-  if (!responsive) return `${base}.${ext}`;
-  return [`${base}-800.${ext} 800w`, `${base}-1200.${ext} 1200w`, `${base}.${ext} 1600w`].join(", ");
+function srcSet(base: string, ext: "avif" | "webp", responsive: boolean, width: number): string {
+  if (!responsive) return `${base}.${ext} ${width}w`;
+  return [`${base}-800.${ext} 800w`, `${base}-1200.${ext} 1200w`, `${base}.${ext} ${width}w`].join(", ");
 }
 
 /** Full-bleed media using static AVIF → WebP → raster fallback (no double encode). */
@@ -52,21 +52,20 @@ export function PictureFill({
           as="image"
           type="image/avif"
           // Match responsive candidates so mobile LCP does not wait on the 1600w master.
-          imageSrcSet={srcSet(base, "avif", responsive)}
+          imageSrcSet={srcSet(base, "avif", responsive, width)}
           imageSizes={sizes}
           fetchPriority="high"
         />
       ) : null}
       <picture className={`absolute inset-0 block h-full w-full ${className}`}>
-        <source type="image/avif" srcSet={srcSet(base, "avif", responsive)} sizes={sizes} />
-        <source type="image/webp" srcSet={srcSet(base, "webp", responsive)} sizes={sizes} />
+        <source type="image/avif" srcSet={srcSet(base, "avif", responsive, width)} sizes={sizes} />
+        <source type="image/webp" srcSet={srcSet(base, "webp", responsive, width)} sizes={sizes} />
         {/* eslint-disable-next-line @next/next/no-img-element -- native <picture> needs a final raster fallback */}
         <img
           src={`${base}.${fallbackExt}`}
           alt={alt}
           width={width}
           height={height}
-          sizes={sizes}
           decoding={priority ? "sync" : "async"}
           loading={priority ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : "auto"}

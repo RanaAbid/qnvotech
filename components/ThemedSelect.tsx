@@ -329,7 +329,7 @@ export function ThemedSelect({
       }`}
       ref={rootRef}
     >
-      <input type="hidden" name={name} value={value} required={required} autoComplete={autoComplete} />
+      <input type="hidden" name={name} value={value} autoComplete={autoComplete} />
       <button
         ref={triggerRef}
         type="button"

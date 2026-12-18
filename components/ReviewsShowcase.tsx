@@ -64,6 +64,7 @@ export function ReviewsShowcase({ variant = "page" }: Props) {
             <p className="anim-eyebrow review-stage__eyebrow">Client reviews</p>
             <div
               className="review-stage__score"
+              role="img"
               aria-label={`${reviewAggregate.ratingValue} average from ${reviewAggregate.reviewCount} marketplace reviews`}
             >
               <span className="review-stage__score-value">{reviewAggregate.ratingValue.toFixed(1)}</span>

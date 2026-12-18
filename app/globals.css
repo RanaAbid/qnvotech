@@ -14880,3 +14880,48 @@ main h3 + p,
     transform: none !important;
   }
 }
+
+/* Same rules previously inlined in <body> so the menu stayed usable if CSS failed.
+   Values and the 1099px breakpoint are unchanged. Extra class keeps these winning
+   over Tailwind padding utilities, matching the old body <style> cascade. */
+@media (max-width: 1099px) {
+  .site-nav-bar {
+    position: relative;
+  }
+
+  .site-header .site-nav-desktop {
+    display: none !important;
+  }
+
+  .site-nav-bar .site-nav-inner {
+    display: flex !important;
+    align-items: center;
+    width: 100%;
+    min-height: 4rem;
+    padding-right: 4.25rem;
+  }
+
+  .site-nav-bar .site-nav-actions {
+    position: absolute !important;
+    right: 1rem;
+    top: 50%;
+    z-index: 5;
+    transform: translateY(-50%);
+    margin: 0 !important;
+  }
+
+  .site-header .site-topline-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.12rem;
+  }
+
+  .site-header .site-topline-inner p {
+    flex: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+}
