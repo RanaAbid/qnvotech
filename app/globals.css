@@ -4120,14 +4120,27 @@ select.field optgroup {
   z-index: 60;
 }
 
-.themed-select-panel--portal {
+.themed-select-panel.themed-select-panel--portal {
   position: fixed;
+  top: auto;
   right: auto;
+  bottom: auto;
+  left: auto;
   z-index: 10050;
+  display: flex;
+  flex-direction: column;
   max-width: calc(100vw - 1rem);
+  background: #ffffff;
+  isolation: isolate;
   box-shadow:
     0 18px 40px rgba(2, 40, 95, 0.18),
     0 0 0 1px rgba(0, 112, 232, 0.12);
+}
+
+.themed-select-panel--portal .themed-select-menu {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: min(16.5rem, calc(100dvh - 8rem));
 }
 
 .themed-select-trigger {
@@ -4218,8 +4231,13 @@ select.field optgroup {
   scrollbar-color: #0070e8 #e8eef5;
 }
 
-.themed-select--rich .themed-select-menu {
+.themed-select--rich .themed-select-menu,
+.themed-select-panel--rich .themed-select-menu {
   max-height: 19rem;
+}
+
+.themed-select-panel--portal.themed-select-panel--rich .themed-select-menu {
+  max-height: min(19rem, calc(100dvh - 8rem));
 }
 
 .themed-select-menu::-webkit-scrollbar {
@@ -4317,14 +4335,30 @@ select.field optgroup {
   color: #0070e8;
 }
 
-.themed-select--rich .themed-select-option {
+.themed-select--rich .themed-select-option,
+.themed-select-panel--rich .themed-select-option {
   padding: 0.85rem 0.9rem;
 }
 
 .themed-select--rich .themed-select-option.is-active,
 .themed-select--rich .themed-select-option:hover,
-.themed-select--rich .themed-select-option.is-selected {
+.themed-select--rich .themed-select-option.is-selected,
+.themed-select-panel--rich .themed-select-option.is-active,
+.themed-select-panel--rich .themed-select-option:hover,
+.themed-select-panel--rich .themed-select-option.is-selected {
   background: linear-gradient(135deg, rgba(0, 112, 232, 0.1), rgba(5, 213, 151, 0.08));
+}
+
+.themed-select-option__label,
+.themed-select-option__desc {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.themed-select-option.is-active .themed-select-option__desc,
+.themed-select-option:hover .themed-select-option__desc,
+.themed-select-option.is-selected .themed-select-option__desc {
+  color: #425466;
 }
 
 .themed-select-empty {

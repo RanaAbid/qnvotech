@@ -73,7 +73,13 @@ export function ThemedSelect({
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(-1);
-  const [panelBox, setPanelBox] = useState<{ top: number; left: number; width: number } | null>(null);
+  const [panelBox, setPanelBox] = useState<{
+    top?: number;
+    bottom?: number;
+    left: number;
+    width: number;
+    maxHeight: number;
+  } | null>(null);
 
   onBlurRef.current = onBlur;
 
@@ -100,12 +106,33 @@ export function ThemedSelect({
     const trigger = triggerRef.current;
     if (!trigger) return;
     const rect = trigger.getBoundingClientRect();
-    const width = Math.max(rect.width, variant === "rich" ? 320 : 240);
-    const left = Math.min(rect.left, window.innerWidth - width - 8);
+    const gap = 6;
+    const margin = 8;
+    const width = Math.min(
+      Math.max(rect.width, variant === "rich" ? 320 : 240),
+      window.innerWidth - margin * 2,
+    );
+    const left = Math.min(Math.max(margin, rect.left), window.innerWidth - width - margin);
+    const spaceBelow = window.innerHeight - rect.bottom - gap - margin;
+    const spaceAbove = rect.top - gap - margin;
+    const preferred = variant === "rich" ? 360 : 280;
+    const openUp = spaceBelow < Math.min(preferred, 220) && spaceAbove > spaceBelow;
+    const available = Math.max(160, openUp ? spaceAbove : spaceBelow);
+    const maxHeight = Math.min(preferred, available);
+    if (openUp) {
+      setPanelBox({
+        bottom: Math.max(margin, window.innerHeight - rect.top + gap),
+        left,
+        width,
+        maxHeight,
+      });
+      return;
+    }
     setPanelBox({
-      top: rect.bottom + 6,
-      left: Math.max(8, left),
+      top: rect.bottom + gap,
+      left,
       width,
+      maxHeight,
     });
   }, [variant]);
 
@@ -241,7 +268,13 @@ export function ThemedSelect({
             className={`themed-select-panel themed-select-panel--portal${
               variant === "rich" ? " themed-select-panel--rich" : ""
             }`}
-            style={{ top: panelBox.top, left: panelBox.left, width: panelBox.width }}
+            style={{
+              top: panelBox.top,
+              bottom: panelBox.bottom,
+              left: panelBox.left,
+              width: panelBox.width,
+              maxHeight: panelBox.maxHeight,
+            }}
             role="presentation"
           >
             {searchable ? (
