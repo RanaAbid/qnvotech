@@ -114,6 +114,11 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                   Discuss access
                 </Link>
               ) : null}
+              {product.slug === "my-pos" ? (
+                <Link href="/products/my-pos/use-cases/" className="btn btn-outline">
+                  See use cases
+                </Link>
+              ) : null}
             </div>
             {appHost ? (
               <p className="mt-4 text-sm text-slate">

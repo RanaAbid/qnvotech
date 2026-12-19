@@ -17,6 +17,7 @@ const { services, faqs } = await load("lib/data.ts");
 const { pricingLines } = await load("content/leads.ts");
 const { deliveryPhases } = await load("content/how-we-deliver.ts");
 const { publishedInsights } = await load("content/insights.ts");
+const { products } = await load("content/products.ts");
 
 const lines = [];
 lines.push("# QNVO Technologies — llms-full.txt");
@@ -42,6 +43,16 @@ for (const line of pricingLines) {
     : "";
   lines.push(`- [${line.title}](https://qnvotech.com${line.href}): ${tiers}${maint}. ${line.summary}`);
 }
+lines.push("");
+lines.push("## Products");
+lines.push("- [Products](https://qnvotech.com/products/): QNVO software product catalog.");
+for (const product of products) {
+  const live = product.appUrl ? ` Live app: ${product.appUrl}.` : "";
+  lines.push(`- [${product.shortName}](https://qnvotech.com/products/${product.slug}/): ${product.tagline}${live}`);
+}
+lines.push(
+  "- [My POS use cases](https://qnvotech.com/products/my-pos/use-cases/): Retail counter, warehouse stock, wholesale quotations and multi-user teams, mapped only to verified My POS modules.",
+);
 lines.push("");
 lines.push(`## Services (${services.length})`);
 for (const s of services) {

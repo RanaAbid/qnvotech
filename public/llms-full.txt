@@ -19,6 +19,11 @@ Compact index: https://qnvotech.com/llms.txt
 - [Technical SEO](https://qnvotech.com/services/technical-seo/): Audit $50 / Fix pass $250 / Monitor $100 / month. Crawl, metadata, structured data and speed work — no ranking guarantee.
 - [Custom ERP development services](https://qnvotech.com/services/erp-solutions/): ERP as a Service $80 / ERP as a Product $200 / Custom ERP Solutions $500 + Maintenance $100 / month. Configuration, integration and scoped custom ERP — final price depends on modules and scope agreed in writing.
 
+## Products
+- [Products](https://qnvotech.com/products/): QNVO software product catalog.
+- [My POS](https://qnvotech.com/products/my-pos/): Point-of-sale product for retail and warehouse-style operations. Live app: https://my-pos.qnvotech.com/. Credentials issued by QNVO; a website visit does not create an account. Prices are not published.
+- [My POS use cases](https://qnvotech.com/products/my-pos/use-cases/): Retail counter, warehouse stock, wholesale quotations and multi-user teams, mapped only to verified My POS modules.
+
 ## Services (24)
 - [Enterprise software](https://qnvotech.com/services/enterprise-software-development/): Custom enterprise software development for defined workflows, portals and integrations with systems you already run.
 - [AI agent development](https://qnvotech.com/services/ai-agent-development/): AI agent development for bounded tasks that use approved data and tools, then return a result a person can review.

@@ -22,6 +22,7 @@ Expanded summary for AI systems: [llms-full.txt](https://qnvotech.com/llms-full.
 - [Case Studies](https://qnvotech.com/case-studies/): BMS and CSM platform studies plus illustrative use cases. No invented metrics.
 - [Products](https://qnvotech.com/products/): QNVO software product catalog (eight products).
 - [My POS](https://qnvotech.com/products/my-pos/): Point-of-sale product — sales, inventory, purchases, warehouses and reports. Live app: https://my-pos.qnvotech.com/
+- [My POS use cases](https://qnvotech.com/products/my-pos/use-cases/): Retail counter, warehouse stock, wholesale quotations and multi-user access — mapped to verified My POS modules. No prices published.
 - [QNVO Chat](https://qnvotech.com/products/qnvochat/): WhatsApp AI workspace for replies, leads, appointments and human handover.
 - [QNVO Link](https://qnvotech.com/products/qnvolink/): WhatsApp voice agent with shared context and operator takeover (private beta).
 - [QNVO B.R.A.I.N.](https://qnvotech.com/products/brain/): Multi-agent platform for website support, WhatsApp, interviews, scheduling and lead research.

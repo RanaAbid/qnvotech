@@ -133,6 +133,12 @@ export const resourceGroups: ResourceGroup[] = [
         href: "/products/",
         kind: "Product",
       },
+      {
+        title: "My POS use cases",
+        body: "Retail counter, warehouse stock, wholesale quotations and multi-user access — verified modules only.",
+        href: "/products/my-pos/use-cases/",
+        kind: "Product",
+      },
     ],
   },
   {

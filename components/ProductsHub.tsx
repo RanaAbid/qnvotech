@@ -160,6 +160,11 @@ export function ProductsHub({ products }: { products: Product[] }) {
                   Looking for custom project services instead?
                 </TextLink>
               </p>
+              <p className="products-hub__services">
+                <TextLink href="/products/my-pos/use-cases/" arrow>
+                  My POS use cases for retail, warehouse and wholesale work
+                </TextLink>
+              </p>
             </div>
 
             <div className="products-hub__stats" aria-label="Product catalog summary">
