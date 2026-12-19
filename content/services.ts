@@ -81,7 +81,7 @@ const coreServiceCatalog: Service[] = [
           "No. Fees and timelines depend on access, complexity and the written scope. Anything quoted belongs in a project conversation and agreement, not in a public catalogue on this website.",
       },
     ],
-    related: ["web-development", "erp-solutions", "saas-development"],
+    related: ["web-development", "erp-solutions", "saas-development", "ai-security-agents"],
     icon: "/icons/icon-enterprise-software.svg",
   },
   {
@@ -194,8 +194,90 @@ const coreServiceCatalog: Service[] = [
           "No default training claim is made on this page. Any use of your data with a model provider must be written into the agreement after you authorize it. Secrets and customer data stay out of tickets and chat threads.",
       },
     ],
-    related: ["ai-automation", "enterprise-software-development"],
+    related: ["ai-security-agents", "ai-automation", "enterprise-software-development"],
     icon: "/icons/icon-ai-agents.svg",
+    pricingLineId: "ai-agents",
+  },
+  {
+    slug: "ai-security-agents",
+    title: "AI security agents",
+    card: "AI security agents that triage alerts, draft investigation notes and prepare compliance evidence — then wait for a person to review.",
+    seoTitle: "AI Security Agents for Business | QNVO Technologies",
+    metaDescription:
+      "AI security agents for small and mid-size businesses: alert triage, threat investigation, and compliance evidence drafting — with human review.",
+    description:
+      "AI security agents for bounded alert triage, investigation summaries and compliance evidence drafting, with human review before any action. QNVO Technologies — worldwide.",
+    h1: "AI Security Agent Services",
+    summary:
+      "AI security agent services at QNVO Technologies mean software that carries out a bounded security-support job — alert triage, investigation summaries, compliance evidence drafts, control-gap checks and handover notes — using tools and data you approve, then returns a draft a person must review. The agent never acts on systems, never closes alerts alone and never changes settings. Published AI tiers: Discovery $50, Build $200, Operate $100/month. This is not an autonomous SOC, not a breach guarantee and not 24/7 incident response.",
+    problem:
+      "Security and operations teams often face more alerts than they can read, while a full analyst bench stays out of reach and audit evidence is still assembled by hand. The risk is treating an unbounded agent as a substitute for judgment: closing alerts, changing settings or writing into production without a review step. This service addresses a narrower problem — preparing a first-pass draft from approved sources so a named person can decide what happens next.",
+    audience:
+      "Small and mid-size organizations that already have approved tools, a repeatable review job and a person who owns the outcome. A poor fit when the ask is an autonomous SOC, a breach guarantee, 24/7 incident response, or write access with no rollback path.",
+    deliverables: [
+      "A written description of the bounded jobs, approved tools, review owner and non-goals",
+      "Alert-triage drafts that rank and summarize — without closing alerts",
+      "Threat investigation summaries for a person to accept, edit or discard",
+      "Compliance evidence drafts assembled only from sources you authorize",
+      "Control-gap notes that flag missing items without changing configurations",
+      "Handover notes covering review, disable steps and staging ownership",
+    ],
+    approach: [
+      "Define the bounded jobs and the human review step before choosing tools or a model",
+      "Allow only approved tools and data, with access limited to the written scope",
+      "Keep every output as a draft or summary — no autonomous action on systems",
+      "Start with Discovery $50 and stop if the written scope does not make sense",
+      "Build in staging, then Operate $100/month only under a written continue agreement",
+    ],
+    process: [
+      "Name the jobs, inputs, review owner and what the agent must never do.",
+      "List approved tools and data, starting with the least privilege needed.",
+      "Write the Discovery scope ($50), including a stop if the job does not make sense.",
+      "Build the agreed drafts and review hand-off in staging ($200 when a build is agreed).",
+      "Hand over notes, access and a way to disable the agent.",
+      "Continue with Operate $100/month only when a further written agreement says so.",
+    ],
+    technologies: [
+      "Approved security, identity, ticketing or documentation tools you authorize",
+      "Read-only or draft outputs until a person accepts the result",
+      "Human review states in a queue, ticket or document the agreement names",
+      "Logging of drafts and review decisions when the scope requires an audit trail",
+      "Environment-based secrets — never pasted into tickets or chat threads",
+    ],
+    faqs: [
+      {
+        question: "Does this replace our security team?",
+        answer:
+          "No. The agent prepares drafts and summaries for a person to review. It does not replace analysts, owners or decision-makers, and it is not an autonomous SOC.",
+      },
+      {
+        question: "What happens if the agent is wrong?",
+        answer:
+          "A wrong draft is expected to be possible. The reviewer accepts, edits or discards it. The agent does not close alerts, change settings or act on systems, so a bad summary should not become a live change by itself.",
+      },
+      {
+        question: "What data can the agent see?",
+        answer:
+          "Only the tools and data named in the written scope and authorized by you. Access stays limited to that scope. Secrets and unrelated customer records stay out of tickets and chat threads.",
+      },
+      {
+        question: "Can this help with an audit?",
+        answer:
+          "It can draft evidence packs and flag missing control notes from sources you approve. It does not guarantee an audit outcome, a certification or legal compliance. A person still owns what is submitted.",
+      },
+      {
+        question: "How is this different from Website Security Optimization?",
+        answer:
+          "Website Security Optimization is an authorized review of a website’s headers, forms, dependencies and page weight. AI security agents draft alert, investigation and evidence work for human review. A project can include both only when the scope says so.",
+      },
+      {
+        question: "What does it cost?",
+        answer:
+          "Published AI tiers are Discovery $50, Build $200, and Operate $100/month. Discovery comes first. If the written scope does not make sense, work can stop there. Final fees follow the agreement.",
+      },
+    ],
+    related: ["ai-agent-development", "website-security-optimization", "enterprise-software-development"],
+    icon: "/icons/icon-ai-security-agents.svg",
     pricingLineId: "ai-agents",
   },
   {
@@ -703,7 +785,7 @@ const coreServiceCatalog: Service[] = [
           "No. Findings belong in the engagement report for the hosts you authorized. Public grades, invented severity counts or marketing “A+ security” claims are not part of how this service is described.",
       },
     ],
-    related: ["cybersecurity-risk-management", "web-development", "technical-seo"],
+    related: ["cybersecurity-risk-management", "web-development", "technical-seo", "ai-security-agents"],
     icon: "/icons/icon-security-optimization.svg",
   },
 ];

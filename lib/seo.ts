@@ -81,6 +81,7 @@ const alignedServiceSchemaNames: Record<string, string> = {
   "cloud-devops": "Cloud DevOps & Infrastructure",
   "it-helpdesk-support": "IT Helpdesk Support Services",
   "ai-machine-learning": "AI & Machine Learning Services",
+  "ai-security-agents": "AI Security Agents for Business",
   "digital-marketing": "Digital Marketing Services",
   "saas-development": "SaaS Product Development Services",
   "api-development-integration": "API Development & Integration",

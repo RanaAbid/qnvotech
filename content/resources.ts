@@ -64,7 +64,7 @@ export const resourceGroups: ResourceGroup[] = [
   {
     id: "services",
     title: "Service catalog",
-    body: "Twenty-three service areas. Each page says who it is for and what it does not promise.",
+    body: "Twenty-four service areas. Each page says who it is for and what it does not promise.",
     items: [
       {
         title: "All services",
@@ -76,6 +76,12 @@ export const resourceGroups: ResourceGroup[] = [
         title: "AI agent development",
         body: "Bounded tasks with approved data and human review.",
         href: "/services/ai-agent-development/",
+        kind: "Service",
+      },
+      {
+        title: "AI security agents",
+        body: "Alert triage, investigation summaries and evidence drafts — with human review.",
+        href: "/services/ai-security-agents/",
         kind: "Service",
       },
       {

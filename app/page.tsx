@@ -134,9 +134,9 @@ export default async function HomePage() {
               , plus Shopify, WordPress, Wix and related capability areas.
             </p>
           </Reveal>
-          <Reveal className="stagger-host mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-3" variant="scale">
+          <Reveal className="stagger-host mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-4" variant="scale">
             {servicesInOrder(catalog)
-              .slice(0, 3)
+              .filter((service) => service.slug.startsWith("ai-"))
               .map((service) => (
                 <ServiceCard key={service.slug} service={service} featured />
               ))}

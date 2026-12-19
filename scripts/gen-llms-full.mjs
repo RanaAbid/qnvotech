@@ -43,7 +43,7 @@ for (const line of pricingLines) {
   lines.push(`- [${line.title}](https://qnvotech.com${line.href}): ${tiers}${maint}. ${line.summary}`);
 }
 lines.push("");
-lines.push("## Services (23)");
+lines.push(`## Services (${services.length})`);
 for (const s of services) {
   lines.push(`- [${s.title}](https://qnvotech.com/services/${s.slug}/): ${s.card}`);
 }

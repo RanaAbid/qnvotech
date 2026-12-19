@@ -11,7 +11,7 @@ import { contactHref } from "@/lib/contact-links";
 export const metadata = pageMetadata({
   title: "AI, Web, SEO & Software Services Catalog | QNVO Technologies",
   description:
-    "23 service areas — AI agent development, web development, technical SEO, ecommerce, Shopify, WordPress, cloud, cybersecurity and more.",
+    "24 service areas — AI agent development, AI security agents, web development, technical SEO, ecommerce, Shopify, WordPress, cloud, cybersecurity and more.",
   path: "/services/",
 });
 
@@ -38,7 +38,7 @@ export default async function ServicesPage() {
       title="AI, web, SEO and software services"
       lede={
         <>
-          Twenty-three practice areas across AI, web, commerce, platforms, cloud, security and growth. Each page states who
+          Twenty-four practice areas across AI, web, commerce, platforms, cloud, security and growth. Each page states who
           it suits, what a typical scope can include, and how to start a conversation — never a quote or a guaranteed
           ranking. Finance and operations workflows are covered under{" "}
           <Link
