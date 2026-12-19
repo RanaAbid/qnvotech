@@ -1,0 +1,76 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "QNVO Technologies",
+    "identifier": "https://qnvotech.com/",
+    "documentationUrl": "https://qnvotech.com/llms.txt"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:qnvotech.com:services",
+      "displayName": "QNVO services",
+      "type": "text/html",
+      "url": "https://qnvotech.com/services/",
+      "description": "Public catalog of QNVO Technologies service pages.",
+      "representativeQueries": [
+        "What services does QNVO Technologies offer?",
+        "Where are the QNVO service pages listed?"
+      ]
+    },
+    {
+      "identifier": "urn:air:qnvotech.com:products",
+      "displayName": "QNVO products",
+      "type": "text/html",
+      "url": "https://qnvotech.com/products/",
+      "description": "Public catalog of QNVO Technologies software product pages.",
+      "representativeQueries": [
+        "What software products does QNVO Technologies publish?",
+        "Where is the QNVO product catalog?"
+      ]
+    },
+    {
+      "identifier": "urn:air:qnvotech.com:insights",
+      "displayName": "QNVO insights",
+      "type": "text/html",
+      "url": "https://qnvotech.com/insights/",
+      "description": "Published QNVO Technologies articles linked from the insights hub.",
+      "representativeQueries": [
+        "Where are QNVO Technologies insights published?",
+        "What articles does QNVO list on its insights page?"
+      ]
+    },
+    {
+      "identifier": "urn:air:qnvotech.com:contact",
+      "displayName": "QNVO contact",
+      "type": "text/html",
+      "url": "https://qnvotech.com/contact/",
+      "description": "Public contact page for QNVO Technologies. The public inbox is info@qnvotech.com.",
+      "representativeQueries": [
+        "How do I contact QNVO Technologies?",
+        "What is the public email for QNVO Technologies?"
+      ]
+    },
+    {
+      "identifier": "urn:air:qnvotech.com:llms-txt",
+      "displayName": "QNVO llms.txt",
+      "type": "text/plain",
+      "url": "https://qnvotech.com/llms.txt",
+      "description": "Plain-text index of public QNVO Technologies pages for AI systems.",
+      "representativeQueries": [
+        "Where is the QNVO llms.txt file?",
+        "Which public QNVO pages are listed for AI systems?"
+      ]
+    },
+    {
+      "identifier": "urn:air:qnvotech.com:sitemap",
+      "displayName": "QNVO sitemap",
+      "type": "application/xml",
+      "url": "https://qnvotech.com/sitemap.xml",
+      "description": "XML sitemap of indexable QNVO Technologies URLs.",
+      "representativeQueries": [
+        "Where is the QNVO Technologies sitemap?",
+        "Which URLs does QNVO publish in sitemap.xml?"
+      ]
+    }
+  ]
+}
