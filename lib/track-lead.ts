@@ -27,7 +27,7 @@ function pushGenerateLead(payload: { form_name: string; page_path: string }): bo
     return true;
   }
   if (!Array.isArray(w.dataLayer)) return false;
-  const enqueue = function enqueueGenerateLead() {
+  const enqueue: (...args: unknown[]) => void = function enqueueGenerateLead() {
     w.dataLayer!.push(arguments);
   };
   enqueue("event", "generate_lead", payload);
