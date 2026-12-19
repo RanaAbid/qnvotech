@@ -8,6 +8,7 @@ Options -MultiViews
   AddType text/css .css
   AddType text/javascript .js
   AddType text/javascript .mjs
+  AddType application/json .json
 </IfModule>
 
 # Canonical host for assets served directly from /public (belt-and-suspenders with middleware).

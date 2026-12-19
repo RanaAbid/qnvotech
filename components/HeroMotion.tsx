@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { LogoStage } from "@/components/LogoStage";
 import { PictureFill } from "@/components/OptimizedImage";
 import { LinkedProse } from "@/components/ui";
 
@@ -84,37 +83,6 @@ function Arrow() {
     <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
       <path d="M5 12h14M13 6l6 6-6 6" />
     </svg>
-  );
-}
-
-/** Desktop-only brand mark, deferred so it does not compete with LCP / first input. */
-function HeroLogoStage() {
-  const [show, setShow] = useState(false);
-
-  useEffect(() => {
-    const media = window.matchMedia("(min-width: 1024px)");
-    if (!media.matches) {
-      const onChange = () => {
-        if (media.matches) setShow(true);
-      };
-      media.addEventListener("change", onChange);
-      return () => media.removeEventListener("change", onChange);
-    }
-
-    const reveal = () => setShow(true);
-    if (typeof window.requestIdleCallback === "function") {
-      const idleId = window.requestIdleCallback(reveal, { timeout: 2200 });
-      return () => window.cancelIdleCallback(idleId);
-    }
-    const timer = window.setTimeout(reveal, 1200);
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  if (!show) return null;
-  return (
-    <div className="hero-logo-stage">
-      <LogoStage size="hero" />
-    </div>
   );
 }
 
@@ -287,7 +255,6 @@ export function HeroPanel() {
           );
         })}
         <div className="hero-curve" aria-hidden="true" />
-        <HeroLogoStage />
       </div>
     </div>
   );
