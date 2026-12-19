@@ -5,7 +5,7 @@ import { useId, useRef, useState, type FormEvent } from "react";
 import { consultationServices } from "@/content/leads";
 import { TurnstileWidget } from "@/components/TurnstileWidget";
 import { FieldMessage, FormStatus, fieldStateClass, resolveFieldState } from "@/components/FormFeedback";
-import { trackLeadFormSubmit } from "@/lib/analytics";
+import { trackLeadFormSubmit } from "@/lib/track-lead";
 import { consultationSchema } from "@/lib/validations";
 
 type FieldErrors = Record<string, string>;
@@ -121,7 +121,7 @@ export function ConsultationForm({ siteKey }: { siteKey: string }) {
         submittingRef.current = false;
         return;
       }
-      if (!response.ok) {
+      if (!response.ok || !(typeof body === "object" && body !== null && "ok" in body && body.ok === true)) {
         const nextErrors =
           typeof body === "object" && body && "errors" in body && typeof (body as { errors: unknown }).errors === "object"
             ? ((body as { errors: FieldErrors }).errors ?? {})
@@ -143,7 +143,9 @@ export function ConsultationForm({ siteKey }: { siteKey: string }) {
       }
       setDone(true);
       setToken("");
-      trackLeadFormSubmit("book-consultation");
+      if (!honeypot.trim()) {
+        trackLeadFormSubmit("book-consultation");
+      }
     } catch {
       setFormError("Network error. Email info@qnvotech.com instead.");
     }

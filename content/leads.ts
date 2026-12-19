@@ -283,6 +283,58 @@ export const pricingLines: PricingLine[] = [
       note: "Updates, support and fixes under a written continue agreement.",
     },
   },
+  {
+    id: "saas-development",
+    title: "SaaS development",
+    summary:
+      "Multi-tenant product starters for discovery, a first MVP build and optional monthly maintenance.",
+    href: "/services/saas-development/",
+    accent: "teal",
+    tiers: [
+      {
+        name: "MVP Discovery",
+        priceLabel: "$50",
+        priceUsd: 50,
+        billing: "one-time",
+        delivery: "Written first-release scope (timeline in the written agreement)",
+        revisions: "One written revision of the scope",
+        includes: [
+          "Subscriber and paid-workflow notes",
+          "Tenant, role and permission boundaries",
+          "First-release modules and non-goals",
+          "Risks and out-of-scope list",
+        ],
+      },
+      {
+        name: "SaaS MVP Build",
+        priceLabel: "from $500",
+        priceUsd: 500,
+        billing: "one-time",
+        delivery: "First-release workflow named in the written scope",
+        revisions: "As listed in the written agreement",
+        includes: [
+          "Accounts, auth and tenancy named in scope",
+          "The paid workflow agreed for the first release",
+          "Billing or entitlement hooks when a provider is confirmed",
+          "Handover notes for environments named in scope",
+        ],
+      },
+      {
+        name: "Maintenance",
+        priceLabel: "$100 / month",
+        priceUsd: 100,
+        billing: "month",
+        delivery: "Ongoing fixes under a written continue agreement",
+        revisions: "As listed in the continue agreement",
+        includes: [
+          "Fixes inside the agreed product scope",
+          "Small changes listed in the continue agreement",
+          "Monthly written summary",
+          "Change log for approved work",
+        ],
+      },
+    ],
+  },
 ];
 
 export function pricingLineById(id: string): PricingLine | undefined {

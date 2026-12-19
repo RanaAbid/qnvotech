@@ -9,9 +9,9 @@ import { pageMetadata, webPageNode } from "@/lib/seo";
 import { absoluteUrl, publicEmail } from "@/lib/site";
 import { contactHref } from "@/lib/contact-links";
 
-const title = "Pricing | AI, Web & SEO | QNVO Technologies";
+const title = "Pricing | AI, Web, SEO, ERP & SaaS | QNVO Technologies";
 const description =
-  "USD pricing for QNVO Technologies AI agents, web development, technical SEO and ERP solutions. Book a consultation to discuss the right tier.";
+  "USD pricing for QNVO Technologies AI agents, web development, technical SEO, ERP solutions and SaaS development. Book a consultation to discuss the right tier.";
 
 export const metadata = pageMetadata({
   title,
@@ -248,10 +248,10 @@ export default function PricingPage() {
                 Founding clients: 40% off your first service
               </h2>
               <p className="lead-price-founding__copy">
-                We are taking on our first three clients at 40% off any one service — AI agents, web development, or
-                technical SEO. In return we ask for an honest testimonial, a review on Clutch, and permission to publish a
-                short case study with your logo. Published prices stay as listed above; the discount is applied in your
-                written quote. When the three spots are filled, this offer closes.
+                We are taking on our first three clients at 40% off any one service — AI agents, web development,
+                technical SEO, ERP solutions, or SaaS development. In return we ask for an honest testimonial, a review on
+                Clutch, and permission to publish a short case study with your logo. Published prices stay as listed
+                above; the discount is applied in your written quote. When the three spots are filled, this offer closes.
               </p>
               <div className="lead-price-founding__actions">
                 <Link href="/book-consultation/" className="btn btn-blue">

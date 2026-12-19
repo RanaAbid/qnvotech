@@ -5,7 +5,7 @@ import { useId, useRef, useState, type FormEvent } from "react";
 import { TurnstileWidget } from "@/components/TurnstileWidget";
 import { FieldMessage, FormStatus, fieldStateClass, resolveFieldState } from "@/components/FormFeedback";
 import { auditProblems } from "@/content/leads";
-import { trackLeadFormSubmit } from "@/lib/analytics";
+import { trackLeadFormSubmit } from "@/lib/track-lead";
 import { auditSchema } from "@/lib/validations";
 
 type FieldErrors = Record<string, string>;
@@ -121,7 +121,7 @@ export function AuditForm({ siteKey }: { siteKey: string }) {
         submittingRef.current = false;
         return;
       }
-      if (!response.ok) {
+      if (!response.ok || !(typeof body === "object" && body !== null && "ok" in body && body.ok === true)) {
         const nextErrors =
           typeof body === "object" && body && "errors" in body && typeof (body as { errors: unknown }).errors === "object"
             ? ((body as { errors: FieldErrors }).errors ?? {})
@@ -143,7 +143,9 @@ export function AuditForm({ siteKey }: { siteKey: string }) {
       }
       setDone(true);
       setToken("");
-      trackLeadFormSubmit("free-website-audit");
+      if (!honeypot.trim()) {
+        trackLeadFormSubmit("free-website-audit");
+      }
     } catch {
       setFormError("Network error. Email info@qnvotech.com instead.");
     }

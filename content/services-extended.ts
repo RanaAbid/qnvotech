@@ -822,10 +822,13 @@ export const extendedServiceCatalog: Service[] = [
     card: "SaaS product development for multi-tenant software with accounts, billing hooks and operational basics named in the written scope.",
     seoTitle: "SaaS Product Development Services | QNVO Technologies",
     description:
-      "SaaS development for multi-tenant products with accounts, billing hooks and ops basics in scope. Discuss with QNVO Technologies.",
+      "SaaS development for multi-tenant products with accounts, billing hooks and ops basics in scope. Published starter tiers from $50.",
+    metaDescription:
+      "SaaS development for multi-tenant products. Published starter tiers: MVP Discovery $50, SaaS MVP Build from $500, Maintenance $100/month.",
     h1: "SaaS Product Development Services",
     summary:
-      "SaaS development at QNVO Technologies means designing and building a software product delivered over the web with accounts, roles and tenant boundaries you define. It is for teams that can describe the subscriber, the core workflow and who will operate the service after launch. Contact QNVO Technologies about the product. This page does not promise subscriber growth, uptime percentages or a required billing vendor. Hosting, compliance and fees belong in a written agreement.",
+      "SaaS development at QNVO Technologies means designing and building a software product delivered over the web with accounts, roles and tenant boundaries you define. It is for teams that can describe the subscriber, the core workflow and who will operate the service after launch. QNVO Technologies works with businesses worldwide. Published starter tiers: MVP Discovery $50, SaaS MVP Build from $500, and Maintenance $100/month. Contact QNVO Technologies about the product. This page does not promise subscriber growth, uptime percentages or a required billing vendor. Hosting, compliance and final fees belong in a written agreement.",
+    pricingLineId: "saas-development",
     problem:
       "SaaS ideas stall when tenancy is unclear, admin tools are missing, billing is bolted on late or operations has no way to support subscribers. Feature lists grow while the first paying workflow stays incomplete. This service focuses on the subscriber journey, tenancy and operational basics for the first release — without inventing ARR forecasts on this website.",
     audience:
@@ -848,6 +851,7 @@ export const extendedServiceCatalog: Service[] = [
     ],
     process: [
       "Capture subscriber, workflow, tenancy and compliance constraints.",
+      "Select the starter tier (MVP Discovery $50, SaaS MVP Build from $500, or Maintenance $100/month) and write what is excluded.",
       "Agree first-release modules and non-goals in writing.",
       "Implement auth, tenancy and the core workflow in reviewable increments.",
       "Add billing or entitlements only when providers and tax rules are confirmed.",
@@ -891,7 +895,8 @@ export const extendedServiceCatalog: Service[] = [
       },
       {
         question: "Do you publish SaaS package prices here?",
-        answer: "No. Fees depend on modules, compliance and the written scope.",
+        answer:
+          "Yes. MVP Discovery $50, SaaS MVP Build from $500, and Maintenance $100/month. Final fees depend on modules, compliance and the written scope. First three clients get 40% off any one service under the founding-client offer on the pricing page.",
       },
     ],
     related: ["enterprise-software-development", "cloud-devops", "api-development-integration"],
