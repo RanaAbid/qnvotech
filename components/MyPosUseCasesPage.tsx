@@ -62,7 +62,6 @@ export function MyPosUseCasesPage() {
         <div className="mpu-hero-aurora" aria-hidden="true" />
         <div className="mpu-hero-grid" aria-hidden="true" />
         <div className="mpu-hero-noise" aria-hidden="true" />
-        <div className="mpu-hero-barcode" aria-hidden="true" />
         <Container className="mpu-hero-inner">
           <Breadcrumbs items={crumbs} onDark />
           <div className="mpu-hero-layout">
@@ -145,7 +144,7 @@ export function MyPosUseCasesPage() {
                 </figure>
               </Reveal>
 
-              <div>
+              <div className="mpu-case-flow">
                 <h3 className="mpu-subhead">Daily workflow</h3>
                 <ol className="mpu-steps">
                   {useCase.steps.map((step, stepIndex) => (
@@ -159,25 +158,25 @@ export function MyPosUseCasesPage() {
                   ))}
                 </ol>
               </div>
-            </div>
 
-            <div className="mpu-bento">
-              <Reveal>
-                <article className="mpu-glass">
-                  <h3>Modules that help</h3>
-                  <ul className="mpu-modules">
-                    {useCase.modules.map((module) => (
-                      <li key={module}>{module}</li>
-                    ))}
-                  </ul>
-                </article>
-              </Reveal>
-              <Reveal>
-                <article className="mpu-glass mpu-glass-limit">
-                  <h3>Honest limits</h3>
-                  <p>{useCase.limits}</p>
-                </article>
-              </Reveal>
+              <div className="mpu-bento">
+                <Reveal>
+                  <article className="mpu-glass">
+                    <h3>Modules that help</h3>
+                    <ul className="mpu-modules">
+                      {useCase.modules.map((module) => (
+                        <li key={module}>{module}</li>
+                      ))}
+                    </ul>
+                  </article>
+                </Reveal>
+                <Reveal>
+                  <article className="mpu-glass mpu-glass-limit">
+                    <h3>Honest limits</h3>
+                    <p>{useCase.limits}</p>
+                  </article>
+                </Reveal>
+              </div>
             </div>
           </Container>
         </section>
