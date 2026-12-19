@@ -7152,7 +7152,8 @@ select.field optgroup {
 .svc-detail-kicker {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.7rem;
+  max-width: 100%;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -7162,16 +7163,22 @@ select.field optgroup {
 
 .svc-detail-icon {
   display: inline-flex;
-  height: 3.5rem;
-  width: 3.5rem;
+  height: 2.4rem;
+  width: 2.4rem;
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  border-radius: 1.1rem;
+  border-radius: 0.75rem;
   background: rgba(255, 255, 255, 0.96);
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.5),
-    0 16px 32px rgba(0, 0, 0, 0.18);
+    0 10px 22px rgba(0, 0, 0, 0.16);
+}
+
+.svc-detail-icon img {
+  display: block;
+  width: 1.35rem;
+  height: 1.35rem;
 }
 
 .svc-detail-jump {

@@ -78,17 +78,15 @@ export function ServiceDetail({
           <div className="svc-detail-hero-grid mt-8">
             <div>
               <p className="anim-eyebrow svc-detail-kicker">
-                {group ? group.title : "Service area"}
-              </p>
-              <div className="anim-title mt-5 flex flex-wrap items-start gap-4">
                 <span className="svc-detail-icon" aria-hidden="true">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={service.icon} alt="" width={40} height={40} decoding="async" aria-hidden="true" />
+                  <img src={service.icon} alt="" width={28} height={28} decoding="async" aria-hidden="true" />
                 </span>
-                <h1 className="min-w-0 flex-1 font-display text-[2rem] font-bold leading-[1.08] text-white md:text-[2.7rem] lg:text-[3.15rem]">
-                  {service.h1}
-                </h1>
-              </div>
+                <span>{group ? group.title : "Service area"}</span>
+              </p>
+              <h1 className="anim-title mt-4 font-display text-[2rem] font-bold leading-[1.08] text-white md:text-[2.7rem] lg:text-[3.15rem]">
+                {service.h1}
+              </h1>
               <p className="anim-copy mt-5 text-lg leading-relaxed text-offwhite md:text-xl">{service.summary}</p>
               <div className="anim-cta mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link href={contactHref({ service: service.slug })} className="btn btn-blue">
