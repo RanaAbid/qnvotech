@@ -12,7 +12,7 @@ Expanded summary for AI systems: [llms-full.txt](https://qnvotech.com/llms-full.
 ## Primary pages
 
 - [Home](https://qnvotech.com/): AI, web development, technical SEO and technology services.
-- [Services](https://qnvotech.com/services/): Twenty-three service areas, each with its own page.
+- [Services](https://qnvotech.com/services/): Twenty-four service areas, each with its own page.
 - [Industries](https://qnvotech.com/industries/): Sector pages describing constraints — not client logos or guaranteed outcomes.
 - [Technologies](https://qnvotech.com/technologies/): Stacks discussed for a written scope — not a partner badge wall.
 - [About](https://qnvotech.com/about/): Name, markets and facts that are intentionally omitted.
@@ -44,6 +44,7 @@ Expanded summary for AI systems: [llms-full.txt](https://qnvotech.com/llms-full.
 
 - [Enterprise software](https://qnvotech.com/services/enterprise-software-development/): Custom systems for a defined workflow.
 - [AI agent development](https://qnvotech.com/services/ai-agent-development/): Bounded tasks with approved data and human review.
+- [AI security agents](https://qnvotech.com/services/ai-security-agents/): Alert triage, investigation summaries and compliance evidence drafts — with human review. Discovery $50 / Build $200 / Operate $100/mo.
 - [AI automation](https://qnvotech.com/services/ai-automation/): Documented steps and system hand-offs. No savings guarantee.
 - [AI and machine learning](https://qnvotech.com/services/ai-machine-learning/): Defined prediction or classification tasks with evaluation data.
 - [Custom ERP development services](https://qnvotech.com/services/erp-solutions/): ERP as a Service $80, ERP as a Product $200, Custom ERP Solutions $500, Maintenance $100/mo. No vendor partnership is claimed.
