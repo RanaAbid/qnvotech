@@ -1056,6 +1056,12 @@
       "namedRegex": "^/products(?:/)?$"
     },
     {
+      "page": "/products/my-pos/use-cases",
+      "regex": "^/products/my\\-pos/use\\-cases(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/products/my\\-pos/use\\-cases(?:/)?$"
+    },
+    {
       "page": "/resources",
       "regex": "^/resources(?:/)?$",
       "routeKeys": {},
