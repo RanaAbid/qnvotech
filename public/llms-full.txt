@@ -26,6 +26,7 @@ Compact index: https://qnvotech.com/llms.txt
 - [Web development](https://qnvotech.com/services/web-development/): Landing page $50 / Marketing site $150 / Product UI $300. Public sites and product UIs with a written scope — no invented launch dates.
 - [Technical SEO](https://qnvotech.com/services/technical-seo/): Audit $50 / Fix pass $250 / Monitor $100 / month. Crawl, metadata, structured data and speed work — no ranking guarantee.
 - [Custom ERP development services](https://qnvotech.com/services/erp-solutions/): ERP as a Service $80 / ERP as a Product $200 / Custom ERP Solutions $500 + Maintenance $100 / month. Configuration, integration and scoped custom ERP — final price depends on modules and scope agreed in writing.
+- [SaaS development](https://qnvotech.com/services/saas-development/): MVP Discovery $50 / SaaS MVP Build from $500 / Maintenance $100 / month. Multi-tenant product starters with accounts, tenancy and optional ongoing maintenance — final MVP price confirmed in writing after Discovery.
 
 ## Products
 - [Products](https://qnvotech.com/products/): QNVO software product catalog.

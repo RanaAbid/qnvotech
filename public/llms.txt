@@ -40,7 +40,7 @@ Expanded summary for AI systems: [llms-full.txt](https://qnvotech.com/llms-full.
 
 - [Free website audit](https://qnvotech.com/free-website-audit/): A short technical audit of a business website — speed, Core Web Vitals, indexation, schema, broken links — delivered in 24–48 hours with a free 15-minute call.
 - [Book a consultation](https://qnvotech.com/book-consultation/): A free 15-minute call about a website, AI agent, or technical SEO question.
-- [Pricing](https://qnvotech.com/pricing/): USD tiers — AI agents Discovery $50 / Build $200 / Operate $100/mo; Web Landing page $50 / Marketing site $150 / Product UI $300; Technical SEO Audit $50 / Fix pass $250 / Monitor $100/mo; ERP as a Service $80 / ERP as a Product $200 / Custom ERP Solutions $500 + Maintenance $100/mo. A message starts a conversation — it is not a locked contract.
+- [Pricing](https://qnvotech.com/pricing/): USD tiers — AI agents Discovery $50 / Build $200 / Operate $100/mo; Web Landing page $50 / Marketing site $150 / Product UI $300; Technical SEO Audit $50 / Fix pass $250 / Monitor $100/mo; ERP as a Service $80 / ERP as a Product $200 / Custom ERP Solutions $500 + Maintenance $100/mo; SaaS MVP Discovery $50 / SaaS MVP Build from $500 / Maintenance $100/mo. A message starts a conversation — it is not a locked contract.
 
 ## Service pages
 
@@ -57,7 +57,7 @@ Expanded summary for AI systems: [llms-full.txt](https://qnvotech.com/llms-full.
 - [Wix development](https://qnvotech.com/services/wix-development/): Structured Wix sites with forms and editor handover.
 - [Mobile app development](https://qnvotech.com/services/mobile-app-development/): Apps with a defined user task and release constraints.
 - [UI and UX design](https://qnvotech.com/services/ui-ux-design/): Interface structure and UI design without vanity awards.
-- [SaaS development](https://qnvotech.com/services/saas-development/): Multi-tenant product work named in a written scope.
+- [SaaS development](https://qnvotech.com/services/saas-development/): Multi-tenant product work named in a written scope. MVP Discovery $50 / SaaS MVP Build from $500 / Maintenance $100/mo.
 - [API development and integration](https://qnvotech.com/services/api-development-integration/): HTTP APIs and system connections you authorize.
 - [Database management](https://qnvotech.com/services/database-management/): Design, performance review and operational hygiene.
 - [IoT solutions](https://qnvotech.com/services/iot-solutions/): Connected device workflows with security constraints.
