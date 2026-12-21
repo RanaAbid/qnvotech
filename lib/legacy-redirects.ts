@@ -34,6 +34,7 @@ const exactRedirects: Record<string, string> = {
   "/cookies.html": "/cookies/",
   "/accessibility.html": "/accessibility/",
   "/how-we-deliver.html": "/how-we-deliver/",
+  "/watch.html": "/watch/",
   "/partners.html": "/partners/",
   "/resources.html": "/resources/",
   "/free-website-audit.html": "/free-website-audit/",

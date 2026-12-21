@@ -17,6 +17,7 @@ Expanded summary for AI systems: [llms-full.txt](https://qnvotech.com/llms-full.
 - [Technologies](https://qnvotech.com/technologies/): Stacks discussed for a written scope — not a partner badge wall.
 - [About](https://qnvotech.com/about/): Name, markets and facts that are intentionally omitted.
 - [How we deliver](https://qnvotech.com/how-we-deliver/): Discover, written scope, build, handover, continue only if written. Applies across service tracks. `/process/` redirects here.
+- [Services film](https://qnvotech.com/watch/): 55-second film of QNVO service tracks, products and written scope. Video file: https://qnvotech.com/videos/qnvo-services-film.mp4. The live catalog is on /services/.
 - [Partners](https://qnvotech.com/partners/): Engagement models for teams working with QNVO. No invented partner logos or reseller claims.
 - [Resources](https://qnvotech.com/resources/): Hub of public pages — delivery, services, work, insights and FAQs. No fake PDF library.
 - [Case Studies](https://qnvotech.com/case-studies/): BMS and CSM platform studies plus illustrative use cases. No invented metrics.

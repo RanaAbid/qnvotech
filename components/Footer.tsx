@@ -23,6 +23,7 @@ const companyLinks: FooterLink[] = [
   { href: "/industries/", label: "Industries" },
   { href: "/technologies/", label: "Technologies" },
   { href: "/how-we-deliver/", label: "How we deliver" },
+  { href: "/watch/", label: "Services film" },
 ];
 
 const resourceLinks: FooterLink[] = [

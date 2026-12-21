@@ -214,6 +214,7 @@ export const primaryNav: NavEntry[] = [
         items: [
           { href: "/about/", label: "About" },
           { href: "/how-we-deliver/", label: "How we deliver", description: "Discover to handover — written scope first." },
+          { href: "/watch/", label: "Services film", description: "55-second film of tracks, products and written scope." },
           { href: "/partners/", label: "Partners", description: "Engagement models — no invented logos." },
           { href: "/resources/", label: "Resources", description: "Guides, services, work and FAQs." },
           { href: "/insights/", label: "Insights" },
@@ -263,6 +264,7 @@ const megaActivePrefixes: Record<string, string[]> = {
   company: [
     "/about/",
     "/how-we-deliver/",
+    "/watch/",
     "/partners/",
     "/resources/",
     "/insights/",

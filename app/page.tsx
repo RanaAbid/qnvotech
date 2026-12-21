@@ -6,6 +6,7 @@ import { Cta } from "@/components/Cta";
 import { LogoIntro } from "@/components/LogoIntro";
 import { Reveal } from "@/components/Motion";
 import { ServiceCard } from "@/components/ServiceCard";
+import { ServicesFilmSection } from "@/components/ServicesFilmSection";
 import { Container, TextLink } from "@/components/ui";
 import { FaqStructuredData, StructuredData } from "@/components/JsonLd";
 import { industries } from "@/content/industries";
@@ -83,6 +84,8 @@ export default async function HomePage() {
       </section>
 
       <HomeMarquee items={loop.map((service) => service.title)} />
+
+      <ServicesFilmSection />
 
       <section className="bg-[#e8eef5] py-16 md:py-24" aria-labelledby="about-heading">
         <Container className="grid items-stretch gap-6 lg:grid-cols-2">

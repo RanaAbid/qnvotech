@@ -3,7 +3,7 @@ import { industries } from "@/content/industries";
 import { insights } from "@/content/insights";
 import { products } from "@/content/products";
 import { services } from "@/lib/data";
-import { absoluteUrl, legalPagesIndexable } from "@/lib/site";
+import { absoluteUrl, legalPagesIndexable, siteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Build/deploy time — avoids a stale hardcoded lastmod across every URL.
@@ -33,6 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/products/my-pos/use-cases/", priority: 0.75, changeFrequency: "monthly" },
     { path: "/about/", priority: 0.7, changeFrequency: "monthly" },
     { path: "/how-we-deliver/", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/watch/", priority: 0.8, changeFrequency: "monthly" },
     { path: "/partners/", priority: 0.7, changeFrequency: "monthly" },
     { path: "/resources/", priority: 0.75, changeFrequency: "weekly" },
     { path: "/case-studies/", priority: 0.75, changeFrequency: "monthly" },
@@ -70,5 +71,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
       }))
     : [];
 
-  return [...primary, ...articles, ...legal];
+  const watchFilm = {
+    url: absoluteUrl("/watch/"),
+    lastModified,
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+    videos: [
+      {
+        title: "QNVO Technologies services film",
+        thumbnail_loc: `${siteUrl}/images/qnvo-services-film.jpg`,
+        description:
+          "A 55-second film of QNVO Technologies service tracks, products, written scope, and how a project conversation starts.",
+        content_loc: `${siteUrl}/videos/qnvo-services-film.mp4`,
+        duration: 55,
+        publication_date: "2026-12-21",
+        family_friendly: "yes" as const,
+      },
+    ],
+  };
+
+  return [...primary.filter((entry) => entry.url !== watchFilm.url), watchFilm, ...articles, ...legal];
 }

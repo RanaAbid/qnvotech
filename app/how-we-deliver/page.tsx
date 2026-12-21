@@ -71,6 +71,9 @@ export default function HowWeDeliverPage() {
                   <Link href="/services/" className="btn btn-outline">
                     Browse services
                   </Link>
+                  <Link href="/watch/" className="btn btn-outline">
+                    Watch the services film
+                  </Link>
                 </div>
               </div>
               <ol className="deliver-hero-rail" aria-label="Delivery phases">

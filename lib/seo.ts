@@ -260,7 +260,7 @@ export function serviceNode(service: Service, pricingLine?: PricingLine): Record
   return node;
 }
 
-/** VideoObject for a product walkthrough that is visibly embedded on the page. */
+/** VideoObject for a walkthrough or film that is visibly embedded on the page. */
 export function videoObjectNode(input: {
   name: string;
   description: string;
@@ -268,6 +268,9 @@ export function videoObjectNode(input: {
   contentUrl: string;
   thumbnailUrl: string;
   uploadDate: string;
+  duration?: string;
+  embedUrl?: string;
+  transcript?: string;
 }): Record<string, unknown> {
   return {
     "@type": "VideoObject",
@@ -278,6 +281,9 @@ export function videoObjectNode(input: {
     contentUrl: input.contentUrl,
     url: absoluteUrl(input.path),
     publisher: { "@id": `${siteUrl}/#organization` },
+    ...(input.duration ? { duration: input.duration } : {}),
+    ...(input.embedUrl ? { embedUrl: input.embedUrl } : {}),
+    ...(input.transcript ? { transcript: input.transcript } : {}),
   };
 }
 

@@ -30,6 +30,12 @@ export const resourceGroups: ResourceGroup[] = [
         kind: "Guide",
       },
       {
+        title: "Services film",
+        body: "A 55-second film of service tracks, QNVO products, and written scope. Captions list the on-screen text.",
+        href: "/watch/",
+        kind: "Film",
+      },
+      {
         title: "FAQ",
         body: "Services, worldwide availability, contact and non-promises in plain language.",
         href: "/faq/",

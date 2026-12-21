@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Cta } from "@/components/Cta";
 import { InnerPage } from "@/components/InnerPage";
 import { ServicesCatalog } from "@/components/ServicesCatalog";
+import { ServicesFilmSection } from "@/components/ServicesFilmSection";
 import { serviceGroups, servicesForGroup } from "@/lib/data";
 import { pageMetadata } from "@/lib/seo";
 import { getServices } from "@/lib/sanity";
@@ -84,6 +85,7 @@ export default async function ServicesPage() {
         },
       ]}
     >
+      <ServicesFilmSection headingId="services-page-film-heading" />
       <ServicesCatalog groups={groups} total={catalog.length} />
       <Cta contactHref={contactHref({ topic: "services" })} />
     </InnerPage>
