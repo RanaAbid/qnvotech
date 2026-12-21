@@ -1210,6 +1210,12 @@
       "regex": "^/terms\\-of\\-use(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/terms\\-of\\-use(?:/)?$"
+    },
+    {
+      "page": "/watch",
+      "regex": "^/watch(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/watch(?:/)?$"
     }
   ],
   "dataRoutes": [],

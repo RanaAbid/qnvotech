@@ -6,6 +6,14 @@ Public email: info@qnvotech.com
 Canonical site: https://qnvotech.com/
 Compact index: https://qnvotech.com/llms.txt
 
+## Services film
+- Watch page: https://qnvotech.com/watch/
+- Video: https://qnvotech.com/videos/qnvo-services-film.mp4
+- Poster: https://qnvotech.com/images/qnvo-services-film.jpg
+- Captions (on-screen text): https://qnvotech.com/videos/qnvo-services-film.vtt
+- Duration: 55 seconds. The film shows service tracks, QNVO products, written scope, and the contact line qnvotech.com · info@qnvotech.com.
+- The live service catalog is published at https://qnvotech.com/services/. Film wording is not a substitute for that catalog.
+
 ## How we deliver
 - Discover: Understand the system, users and constraints before proposing build work. You describe the audience, the current tools and the constraint that matters most. QNVO Technologies confirms whether it fits a published service area. A conversation can end here without a project.
 - Write the scope: Deliverables, access, timeline and fees belong in a written agreement. The website, the contact form and a call do not create an agreement. Scope names what will be designed, built, reviewed and handed over — and what is out of scope.
