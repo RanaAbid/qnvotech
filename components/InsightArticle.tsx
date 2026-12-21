@@ -228,6 +228,17 @@ export function InsightArticle({ article, crumbs }: { article: Insight; crumbs: 
               </Reveal>
             ) : null}
 
+            {article.leadCta ? (
+              <Reveal>
+                <aside className="ia-lead-cta">
+                  <p>{article.leadCta.body}</p>
+                  <Link href={article.leadCta.href} className="btn btn-blue">
+                    {article.leadCta.label}
+                  </Link>
+                </aside>
+              </Reveal>
+            ) : null}
+
             <Reveal>
               <aside className="ia-note">
                 <p>

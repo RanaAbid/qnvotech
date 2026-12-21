@@ -19,6 +19,7 @@ import {
   pageMetadata,
   schemaNameFromSeoTitle,
   softwareApplicationNode,
+  videoObjectNode,
   webPageNode,
 } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
@@ -80,6 +81,19 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
           image: absoluteUrl(`${product.heroImage}.jpg`),
         }),
         faqNode(product.faqs),
+        ...(product.demoVideo
+          ? [
+              videoObjectNode({
+                name: product.demoVideoTitle ?? `${product.shortName} product demo`,
+                description: product.description,
+                path: `/products/${product.slug}/`,
+                contentUrl: absoluteUrl(product.demoVideo),
+                thumbnailUrl: absoluteUrl(`${product.heroImage}.jpg`),
+                // Date the walkthrough file was added to the site repository.
+                uploadDate: "2026-11-24",
+              }),
+            ]
+          : []),
       ]}
     >
       <section className="product-detail-hero bg-[#e8eef5] py-14 md:py-20">

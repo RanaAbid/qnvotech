@@ -194,9 +194,9 @@ export function Header() {
               alt="QNVO Technologies"
               width={1600}
               height={581}
-              // Eager but not link-preloaded — keep bandwidth for the LCP hero.
+              // Eager, but below the homepage hero so the LCP image keeps priority.
               loading="eager"
-              fetchPriority="high"
+              fetchPriority={pathname === "/" ? "low" : "high"}
               sizes="121px"
               unoptimized
               className="h-9 w-auto sm:h-10 md:h-11"

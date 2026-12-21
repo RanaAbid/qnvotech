@@ -2,8 +2,10 @@
 
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { useEffect, useState } from "react";
+import { AnalyticsClicks } from "@/components/AnalyticsClicks";
 import { AnalyticsPageViews } from "@/components/Analytics";
 import { CLARITY_PROJECT_ID } from "@/lib/analytics";
+import { analyticsHostAllowed } from "@/lib/analytics-host";
 import { CONSENT_EVENT, readConsent, type ConsentChoice } from "@/lib/consent";
 
 declare global {
@@ -45,10 +47,12 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
  */
 export function ConsentAnalytics({ gaId, nonce: layoutNonce = "" }: { gaId: string; nonce?: string }) {
   const [choice, setChoice] = useState<ConsentChoice | null>(null);
+  const [hostAllowed, setHostAllowed] = useState(false);
   // Prefer the layout prop (always available). Fall back to data-csp-nonce if needed.
   const [nonce, setNonce] = useState(layoutNonce);
 
   useEffect(() => {
+    setHostAllowed(analyticsHostAllowed());
     setChoice(readConsent());
     const fromDom = document.body.dataset.cspNonce ?? "";
     setNonce(layoutNonce || fromDom);
@@ -58,17 +62,18 @@ export function ConsentAnalytics({ gaId, nonce: layoutNonce = "" }: { gaId: stri
   }, [layoutNonce]);
 
   useEffect(() => {
-    if (choice === "accepted" && nonce) {
+    if (hostAllowed && choice === "accepted" && nonce) {
       loadClarity(nonce);
     }
-  }, [choice, nonce]);
+  }, [choice, hostAllowed, nonce]);
 
-  if (choice !== "accepted" || !gaId) return null;
+  if (!hostAllowed || choice !== "accepted" || !gaId) return null;
 
   return (
     <>
       <GoogleAnalytics gaId={gaId} nonce={nonce || undefined} />
       <AnalyticsPageViews gaId={gaId} />
+      <AnalyticsClicks gaId={gaId} />
     </>
   );
 }

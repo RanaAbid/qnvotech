@@ -3,10 +3,11 @@
 import { sendGAEvent } from "@next/third-parties/google";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef } from "react";
+import { analyticsHostAllowed } from "@/lib/analytics-host";
 
 function sendPageView(url: string, gaId: string) {
   // App Router client navigations — initial page_view comes from <GoogleAnalytics> gtag config.
-  if (gaId) {
+  if (gaId && analyticsHostAllowed()) {
     sendGAEvent("event", "page_view", {
       page_path: url,
       send_to: gaId,

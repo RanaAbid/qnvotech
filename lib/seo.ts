@@ -260,6 +260,27 @@ export function serviceNode(service: Service, pricingLine?: PricingLine): Record
   return node;
 }
 
+/** VideoObject for a product walkthrough that is visibly embedded on the page. */
+export function videoObjectNode(input: {
+  name: string;
+  description: string;
+  path: string;
+  contentUrl: string;
+  thumbnailUrl: string;
+  uploadDate: string;
+}): Record<string, unknown> {
+  return {
+    "@type": "VideoObject",
+    name: input.name,
+    description: input.description,
+    thumbnailUrl: input.thumbnailUrl,
+    uploadDate: input.uploadDate,
+    contentUrl: input.contentUrl,
+    url: absoluteUrl(input.path),
+    publisher: { "@id": `${siteUrl}/#organization` },
+  };
+}
+
 /** LocalBusiness subtype for local search. Phone is intentionally omitted — not published on the website. */
 export function professionalServiceNode(): Record<string, unknown> {
   return {

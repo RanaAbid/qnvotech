@@ -543,6 +543,19 @@
   }
 }
 
+.ia-lead-cta {
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.35rem;
+  border: 1px solid rgba(2, 40, 95, 0.12);
+  background: #f4f7fa;
+}
+
+.ia-lead-cta p {
+  margin: 0 0 1rem;
+  color: #2b4473;
+  line-height: 1.6;
+}
+
 @keyframes ia-aurora {
   from {
     transform: translate3d(0, 0, 0) scale(1);

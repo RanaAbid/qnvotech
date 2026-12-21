@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { legacyRedirectPath } from "@/lib/legacy-redirects";
 
 function contentSecurityPolicy(nonce: string, isLocal: boolean, mode: "enforce" | "report"): string {
   const scriptSrc = [
@@ -41,21 +42,44 @@ function contentSecurityPolicy(nonce: string, isLocal: boolean, mode: "enforce" 
   return directives.join("; ");
 }
 
+function needsTrailingSlash(pathname: string): boolean {
+  if (pathname === "/" || pathname.endsWith("/")) return false;
+  if (pathname.startsWith("/_next") || pathname.startsWith("/api")) return false;
+  const last = pathname.split("/").pop() ?? "";
+  return !last.includes(".");
+}
+
 export function middleware(request: NextRequest) {
   const host = request.nextUrl.hostname;
   const isLocal = host === "localhost" || host === "127.0.0.1";
 
   // Canonical host + HTTPS: apex https://qnvotech.com (no www, no plain HTTP).
-  // Skip on loopback so local `next start` is not forced onto broken https://localhost.
+  // Legacy .html and mistyped paths 301 in the same hop when the host is also wrong.
+  // Skip host forcing on loopback so local `next start` is not forced onto broken https://localhost.
+  const { pathname, search } = request.nextUrl;
+  const legacyPath = legacyRedirectPath(pathname);
   if (!isLocal) {
     const rawHost = (request.headers.get("host") ?? request.nextUrl.host).split(":")[0].toLowerCase();
     const proto = request.headers.get("x-forwarded-proto");
     const needsHttps = proto === "http";
     const needsApex = rawHost === "www.qnvotech.com";
-    if (needsHttps || needsApex) {
-      const { pathname, search } = request.nextUrl;
-      return NextResponse.redirect(`https://qnvotech.com${pathname}${search}`, 301);
+    if (needsHttps || needsApex || legacyPath) {
+      let destination = legacyPath ?? pathname;
+      if (!legacyPath && needsTrailingSlash(destination)) destination = `${destination}/`;
+      return NextResponse.redirect(`https://qnvotech.com${destination}${search}`, 301);
     }
+  } else if (legacyPath) {
+    return NextResponse.redirect(new URL(`${legacyPath}${search}`, request.url), 301);
+  }
+
+  // trailingSlash stays on, but Next's own slash redirect is skipped so legacy
+  // paths can 301 in one hop. Page URLs without a trailing slash still 308 here.
+  if (needsTrailingSlash(pathname)) {
+    const slashPath = `${pathname}/`;
+    if (!isLocal) {
+      return NextResponse.redirect(`https://qnvotech.com${slashPath}${search}`, 308);
+    }
+    return NextResponse.redirect(new URL(`${slashPath}${search}`, request.url), 308);
   }
 
   const nonce = btoa(crypto.randomUUID());

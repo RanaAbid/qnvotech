@@ -156,6 +156,12 @@ export default function PricingPage() {
                         <TextLink href={line.href} arrow>
                           Read the full service page
                         </TextLink>
+                        {line.id === "web-development" ? (
+                          <>
+                            <span aria-hidden="true"> · </span>
+                            <TextLink href="/insights/nextjs-cost/">Next.js website cost</TextLink>
+                          </>
+                        ) : null}
                         {line.id === "erp-solutions" ? (
                           <>
                             <span aria-hidden="true"> · </span>

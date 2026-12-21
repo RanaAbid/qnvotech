@@ -36,9 +36,169 @@ export type Insight = {
   faqs?: InsightFaq[];
   /** Closing section after FAQs (e.g. How to start). */
   outro?: InsightSection;
+  /** Optional lead CTA shown after the article body. */
+  leadCta?: {
+    href: string;
+    label: string;
+    body: string;
+  };
 };
 
 export const insights: Insight[] = [
+  {
+    slug: "nextjs-cost",
+    title: "Next.js Website Cost: What a Scoped Build Costs",
+    seoTitle: "Next.js Website Cost in 2026 | QNVO Technologies",
+    description:
+      "Next.js website cost in 2026: QNVO landing page $50, marketing site $150, and product UI $300, plus what changes the price and when a free website audit is enough.",
+    focusKeyword: "Next.js website cost",
+    publishedAt: "2026-12-21",
+    draft: false,
+    relatedServiceSlug: "web-development",
+    relatedServiceLabel: "Web development",
+    serviceLinkLabel: "Next.js website cost",
+    intro: [
+      "Search \"Next.js website cost\" and the answers swing from a cheap template to a custom product build. Both can be real. The price follows the pages, the data, and the handover — not the framework name alone. This guide uses QNVO's published web tiers: landing page $50, marketing site $150, and product UI $300. Next.js is used when that stack fits the written scope.",
+      "These figures are starter prices for a tightly scoped first engagement. Larger work is quoted in writing before it starts. A message is not a contract. If you already have a site and want a first look before spending, use the [free website audit](/free-website-audit/).",
+    ],
+    introBullets: [
+      "Landing page — **$50**",
+      "Marketing site — **$150**",
+      "Product UI — **$300**",
+    ],
+    sections: [
+      {
+        heading: "QNVO Next.js website cost (published)",
+        paragraphs: [
+          "We publish starter prices so you can budget before a call. These are the web development tiers on /pricing/. They apply when Next.js is the agreed stack for that scope — not a separate, unpublished Next.js price list.",
+          "The founding-client offer on the pricing page can reduce one service for the first three clients. Published prices stay as listed; any discount is confirmed in the written quote.",
+        ],
+        table: {
+          headers: ["QNVO tier", "Published price", "What the starter scope covers"],
+          rows: [
+            [
+              "Landing page",
+              "$50",
+              "One primary conversion page plus shared chrome, a form or CTA listed in the scope, basic SEO meta, and a staging review",
+            ],
+            [
+              "Marketing site",
+              "$150",
+              "A multi-page marketing site from the written sitemap, shared components, image and font performance basics, and a content edit path if agreed",
+            ],
+            [
+              "Product UI",
+              "$300",
+              "Authenticated or app screens listed in the scope, API integration for listed endpoints, accessible forms, and a staging build for acceptance",
+            ],
+          ],
+        },
+      },
+      {
+        heading: "What each tier is for",
+        paragraphs: [
+          "Pick the tier by the job the site has to do, not by the framework.",
+        ],
+        bullets: [
+          "**Landing page, $50** — one offer, one audience, one primary action. Useful when the page list is a single conversion URL plus the shared header and footer.",
+          "**Marketing site, $150** — several public pages from an agreed sitemap: services, about, contact, and the other URLs named in scope. Copy, design rounds, and the edit path stay inside that sitemap.",
+          "**Product UI, $300** — signed-in or application screens, listed states, and the API endpoints named in the scope. This is the starter for a product surface, not an unlimited SaaS build.",
+        ],
+      },
+      {
+        heading: "What changes a Next.js website cost",
+        paragraphs: [
+          "The starter price holds while the scope stays inside the tier. Cost moves when any of these items grow:",
+        ],
+        bullets: [
+          "**Page count and templates** — each extra URL, layout, or language adds design, content, and QA.",
+          "**Content ownership** — supplying finished copy is different from asking for a writing engagement.",
+          "**Forms and integrations** — payments, CRM, search, or authenticated APIs are priced only when they are named.",
+          "**Migration** — replacing an existing URL set needs redirects, content cleanup, and a cutover plan.",
+          "**Product behaviour** — accounts, roles, dashboards, and saved state belong in the product UI tier or a written quote above it.",
+          "**Hosting and ongoing care** — handover is included only as the agreement describes. Hosting, retainers, and later feature work are separate.",
+        ],
+      },
+      {
+        heading: "What the starter prices do not include",
+        paragraphs: [
+          "A published tier is a starting scope, not an open brief. Unless the written agreement adds them, these stay out:",
+        ],
+        bullets: [
+          "Unlimited pages, unlimited revisions, or a redesign with no sitemap",
+          "Guaranteed rankings, traffic, or a Lighthouse score published in advance",
+          "Copywriting, photography, or translation beyond what the scope names",
+          "App features, payments, or third-party accounts that were not listed",
+          "Indefinite hosting or support after handover",
+        ],
+      },
+      {
+        heading: "When a free website audit is the right first step",
+        paragraphs: [
+          "If a site already exists, do not start with a rebuild quote. The [free website audit](/free-website-audit/) checks speed, indexation, schema, broken links, and mobile layout on the public URL you share. You get a short written note in 24–48 hours. It is not a redesign proposal and not a ranking promise.",
+          "Use the paid tiers when the audit, or your own brief, shows that the pages themselves need to be built or replaced. If the current Next.js site only needs a short fix list, the audit may be enough.",
+        ],
+      },
+      {
+        heading: "How to brief a Next.js build",
+        paragraphs: [
+          "A useful brief answers these before anyone prices the work:",
+        ],
+        numbered: [
+          "Who is the site for, and what should a visitor be able to do?",
+          "Which URLs are in the first release?",
+          "Is this a public marketing site or a product UI with accounts?",
+          "Who supplies copy, images, and approvals?",
+          "Which forms, APIs, or migrations are required?",
+          "Where will the site be hosted after handover?",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How much does a Next.js website cost at QNVO?",
+        answer:
+          "Published starter prices are landing page $50, marketing site $150, and product UI $300. Those are the web development tiers on /pricing/. Next.js is used when that stack fits the written scope. Larger work is quoted in writing.",
+      },
+      {
+        question: "Is Next.js more expensive than another website stack?",
+        answer:
+          "Not by itself. The price follows pages, content, integrations, and whether the work is a public site or a product UI. The stack is chosen in the agreement when it fits that scope.",
+      },
+      {
+        question: "What is included in the $50 landing page?",
+        answer:
+          "One primary conversion page plus shared chrome, responsive layout from approved wireframes, a form or CTA listed in the scope, basic SEO meta and Open Graph, two revision rounds, and a staging review before publish.",
+      },
+      {
+        question: "When should I choose the $300 product UI tier?",
+        answer:
+          "When the scope includes authenticated or app screens, listed states, and API integration for named endpoints. A public marketing site without those screens belongs in the landing page or marketing site tier unless the written scope says otherwise.",
+      },
+      {
+        question: "Can I start with a free website audit?",
+        answer:
+          "Yes, if a public site already exists. The free website audit reviews speed, indexation, schema, broken links, and mobile layout. It does not replace a build quote when the pages themselves need to be created or rebuilt.",
+      },
+      {
+        question: "Do you guarantee rankings or a performance score?",
+        answer:
+          "No. Performance is measured on the pages in scope after the work. Rankings and traffic are not promised. Hosting, images, and scripts added later can change the result.",
+      },
+    ],
+    outro: {
+      heading: "Start with the free audit or the published tier",
+      paragraphs: [
+        "If you already have a site, start with the [free website audit](/free-website-audit/). If you need a new Next.js page, marketing site, or product UI, compare the $50, $150, and $300 tiers on /pricing/ and read [web development services](/services/web-development/).",
+        "This article is a planning guide — not a quote. Final scope and fees belong in a written agreement before work starts. Questions can go to [contact](/contact/) or info@qnvotech.com.",
+      ],
+    },
+    leadCta: {
+      href: "/free-website-audit/",
+      label: "Request a free website audit",
+      body: "Share a public URL if the site already exists. The audit is a short written review — not a redesign proposal or a ranking promise.",
+    },
+  },
   {
     slug: "erp-cost",
     title: "ERP Cost and Custom ERP Software Development Cost",

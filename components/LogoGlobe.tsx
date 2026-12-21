@@ -171,6 +171,7 @@ export function LogoGlobe({ className = "" }: { className?: string }) {
             unoptimized
             className="logo-globe-mark"
             priority={false}
+            fetchPriority="low"
           />
         </div>
       </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { resolveAnalyticsConfig } from "@/lib/analytics";
+import { analyticsHostAllowed } from "@/lib/analytics-host";
 import { readConsent } from "@/lib/consent";
 
 type AnalyticsWindow = Window & {
@@ -47,6 +48,7 @@ function pushGenerateLead(payload: { form_name: string; page_path: string }): bo
 export function trackLeadFormSubmit(formName: string): void {
   try {
     if (typeof window === "undefined") return;
+    if (!analyticsHostAllowed()) return;
     if (readConsent() !== "accepted") return;
 
     const config = resolveAnalyticsConfig();

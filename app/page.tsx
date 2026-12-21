@@ -57,6 +57,15 @@ export default async function HomePage() {
           <p className="qnvo-intro-shell__sub">Quality · Next-Gen · Vision · Operations</p>
         </div>
       </div>
+      <link
+        rel="preload"
+        as="image"
+        type="image/avif"
+        href="/images/hero-systems-800.avif"
+        imageSrcSet="/images/hero-systems-800.avif 800w, /images/hero-systems-1200.avif 1200w, /images/hero-systems.avif 1600w"
+        imageSizes="(min-width: 1024px) 50vw, 100vw"
+        fetchPriority="high"
+      />
       <LogoIntro />
       <StructuredData
         data={[
