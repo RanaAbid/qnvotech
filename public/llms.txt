@@ -31,7 +31,7 @@ Expanded summary for AI systems: [llms-full.txt](https://qnvotech.com/llms-full.
 - [QNVO Voice](https://qnvotech.com/products/qnvovoice/): Role-aware AI interview demo with structured recruiter outcomes.
 - [QNVO BudgetIQ](https://qnvotech.com/products/budgetiq/): Local-first expense and income tracking mobile app.
 - [QNVO Dump](https://qnvotech.com/products/dump/): Focused mobile app for capturing thoughts by text or voice.
-- [Insights](https://qnvotech.com/insights/): Original writing linked to service pages. Nine published articles (see Insights below).
+- [Insights](https://qnvotech.com/insights/): Original writing linked to service pages. Eleven published articles (see Insights below).
 - [Reviews](https://qnvotech.com/reviews/): Eleven marketplace client reviews from Fiverr (4.9 / 8) and Freelancer (5.0 / 3). Quotes shown as written; not a guarantee of future outcomes.
 - [FAQ](https://qnvotech.com/faq/): Services, worldwide availability, contact and non-promises.
 - [Contact](https://qnvotech.com/contact/): Form and info@qnvotech.com. A message is not a contract.
@@ -87,6 +87,8 @@ Expanded summary for AI systems: [llms-full.txt](https://qnvotech.com/llms-full.
 
 ## Insights
 
+- [AI Security Cost in 2026: What Securing an AI Agent Really Costs](https://qnvotech.com/insights/ai-security-cost/): AI Discovery $50, Agent Build $200, Operate $100/mo, SEO Audit $50, and what drives AI security cost. Published 2026-12-22.
+- [SaaS Development Cost in 2026: What an MVP Really Costs](https://qnvotech.com/insights/saas-development-cost/): Discovery $50, MVP Build from $500, Maintenance $100/mo, what moves the price, and how to brief a written scope. Published 2026-12-22.
 - [Next.js Website Cost: What a Scoped Build Costs](https://qnvotech.com/insights/nextjs-cost/): QNVO landing page $50, marketing site $150, product UI $300, what changes the price, and when to start with a free website audit. Published 2026-12-21.
 - [ERP Cost and Custom ERP Software Development Cost](https://qnvotech.com/insights/erp-cost/): Market ranges, QNVO tiers, cost drivers, timeline vs cost, maintenance, and illustrative scenarios. Published 2026-12-16; updated 2026-12-17.
 - [AI agent development cost in 2026: an honest breakdown](https://qnvotech.com/insights/ai-agent-development-cost/): Published 2026 market ranges, cost drivers, running costs, build vs buy vs no-code, and QNVO's published tiers. Published 2026-12-11.
