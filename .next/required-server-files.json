@@ -287,6 +287,7 @@
     "htmlLimitedBots": ".*",
     "bundlePagesRouterDependencies": false,
     "configFileName": "next.config.ts",
+    "skipTrailingSlashRedirect": true,
     "turbopack": {
       "root": "/home/runner/work/qnvotech/qnvotech"
     },
@@ -294,157 +295,177 @@
       {
         "source": "/privacy-policy",
         "destination": "/privacy/",
-        "permanent": true
+        "statusCode": 301
       },
       {
         "source": "/privacy-policy/",
         "destination": "/privacy/",
-        "permanent": true
+        "statusCode": 301
       },
       {
         "source": "/terms-of-use",
         "destination": "/terms/",
-        "permanent": true
+        "statusCode": 301
       },
       {
         "source": "/terms-of-use/",
         "destination": "/terms/",
-        "permanent": true
+        "statusCode": 301
       },
       {
         "source": "/accessibility-statement",
         "destination": "/accessibility/",
-        "permanent": true
+        "statusCode": 301
       },
       {
         "source": "/accessibility-statement/",
         "destination": "/accessibility/",
-        "permanent": true
+        "statusCode": 301
       },
       {
         "source": "/cookie-policy",
         "destination": "/cookies/",
-        "permanent": true
+        "statusCode": 301
       },
       {
         "source": "/cookie-policy/",
         "destination": "/cookies/",
-        "permanent": true
+        "statusCode": 301
       },
       {
         "source": "/cookies-policy",
         "destination": "/cookies/",
-        "permanent": true
+        "statusCode": 301
       },
       {
         "source": "/cookies-policy/",
         "destination": "/cookies/",
-        "permanent": true
+        "statusCode": 301
       },
       {
         "source": "/security.txt",
         "destination": "/.well-known/security.txt",
-        "permanent": true
+        "statusCode": 301
       },
       {
         "source": "/process",
         "destination": "/how-we-deliver/",
-        "permanent": true
+        "statusCode": 301
       },
       {
         "source": "/process/",
         "destination": "/how-we-deliver/",
-        "permanent": true
+        "statusCode": 301
       },
       {
         "source": "/services/ai-agents",
         "destination": "/services/ai-agent-development/",
-        "permanent": true
+        "statusCode": 301
       },
       {
         "source": "/services/ai-agents/",
         "destination": "/services/ai-agent-development/",
-        "permanent": true
+        "statusCode": 301
       },
       {
         "source": "/services/erp-development",
         "destination": "/services/erp-solutions/",
-        "permanent": true
+        "statusCode": 301
       },
       {
         "source": "/services/erp-development/",
         "destination": "/services/erp-solutions/",
-        "permanent": true
+        "statusCode": 301
       },
       {
         "source": "/index.html",
         "destination": "/",
-        "permanent": true
+        "statusCode": 301
       },
       {
         "source": "/about.html",
         "destination": "/about/",
-        "permanent": true
+        "statusCode": 301
       },
       {
         "source": "/contact.html",
         "destination": "/contact/",
-        "permanent": true
+        "statusCode": 301
       },
       {
         "source": "/insights.html",
         "destination": "/insights/",
-        "permanent": true
+        "statusCode": 301
       },
       {
         "source": "/services.html",
         "destination": "/services/",
-        "permanent": true
+        "statusCode": 301
       },
       {
         "source": "/services/calling-agent.html",
         "destination": "/services/ai-agent-development/",
-        "permanent": true
+        "statusCode": 301
       },
       {
         "source": "/services/websites.html",
         "destination": "/services/web-development/",
-        "permanent": true
+        "statusCode": 301
       },
       {
         "source": "/services/automation.html",
         "destination": "/services/ai-automation/",
-        "permanent": true
+        "statusCode": 301
+      },
+      {
+        "source": "/services/free-website-audit",
+        "destination": "/free-website-audit/",
+        "statusCode": 301
+      },
+      {
+        "source": "/services/free-website-audit/",
+        "destination": "/free-website-audit/",
+        "statusCode": 301
+      },
+      {
+        "source": "/services/saas-product-development",
+        "destination": "/services/saas-development/",
+        "statusCode": 301
+      },
+      {
+        "source": "/services/saas-product-development/",
+        "destination": "/services/saas-development/",
+        "statusCode": 301
       },
       {
         "source": "/products/ayrochat",
         "destination": "/products/qnvochat/",
-        "permanent": true
+        "statusCode": 301
       },
       {
         "source": "/products/ayrochat/",
         "destination": "/products/qnvochat/",
-        "permanent": true
+        "statusCode": 301
       },
       {
         "source": "/products/ayrolink",
         "destination": "/products/qnvolink/",
-        "permanent": true
+        "statusCode": 301
       },
       {
         "source": "/products/ayrolink/",
         "destination": "/products/qnvolink/",
-        "permanent": true
+        "statusCode": 301
       },
       {
         "source": "/products/ayrovoice",
         "destination": "/products/qnvovoice/",
-        "permanent": true
+        "statusCode": 301
       },
       {
         "source": "/products/ayrovoice/",
         "destination": "/products/qnvovoice/",
-        "permanent": true
+        "statusCode": 301
       }
     ]
   },

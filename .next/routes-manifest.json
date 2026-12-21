@@ -5,209 +5,213 @@
   "basePath": "",
   "redirects": [
     {
-      "source": "/:file((?!\\.well-known(?:/.*)?)(?:[^/]+/)*[^/]+\\.\\w+)/",
-      "destination": "/:file",
-      "internal": true,
-      "missing": [
-        {
-          "type": "header",
-          "key": "x-nextjs-data"
-        }
-      ],
-      "statusCode": 308,
-      "regex": "^(?:/((?!\\.well-known(?:/.*)?)(?:[^/]+/)*[^/]+\\.\\w+))/$"
-    },
-    {
-      "source": "/:notfile((?!\\.well-known(?:/.*)?)(?:[^/]+/)*[^/\\.]+)",
-      "destination": "/:notfile/",
-      "internal": true,
-      "statusCode": 308,
-      "regex": "^(?:/((?!\\.well-known(?:/.*)?)(?:[^/]+/)*[^/\\.]+))$"
-    },
-    {
       "source": "/privacy-policy",
       "destination": "/privacy/",
-      "statusCode": 308,
+      "statusCode": 301,
       "regex": "^(?!/_next)/privacy-policy(?:/)?$"
     },
     {
       "source": "/privacy-policy/",
       "destination": "/privacy/",
-      "statusCode": 308,
+      "statusCode": 301,
       "regex": "^(?!/_next)/privacy-policy/(?:/)?$"
     },
     {
       "source": "/terms-of-use",
       "destination": "/terms/",
-      "statusCode": 308,
+      "statusCode": 301,
       "regex": "^(?!/_next)/terms-of-use(?:/)?$"
     },
     {
       "source": "/terms-of-use/",
       "destination": "/terms/",
-      "statusCode": 308,
+      "statusCode": 301,
       "regex": "^(?!/_next)/terms-of-use/(?:/)?$"
     },
     {
       "source": "/accessibility-statement",
       "destination": "/accessibility/",
-      "statusCode": 308,
+      "statusCode": 301,
       "regex": "^(?!/_next)/accessibility-statement(?:/)?$"
     },
     {
       "source": "/accessibility-statement/",
       "destination": "/accessibility/",
-      "statusCode": 308,
+      "statusCode": 301,
       "regex": "^(?!/_next)/accessibility-statement/(?:/)?$"
     },
     {
       "source": "/cookie-policy",
       "destination": "/cookies/",
-      "statusCode": 308,
+      "statusCode": 301,
       "regex": "^(?!/_next)/cookie-policy(?:/)?$"
     },
     {
       "source": "/cookie-policy/",
       "destination": "/cookies/",
-      "statusCode": 308,
+      "statusCode": 301,
       "regex": "^(?!/_next)/cookie-policy/(?:/)?$"
     },
     {
       "source": "/cookies-policy",
       "destination": "/cookies/",
-      "statusCode": 308,
+      "statusCode": 301,
       "regex": "^(?!/_next)/cookies-policy(?:/)?$"
     },
     {
       "source": "/cookies-policy/",
       "destination": "/cookies/",
-      "statusCode": 308,
+      "statusCode": 301,
       "regex": "^(?!/_next)/cookies-policy/(?:/)?$"
     },
     {
       "source": "/security.txt",
       "destination": "/.well-known/security.txt",
-      "statusCode": 308,
+      "statusCode": 301,
       "regex": "^(?!/_next)/security\\.txt(?:/)?$"
     },
     {
       "source": "/process",
       "destination": "/how-we-deliver/",
-      "statusCode": 308,
+      "statusCode": 301,
       "regex": "^(?!/_next)/process(?:/)?$"
     },
     {
       "source": "/process/",
       "destination": "/how-we-deliver/",
-      "statusCode": 308,
+      "statusCode": 301,
       "regex": "^(?!/_next)/process/(?:/)?$"
     },
     {
       "source": "/services/ai-agents",
       "destination": "/services/ai-agent-development/",
-      "statusCode": 308,
+      "statusCode": 301,
       "regex": "^(?!/_next)/services/ai-agents(?:/)?$"
     },
     {
       "source": "/services/ai-agents/",
       "destination": "/services/ai-agent-development/",
-      "statusCode": 308,
+      "statusCode": 301,
       "regex": "^(?!/_next)/services/ai-agents/(?:/)?$"
     },
     {
       "source": "/services/erp-development",
       "destination": "/services/erp-solutions/",
-      "statusCode": 308,
+      "statusCode": 301,
       "regex": "^(?!/_next)/services/erp-development(?:/)?$"
     },
     {
       "source": "/services/erp-development/",
       "destination": "/services/erp-solutions/",
-      "statusCode": 308,
+      "statusCode": 301,
       "regex": "^(?!/_next)/services/erp-development/(?:/)?$"
     },
     {
       "source": "/index.html",
       "destination": "/",
-      "statusCode": 308,
+      "statusCode": 301,
       "regex": "^(?!/_next)/index\\.html(?:/)?$"
     },
     {
       "source": "/about.html",
       "destination": "/about/",
-      "statusCode": 308,
+      "statusCode": 301,
       "regex": "^(?!/_next)/about\\.html(?:/)?$"
     },
     {
       "source": "/contact.html",
       "destination": "/contact/",
-      "statusCode": 308,
+      "statusCode": 301,
       "regex": "^(?!/_next)/contact\\.html(?:/)?$"
     },
     {
       "source": "/insights.html",
       "destination": "/insights/",
-      "statusCode": 308,
+      "statusCode": 301,
       "regex": "^(?!/_next)/insights\\.html(?:/)?$"
     },
     {
       "source": "/services.html",
       "destination": "/services/",
-      "statusCode": 308,
+      "statusCode": 301,
       "regex": "^(?!/_next)/services\\.html(?:/)?$"
     },
     {
       "source": "/services/calling-agent.html",
       "destination": "/services/ai-agent-development/",
-      "statusCode": 308,
+      "statusCode": 301,
       "regex": "^(?!/_next)/services/calling-agent\\.html(?:/)?$"
     },
     {
       "source": "/services/websites.html",
       "destination": "/services/web-development/",
-      "statusCode": 308,
+      "statusCode": 301,
       "regex": "^(?!/_next)/services/websites\\.html(?:/)?$"
     },
     {
       "source": "/services/automation.html",
       "destination": "/services/ai-automation/",
-      "statusCode": 308,
+      "statusCode": 301,
       "regex": "^(?!/_next)/services/automation\\.html(?:/)?$"
+    },
+    {
+      "source": "/services/free-website-audit",
+      "destination": "/free-website-audit/",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/services/free-website-audit(?:/)?$"
+    },
+    {
+      "source": "/services/free-website-audit/",
+      "destination": "/free-website-audit/",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/services/free-website-audit/(?:/)?$"
+    },
+    {
+      "source": "/services/saas-product-development",
+      "destination": "/services/saas-development/",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/services/saas-product-development(?:/)?$"
+    },
+    {
+      "source": "/services/saas-product-development/",
+      "destination": "/services/saas-development/",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/services/saas-product-development/(?:/)?$"
     },
     {
       "source": "/products/ayrochat",
       "destination": "/products/qnvochat/",
-      "statusCode": 308,
+      "statusCode": 301,
       "regex": "^(?!/_next)/products/ayrochat(?:/)?$"
     },
     {
       "source": "/products/ayrochat/",
       "destination": "/products/qnvochat/",
-      "statusCode": 308,
+      "statusCode": 301,
       "regex": "^(?!/_next)/products/ayrochat/(?:/)?$"
     },
     {
       "source": "/products/ayrolink",
       "destination": "/products/qnvolink/",
-      "statusCode": 308,
+      "statusCode": 301,
       "regex": "^(?!/_next)/products/ayrolink(?:/)?$"
     },
     {
       "source": "/products/ayrolink/",
       "destination": "/products/qnvolink/",
-      "statusCode": 308,
+      "statusCode": 301,
       "regex": "^(?!/_next)/products/ayrolink/(?:/)?$"
     },
     {
       "source": "/products/ayrovoice",
       "destination": "/products/qnvovoice/",
-      "statusCode": 308,
+      "statusCode": 301,
       "regex": "^(?!/_next)/products/ayrovoice(?:/)?$"
     },
     {
       "source": "/products/ayrovoice/",
       "destination": "/products/qnvovoice/",
-      "statusCode": 308,
+      "statusCode": 301,
       "regex": "^(?!/_next)/products/ayrovoice/(?:/)?$"
     }
   ],
