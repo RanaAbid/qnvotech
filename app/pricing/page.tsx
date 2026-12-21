@@ -180,6 +180,14 @@ export default function PricingPage() {
                           <>
                             <span aria-hidden="true"> · </span>
                             <TextLink href="/insights/ai-agent-development-cost/">AI agent development cost</TextLink>
+                            <span aria-hidden="true"> · </span>
+                            <TextLink href="/insights/ai-security-cost/">AI security cost</TextLink>
+                          </>
+                        ) : null}
+                        {line.id === "saas-development" ? (
+                          <>
+                            <span aria-hidden="true"> · </span>
+                            <TextLink href="/insights/saas-development-cost/">SaaS development cost</TextLink>
                           </>
                         ) : null}
                       </p>

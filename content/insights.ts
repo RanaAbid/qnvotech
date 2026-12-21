@@ -46,6 +46,302 @@ export type Insight = {
 
 export const insights: Insight[] = [
   {
+    slug: "ai-security-cost",
+    title: "AI Security Cost in 2026: What Securing an AI Agent Really Costs",
+    seoTitle: "AI Security Cost in 2026 | QNVO Technologies",
+    description:
+      "What does AI security cost in 2026? Published QNVO starter pricing — AI Discovery $50, Agent Build $200, Operate $100/mo, SEO Audit $50 — and what actually drives the price.",
+    focusKeyword: "AI security cost",
+    publishedAt: "2026-12-22",
+    draft: false,
+    relatedServiceSlug: "ai-security-agents",
+    relatedServiceLabel: "AI security agents",
+    serviceLinkLabel: "AI security cost",
+    intro: [
+      "AI agents that can read your data, call tools, and act on behalf of users are powerful — and exactly the kind of system that needs security designed in, not bolted on. Prompt injection, data leakage, excessive permissions and unmonitored tool use are the failures we see most, and most of them are preventable with scoped permissions, input/output controls, and logging.",
+      "This guide explains how QNVO Technologies prices AI agent and AI security work, what each stage covers, and which factors move the cost.",
+    ],
+    introBullets: [
+      "AI Discovery — **$50**",
+      "Agent Build — **$200**",
+      "Operate — **$100/mo**",
+    ],
+    sections: [
+      {
+        heading: "QNVO AI agent and security cost (published)",
+        paragraphs: [
+          "These are published starter prices from /pricing/. Larger or multi-agent systems are quoted in writing after Discovery.",
+          "Founding offer: our first 3 clients get 40% off one service in exchange for a testimonial, a Clutch review, and case-study/logo permission. Published prices stay as listed; any discount is confirmed in the written quote.",
+        ],
+        table: {
+          headers: ["Stage", "Price", "What it covers"],
+          rows: [
+            [
+              "AI Discovery",
+              "$50",
+              "Use-case scoping, data/tool inventory, written scope and fixed quote",
+            ],
+            [
+              "Agent Build",
+              "$200",
+              "One scoped agent with guardrails: scoped permissions, prompt-injection defenses, logging",
+            ],
+            [
+              "Operate",
+              "$100/mo",
+              "Monitoring, log review, prompt/model updates, small improvements",
+            ],
+            [
+              "SEO Audit",
+              "$50",
+              "Technical audit of your public site — often the first place AI crawlers and attackers look",
+            ],
+            [
+              "SEO Fix",
+              "$250",
+              "Fixing the audit findings",
+            ],
+            [
+              "SEO Monitor",
+              "$100/mo",
+              "Ongoing monitoring for regressions and new issues",
+            ],
+          ],
+        },
+      },
+      {
+        heading: "What each stage is for",
+        paragraphs: [
+          "Pick the stage by the risk you need to control now — not by a feature wishlist.",
+        ],
+        bullets: [
+          "**Discovery ($50)** maps what the agent may touch: which data, which tools, which users. Most AI security failures start with permissions nobody wrote down. Discovery writes them down and produces a fixed quote.",
+          "**Agent Build ($200)** delivers one scoped agent with security controls from day one: least-privilege tool access, separation of instructions from untrusted content, output checks, rate limits, and audit logging of every action.",
+          "**Operate ($100/mo)** is where security stays real: reviewing logs, watching for abuse patterns, updating prompts and models, and tightening controls as usage grows. An unmonitored agent drifts; a monitored one improves.",
+        ],
+      },
+      {
+        heading: "What changes an AI security cost",
+        paragraphs: [
+          "The starter price holds while the agent stays bounded. Cost moves when any of these grow:",
+        ],
+        bullets: [
+          "**Tool access** — an agent that only answers questions is cheaper to secure than one that sends email, edits records, or moves money.",
+          "**Data sensitivity** — customer records, health or financial data raise the bar for access control and logging.",
+          "**Number of integrations** — every connected system is another permission boundary to design and test.",
+          "**Human approval steps** — requiring a person to confirm sensitive actions adds workflow design, and is usually worth it.",
+          "**Compliance needs** — audit trails, data-retention rules and regional requirements add scope.",
+          "**Existing exposure** — if your public website leaks data or lacks basic hardening, that gets fixed first; our $50 SEO/technical audit surfaces it.",
+        ],
+      },
+      {
+        heading: "What the starter prices do not include",
+        paragraphs: [
+          "Model/API usage fees, third-party tool subscriptions, and your hosting are billed to your own accounts. A formal penetration test or compliance certification, if you need one, is a separate specialist engagement — we will say so plainly rather than pretend a starter package covers it.",
+        ],
+      },
+      {
+        heading: "When a free website audit is the right first step",
+        paragraphs: [
+          "Before adding AI to a business, it is worth knowing your current exposure. Our [free website audit](/free-website-audit/) checks the public surface AI crawlers, competitors and attackers see first — and tells you whether an agent build or basic hardening should come first.",
+        ],
+      },
+      {
+        heading: "How to brief an AI security engagement",
+        paragraphs: [
+          "Discovery turns rough answers into a written scope with permissions spelled out.",
+        ],
+        numbered: [
+          "What should the agent do, in one sentence?",
+          "What data and tools may it access — and what must it never touch?",
+          "Which actions need human approval?",
+          "Who are the users: staff, customers, or the public?",
+          "How will you know if it misbehaves — what logging do you need?",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How much does it cost to build a secure AI agent?",
+        answer:
+          "At QNVO, a scoped agent build is $200 after a $50 Discovery, with Operate at $100/mo for monitoring and updates. Larger systems are quoted in writing after Discovery.",
+      },
+      {
+        question: "What is prompt injection, and do you defend against it?",
+        answer:
+          "Prompt injection is untrusted content (a web page, document or user message) trying to override the agent's instructions. We separate instructions from data, scope tool permissions, and check outputs before actions execute.",
+      },
+      {
+        question: "Can you secure an agent someone else built?",
+        answer:
+          "Yes — Discovery starts with an inventory of its data, tools and permissions, then we quote the hardening work in writing.",
+      },
+      {
+        question: "Do I need the SEO audit too?",
+        answer:
+          "Only if your public website is part of the picture. It is a separate $50 audit; we will recommend it only when the findings would change the plan.",
+      },
+      {
+        question: "What does Operate actually do each month?",
+        answer:
+          "Log review, abuse-pattern checks, prompt/model updates, and small control improvements — reported to you, not silent.",
+      },
+    ],
+    outro: {
+      heading: "Start with Discovery or the free audit",
+      paragraphs: [
+        "Book a free 15-minute scoping call on /book-consultation/, or start with the [free website audit](/free-website-audit/) to see your current exposure. Either way, permissions and price are written down before anything is built.",
+        "Compare the published tiers on /pricing/, read [AI security agents](/services/ai-security-agents/), or see related guides for [AI agent development cost](/insights/ai-agent-development-cost/) and [technical SEO audit cost](/insights/technical-seo-audit-cost/). Questions can go to [contact](/contact/) or info@qnvotech.com.",
+      ],
+    },
+    leadCta: {
+      href: "/book-consultation/",
+      label: "Book a free scoping call",
+      body: "A short conversation about the agent job, permissions, and whether Discovery or a free website audit is the right next step. A message is not a quote.",
+    },
+  },
+  {
+    slug: "saas-development-cost",
+    title: "SaaS Development Cost in 2026: What an MVP Really Costs",
+    seoTitle: "SaaS Development Cost in 2026 | QNVO Technologies",
+    description:
+      "What does it cost to build a SaaS product in 2026? Published QNVO starter pricing — Discovery $50, MVP Build from $500, Maintenance $100/mo — plus the factors that move the price.",
+    focusKeyword: "SaaS development cost",
+    publishedAt: "2026-12-22",
+    draft: false,
+    relatedServiceSlug: "saas-development",
+    relatedServiceLabel: "SaaS development",
+    serviceLinkLabel: "SaaS development cost",
+    intro: [
+      "The honest answer to \"what does a SaaS product cost?\" is: it depends on scope, and anyone who quotes a fixed number without seeing your scope is guessing. A SaaS MVP is not one thing. A single-role dashboard with email login is a different build from a multi-tenant platform with billing, roles, and integrations.",
+      "This guide explains how QNVO Technologies prices SaaS work, what each stage covers, and which decisions move the cost up or down — so you can brief a build with a written scope instead of an open-ended hourly meter.",
+    ],
+    introBullets: [
+      "Discovery — **$50**",
+      "MVP Build — **from $500**",
+      "Maintenance — **$100/mo**",
+    ],
+    sections: [
+      {
+        heading: "QNVO SaaS cost (published)",
+        paragraphs: [
+          "These are published starter prices from /pricing/. The final MVP price is confirmed in writing after Discovery, before any build starts.",
+          "Founding offer: our first 3 clients get 40% off one service in exchange for a testimonial, a Clutch review, and case-study/logo permission. Published prices stay as listed; any discount is confirmed in the written quote.",
+        ],
+        table: {
+          headers: ["Stage", "Price", "What it covers"],
+          rows: [
+            [
+              "Discovery",
+              "$50",
+              "Scoping session, feature list, written scope and fixed quote for the MVP build",
+            ],
+            [
+              "MVP Build",
+              "from $500",
+              "Working first version: core screens, login, database, deployment",
+            ],
+            [
+              "Maintenance",
+              "$100/mo",
+              "Fixes, small improvements, updates and monitoring after launch",
+            ],
+          ],
+        },
+      },
+      {
+        heading: "What each stage is for",
+        paragraphs: [
+          "Pick the stage by the job you need right now — not by a feature wishlist.",
+        ],
+        bullets: [
+          "**Discovery ($50)** exists so nobody builds the wrong thing. You get a feature list split into \"must have for launch\" and \"later\", a data model sketch, and a fixed MVP quote. If you decide not to build with us, the scope document is still yours.",
+          "**MVP Build (from $500)** is the smallest version real users can sign up for and use: authentication, your core workflow, a database, and deployment on your domain. It is deliberately not everything — it is the version that proves people want the product.",
+          "**Maintenance ($100/mo)** keeps the product healthy after launch: bug fixes, dependency updates, small feature additions, and monitoring. SaaS products are never \"done\"; this is the predictable way to budget for that.",
+        ],
+      },
+      {
+        heading: "What changes a SaaS development cost",
+        paragraphs: [
+          "The starter price holds while the scope stays tight. Cost moves when any of these grow:",
+        ],
+        bullets: [
+          "**User roles and permissions** — one user type is simple; admin/manager/member roles with different access add real work.",
+          "**Multi-tenancy** — one shared database with tenant separation vs. isolated data per customer changes the architecture.",
+          "**Billing** — subscriptions, trials, invoices and payment-provider integration are a project inside the project.",
+          "**Integrations** — every third-party API (payments, email, CRM, AI) adds build and testing time.",
+          "**Admin panel** — managing users, plans and content usually needs its own screens.",
+          "**Design depth** — a clean functional UI costs less than a fully custom branded product experience.",
+          "**Data migration** — importing existing users or records from spreadsheets or another system.",
+        ],
+      },
+      {
+        heading: "What the starter prices do not include",
+        paragraphs: [
+          "Third-party costs are yours and stay in your name: domain, hosting, payment-provider fees, email sending, and any paid APIs. Large custom features discovered after Discovery are quoted separately in writing before work starts — never added silently to an invoice.",
+        ],
+      },
+      {
+        heading: "When a free website audit is the right first step",
+        paragraphs: [
+          "If you already have a website or an early product and are not sure whether to rebuild or extend it, start with our [free website audit](/free-website-audit/). It tells you what is working, what is slowing you down, and whether an MVP build is even the right next step.",
+        ],
+      },
+      {
+        heading: "How to brief a SaaS build",
+        paragraphs: [
+          "Bring rough answers; Discovery turns them into a written scope.",
+        ],
+        numbered: [
+          "Who is the user, and what is the one job the product does for them?",
+          "What must version one do — and what can wait?",
+          "Do users pay? Subscription, one-time, or free first?",
+          "Any existing data, users, or systems to connect?",
+          "What does success look like in the first 90 days?",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How much does it cost to build a SaaS MVP?",
+        answer:
+          "At QNVO, MVP builds start from $500 after a $50 Discovery that produces a written scope and fixed quote. The final price depends on roles, billing, integrations and design depth.",
+      },
+      {
+        question: "Why charge for Discovery?",
+        answer:
+          "Because a fixed quote without scope is a guess. Discovery gives you a feature list, data model and fixed MVP price in writing — useful even if you build elsewhere.",
+      },
+      {
+        question: "What does maintenance cover?",
+        answer:
+          "$100/mo covers fixes, updates, monitoring and small improvements. Larger features are scoped and quoted separately.",
+      },
+      {
+        question: "Can I start with only the MVP and add billing later?",
+        answer:
+          "Yes. Many products launch free or with manual payments first, then add subscriptions once demand is proven. We will flag in Discovery what that decision costs later.",
+      },
+      {
+        question: "Do I own the code and data?",
+        answer:
+          "Yes. The code, database and accounts are set up in your name, not locked to us.",
+      },
+    ],
+    outro: {
+      heading: "Start with Discovery or the free audit",
+      paragraphs: [
+        "Book a free 15-minute scoping call on /book-consultation/, or start with the [free website audit](/free-website-audit/) if you already have something live. Either way, you get a written scope before you commit to a build.",
+        "Compare the published tiers on /pricing/, read [SaaS development](/services/saas-development/), or see related guides for [Next.js website cost](/insights/nextjs-cost/) and [ERP cost](/insights/erp-cost/). Questions can go to [contact](/contact/) or info@qnvotech.com.",
+      ],
+    },
+    leadCta: {
+      href: "/book-consultation/",
+      label: "Book a free scoping call",
+      body: "A short conversation about the subscriber, the first workflow, and whether Discovery or a free website audit is the right next step. A message is not a quote.",
+    },
+  },
+  {
     slug: "nextjs-cost",
     title: "Next.js Website Cost: What a Scoped Build Costs",
     seoTitle: "Next.js Website Cost in 2026 | QNVO Technologies",

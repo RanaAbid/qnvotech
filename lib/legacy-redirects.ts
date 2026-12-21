@@ -105,6 +105,8 @@ const productHtmlSlugs = [
 ] as const;
 
 const insightHtmlSlugs = [
+  "ai-security-cost",
+  "saas-development-cost",
   "nextjs-cost",
   "erp-cost",
   "ai-agent-development-cost",

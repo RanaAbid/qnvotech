@@ -1,0 +1,23 @@
+---
+description: Mandatory project-wide development standards
+alwaysApply: true
+---
+
+# Mandatory Project Rules
+
+Before every task, review and follow all applicable project rules and relevant files. Never skip these standards.
+
+- Tailwind CSS first for all new designs and styling changes; custom CSS only when strictly necessary.
+- Write clean, reusable, scalable, secure, and optimized code.
+- Follow OWASP security and modern development best practices.
+- Ensure pixel-perfect, mobile-first responsiveness across all screen sizes.
+- Optimize performance, Core Web Vitals, assets, and bundle size.
+- Implement SEO, semantic HTML, structured data, and Agentic Web readiness.
+- Ensure WCAG 2.2 AA accessibility and cross-browser compatibility.
+- Use smooth, lightweight, purposeful animations.
+- Preserve existing architecture and design consistency.
+- Integrate new pages into relevant routes, navigation, and internal links.
+- Minimize dependencies, duplication, and unnecessary complexity.
+- Validate functionality, security, responsiveness, linting, types, and production builds.
+
+Before completing any task, verify compliance with all applicable rules, fix violations, and report any unresolved issues.
