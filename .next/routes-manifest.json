@@ -107,6 +107,54 @@
       "regex": "^(?!/_next)/services/erp-development/(?:/)?$"
     },
     {
+      "source": "/services/ai-automation-services",
+      "destination": "/services/ai-automation/",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/services/ai-automation-services(?:/)?$"
+    },
+    {
+      "source": "/services/ai-automation-services/",
+      "destination": "/services/ai-automation/",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/services/ai-automation-services/(?:/)?$"
+    },
+    {
+      "source": "/services/web-development-services",
+      "destination": "/services/web-development/",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/services/web-development-services(?:/)?$"
+    },
+    {
+      "source": "/services/web-development-services/",
+      "destination": "/services/web-development/",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/services/web-development-services/(?:/)?$"
+    },
+    {
+      "source": "/services/custom-software-development",
+      "destination": "/services/enterprise-software-development/",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/services/custom-software-development(?:/)?$"
+    },
+    {
+      "source": "/services/custom-software-development/",
+      "destination": "/services/enterprise-software-development/",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/services/custom-software-development/(?:/)?$"
+    },
+    {
+      "source": "/services/technical-seo-audit",
+      "destination": "/services/technical-seo/",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/services/technical-seo-audit(?:/)?$"
+    },
+    {
+      "source": "/services/technical-seo-audit/",
+      "destination": "/services/technical-seo/",
+      "statusCode": 301,
+      "regex": "^(?!/_next)/services/technical-seo-audit/(?:/)?$"
+    },
+    {
       "source": "/index.html",
       "destination": "/",
       "statusCode": 301,
@@ -431,11 +479,11 @@
       "regex": "^/logo(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
     },
     {
-      "source": "/videos/:path*",
+      "source": "/videos/:path*.mp4",
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=86400, stale-while-revalidate=604800"
+          "value": "public, max-age=31536000"
         },
         {
           "key": "X-Content-Type-Options",
@@ -470,7 +518,49 @@
           "value": "max-age=31536000; includeSubDomains"
         }
       ],
-      "regex": "^/videos(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+      "regex": "^/videos(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?\\.mp4(?:/)?$"
+    },
+    {
+      "source": "/videos/:path*.vtt",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Cross-Origin-Resource-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(self), fullscreen=(self), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(self), publickey-credentials-get=(), screen-wake-lock=(), usb=(), web-share=(), interest-cohort=()"
+        },
+        {
+          "key": "X-DNS-Prefetch-Control",
+          "value": "on"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains"
+        }
+      ],
+      "regex": "^/videos(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?\\.vtt(?:/)?$"
     },
     {
       "source": "/icons/:path*",

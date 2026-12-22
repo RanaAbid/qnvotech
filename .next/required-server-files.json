@@ -378,6 +378,46 @@
         "statusCode": 301
       },
       {
+        "source": "/services/ai-automation-services",
+        "destination": "/services/ai-automation/",
+        "statusCode": 301
+      },
+      {
+        "source": "/services/ai-automation-services/",
+        "destination": "/services/ai-automation/",
+        "statusCode": 301
+      },
+      {
+        "source": "/services/web-development-services",
+        "destination": "/services/web-development/",
+        "statusCode": 301
+      },
+      {
+        "source": "/services/web-development-services/",
+        "destination": "/services/web-development/",
+        "statusCode": 301
+      },
+      {
+        "source": "/services/custom-software-development",
+        "destination": "/services/enterprise-software-development/",
+        "statusCode": 301
+      },
+      {
+        "source": "/services/custom-software-development/",
+        "destination": "/services/enterprise-software-development/",
+        "statusCode": 301
+      },
+      {
+        "source": "/services/technical-seo-audit",
+        "destination": "/services/technical-seo/",
+        "statusCode": 301
+      },
+      {
+        "source": "/services/technical-seo-audit/",
+        "destination": "/services/technical-seo/",
+        "statusCode": 301
+      },
+      {
         "source": "/index.html",
         "destination": "/",
         "statusCode": 301
