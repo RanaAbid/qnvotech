@@ -345,6 +345,33 @@ export function pricingLineForServiceSlug(slug: string): PricingLine | undefined
   return pricingLines.find((line) => line.href === `/services/${slug}/`);
 }
 
+/** Public starting-price labels for service pages. Amounts still come from the first published tier. */
+const startingPriceLabels: Record<string, string> = {
+  "ai-agents": "AI Discovery",
+  "web-development": "Landing page",
+  "technical-seo": "SEO Audit",
+  "erp-solutions": "ERP as a Service",
+  "saas-development": "SaaS Discovery",
+};
+
+export type StartingOffer = {
+  label: string;
+  priceUsd: number;
+  priceLabel: string;
+  billing: PricingTier["billing"];
+};
+
+export function startingOfferForLine(line: PricingLine | undefined): StartingOffer | undefined {
+  const tier = line?.tiers[0];
+  if (!line || !tier || !Number.isFinite(tier.priceUsd) || tier.priceUsd <= 0) return undefined;
+  return {
+    label: startingPriceLabels[line.id] ?? tier.name,
+    priceUsd: tier.priceUsd,
+    priceLabel: tier.priceLabel.replace(/ \/ month$/, ""),
+    billing: tier.billing,
+  };
+}
+
 export const auditFaqs = [
   {
     question: "What does the free website audit cover?",

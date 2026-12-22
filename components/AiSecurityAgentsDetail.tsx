@@ -5,6 +5,7 @@ import { FaqList } from "@/components/FaqList";
 import { FaqStructuredData, StructuredData } from "@/components/JsonLd";
 import { Reveal } from "@/components/Motion";
 import { ServiceCard } from "@/components/ServiceCard";
+import { ServiceEngageBand } from "@/components/ServiceEngageBand";
 import { Container } from "@/components/ui";
 import {
   aiSecurityFit,
@@ -124,6 +125,8 @@ export function AiSecurityAgentsDetail({
         </Container>
       </section>
 
+      <ServiceEngageBand placement="top" pricing={pricing} tiersHref="#pricing" />
+
       <section className="asa-section" aria-labelledby="asa-problem-heading">
         <Container>
           <Reveal>
@@ -200,7 +203,7 @@ export function AiSecurityAgentsDetail({
         </Container>
       </section>
 
-      <section className="asa-section" aria-labelledby="asa-how-heading">
+      <section id="pricing" className="asa-section" aria-labelledby="asa-how-heading">
         <Container>
           <Reveal>
             <p className="asa-section-kicker">How it works</p>
@@ -286,6 +289,8 @@ export function AiSecurityAgentsDetail({
           </div>
         </Container>
       </section>
+
+      <ServiceEngageBand placement="bottom" pricing={pricing} tiersHref="#pricing" />
 
       <Cta
         title="Scope a bounded security-agent job"

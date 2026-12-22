@@ -6,9 +6,10 @@ import { FaqList } from "@/components/FaqList";
 import { FaqStructuredData, StructuredData } from "@/components/JsonLd";
 import { Reveal } from "@/components/Motion";
 import { ServiceCard } from "@/components/ServiceCard";
+import { ServiceEngageBand } from "@/components/ServiceEngageBand";
 import { Container, InsightProse, TextLink } from "@/components/ui";
 import type { Insight } from "@/content/insights";
-import { pricingLineById } from "@/content/leads";
+import { pricingLineById, startingOfferForLine } from "@/content/leads";
 import type { Service } from "@/lib/data";
 import { serviceGroups, servicesForGroup } from "@/lib/data";
 import { breadcrumbNode, serviceNode } from "@/lib/seo";
@@ -58,6 +59,8 @@ export function ServiceDetail({
 }) {
   const group = groupForService(service, catalog);
   const pricing = service.pricingLineId ? pricingLineById(service.pricingLineId) : undefined;
+  const startingOffer = startingOfferForLine(pricing);
+  const tiersHref = pricing ? "#pricing" : undefined;
   const contentSections = service.contentSections ?? [];
   const sections = [
     ...(pricing ? [{ id: "pricing", label: "Pricing" }] : []),
@@ -93,18 +96,20 @@ export function ServiceDetail({
                   Discuss this service
                   <ArrowIcon />
                 </Link>
-                <Link href="/services/" className="btn btn-white">
-                  All services
+                <Link href="/free-website-audit/" className="btn btn-white">
+                  Free website audit
                   <ArrowIcon />
                 </Link>
               </div>
-              {pricing ? (
+              {startingOffer ? (
                 <p className="svc-detail-price anim-copy">
                   <strong>
-                    From {pricing.tiers[0]?.priceLabel.replace(/ \/ month$/, "")}
-                    {pricing.tiers[0]?.billing === "month" ? "/mo" : ""}
+                    Starting at ${startingOffer.priceUsd}
+                    {startingOffer.billing === "month" ? "/mo" : ""}
                   </strong>
-                  <span>Published tiers below — final price depends on scope agreed in writing.</span>
+                  <span>
+                    {startingOffer.label}. Published tiers below — final price depends on scope agreed in writing.
+                  </span>
                 </p>
               ) : null}
               <nav className="svc-detail-jump" aria-label="On this page">
@@ -132,11 +137,11 @@ export function ServiceDetail({
                   <span>Tools that can be discussed</span>
                 </li>
               </ul>
-              {pricing ? (
+              {startingOffer && pricing ? (
                 <p className="svc-detail-panel-price">
                   <strong>
-                    From {pricing.tiers[0]?.priceLabel.replace(/ \/ month$/, "")}
-                    {pricing.tiers[0]?.billing === "month" ? "/mo" : ""}
+                    Starting at ${startingOffer.priceUsd}
+                    {startingOffer.billing === "month" ? "/mo" : ""}
                   </strong>
                   <span>{pricing.tiers.map((tier) => `${tier.name} ${tier.priceLabel}`).join(" · ")}</span>
                 </p>
@@ -155,6 +160,8 @@ export function ServiceDetail({
           </div>
         </Container>
       </div>
+
+      <ServiceEngageBand placement="top" pricing={pricing} tiersHref={tiersHref} />
 
       {pricing ? (
         <section id="pricing" className="svc-detail-pricing" aria-labelledby="svc-pricing-heading">
@@ -474,6 +481,8 @@ export function ServiceDetail({
           </Reveal>
         </Container>
       </section>
+
+      <ServiceEngageBand placement="bottom" pricing={pricing} tiersHref={tiersHref} />
 
       <Cta
         title={`Talk about ${service.title}`}

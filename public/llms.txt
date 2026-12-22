@@ -44,20 +44,22 @@ Expanded summary for AI systems: [llms-full.txt](https://qnvotech.com/llms-full.
 
 ## Service pages
 
+Each service page links to the free website audit. A starting price is shown only where a published USD tier exists.
+
 - [Enterprise software](https://qnvotech.com/services/enterprise-software-development/): Custom systems for a defined workflow.
-- [AI agent development](https://qnvotech.com/services/ai-agent-development/): Bounded tasks with approved data and human review.
-- [AI security agents](https://qnvotech.com/services/ai-security-agents/): Alert triage, investigation summaries and compliance evidence drafts — with human review. Discovery $50 / Build $200 / Operate $100/mo.
+- [AI agent development](https://qnvotech.com/services/ai-agent-development/): Bounded tasks with approved data and human review. AI Discovery $50 / Build $200 / Operate $100/mo.
+- [AI security agents](https://qnvotech.com/services/ai-security-agents/): Alert triage, investigation summaries and compliance evidence drafts — with human review. AI Discovery $50 / Build $200 / Operate $100/mo.
 - [AI automation](https://qnvotech.com/services/ai-automation/): Documented steps and system hand-offs. No savings guarantee.
 - [AI and machine learning](https://qnvotech.com/services/ai-machine-learning/): Defined prediction or classification tasks with evaluation data.
 - [Custom ERP development services](https://qnvotech.com/services/erp-solutions/): ERP as a Service $80, ERP as a Product $200, Custom ERP Solutions $500, Maintenance $100/mo. No vendor partnership is claimed.
 - [Ecommerce development](https://qnvotech.com/services/ecommerce-development/): Catalogue and purchasing flow. No revenue claim.
-- [Web development](https://qnvotech.com/services/web-development/): Business websites with server-rendered content.
+- [Web development](https://qnvotech.com/services/web-development/): Business websites with server-rendered content. Landing page $50 / Marketing site $150 / Product UI $300.
 - [Shopify development](https://qnvotech.com/services/shopify-development/): Storefronts, themes and app connections.
 - [WordPress development](https://qnvotech.com/services/wordpress-development/): WordPress and WooCommerce with editor handover.
 - [Wix development](https://qnvotech.com/services/wix-development/): Structured Wix sites with forms and editor handover.
 - [Mobile app development](https://qnvotech.com/services/mobile-app-development/): Apps with a defined user task and release constraints.
 - [UI and UX design](https://qnvotech.com/services/ui-ux-design/): Interface structure and UI design without vanity awards.
-- [SaaS development](https://qnvotech.com/services/saas-development/): Multi-tenant product work named in a written scope. MVP Discovery $50 / SaaS MVP Build from $500 / Maintenance $100/mo.
+- [SaaS development](https://qnvotech.com/services/saas-development/): Multi-tenant product work named in a written scope. SaaS Discovery $50 / SaaS MVP Build from $500 / Maintenance $100/mo.
 - [API development and integration](https://qnvotech.com/services/api-development-integration/): HTTP APIs and system connections you authorize.
 - [Database management](https://qnvotech.com/services/database-management/): Design, performance review and operational hygiene.
 - [IoT solutions](https://qnvotech.com/services/iot-solutions/): Connected device workflows with security constraints.
@@ -66,7 +68,7 @@ Expanded summary for AI systems: [llms-full.txt](https://qnvotech.com/llms-full.
 - [Website security and optimization](https://qnvotech.com/services/website-security-optimization/): Authorized review of headers, forms, dependencies and page weight.
 - [Data backup and protection](https://qnvotech.com/services/data-backup-protection/): Retention and recovery planning without zero-loss claims.
 - [IT helpdesk and support](https://qnvotech.com/services/it-helpdesk-support/): Named coverage for systems you operate — not invented 24/7 claims.
-- [Technical SEO](https://qnvotech.com/services/technical-seo/): Crawl, metadata, structured data and speed. No ranking guarantee.
+- [Technical SEO](https://qnvotech.com/services/technical-seo/): Crawl, metadata, structured data and speed. SEO Audit $50 / Fix pass $250 / Monitor $100/mo. No ranking guarantee.
 - [Digital marketing](https://qnvotech.com/services/digital-marketing/): Campaign setup you authorize — without guaranteed leads or rankings.
 
 ## Industry pages

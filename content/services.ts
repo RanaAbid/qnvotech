@@ -204,7 +204,7 @@ const coreServiceCatalog: Service[] = [
     card: "AI security agents that triage alerts, draft investigation notes and prepare compliance evidence — then wait for a person to review.",
     seoTitle: "AI Security Agents for Business | QNVO Technologies",
     metaDescription:
-      "AI security agents for small and mid-size businesses: alert triage, threat investigation, and compliance evidence drafting — with human review.",
+      "AI security agents for SMBs: alert triage, investigation drafts and compliance evidence, with human review. Discovery from $50.",
     description:
       "AI security agents for bounded alert triage, investigation summaries and compliance evidence drafting, with human review before any action. QNVO Technologies — worldwide.",
     h1: "AI Security Agent Services",
@@ -542,7 +542,7 @@ const coreServiceCatalog: Service[] = [
     card: "Business web development company services for server-rendered websites with clear navigation, accessibility and page speed.",
     seoTitle: "Web Development Company for Businesses | QNVO Technologies",
     metaDescription:
-      "Web development company services for business websites — SEO-friendly structure, accessibility and speed. Built for organizations worldwide.",
+      "Web development company for business websites — SEO-friendly structure, accessibility and speed. Landing page from $50.",
     description:
       "Web development for business sites with SEO-friendly structure, accessibility and speed. QNVO Technologies — worldwide delivery.",
     h1: "Web Development Company for Businesses",
@@ -627,7 +627,7 @@ const coreServiceCatalog: Service[] = [
     card: "Technical SEO for Google and search engines: crawl, metadata, structured data, internal links and page speed. Rankings are not guaranteed.",
     seoTitle: "Technical SEO Services for Google | QNVO Technologies",
     metaDescription:
-      "Technical SEO services for Google crawlability, metadata, structured data, internal links and page speed. No ranking guarantee.",
+      "Technical SEO for Google crawlability, metadata, structured data, links and speed. Audit from $50. No ranking guarantee.",
     description:
       "Technical SEO for Google crawlability, metadata, structured data, links and speed. QNVO Technologies — no ranking guarantees.",
     h1: "Technical SEO Services for Google",
