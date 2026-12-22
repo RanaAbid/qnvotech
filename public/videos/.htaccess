@@ -1,0 +1,12 @@
+# LiteSpeed/Apache often serves /videos/* outside Next.js.
+# MP4: long cache. VTT: revalidate so caption edits are not stuck.
+# Do not disable Range — video seeking depends on byte-range requests.
+<IfModule mod_headers.c>
+  <FilesMatch "\.mp4$">
+    Header set Cache-Control "public, max-age=31536000"
+  </FilesMatch>
+  <FilesMatch "\.vtt$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+    Header set Content-Type "text/vtt; charset=utf-8"
+  </FilesMatch>
+</IfModule>

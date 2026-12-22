@@ -6,7 +6,7 @@ import { legalPagesIndexable } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "Privacy Policy | QNVO Technologies",
   description:
-    "How QNVO Technologies handles website enquiries, cookies, analytics, processors, retention and your privacy rights.",
+    "How QNVO Technologies handles website enquiries, cookies, analytics consent, processors, data retention and your privacy rights on qnvotech.com.",
   path: "/privacy/",
   index: legalPagesIndexable,
 });

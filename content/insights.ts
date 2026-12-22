@@ -50,7 +50,7 @@ export const insights: Insight[] = [
     title: "AI Security Cost in 2026: What Securing an AI Agent Really Costs",
     seoTitle: "AI Security Cost in 2026 | QNVO Technologies",
     description:
-      "What does AI security cost in 2026? Published QNVO starter pricing — AI Discovery $50, Agent Build $200, Operate $100/mo, SEO Audit $50 — and what actually drives the price.",
+      "AI security cost in 2026: QNVO AI Discovery $50, Agent Build $200, Operate $100/mo, SEO Audit $50, and what drives the price.",
     focusKeyword: "AI security cost",
     publishedAt: "2026-12-22",
     draft: false,
@@ -205,7 +205,7 @@ export const insights: Insight[] = [
     title: "SaaS Development Cost in 2026: What an MVP Really Costs",
     seoTitle: "SaaS Development Cost in 2026 | QNVO Technologies",
     description:
-      "What does it cost to build a SaaS product in 2026? Published QNVO starter pricing — Discovery $50, MVP Build from $500, Maintenance $100/mo — plus the factors that move the price.",
+      "SaaS development cost in 2026: QNVO Discovery $50, MVP Build from $500, Maintenance $100/mo, plus the factors that move the price.",
     focusKeyword: "SaaS development cost",
     publishedAt: "2026-12-22",
     draft: false,
@@ -346,7 +346,7 @@ export const insights: Insight[] = [
     title: "Next.js Website Cost: What a Scoped Build Costs",
     seoTitle: "Next.js Website Cost in 2026 | QNVO Technologies",
     description:
-      "Next.js website cost in 2026: QNVO landing page $50, marketing site $150, and product UI $300, plus what changes the price and when a free website audit is enough.",
+      "Next.js website cost in 2026: QNVO landing page $50, marketing site $150, product UI $300, what changes the price, and when a free website audit is enough.",
     focusKeyword: "Next.js website cost",
     publishedAt: "2026-12-21",
     draft: false,
@@ -500,7 +500,7 @@ export const insights: Insight[] = [
     title: "ERP Cost and Custom ERP Software Development Cost",
     seoTitle: "ERP Cost & Custom ERP Software Development Cost | QNVO",
     description:
-      "ERP cost and custom ERP software development cost in 2026: market range tables, QNVO tiers, cost drivers, timeline vs cost, maintenance, and illustrative scenarios.",
+      "ERP cost and custom ERP software development cost in 2026: market ranges, QNVO tiers, cost drivers, timeline, maintenance and illustrative scenarios.",
     focusKeyword: "custom ERP software development cost",
     publishedAt: "2026-12-16",
     updatedAt: "2026-12-17",

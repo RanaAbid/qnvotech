@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Sora } from "next/font/google";
+import localFont from "next/font/local";
 import { headers } from "next/headers";
 import { ConsentAnalytics } from "@/components/ConsentAnalytics";
 import { CookieConsent } from "@/components/CookieConsent";
@@ -13,24 +13,23 @@ import { organizationNode, professionalServiceNode, websiteNode } from "@/lib/se
 import { absoluteUrl, companyName, defaultDescription, siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const sora = Sora({
-  subsets: ["latin"],
-  // 800 is used by display kickers/titles in globals.css
-  weight: ["600", "700", "800"],
+// Self-hosted latin files so `next build` does not fetch fonts from Google.
+const sora = localFont({
+  src: "./fonts/sora-latin.woff2",
+  weight: "600 800",
   variable: "--font-sora",
-  // optional avoids late LCP from font swaps under slow networks / lab throttle
   display: "optional",
   preload: true,
-  adjustFontFallback: true,
+  adjustFontFallback: "Arial",
 });
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const inter = localFont({
+  src: "./fonts/inter-latin.woff2",
+  weight: "400 600",
   variable: "--font-inter",
   display: "optional",
   preload: true,
-  adjustFontFallback: true,
+  adjustFontFallback: "Arial",
 });
 
 export const viewport: Viewport = {

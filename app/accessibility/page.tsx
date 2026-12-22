@@ -6,7 +6,7 @@ import { legalPagesIndexable } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "Accessibility Statement | QNVO Technologies",
   description:
-    "QNVO Technologies accessibility approach for qnvotech.com, WCAG goals, known limits, and how to report barriers.",
+    "QNVO Technologies accessibility approach for qnvotech.com, including WCAG goals, known limits, and how visitors can report barriers on the site.",
   path: "/accessibility/",
   index: legalPagesIndexable,
 });

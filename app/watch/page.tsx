@@ -2,8 +2,9 @@ import { Cta } from "@/components/Cta";
 import { StructuredData } from "@/components/JsonLd";
 import { WatchFilm, type WatchChapter } from "@/components/WatchFilm";
 import { pageMetadata, videoObjectNode, webPageNode, breadcrumbNode } from "@/lib/seo";
-import { siteUrl } from "@/lib/site";
+import { absoluteUrl, siteUrl } from "@/lib/site";
 import { contactHref } from "@/lib/contact-links";
+import type { Metadata } from "next";
 import "@/app/services-film.css";
 
 const title = "QNVO Services Film | QNVO Technologies";
@@ -12,6 +13,8 @@ const description =
 
 const filmUrl = `${siteUrl}/videos/qnvo-services-film.mp4`;
 const posterUrl = `${siteUrl}/images/qnvo-services-film.jpg`;
+const posterAlt = "Poster frame from the QNVO Technologies services film";
+const filmDurationSeconds = 55;
 
 const crumbs = [
   { name: "Home", path: "/" },
@@ -71,15 +74,48 @@ const chapters: WatchChapter[] = [
 
 const transcriptLines = chapters.flatMap((chapter) => chapter.lines);
 
-export const metadata = pageMetadata({
+const watchMeta = pageMetadata({
   title,
   description,
   path: "/watch/",
 });
 
+export const metadata: Metadata = {
+  ...watchMeta,
+  openGraph: {
+    ...watchMeta.openGraph,
+    type: "video.other",
+    url: absoluteUrl("/watch/"),
+    videos: [
+      {
+        url: filmUrl,
+        secureUrl: filmUrl,
+        type: "video/mp4",
+        width: 1920,
+        height: 1080,
+      },
+    ],
+    images: [
+      {
+        url: posterUrl,
+        width: 1280,
+        height: 720,
+        alt: posterAlt,
+      },
+    ],
+  },
+  twitter: {
+    ...watchMeta.twitter,
+    card: "summary_large_image",
+    images: [{ url: posterUrl, alt: posterAlt }],
+  },
+};
+
 export default function WatchPage() {
   return (
     <>
+      {/* Measured LCP on /watch/ is the film poster; preload it. Homepage hero is already preloaded. */}
+      <link rel="preload" as="image" href="/images/qnvo-services-film.jpg" fetchPriority="high" />
       <StructuredData
         data={[
           breadcrumbNode(crumbs),
@@ -99,6 +135,11 @@ export default function WatchPage() {
             duration: "PT55S",
             embedUrl: `${siteUrl}/watch/`,
             transcript: transcriptLines.join(" "),
+            clips: chapters.map((chapter, index) => ({
+              name: chapter.label,
+              startOffset: chapter.time,
+              endOffset: chapters[index + 1]?.time ?? filmDurationSeconds,
+            })),
           }),
         ]}
       />

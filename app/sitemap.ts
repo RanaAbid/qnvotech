@@ -1,14 +1,50 @@
 import type { MetadataRoute } from "next";
+import { extendedServiceCatalog } from "@/content/services-extended";
 import { industries } from "@/content/industries";
 import { insights } from "@/content/insights";
 import { products } from "@/content/products";
 import { services } from "@/lib/data";
+import { lastModifiedFor } from "@/lib/sitemap-lastmod";
 import { absoluteUrl, legalPagesIndexable, siteUrl } from "@/lib/site";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  // Build/deploy time — avoids a stale hardcoded lastmod across every URL.
-  const lastModified = new Date();
+const extendedSlugs = new Set(extendedServiceCatalog.map((service) => service.slug));
 
+function pageFile(routePath: string): string {
+  if (routePath === "/") return "app/page.tsx";
+  return `app${routePath}page.tsx`;
+}
+
+function lastmodForPath(routePath: string): string {
+  if (routePath.startsWith("/services/") && routePath !== "/services/") {
+    const slug = routePath.replace(/^\/services\//, "").replace(/\/$/, "");
+    const contentFile = extendedSlugs.has(slug) ? "content/services-extended.ts" : "content/services.ts";
+    return lastModifiedFor(["app/services/[slug]/page.tsx", contentFile, "components/ServiceDetail.tsx"]);
+  }
+  if (routePath.startsWith("/industries/") && routePath !== "/industries/") {
+    return lastModifiedFor(["app/industries/[slug]/page.tsx", "content/industries.ts"]);
+  }
+  if (routePath.startsWith("/products/") && routePath !== "/products/" && routePath !== "/products/my-pos/use-cases/") {
+    return lastModifiedFor(["app/products/[slug]/page.tsx", "content/products.ts"]);
+  }
+  if (routePath === "/products/my-pos/use-cases/") {
+    return lastModifiedFor(["app/products/my-pos/use-cases/page.tsx", "content/my-pos-use-cases.ts"]);
+  }
+  if (routePath === "/watch/") {
+    return lastModifiedFor(
+      ["app/watch/page.tsx", "components/WatchFilm.tsx", "components/ServicesFilmPlayer.tsx"],
+      ["2026-12-21"],
+    );
+  }
+  if (routePath === "/faq/") {
+    return lastModifiedFor(["app/faq/page.tsx", "lib/data.ts"]);
+  }
+  if (["/privacy/", "/terms/", "/cookies/", "/accessibility/"].includes(routePath)) {
+    return lastModifiedFor([pageFile(routePath), "content/legal.ts"]);
+  }
+  return lastModifiedFor([pageFile(routePath)]);
+}
+
+export default function sitemap(): MetadataRoute.Sitemap {
   const primaryPaths: Array<{ path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }> = [
     { path: "/", priority: 1, changeFrequency: "weekly" },
     { path: "/services/", priority: 0.9, changeFrequency: "weekly" },
@@ -48,7 +84,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const primary = primaryPaths.map(({ path, priority, changeFrequency }) => ({
     url: absoluteUrl(path),
-    lastModified,
+    lastModified: lastmodForPath(path),
     changeFrequency,
     priority,
   }));
@@ -57,7 +93,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter((article) => !article.draft)
     .map((article) => ({
       url: absoluteUrl(`/insights/${article.slug}/`),
-      lastModified,
+      lastModified: lastModifiedFor(["app/insights/[slug]/page.tsx"], [article.updatedAt ?? article.publishedAt]),
       changeFrequency: "monthly" as const,
       priority: 0.7,
     }));
@@ -65,7 +101,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const legal = legalPagesIndexable
     ? (["/privacy/", "/terms/", "/cookies/", "/accessibility/"] as const).map((path) => ({
         url: absoluteUrl(path),
-        lastModified,
+        lastModified: lastmodForPath(path),
         changeFrequency: "yearly" as const,
         priority: 0.3,
       }))
@@ -73,7 +109,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const watchFilm = {
     url: absoluteUrl("/watch/"),
-    lastModified,
+    lastModified: lastmodForPath("/watch/"),
     changeFrequency: "monthly" as const,
     priority: 0.8,
     videos: [

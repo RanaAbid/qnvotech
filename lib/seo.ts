@@ -271,7 +271,9 @@ export function videoObjectNode(input: {
   duration?: string;
   embedUrl?: string;
   transcript?: string;
+  clips?: Array<{ name: string; startOffset: number; endOffset: number }>;
 }): Record<string, unknown> {
+  const pageUrl = absoluteUrl(input.path);
   return {
     "@type": "VideoObject",
     name: input.name,
@@ -279,11 +281,31 @@ export function videoObjectNode(input: {
     thumbnailUrl: input.thumbnailUrl,
     uploadDate: input.uploadDate,
     contentUrl: input.contentUrl,
-    url: absoluteUrl(input.path),
-    publisher: { "@id": `${siteUrl}/#organization` },
+    url: pageUrl,
+    inLanguage: "en",
+    publisher: {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: companyName,
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteUrl}/android-chrome-512x512.png`,
+      },
+    },
     ...(input.duration ? { duration: input.duration } : {}),
     ...(input.embedUrl ? { embedUrl: input.embedUrl } : {}),
     ...(input.transcript ? { transcript: input.transcript } : {}),
+    ...(input.clips?.length
+      ? {
+          hasPart: input.clips.map((clip) => ({
+            "@type": "Clip",
+            name: clip.name,
+            startOffset: clip.startOffset,
+            endOffset: clip.endOffset,
+            url: pageUrl,
+          })),
+        }
+      : {}),
   };
 }
 

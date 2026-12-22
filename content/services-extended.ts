@@ -94,7 +94,7 @@ export const extendedServiceCatalog: Service[] = [
     card: "WordPress development company services for WordPress sites and WooCommerce stores with clear templates, updates and editor handover.",
     seoTitle: "WordPress Development Company | QNVO Technologies",
     description:
-      "WordPress and WooCommerce development. Themes, plugins and hosting named in a written scope with QNVO Technologies.",
+      "WordPress and WooCommerce development for sites and stores. Themes, plugins and hosting are named in a written scope with QNVO Technologies.",
     h1: "WordPress Development Company",
     summary:
       "WordPress development company services at QNVO Technologies mean planning and building a WordPress website or WooCommerce store with templates, content structure and plugins you authorize. It is for teams that need editable pages, SEO-friendly structure where scoped, a clear navigation model and a handover their editors can use. Contact QNVO Technologies about the pages or catalogue you need. This page does not promise Google rankings, sales or an unlimited plugin stack. Hosting, licenses and fees belong in a written agreement.",
@@ -498,7 +498,7 @@ export const extendedServiceCatalog: Service[] = [
     card: "IT helpdesk support services with named coverage for systems you operate — not invented 24/7 claims on this page.",
     seoTitle: "IT Helpdesk Support Services | QNVO Technologies",
     description:
-      "IT helpdesk and support with named coverage and response expectations in the agreement — not invented 24/7 claims.",
+      "IT helpdesk and support with named coverage and response expectations written in the agreement. QNVO Technologies does not invent 24/7 claims.",
     h1: "IT Helpdesk and Business IT Support Services",
     summary:
       "IT helpdesk and support at QNVO Technologies means agreed channels for users to report issues on systems you name, with triage and resolution steps written into an agreement. It is for organizations that can define which tools are covered and who may open tickets. Contact QNVO Technologies about coverage. This page does not claim default 24/7 global staffing, unlimited on-site visits or instant resolution for every ticket. Hours, severity definitions and fees belong in a written support schedule.",
@@ -908,7 +908,7 @@ export const extendedServiceCatalog: Service[] = [
     card: "API development and system integration for HTTP APIs and connections with auth, error handling and documentation you authorize.",
     seoTitle: "API Development & Integration | QNVO Technologies",
     description:
-      "API development and system integration: HTTP APIs with auth, errors and docs. Connect systems you authorize with QNVO.",
+      "API development and system integration for HTTP APIs with auth, errors and docs. Connect only the systems you authorize with QNVO Technologies.",
     h1: "API Development and System Integration Services",
     summary:
       "API development and integration at QNVO Technologies means designing or connecting HTTP interfaces so systems you authorize can exchange data safely. It is for teams that can name the systems of record, the events that matter and who owns credentials. Contact QNVO Technologies about the interfaces required. This page does not promise that every third-party API is available or that partners will change their platforms for free. Scope and fees belong in a written agreement.",

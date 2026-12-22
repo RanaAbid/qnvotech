@@ -1,6 +1,7 @@
 "use client";
 
 import { forwardRef, useEffect, useId, useImperativeHandle, useRef, useState } from "react";
+import { trackWatchVideoEvent } from "@/lib/track-video";
 
 const FILM_SRC = "/videos/qnvo-services-film.mp4";
 const FILM_CAPTIONS = "/videos/qnvo-services-film.vtt";
@@ -103,6 +104,20 @@ export const ServicesFilmPlayer = forwardRef<
     video.addEventListener("timeupdate", onTime);
     return () => video.removeEventListener("timeupdate", onTime);
   }, [started, onChapterChange]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const onPlay = () => trackWatchVideoEvent("video_play");
+    const onEnded = () => trackWatchVideoEvent("video_complete");
+    video.addEventListener("play", onPlay);
+    video.addEventListener("ended", onEnded);
+    return () => {
+      video.removeEventListener("play", onPlay);
+      video.removeEventListener("ended", onEnded);
+    };
+  }, []);
 
   return (
     <div className="services-film-player">

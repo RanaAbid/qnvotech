@@ -64,6 +64,14 @@ const nextConfig: NextConfig = {
       // GSC impressions on a removed ERP slug (live page is erp-solutions)
       { source: "/services/erp-development", destination: "/services/erp-solutions/", statusCode: 301 },
       { source: "/services/erp-development/", destination: "/services/erp-solutions/", statusCode: 301 },
+      { source: "/services/ai-automation-services", destination: "/services/ai-automation/", statusCode: 301 },
+      { source: "/services/ai-automation-services/", destination: "/services/ai-automation/", statusCode: 301 },
+      { source: "/services/web-development-services", destination: "/services/web-development/", statusCode: 301 },
+      { source: "/services/web-development-services/", destination: "/services/web-development/", statusCode: 301 },
+      { source: "/services/custom-software-development", destination: "/services/enterprise-software-development/", statusCode: 301 },
+      { source: "/services/custom-software-development/", destination: "/services/enterprise-software-development/", statusCode: 301 },
+      { source: "/services/technical-seo-audit", destination: "/services/technical-seo/", statusCode: 301 },
+      { source: "/services/technical-seo-audit/", destination: "/services/technical-seo/", statusCode: 301 },
       // Legacy .html URLs (Search Console 404s). Middleware also 301s these in one hop.
       { source: "/index.html", destination: "/", statusCode: 301 },
       { source: "/about.html", destination: "/about/", statusCode: 301 },
@@ -100,6 +108,8 @@ const nextConfig: NextConfig = {
       ...headers,
     ];
     const day = [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }, ...headers];
+    const videoLong = [{ key: "Cache-Control", value: "public, max-age=31536000" }, ...headers];
+    const captions = [{ key: "Cache-Control", value: "public, max-age=0, must-revalidate" }, ...headers];
     const html = [
       { key: "Cache-Control", value: "public, max-age=0, must-revalidate" },
       // Don't let LiteSpeed keep serving the previous HTML after a deploy.
@@ -118,7 +128,8 @@ const nextConfig: NextConfig = {
       { source: "/images/:path*", headers: immutable },
       { source: "/team/:path*", headers: immutable },
       { source: "/logo/:path*", headers: immutable },
-      { source: "/videos/:path*", headers: day },
+      { source: "/videos/:path*.mp4", headers: videoLong },
+      { source: "/videos/:path*.vtt", headers: captions },
       { source: "/icons/:path*", headers: immutable },
       { source: "/favicon.ico", headers: immutable },
       { source: "/favicon-16x16.png", headers: immutable },

@@ -52,6 +52,10 @@ const exactRedirects: Record<string, string> = {
   "/services/shopify.html": "/services/shopify-development/",
   "/services/ai-agents": "/services/ai-agent-development/",
   "/services/erp-development": "/services/erp-solutions/",
+  "/services/ai-automation-services": "/services/ai-automation/",
+  "/services/web-development-services": "/services/web-development/",
+  "/services/custom-software-development": "/services/enterprise-software-development/",
+  "/services/technical-seo-audit": "/services/technical-seo/",
   "/privacy-policy": "/privacy/",
   "/privacy-policy.html": "/privacy/",
   "/terms-of-use": "/terms/",
@@ -160,6 +164,12 @@ export function legacyRedirectPath(pathname: string): string | null {
   const insightHtml = path.match(/^\/insights\/([a-z0-9-]+)\.html$/);
   if (insightHtml && (insightHtmlSlugs as readonly string[]).includes(insightHtml[1])) {
     return `/insights/${insightHtml[1]}/`;
+  }
+
+  // WordPress-style duplicate slugs (`…-2`) for published insights only.
+  const insightDup = path.match(/^\/insights\/([a-z0-9-]+)-2$/);
+  if (insightDup && (insightHtmlSlugs as readonly string[]).includes(insightDup[1])) {
+    return `/insights/${insightDup[1]}/`;
   }
 
   const industryHtml = path.match(/^\/industries\/([a-z0-9-]+)\.html$/);

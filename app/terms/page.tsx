@@ -6,7 +6,7 @@ import { legalPagesIndexable } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "Terms of Use | QNVO Technologies",
   description:
-    "Website terms for qnvotech.com: acceptable use, intellectual property, disclaimer, liability and governing law.",
+    "Website terms of use for qnvotech.com covering acceptable use, intellectual property, disclaimer, liability limits and governing law for visitors.",
   path: "/terms/",
   index: legalPagesIndexable,
 });
