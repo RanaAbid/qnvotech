@@ -9,7 +9,7 @@ import { ServiceCard } from "@/components/ServiceCard";
 import { ServiceEngageBand } from "@/components/ServiceEngageBand";
 import { Container, InsightProse, TextLink } from "@/components/ui";
 import type { Insight } from "@/content/insights";
-import { pricingLineById, startingOfferForLine } from "@/content/leads";
+import { pricingLineById, startingOfferForService } from "@/content/leads";
 import type { Service } from "@/lib/data";
 import { serviceGroups, servicesForGroup } from "@/lib/data";
 import { breadcrumbNode, serviceNode } from "@/lib/seo";
@@ -59,7 +59,7 @@ export function ServiceDetail({
 }) {
   const group = groupForService(service, catalog);
   const pricing = service.pricingLineId ? pricingLineById(service.pricingLineId) : undefined;
-  const startingOffer = startingOfferForLine(pricing);
+  const startingOffer = startingOfferForService(pricing);
   const tiersHref = pricing ? "#pricing" : undefined;
   const contentSections = service.contentSections ?? [];
   const sections = [
@@ -101,17 +101,17 @@ export function ServiceDetail({
                   <ArrowIcon />
                 </Link>
               </div>
-              {startingOffer ? (
-                <p className="svc-detail-price anim-copy">
-                  <strong>
-                    Starting at ${startingOffer.priceUsd}
-                    {startingOffer.billing === "month" ? "/mo" : ""}
-                  </strong>
-                  <span>
-                    {startingOffer.label}. Published tiers below — final price depends on scope agreed in writing.
-                  </span>
-                </p>
-              ) : null}
+              <p className="svc-detail-price anim-copy">
+                <strong>
+                  Starting at ${startingOffer.priceUsd}
+                  {startingOffer.billing === "month" ? "/mo" : ""}
+                </strong>
+                <span>
+                  {pricing
+                    ? `${startingOffer.label}. Published tiers below — final price depends on scope agreed in writing.`
+                    : "Final price depends on scope agreed in writing."}
+                </span>
+              </p>
               <nav className="svc-detail-jump" aria-label="On this page">
                 {sections.map((section) => (
                   <a key={section.id} href={`#${section.id}`} className="svc-detail-jump-link">
@@ -137,15 +137,17 @@ export function ServiceDetail({
                   <span>Tools that can be discussed</span>
                 </li>
               </ul>
-              {startingOffer && pricing ? (
-                <p className="svc-detail-panel-price">
-                  <strong>
-                    Starting at ${startingOffer.priceUsd}
-                    {startingOffer.billing === "month" ? "/mo" : ""}
-                  </strong>
-                  <span>{pricing.tiers.map((tier) => `${tier.name} ${tier.priceLabel}`).join(" · ")}</span>
-                </p>
-              ) : null}
+              <p className="svc-detail-panel-price">
+                <strong>
+                  Starting at ${startingOffer.priceUsd}
+                  {startingOffer.billing === "month" ? "/mo" : ""}
+                </strong>
+                <span>
+                  {pricing
+                    ? pricing.tiers.map((tier) => `${tier.name} ${tier.priceLabel}`).join(" · ")
+                    : "Final price depends on scope agreed in writing."}
+                </span>
+              </p>
               <p className="svc-detail-panel-note">
                 Counts describe this page&apos;s outline — not fees, timelines or results. Those belong in a written agreement.
               </p>

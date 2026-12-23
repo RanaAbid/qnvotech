@@ -14869,8 +14869,7 @@ main h3 + p,
   color: #02285f;
 }
 
-.svc-engage__tier,
-.svc-engage__scope {
+.svc-engage__tier {
   margin: 0.55rem 0 0;
   font-family: var(--font-sora), sans-serif;
   font-size: 1.05rem;
@@ -14878,13 +14877,11 @@ main h3 + p,
   letter-spacing: -0.02em;
 }
 
-.svc-engage--top .svc-engage__tier,
-.svc-engage--top .svc-engage__scope {
+.svc-engage--top .svc-engage__tier {
   color: #ffffff;
 }
 
-.svc-engage--bottom .svc-engage__tier,
-.svc-engage--bottom .svc-engage__scope {
+.svc-engage--bottom .svc-engage__tier {
   color: #02285f;
 }
 
@@ -14965,10 +14962,6 @@ main h3 + p,
 
   .svc-engage--bottom .svc-engage__audit {
     border-left-color: rgba(2, 40, 95, 0.14);
-  }
-
-  .svc-engage__panel--audit {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   }
 }
 

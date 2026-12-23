@@ -372,6 +372,18 @@ export function startingOfferForLine(line: PricingLine | undefined): StartingOff
   };
 }
 
+/** Owner-published starting price for service pages that have no separate tier list. */
+export const serviceStartingOffer: StartingOffer = {
+  label: "Starting at $50",
+  priceUsd: 50,
+  priceLabel: "$50",
+  billing: "one-time",
+};
+
+export function startingOfferForService(line: PricingLine | undefined): StartingOffer {
+  return startingOfferForLine(line) ?? serviceStartingOffer;
+}
+
 export const auditFaqs = [
   {
     question: "What does the free website audit cover?",

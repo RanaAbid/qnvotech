@@ -11,7 +11,7 @@ const coreServiceCatalog: Service[] = [
       "Custom enterprise software for internal tools, portals and integrations. QNVO Technologies — worldwide; fees agreed in writing.",
     h1: "Enterprise Software Development Company",
     summary:
-      "Enterprise software development at QNVO Technologies means designing and building custom systems for a defined business workflow, such as an internal tool, a portal or a connection to software you already run. It is for teams that can describe who will use the system, what data it must hold and which existing products it must respect. Contact QNVO Technologies to discuss requirements. Deliverables, fees and timelines are set in a project agreement, not on this page. This page describes the shape of the work. It is not a fixed package, a product license or a public price list.",
+      "Enterprise software development at QNVO Technologies means designing and building custom systems for a defined business workflow, such as an internal tool, a portal or a connection to software you already run. It is for teams that can describe who will use the system, what data it must hold and which existing products it must respect. Contact QNVO Technologies to discuss requirements. Starting at $50. Final fees and timelines are set in a project agreement. This page describes the shape of the work. It is not a fixed package or a product license.",
     problem:
       "Teams often run critical work across spreadsheets, email threads and systems that were never designed to share a process. People re-enter the same data, approvals get lost in inboxes, and nobody can see the status of a request without asking around. Reporting then depends on whoever last updated a file. Buying another generic product can leave the same gaps if the workflow itself was never written down — screens multiply while the hand-offs stay informal. A website mockup alone is also not enough: without permissions, exception paths and a clear owner for each system of record, software becomes another place where work stalls. The problem this service addresses is a defined process that needs software shaped around the users, the data and the systems you already run. The conversation starts with that process. It does not start with a catalogue of features, a percentage of efficiency or a timeline invented for marketing. Scope, fees and cutover remain written commitments, not assumptions from this page. When the product itself is sold as a multi-tenant subscription, see [SaaS development](/services/saas-development/) instead of treating it as a single-organization internal tool.",
     audience:
@@ -53,7 +53,7 @@ const coreServiceCatalog: Service[] = [
       {
         question: "Do you sell a ready-made enterprise product?",
         answer:
-          "This page describes custom development and integration. QNVO Technologies does not publish a packaged product, a price list or a license here. If a third-party product is part of the work, that choice is made with you and written into the scope. The Work page presents BMS and CSM as platform case studies; those are not sold as unnamed white-label packages on this service page.",
+          "This page describes custom development and integration. QNVO Technologies does not publish a packaged product or a license here. Starting at $50. Final fees are set in the written scope. If a third-party product is part of the work, that choice is made with you and written into the scope. The Work page presents BMS and CSM as platform case studies; those are not sold as unnamed white-label packages on this service page.",
       },
       {
         question: "Can you work with the systems we already use?",
@@ -78,7 +78,7 @@ const coreServiceCatalog: Service[] = [
       {
         question: "Do you publish prices or typical project lengths here?",
         answer:
-          "No. Fees and timelines depend on access, complexity and the written scope. Anything quoted belongs in a project conversation and agreement, not in a public catalogue on this website.",
+          "Starting at $50. Final fees and timelines depend on access, complexity and the written scope. A project quote belongs in the agreement.",
       },
     ],
     related: ["web-development", "erp-solutions", "saas-development", "ai-security-agents"],

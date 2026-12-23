@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { PricingLine } from "@/content/leads";
+import { serviceStartingOffer, type PricingLine } from "@/content/leads";
 import type { Insight } from "@/content/insights";
 import type { Faq, Service } from "@/lib/data";
 import { absoluteUrl, companyName, defaultDescription, publicEmail, siteUrl } from "@/lib/site";
@@ -255,6 +255,16 @@ export function serviceNode(service: Service, pricingLine?: PricingLine): Record
       "@type": "OfferCatalog",
       name: `${pricingLine.title} pricing`,
       itemListElement: offers,
+    };
+  } else {
+    node.offers = {
+      "@type": "Offer",
+      name: serviceStartingOffer.label,
+      price: serviceStartingOffer.priceUsd,
+      priceCurrency: "USD",
+      description: "Starting at $50. Final price depends on scope agreed in writing.",
+      url: absoluteUrl(`/services/${service.slug}/`),
+      availability: "https://schema.org/OnlineOnly",
     };
   }
   return node;

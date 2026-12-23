@@ -116,6 +116,10 @@ export function AiSecurityAgentsDetail({
                   <ArrowIcon />
                 </Link>
               </div>
+              <p className="svc-detail-price">
+                <strong>Starting at $50</strong>
+                <span>AI Discovery. Published tiers below — final price depends on scope agreed in writing.</span>
+              </p>
               <p className="asa-hero-note">
                 Published tiers: Discovery $50 · Build $200 · Operate $100/mo. Worldwide delivery. A call is not a contract.
               </p>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Container } from "@/components/ui";
-import { startingOfferForLine, type PricingLine } from "@/content/leads";
+import { startingOfferForService, type PricingLine } from "@/content/leads";
 
 function ArrowIcon() {
   return (
@@ -19,47 +19,36 @@ export function ServiceEngageBand({
   pricing?: PricingLine;
   tiersHref?: string;
 }) {
-  const offer = startingOfferForLine(pricing);
+  const offer = startingOfferForService(pricing);
   const headingId = placement === "top" ? "service-engage-top" : "service-engage-bottom";
   const priceId = `${headingId}-price`;
   const tierLink = tiersHref === "#pricing" || tiersHref === "/pricing/" ? tiersHref : undefined;
-
   return (
     <section className={`svc-engage svc-engage--${placement}`} aria-labelledby={headingId}>
       <Container>
-        <div className={`svc-engage__panel${offer ? "" : " svc-engage__panel--audit"}`}>
-          {offer ? (
-            <div className="svc-engage__price">
-              <p className="svc-engage__kicker">Starting price</p>
-              <p className="svc-engage__figure" id={priceId}>
-                <span className="sr-only">Starting price </span>
-                <span aria-hidden="true">$</span>
-                <span className="svc-engage__amount">{offer.priceUsd}</span>
-                {offer.billing === "month" ? <span className="svc-engage__period">/mo</span> : null}
-                <span className="sr-only"> USD</span>
-              </p>
-              <p className="svc-engage__tier">{offer.label}</p>
-              <p className="svc-engage__note">
-                Final price depends on scope agreed in writing.
-                {tierLink ? (
-                  <>
-                    {" "}
-                    <Link href={tierLink} className="svc-engage__tiers">
-                      See published tiers
-                    </Link>
-                  </>
-                ) : null}
-              </p>
-            </div>
-          ) : (
-            <div className="svc-engage__price">
-              <p className="svc-engage__kicker">Engagement</p>
-              <p className="svc-engage__scope">Fees agreed in writing</p>
-              <p className="svc-engage__note">
-                This service has no published package price. The written agreement names the fee before work starts.
-              </p>
-            </div>
-          )}
+        <div className="svc-engage__panel">
+          <div className="svc-engage__price">
+            <p className="svc-engage__kicker">Starting price</p>
+            <p className="svc-engage__figure" id={priceId}>
+              <span className="sr-only">Starting price </span>
+              <span aria-hidden="true">$</span>
+              <span className="svc-engage__amount">{offer.priceUsd}</span>
+              {offer.billing === "month" ? <span className="svc-engage__period">/mo</span> : null}
+              <span className="sr-only"> USD</span>
+            </p>
+            <p className="svc-engage__tier">{pricing ? offer.label : "Starting at $50"}</p>
+            <p className="svc-engage__note">
+              Final price depends on scope agreed in writing.
+              {tierLink ? (
+                <>
+                  {" "}
+                  <Link href={tierLink} className="svc-engage__tiers">
+                    See published tiers
+                  </Link>
+                </>
+              ) : null}
+            </p>
+          </div>
 
           <div className="svc-engage__audit">
             <h2 id={headingId} className="svc-engage__title">
@@ -71,7 +60,7 @@ export function ServiceEngageBand({
             <Link
               href="/free-website-audit/"
               className="btn btn-blue svc-engage__cta"
-              aria-describedby={offer ? priceId : undefined}
+              aria-describedby={priceId}
             >
               Request the free audit
               <ArrowIcon />

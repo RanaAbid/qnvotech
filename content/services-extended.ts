@@ -82,7 +82,7 @@ export const extendedServiceCatalog: Service[] = [
       {
         question: "Do you publish Shopify package prices here?",
         answer:
-          "No. Fees and timelines depend on theme complexity, apps and the written scope. Quotes belong in a project conversation, not a public catalogue.",
+          "Starting at $50. Final fees and timelines depend on theme complexity, apps and the written scope.",
       },
     ],
     related: ["ecommerce-development", "web-development", "technical-seo"],
@@ -163,7 +163,7 @@ export const extendedServiceCatalog: Service[] = [
       },
       {
         question: "Do you publish WordPress package prices here?",
-        answer: "No. Fees depend on templates, plugins and the written scope.",
+        answer: "Starting at $50. Final fees depend on templates, plugins and the written scope.",
       },
     ],
     related: ["web-development", "ecommerce-development", "website-security-optimization"],
@@ -178,7 +178,7 @@ export const extendedServiceCatalog: Service[] = [
       "Wix website development for clear pages, forms and editor handover. Discuss structure with QNVO — no unlimited retainers.",
     h1: "Wix Website Development Company Services",
     summary:
-      "Wix development at QNVO Technologies means planning and building a Wix site with a page map, navigation and forms you can operate in the Wix editor after handover. It is for organizations that prefer a hosted editor model and can describe who the site is for. Contact QNVO Technologies with the pages you need. This page does not promise rankings, unlimited redesigns or a fixed public price. Platform billing stays with your Wix account unless the agreement says otherwise.",
+      "Wix development at QNVO Technologies means planning and building a Wix site with a page map, navigation and forms you can operate in the Wix editor after handover. It is for organizations that prefer a hosted editor model and can describe who the site is for. Contact QNVO Technologies with the pages you need. This page does not promise rankings or unlimited redesigns. Starting at $50. Final fees belong in the written agreement. Platform billing stays with your Wix account unless the agreement says otherwise.",
     problem:
       "Wix projects stall when pages are added without a map, SEO fields are left as templates, forms have no inbox owner or mobile layout is an afterthought. Teams then cannot tell what is live versus draft. This service structures pages, navigation and forms on Wix for the tasks visitors must complete — without claiming that Wix is required for every QNVO project or promising search positions.",
     audience:
@@ -244,7 +244,7 @@ export const extendedServiceCatalog: Service[] = [
       },
       {
         question: "Do you publish Wix package prices here?",
-        answer: "No. Fees and timelines depend on page count and the written scope.",
+        answer: "Starting at $50. Final fees and timelines depend on page count and the written scope.",
       },
     ],
     related: ["web-development", "technical-seo", "ecommerce-development"],
@@ -324,7 +324,7 @@ export const extendedServiceCatalog: Service[] = [
       },
       {
         question: "Do you publish mobile package prices here?",
-        answer: "No. Fees and timelines depend on platforms, integrations and the written scope.",
+        answer: "Starting at $50. Final fees and timelines depend on platforms, integrations and the written scope.",
       },
     ],
     related: ["web-development", "saas-development", "api-development-integration"],
@@ -405,7 +405,7 @@ export const extendedServiceCatalog: Service[] = [
       },
       {
         question: "Do you publish DevOps package prices here?",
-        answer: "No. Fees depend on environments, risk and the written scope.",
+        answer: "Starting at $50. Final fees depend on environments, risk and the written scope.",
       },
     ],
     related: ["saas-development", "website-security-optimization", "data-backup-protection"],
@@ -486,7 +486,7 @@ export const extendedServiceCatalog: Service[] = [
       },
       {
         question: "Do you publish security package prices here?",
-        answer: "No. Fees depend on scope, access and risk. Quotes belong in a project conversation.",
+        answer: "Starting at $50. Final fees depend on scope, access and risk.",
       },
     ],
     related: ["website-security-optimization", "cloud-devops", "data-backup-protection"],
@@ -567,7 +567,7 @@ export const extendedServiceCatalog: Service[] = [
       },
       {
         question: "Do you publish support package prices here?",
-        answer: "No. Fees depend on coverage, hours and volume. Quotes belong in a written schedule.",
+        answer: "Starting at $50. Final fees depend on coverage, hours and volume.",
       },
     ],
     related: ["cloud-devops", "website-security-optimization", "data-backup-protection"],
@@ -648,7 +648,7 @@ export const extendedServiceCatalog: Service[] = [
       },
       {
         question: "Do you publish backup package prices here?",
-        answer: "No. Fees depend on data volume, retention and the written scope.",
+        answer: "Starting at $50. Final fees depend on data volume, retention and the written scope.",
       },
     ],
     related: ["cloud-devops", "cybersecurity-risk-management", "database-management"],
@@ -729,7 +729,7 @@ export const extendedServiceCatalog: Service[] = [
       },
       {
         question: "Do you publish ML package prices here?",
-        answer: "No. Fees depend on data work, model complexity and the written scope.",
+        answer: "Starting at $50. Final fees depend on data work, model complexity and the written scope.",
       },
     ],
     related: ["ai-agent-development", "ai-automation", "data-backup-protection"],
@@ -810,7 +810,7 @@ export const extendedServiceCatalog: Service[] = [
       },
       {
         question: "Do you publish marketing package prices here?",
-        answer: "No. Fees depend on channels and the written scope.",
+        answer: "Starting at $50. Final fees depend on channels and the written scope.",
       },
     ],
     related: ["technical-seo", "web-development", "ecommerce-development"],
@@ -977,7 +977,7 @@ export const extendedServiceCatalog: Service[] = [
       },
       {
         question: "Do you publish API package prices here?",
-        answer: "No. Fees depend on systems, risk and the written scope.",
+        answer: "Starting at $50. Final fees depend on systems, risk and the written scope.",
       },
     ],
     related: ["enterprise-software-development", "saas-development", "cloud-devops"],
@@ -1058,7 +1058,7 @@ export const extendedServiceCatalog: Service[] = [
       },
       {
         question: "Do you publish database package prices here?",
-        answer: "No. Fees depend on engines, risk and the written scope.",
+        answer: "Starting at $50. Final fees depend on engines, risk and the written scope.",
       },
     ],
     related: ["data-backup-protection", "cloud-devops", "saas-development"],
@@ -1139,7 +1139,7 @@ export const extendedServiceCatalog: Service[] = [
       },
       {
         question: "Do you publish design package prices here?",
-        answer: "No. Fees depend on flows, screens and the written scope.",
+        answer: "Starting at $50. Final fees depend on flows, screens and the written scope.",
       },
     ],
     related: ["web-development", "mobile-app-development", "saas-development"],
@@ -1220,7 +1220,7 @@ export const extendedServiceCatalog: Service[] = [
       },
       {
         question: "Do you publish IoT package prices here?",
-        answer: "No. Fees depend on devices, connectivity and the written scope.",
+        answer: "Starting at $50. Final fees depend on devices, connectivity and the written scope.",
       },
     ],
     related: ["api-development-integration", "cloud-devops", "cybersecurity-risk-management"],
