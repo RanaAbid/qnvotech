@@ -1,3 +1,16 @@
+# BEGIN QNVO-CANONICAL-HOST
+# Subdirectory copy: RewriteRule paths are relative here, so the target must use REQUEST_URI.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.qnvotech\.com(:[0-9]+)?$ [NC]
+  RewriteRule ^ https://qnvotech.com%{REQUEST_URI} [R=301,L,QSA]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https [NC]
+  RewriteCond %{HTTP_HOST} ^(www\.)?qnvotech\.com(:[0-9]+)?$ [NC]
+  RewriteRule ^ https://qnvotech.com%{REQUEST_URI} [R=301,L,QSA]
+</IfModule>
+# END QNVO-CANONICAL-HOST
+
 # LiteSpeed/Apache often serves /videos/* outside Next.js.
 # MP4: long cache. VTT: revalidate so caption edits are not stuck.
 # Do not disable Range — video seeking depends on byte-range requests.

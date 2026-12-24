@@ -1,5 +1,18 @@
-# Directory rule for /_next. Host redirects belong on the app-root .htaccess only.
+# Directory rule for /_next. LiteSpeed serves these files from disk.
 Options -MultiViews
+
+# BEGIN QNVO-CANONICAL-HOST
+# Subdirectory copy: RewriteRule paths are relative here, so the target must use REQUEST_URI.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.qnvotech\.com(:[0-9]+)?$ [NC]
+  RewriteRule ^ https://qnvotech.com%{REQUEST_URI} [R=301,L,QSA]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https [NC]
+  RewriteCond %{HTTP_HOST} ^(www\.)?qnvotech\.com(:[0-9]+)?$ [NC]
+  RewriteRule ^ https://qnvotech.com%{REQUEST_URI} [R=301,L,QSA]
+</IfModule>
+# END QNVO-CANONICAL-HOST
 
 <IfModule mod_mime.c>
   AddType text/css .css

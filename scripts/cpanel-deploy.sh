@@ -41,53 +41,25 @@ mkdir -p "$APPDIR/_next" "$APPDIR/public/_next"
 touch "$APPDIR/.htaccess" "$APPDIR/public/.htaccess"
 grep -q "QNVO-NEXT-STATIC" "$APPDIR/.htaccess" || printf '\n# QNVO-NEXT-STATIC\nOptions -MultiViews\n<IfModule mod_rewrite.c>\nRewriteEngine On\nRewriteRule ^_next/static/(.*)$ .next/static/$1 [L]\n</IfModule>\n' >> "$APPDIR/.htaccess"
 
-# Same canonical-host upsert as scripts/cpanel/deploy.sh (Passenger lines stay).
+# Same prepend upsert as scripts/cpanel/deploy.sh (Passenger lines stay).
 if ! command -v python3 >/dev/null 2>&1; then
   echo "ERROR - python3 is required to upsert the canonical-host .htaccess block"
   exit 1
 fi
-python3 - "$APPDIR/.htaccess" <<'PY'
-import pathlib, re, sys
-path = pathlib.Path(sys.argv[1])
-text = path.read_text(encoding="utf-8") if path.exists() else ""
-text = re.sub(r"\n?# BEGIN QNVO-CANONICAL-HOST.*?# END QNVO-CANONICAL-HOST\n?", "\n", text, flags=re.S)
-text = re.sub(r"\n?# QNVO-CANONICAL-HOST\n<IfModule mod_rewrite\.c>.*?</IfModule>\n?", "\n", text, flags=re.S)
-block = """
-# BEGIN QNVO-CANONICAL-HOST
-<IfModule mod_rewrite.c>
-  RewriteEngine On
-  RewriteRule ^\\.well-known/acme-challenge/ - [L]
-
-  RewriteCond %{HTTPS} =on [OR]
-  RewriteCond %{HTTP:X-Forwarded-Proto} =https [NC]
-  RewriteRule ^ - [E=QNVO_HTTPS:1]
-
-  RewriteCond %{HTTP_HOST} ^www\\.qnvotech\\.com(?::[0-9]+)?$ [NC]
-  RewriteCond %{REQUEST_URI} !^/$
-  RewriteCond %{REQUEST_URI} !/$
-  RewriteCond %{REQUEST_URI} !\\.[A-Za-z0-9]{1,10}$
-  RewriteCond %{REQUEST_URI} !^/_next/
-  RewriteRule ^(.*)$ https://qnvotech.com/$1/ [R=301,L,QSA]
-
-  RewriteCond %{HTTP_HOST} ^www\\.qnvotech\\.com(?::[0-9]+)?$ [NC]
-  RewriteRule ^ https://qnvotech.com%{REQUEST_URI} [R=301,L,QSA]
-
-  RewriteCond %{HTTP_HOST} ^qnvotech\\.com(?::[0-9]+)?$ [NC]
-  RewriteCond %{ENV:QNVO_HTTPS} !1
-  RewriteCond %{REQUEST_URI} !^/$
-  RewriteCond %{REQUEST_URI} !/$
-  RewriteCond %{REQUEST_URI} !\\.[A-Za-z0-9]{1,10}$
-  RewriteCond %{REQUEST_URI} !^/_next/
-  RewriteRule ^(.*)$ https://qnvotech.com/$1/ [R=301,L,QSA]
-
-  RewriteCond %{HTTP_HOST} ^qnvotech\\.com(?::[0-9]+)?$ [NC]
-  RewriteCond %{ENV:QNVO_HTTPS} !1
-  RewriteRule ^ https://qnvotech.com%{REQUEST_URI} [R=301,L,QSA]
-</IfModule>
-# END QNVO-CANONICAL-HOST
-"""
-path.write_text(text.rstrip() + "\n" + block, encoding="utf-8")
-PY
+if [ ! -f cpanel-canonical-host.htaccess ] || [ ! -f scripts/cpanel/upsert-canonical-htaccess.py ]; then
+  echo "ERROR - canonical-host snippet or upsert script is missing"
+  exit 1
+fi
+python3 scripts/cpanel/upsert-canonical-htaccess.py "$APPDIR/.htaccess" cpanel-canonical-host.htaccess
+python3 scripts/cpanel/upsert-canonical-htaccess.py "$APPDIR/public/.htaccess" cpanel-canonical-host.htaccess
+grep -q "BEGIN QNVO-CANONICAL-HOST" "$APPDIR/.htaccess"
+grep -q "BEGIN QNVO-CANONICAL-HOST" "$APPDIR/public/.htaccess"
+mkdir -p "$APPDIR/_next/static" "$APPDIR/public/_next/static" "$APPDIR/.next/static" "$APPDIR/_next" "$APPDIR/public/_next"
+/bin/cp -f cpanel-next-static.htaccess "$APPDIR/_next/static/.htaccess"
+/bin/cp -f cpanel-next-static.htaccess "$APPDIR/public/_next/static/.htaccess"
+/bin/cp -f cpanel-next-static.htaccess "$APPDIR/.next/static/.htaccess"
+/bin/cp -f cpanel-next-dir.htaccess "$APPDIR/_next/.htaccess"
+/bin/cp -f cpanel-next-dir.htaccess "$APPDIR/public/_next/.htaccess"
 
 echo "==> Restarting app"
 # Passenger reloads when tmp/restart.txt changes.

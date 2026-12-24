@@ -118,9 +118,101 @@ if (/async redirects\s*\(/.test(nextConfig)) {
   failures.push("next.config.ts redirects() run before middleware and can chain on the wrong host");
 }
 
+const HOST_RULE_FILES = [
+  "cpanel-root.htaccess",
+  "cpanel-canonical-host.htaccess",
+  "cpanel-canonical-host-subdir.htaccess",
+  "cpanel-next-dir.htaccess",
+  "cpanel-next-static.htaccess",
+  "public/.htaccess",
+  "public/images/.htaccess",
+  "public/icons/.htaccess",
+  "public/videos/.htaccess",
+  "public/logo/.htaccess",
+  "public/team/.htaccess",
+  "public/reviews/.htaccess",
+  "public/reviews/avatars/.htaccess",
+  "public/.well-known/.htaccess",
+];
+for (const relative of HOST_RULE_FILES) {
+  const full = path.join(root, relative);
+  if (!fs.existsSync(full)) {
+    failures.push(`${relative} is missing`);
+    continue;
+  }
+  const text = fs.readFileSync(full, "utf8");
+  if (!text.includes("BEGIN QNVO-CANONICAL-HOST")) {
+    failures.push(`${relative} is missing the canonical host 301 block`);
+  }
+  if (!/RewriteRule \^ https:\/\/qnvotech\.com%\{REQUEST_URI\}/.test(text)) {
+    failures.push(`${relative} does not 301 wrong-host requests to https://qnvotech.com%{REQUEST_URI}`);
+  }
+}
+
+const publicHtaccess = fs.readFileSync(path.join(root, "public/.htaccess"), "utf8");
+if (publicHtaccess.indexOf("BEGIN QNVO-CANONICAL-HOST") > publicHtaccess.indexOf("RewriteRule ^(?:index|home)")) {
+  failures.push("public/.htaccess must run the canonical host block before legacy rewrites");
+}
+if (!publicHtaccess.includes("charset=utf-8")) {
+  failures.push("public/.htaccess must serve .txt as UTF-8");
+}
+
 const rootHtaccess = fs.readFileSync(path.join(root, "cpanel-root.htaccess"), "utf8");
-if (!rootHtaccess.includes("BEGIN QNVO-CANONICAL-HOST")) {
-  failures.push("cpanel-root.htaccess is missing the app-root canonical host 301 block");
+if (rootHtaccess.indexOf("BEGIN QNVO-CANONICAL-HOST") > rootHtaccess.indexOf("QNVO-NEXT-STATIC") && rootHtaccess.includes("QNVO-NEXT-STATIC")) {
+  failures.push("cpanel-root.htaccess must keep the canonical host block before any [L] static rewrite");
+}
+if (rootHtaccess.indexOf("BEGIN QNVO-CANONICAL-HOST") > 400) {
+  failures.push("cpanel-root.htaccess must keep the canonical host block at the top");
+}
+if (!rootHtaccess.includes("charset=utf-8")) {
+  failures.push("cpanel-root.htaccess must serve .txt as UTF-8");
+}
+
+const nextConfigText = nextConfig;
+if (!nextConfigText.includes('/llms.txt') || !nextConfigText.includes("text/plain; charset=utf-8")) {
+  failures.push("next.config.ts must serve llms.txt as text/plain; charset=utf-8");
+}
+
+const bundleYml = fs.readFileSync(path.join(root, ".github/workflows/production-bundle.yml"), "utf8");
+for (const needle of [
+  "upsert-canonical-htaccess.py",
+  "cpanel-canonical-host.htaccess",
+  "cpanel-next-dir.htaccess",
+  "cpanel-next-static.htaccess",
+]) {
+  if (!bundleYml.includes(needle)) {
+    failures.push(`production-bundle.yml must copy ${needle} into the production branch`);
+  }
+}
+
+const packageCpanel = fs.readFileSync(path.join(root, "scripts/package-cpanel.mjs"), "utf8");
+if (!packageCpanel.includes("upsert-canonical-htaccess.py") || !packageCpanel.includes("cpanel-canonical-host.htaccess")) {
+  failures.push("scripts/package-cpanel.mjs must copy the canonical-host snippet and upsert script");
+}
+
+const upsertPy = fs.readFileSync(path.join(root, "scripts/cpanel/upsert-canonical-htaccess.py"), "utf8");
+if (!upsertPy.includes("written.startswith(BEGIN)")) {
+  failures.push("upsert-canonical-htaccess.py must fail unless the host block is prepended");
+}
+
+for (const deployFile of ["scripts/cpanel/deploy.sh", "scripts/cpanel-deploy.sh"]) {
+  const text = fs.readFileSync(path.join(root, deployFile), "utf8");
+  if (!text.includes("upsert-canonical-htaccess.py")) {
+    failures.push(`${deployFile} must prepend the canonical-host block via upsert-canonical-htaccess.py`);
+  }
+  if (!text.includes('APPDIR/public/.htaccess') && !text.includes("$APPDIR/public/.htaccess")) {
+    failures.push(`${deployFile} must upsert public/.htaccess as well as the app-root file`);
+  }
+}
+
+for (const llms of ["public/llms.txt", "public/llms-full.txt"]) {
+  const buf = fs.readFileSync(path.join(root, llms));
+  if (buf.includes(Buffer.from("â€”", "utf8"))) {
+    failures.push(`${llms} contains mojibake instead of UTF-8 punctuation`);
+  }
+  if (!buf.includes(Buffer.from("—", "utf8"))) {
+    failures.push(`${llms} is missing expected UTF-8 punctuation`);
+  }
 }
 
 if (failures.length) {

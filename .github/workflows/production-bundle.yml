@@ -64,7 +64,11 @@ jobs:
           rm -rf "$PROD/.next/cache"
           cp scripts/cpanel/deploy.sh "$PROD/deploy.sh"
           cp scripts/cpanel/update.sh "$PROD/update.sh"
+          cp scripts/cpanel/upsert-canonical-htaccess.py "$PROD/upsert-canonical-htaccess.py"
           cp scripts/cpanel/production.cpanel.yml "$PROD/.cpanel.yml"
+          cp cpanel-canonical-host.htaccess "$PROD/cpanel-canonical-host.htaccess"
+          cp cpanel-next-dir.htaccess "$PROD/cpanel-next-dir.htaccess"
+          cp cpanel-next-static.htaccess "$PROD/cpanel-next-static.htaccess"
           echo "main@${GITHUB_SHA::7}" > "$PROD/BUILD_INFO"
 
           cd "$PROD"

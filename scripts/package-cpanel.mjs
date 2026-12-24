@@ -84,6 +84,18 @@ if (existsSync(staticCache)) {
   cpSync(staticCache, join(appDir, "public", "_next", "static", ".htaccess"));
   cpSync(staticCache, join(appDir, ".next", "static", ".htaccess"));
 }
+for (const name of [
+  "cpanel-canonical-host.htaccess",
+  "cpanel-canonical-host-subdir.htaccess",
+  "cpanel-next-dir.htaccess",
+  "cpanel-next-static.htaccess",
+  "cpanel-root.htaccess",
+]) {
+  const src = join(root, name);
+  if (existsSync(src)) cpSync(src, join(appDir, name));
+}
+const upsert = join(root, "scripts", "cpanel", "upsert-canonical-htaccess.py");
+if (existsSync(upsert)) cpSync(upsert, join(appDir, "upsert-canonical-htaccess.py"));
 
 // cPanel servers are Linux x64: replace whatever native sharp binaries the local build traced.
 const imgDir = join(appDir, "node_modules", "@img");

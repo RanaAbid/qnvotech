@@ -92,6 +92,22 @@ const nextConfig: NextConfig = {
       { source: "/android-chrome-192x192.png", headers: immutable },
       { source: "/android-chrome-512x512.png", headers: immutable },
       { source: "/og-default.png", headers: day },
+      {
+        source: "/llms.txt",
+        headers: [
+          { key: "Content-Type", value: "text/plain; charset=utf-8" },
+          { key: "Cache-Control", value: "public, max-age=0, must-revalidate" },
+          ...headers,
+        ],
+      },
+      {
+        source: "/llms-full.txt",
+        headers: [
+          { key: "Content-Type", value: "text/plain; charset=utf-8" },
+          { key: "Cache-Control", value: "public, max-age=0, must-revalidate" },
+          ...headers,
+        ],
+      },
       { source: "/_next/static/:path*", headers: immutable },
       {
         source: "/.well-known/ard.json",
