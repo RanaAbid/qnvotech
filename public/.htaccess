@@ -4,14 +4,58 @@
 # A normal refresh reuses the cached CSS and still looks fine.
 Options -MultiViews
 
+# Host redirect first: LiteSpeed serves /llms.txt and other public files from disk.
+# BEGIN QNVO-CANONICAL-HOST
+# One 301 to https://qnvotech.com. Must stay first: LiteSpeed serves existing
+# files from disk and later [L] rules (Passenger / _next/static) never run.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^\.well-known/acme-challenge/ - [L]
+
+  RewriteCond %{HTTPS} =on [OR]
+  RewriteCond %{HTTP:X-Forwarded-Proto} =https [NC]
+  RewriteRule ^ - [E=QNVO_HTTPS:1]
+
+  RewriteCond %{HTTP_HOST} ^www\.qnvotech\.com(:[0-9]+)?$ [NC]
+  RewriteCond %{REQUEST_URI} !^/$
+  RewriteCond %{REQUEST_URI} !/$
+  RewriteCond %{REQUEST_URI} !\.[A-Za-z0-9]{1,10}$
+  RewriteCond %{REQUEST_URI} !^/_next/
+  RewriteRule ^(.*)$ https://qnvotech.com/$1/ [R=301,L,QSA]
+
+  RewriteCond %{HTTP_HOST} ^www\.qnvotech\.com(:[0-9]+)?$ [NC]
+  RewriteRule ^ https://qnvotech.com%{REQUEST_URI} [R=301,L,QSA]
+
+  RewriteCond %{HTTP_HOST} ^qnvotech\.com(:[0-9]+)?$ [NC]
+  RewriteCond %{ENV:QNVO_HTTPS} !1
+  RewriteCond %{REQUEST_URI} !^/$
+  RewriteCond %{REQUEST_URI} !/$
+  RewriteCond %{REQUEST_URI} !\.[A-Za-z0-9]{1,10}$
+  RewriteCond %{REQUEST_URI} !^/_next/
+  RewriteRule ^(.*)$ https://qnvotech.com/$1/ [R=301,L,QSA]
+
+  RewriteCond %{HTTP_HOST} ^qnvotech\.com(:[0-9]+)?$ [NC]
+  RewriteCond %{ENV:QNVO_HTTPS} !1
+  RewriteRule ^ https://qnvotech.com%{REQUEST_URI} [R=301,L,QSA]
+</IfModule>
+# END QNVO-CANONICAL-HOST
+
 <IfModule mod_mime.c>
   AddType text/css .css
   AddType text/javascript .js
   AddType text/javascript .mjs
   AddType application/json .json
+  AddType "text/plain; charset=utf-8" .txt
+  AddDefaultCharset utf-8
 </IfModule>
 
-# Canonical host for assets served directly from /public (belt-and-suspenders with middleware).
+<IfModule mod_headers.c>
+  <FilesMatch "^(llms\.txt|llms-full\.txt)$">
+    Header set Content-Type "text/plain; charset=utf-8"
+  </FilesMatch>
+</IfModule>
+
+# Legacy URLs that otherwise 404 or 308. Host is already canonical after the block above.
 <IfModule mod_rewrite.c>
   RewriteEngine On
   # One hop to the canonical host and path for legacy URLs that otherwise 404 or 308.
@@ -52,12 +96,4 @@ Options -MultiViews
   RewriteRule ^services/ai-agent-development\.html$ https://qnvotech.com/services/ai-agent-development/ [L,R=301]
   RewriteRule ^services/web-development\.html$ https://qnvotech.com/services/web-development/ [L,R=301]
   RewriteRule ^services/saas-development\.html$ https://qnvotech.com/services/saas-development/ [L,R=301]
-  RewriteCond %{HTTPS} =on [OR]
-  RewriteCond %{HTTP:X-Forwarded-Proto} =https [NC]
-  RewriteRule ^ - [E=QNVO_HTTPS:1]
-  RewriteCond %{HTTP_HOST} ^www\.qnvotech\.com(?::[0-9]+)?$ [NC]
-  RewriteRule ^ https://qnvotech.com%{REQUEST_URI} [L,R=301,QSA]
-  RewriteCond %{HTTP_HOST} ^qnvotech\.com(?::[0-9]+)?$ [NC]
-  RewriteCond %{ENV:QNVO_HTTPS} !1
-  RewriteRule ^ https://qnvotech.com%{REQUEST_URI} [L,R=301,QSA]
 </IfModule>

@@ -1,0 +1,34 @@
+# BEGIN QNVO-CANONICAL-HOST
+# One 301 to https://qnvotech.com. Must stay first: LiteSpeed serves existing
+# files from disk and later [L] rules (Passenger / _next/static) never run.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^\.well-known/acme-challenge/ - [L]
+
+  RewriteCond %{HTTPS} =on [OR]
+  RewriteCond %{HTTP:X-Forwarded-Proto} =https [NC]
+  RewriteRule ^ - [E=QNVO_HTTPS:1]
+
+  RewriteCond %{HTTP_HOST} ^www\.qnvotech\.com(:[0-9]+)?$ [NC]
+  RewriteCond %{REQUEST_URI} !^/$
+  RewriteCond %{REQUEST_URI} !/$
+  RewriteCond %{REQUEST_URI} !\.[A-Za-z0-9]{1,10}$
+  RewriteCond %{REQUEST_URI} !^/_next/
+  RewriteRule ^(.*)$ https://qnvotech.com/$1/ [R=301,L,QSA]
+
+  RewriteCond %{HTTP_HOST} ^www\.qnvotech\.com(:[0-9]+)?$ [NC]
+  RewriteRule ^ https://qnvotech.com%{REQUEST_URI} [R=301,L,QSA]
+
+  RewriteCond %{HTTP_HOST} ^qnvotech\.com(:[0-9]+)?$ [NC]
+  RewriteCond %{ENV:QNVO_HTTPS} !1
+  RewriteCond %{REQUEST_URI} !^/$
+  RewriteCond %{REQUEST_URI} !/$
+  RewriteCond %{REQUEST_URI} !\.[A-Za-z0-9]{1,10}$
+  RewriteCond %{REQUEST_URI} !^/_next/
+  RewriteRule ^(.*)$ https://qnvotech.com/$1/ [R=301,L,QSA]
+
+  RewriteCond %{HTTP_HOST} ^qnvotech\.com(:[0-9]+)?$ [NC]
+  RewriteCond %{ENV:QNVO_HTTPS} !1
+  RewriteRule ^ https://qnvotech.com%{REQUEST_URI} [R=301,L,QSA]
+</IfModule>
+# END QNVO-CANONICAL-HOST
