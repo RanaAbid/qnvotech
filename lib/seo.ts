@@ -326,7 +326,7 @@ export function professionalServiceNode(): Record<string, unknown> {
     name: "QNVO Technologies",
     description:
       "AI agent development, AI automation, web development, technical SEO and enterprise software. Worldwide.",
-    url: "https://qnvotech.com",
+    url: absoluteUrl("/"),
     email: "info@qnvotech.com",
     foundingDate: "2026-10",
     openingHoursSpecification: {

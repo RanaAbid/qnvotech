@@ -15,6 +15,9 @@ function normalizeSiteUrl(value: string | undefined): string {
   if (!trimmed) return DEFAULT_SITE_URL;
   try {
     const url = new URL(trimmed);
+    const host = url.hostname.toLowerCase();
+    // Production hosts always emit the https apex origin, even if env is http or www.
+    if (host === "qnvotech.com" || host === "www.qnvotech.com") return DEFAULT_SITE_URL;
     if (url.protocol !== "https:" && url.protocol !== "http:") return DEFAULT_SITE_URL;
     return url.origin;
   } catch {

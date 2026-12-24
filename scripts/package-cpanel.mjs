@@ -69,8 +69,11 @@ cpSync(join(root, ".next", "static"), join(appDir, "public", "_next", "static"),
 const noMultiViews = join(root, "cpanel-root.htaccess");
 if (existsSync(noMultiViews)) {
   cpSync(noMultiViews, join(appDir, ".htaccess"));
-  cpSync(noMultiViews, join(appDir, "_next", ".htaccess"));
-  cpSync(noMultiViews, join(appDir, "public", "_next", ".htaccess"));
+}
+const nextDirRules = join(root, "cpanel-next-dir.htaccess");
+if (existsSync(nextDirRules)) {
+  cpSync(nextDirRules, join(appDir, "_next", ".htaccess"));
+  cpSync(nextDirRules, join(appDir, "public", "_next", ".htaccess"));
 }
 const staticCache = join(root, "cpanel-next-static.htaccess");
 if (existsSync(staticCache)) {

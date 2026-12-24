@@ -1,0 +1,17 @@
+# Directory rule for /_next. Host redirects belong on the app-root .htaccess only.
+Options -MultiViews
+
+<IfModule mod_mime.c>
+  AddType text/css .css
+  AddType text/javascript .js
+  AddType text/javascript .mjs
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|mjs|woff2)$">
+    Header set X-Content-Type-Options "nosniff"
+  </FilesMatch>
+  <If "%{REQUEST_URI} =~ m#/_next/static/#">
+    Header always set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+</IfModule>

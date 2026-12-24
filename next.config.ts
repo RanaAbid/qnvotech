@@ -44,56 +44,9 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ["zod", "sweetalert2"],
   },
-  async redirects() {
-    return [
-      { source: "/privacy-policy", destination: "/privacy/", statusCode: 301 },
-      { source: "/privacy-policy/", destination: "/privacy/", statusCode: 301 },
-      { source: "/terms-of-use", destination: "/terms/", statusCode: 301 },
-      { source: "/terms-of-use/", destination: "/terms/", statusCode: 301 },
-      { source: "/accessibility-statement", destination: "/accessibility/", statusCode: 301 },
-      { source: "/accessibility-statement/", destination: "/accessibility/", statusCode: 301 },
-      { source: "/cookie-policy", destination: "/cookies/", statusCode: 301 },
-      { source: "/cookie-policy/", destination: "/cookies/", statusCode: 301 },
-      { source: "/cookies-policy", destination: "/cookies/", statusCode: 301 },
-      { source: "/cookies-policy/", destination: "/cookies/", statusCode: 301 },
-      { source: "/security.txt", destination: "/.well-known/security.txt", statusCode: 301 },
-      { source: "/process", destination: "/how-we-deliver/", statusCode: 301 },
-      { source: "/process/", destination: "/how-we-deliver/", statusCode: 301 },
-      { source: "/services/ai-agents", destination: "/services/ai-agent-development/", statusCode: 301 },
-      { source: "/services/ai-agents/", destination: "/services/ai-agent-development/", statusCode: 301 },
-      // GSC impressions on a removed ERP slug (live page is erp-solutions)
-      { source: "/services/erp-development", destination: "/services/erp-solutions/", statusCode: 301 },
-      { source: "/services/erp-development/", destination: "/services/erp-solutions/", statusCode: 301 },
-      { source: "/services/ai-automation-services", destination: "/services/ai-automation/", statusCode: 301 },
-      { source: "/services/ai-automation-services/", destination: "/services/ai-automation/", statusCode: 301 },
-      { source: "/services/web-development-services", destination: "/services/web-development/", statusCode: 301 },
-      { source: "/services/web-development-services/", destination: "/services/web-development/", statusCode: 301 },
-      { source: "/services/custom-software-development", destination: "/services/enterprise-software-development/", statusCode: 301 },
-      { source: "/services/custom-software-development/", destination: "/services/enterprise-software-development/", statusCode: 301 },
-      { source: "/services/technical-seo-audit", destination: "/services/technical-seo/", statusCode: 301 },
-      { source: "/services/technical-seo-audit/", destination: "/services/technical-seo/", statusCode: 301 },
-      // Legacy .html URLs (Search Console 404s). Middleware also 301s these in one hop.
-      { source: "/index.html", destination: "/", statusCode: 301 },
-      { source: "/about.html", destination: "/about/", statusCode: 301 },
-      { source: "/contact.html", destination: "/contact/", statusCode: 301 },
-      { source: "/insights.html", destination: "/insights/", statusCode: 301 },
-      { source: "/services.html", destination: "/services/", statusCode: 301 },
-      { source: "/services/calling-agent.html", destination: "/services/ai-agent-development/", statusCode: 301 },
-      { source: "/services/websites.html", destination: "/services/web-development/", statusCode: 301 },
-      { source: "/services/automation.html", destination: "/services/ai-automation/", statusCode: 301 },
-      { source: "/services/free-website-audit", destination: "/free-website-audit/", statusCode: 301 },
-      { source: "/services/free-website-audit/", destination: "/free-website-audit/", statusCode: 301 },
-      { source: "/services/saas-product-development", destination: "/services/saas-development/", statusCode: 301 },
-      { source: "/services/saas-product-development/", destination: "/services/saas-development/", statusCode: 301 },
-      // Product slug rebrand: ayro* → qnvo*
-      { source: "/products/ayrochat", destination: "/products/qnvochat/", statusCode: 301 },
-      { source: "/products/ayrochat/", destination: "/products/qnvochat/", statusCode: 301 },
-      { source: "/products/ayrolink", destination: "/products/qnvolink/", statusCode: 301 },
-      { source: "/products/ayrolink/", destination: "/products/qnvolink/", statusCode: 301 },
-      { source: "/products/ayrovoice", destination: "/products/qnvovoice/", statusCode: 301 },
-      { source: "/products/ayrovoice/", destination: "/products/qnvovoice/", statusCode: 301 },
-    ];
-  },
+  // Path redirects live in middleware (`legacyRedirectPath`) so a wrong host
+  // can 301 to https://qnvotech.com + the final path in one hop. next.config
+  // redirects run first and would emit a relative Location on www/http.
   async headers() {
     const headers = [...securityHeaders];
     if (process.env.NODE_ENV === "production") {

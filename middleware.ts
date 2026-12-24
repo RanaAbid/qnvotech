@@ -49,19 +49,35 @@ function needsTrailingSlash(pathname: string): boolean {
   return !last.includes(".");
 }
 
+function requestHost(request: NextRequest): string {
+  return (request.headers.get("host") ?? request.nextUrl.host).split(":")[0].trim().toLowerCase();
+}
+
+function requestIsHttp(request: NextRequest): boolean {
+  const forwarded = request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim().toLowerCase();
+  if (forwarded) return forwarded === "http";
+  const ssl = request.headers.get("x-forwarded-ssl")?.trim().toLowerCase();
+  if (ssl === "on") return false;
+  return request.nextUrl.protocol === "http:";
+}
+
+function isStaticAssetPath(pathname: string): boolean {
+  if (pathname.startsWith("/_next/static") || pathname.startsWith("/_next/image")) return true;
+  if (pathname === "/favicon.ico") return true;
+  return /\.(?:avif|webp|png|jpe?g|gif|svg|ico|txt|xml|webmanifest|woff2?|mp4|webm)$/i.test(pathname);
+}
+
 export function middleware(request: NextRequest) {
-  const host = request.nextUrl.hostname;
-  const isLocal = host === "localhost" || host === "127.0.0.1";
+  const rawHost = requestHost(request);
+  const isLocal = rawHost === "localhost" || rawHost === "127.0.0.1";
 
   // Canonical host + HTTPS: apex https://qnvotech.com (no www, no plain HTTP).
-  // Legacy .html and mistyped paths 301 in the same hop when the host is also wrong.
+  // Runs for HTML, robots.txt, sitemap.xml, and public files when the request reaches Node.
   // Skip host forcing on loopback so local `next start` is not forced onto broken https://localhost.
   const { pathname, search } = request.nextUrl;
   const legacyPath = legacyRedirectPath(pathname);
   if (!isLocal) {
-    const rawHost = (request.headers.get("host") ?? request.nextUrl.host).split(":")[0].toLowerCase();
-    const proto = request.headers.get("x-forwarded-proto");
-    const needsHttps = proto === "http";
+    const needsHttps = requestIsHttp(request);
     const needsApex = rawHost === "www.qnvotech.com";
     if (needsHttps || needsApex || legacyPath) {
       let destination = legacyPath ?? pathname;
@@ -70,6 +86,11 @@ export function middleware(request: NextRequest) {
     }
   } else if (legacyPath) {
     return NextResponse.redirect(new URL(`${legacyPath}${search}`, request.url), 301);
+  }
+
+  // Host is already canonical. Static files, robots, sitemap, and APIs skip HTML CSP/nonces.
+  if (pathname.startsWith("/api") || isStaticAssetPath(pathname)) {
+    return NextResponse.next();
   }
 
   // trailingSlash stays on, but Next's own slash redirect is skipped so legacy
@@ -99,8 +120,7 @@ export function middleware(request: NextRequest) {
 export const config = {
   matcher: [
     {
-      source:
-        "/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:avif|webp|png|jpe?g|gif|svg|ico|txt|xml|webmanifest|woff2?|mp4|webm)$).*)",
+      source: "/:path*",
       missing: [
         { type: "header", key: "next-router-prefetch" },
         { type: "header", key: "purpose", value: "prefetch" },
