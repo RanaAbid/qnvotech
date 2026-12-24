@@ -11,6 +11,7 @@
     "analyze:perf": "node scripts/measure-perf.mjs",
     "analyze:a11y": "node scripts/a11y-smoke.mjs",
     "verify:prod": "node scripts/verify-production.mjs",
+    "check:canonical": "node scripts/check-canonical-host.mjs",
     "package:cpanel": "node scripts/package-cpanel.mjs",
     "indexnow:ping": "node scripts/indexnow-ping.mjs"
   },

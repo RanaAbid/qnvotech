@@ -1,5 +1,4 @@
-# App-root rules. /_next/static is served from here on cPanel, not from public/.
-# Without this, LiteSpeed MultiViews returns 406 for hashed CSS/JS on hard refresh.
+# Directory rule for /_next. Host redirects belong on the app-root .htaccess only.
 Options -MultiViews
 
 <IfModule mod_mime.c>
@@ -12,8 +11,6 @@ Options -MultiViews
   <FilesMatch "\.(css|js|mjs|woff2)$">
     Header set X-Content-Type-Options "nosniff"
   </FilesMatch>
-  # LiteSpeed serves /_next/static from disk, so next.config headers() never run.
-  # Scope to hashed Next assets only — HTML and /images|/icons keep their own rules.
   <If "%{REQUEST_URI} =~ m#/_next/static/#">
     Header always set Cache-Control "public, max-age=31536000, immutable"
   </If>

@@ -52,7 +52,12 @@ Options -MultiViews
   RewriteRule ^services/ai-agent-development\.html$ https://qnvotech.com/services/ai-agent-development/ [L,R=301]
   RewriteRule ^services/web-development\.html$ https://qnvotech.com/services/web-development/ [L,R=301]
   RewriteRule ^services/saas-development\.html$ https://qnvotech.com/services/saas-development/ [L,R=301]
-  RewriteCond %{HTTPS} !=on [OR]
-  RewriteCond %{HTTP_HOST} ^www\.qnvotech\.com$ [NC]
-  RewriteRule ^ https://qnvotech.com%{REQUEST_URI} [L,R=301]
+  RewriteCond %{HTTPS} =on [OR]
+  RewriteCond %{HTTP:X-Forwarded-Proto} =https [NC]
+  RewriteRule ^ - [E=QNVO_HTTPS:1]
+  RewriteCond %{HTTP_HOST} ^www\.qnvotech\.com(?::[0-9]+)?$ [NC]
+  RewriteRule ^ https://qnvotech.com%{REQUEST_URI} [L,R=301,QSA]
+  RewriteCond %{HTTP_HOST} ^qnvotech\.com(?::[0-9]+)?$ [NC]
+  RewriteCond %{ENV:QNVO_HTTPS} !1
+  RewriteRule ^ https://qnvotech.com%{REQUEST_URI} [L,R=301,QSA]
 </IfModule>
