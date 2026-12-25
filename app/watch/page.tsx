@@ -43,7 +43,7 @@ const chapters: WatchChapter[] = [
   {
     label: "One team",
     time: 15.1,
-    lines: ["One team. Five service tracks.", "The film then shows the line “23 service areas.”"],
+    lines: ["One team. Five service tracks.", "24 service areas."],
   },
   {
     label: "Products",

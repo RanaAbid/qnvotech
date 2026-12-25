@@ -38,7 +38,9 @@ function contentSecurityPolicy(nonce: string, isLocal: boolean, mode: "enforce" 
   ];
   // Enforce only — Report-Only must not include upgrade-insecure-requests (Lighthouse Best Practices).
   if (!isLocal && mode === "enforce") directives.push("upgrade-insecure-requests");
-  directives.push("report-uri /api/csp-report");
+  // Report-Only still flags inline style attributes used by React. Posting each one
+  // floods /api/csp-report and inflates main-thread work during first paint.
+  if (mode === "enforce") directives.push("report-uri /api/csp-report");
   return directives.join("; ");
 }
 

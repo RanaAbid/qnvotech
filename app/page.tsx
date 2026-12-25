@@ -1,13 +1,10 @@
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { headers } from "next/headers";
-import { preload } from "react-dom";
 import { HeroPanel } from "@/components/HeroMotion";
 import { Cta } from "@/components/Cta";
-import { LogoIntro } from "@/components/LogoIntro";
 import { Reveal } from "@/components/Motion";
 import { ServiceCard } from "@/components/ServiceCard";
-import { ServicesFilmSection } from "@/components/ServicesFilmSection";
 import { Container, TextLink } from "@/components/ui";
 import { FaqStructuredData, StructuredData } from "@/components/JsonLd";
 import { industries } from "@/content/industries";
@@ -16,9 +13,16 @@ import { LOGO_INTRO_STORAGE_KEY } from "@/lib/logo-intro";
 import { breadcrumbNode, pageMetadata, webPageNode } from "@/lib/seo";
 import { getServices } from "@/lib/sanity";
 
+const LogoIntro = dynamic(() => import("@/components/LogoIntro").then((mod) => mod.LogoIntro));
 const HomeMarquee = dynamic(() => import("@/components/HomeMarquee").then((mod) => mod.HomeMarquee), {
   loading: () => <div className="marquee" aria-hidden="true" />,
 });
+const ServicesFilmSection = dynamic(() =>
+  import("@/components/ServicesFilmSection").then((mod) => mod.ServicesFilmSection),
+  {
+    loading: () => <section className="services-film" aria-hidden="true" />,
+  },
+);
 const ProcessFilm = dynamic(() => import("@/components/ProcessFilm").then((mod) => mod.ProcessFilm), {
   loading: () => <section className="process-film" aria-hidden="true" />,
 });
@@ -41,8 +45,6 @@ export default async function HomePage() {
   const catalog = await getServices();
   const ordered = servicesInOrder(services);
   const loop = [...ordered, ...ordered];
-
-  preload("/images/hero-systems-800.avif", { as: "image", fetchPriority: "high" });
 
   // First-visit cover hid the LCP hero. Keep `?intro=1` as a preview path only.
   const introBootScript = `(function(){try{var q=new URLSearchParams(location.search);if(q.get("intro")==="1"){sessionStorage.removeItem(${JSON.stringify(LOGO_INTRO_STORAGE_KEY)});document.documentElement.classList.add("qnvo-intro");return;}document.documentElement.classList.add("qnvo-intro-skip");}catch(e){document.documentElement.classList.add("qnvo-intro-skip");}})();`;
@@ -130,7 +132,7 @@ export default async function HomePage() {
 
       <section className="bg-offwhite py-16 md:py-24" aria-labelledby="services-heading">
         <Container>
-          <Reveal variant="blur">
+          <Reveal variant="rise">
             <p className="anim-eyebrow eyebrow">Our services</p>
             <h2 id="services-heading" className="anim-title mt-3 font-display text-[1.85rem] font-bold leading-tight md:text-4xl">
               AI services first, then web, software and operations

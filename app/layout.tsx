@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { headers } from "next/headers";
+import { CONSENT_STORAGE_KEY } from "@/lib/consent";
 import { ConsentAnalytics } from "@/components/ConsentAnalytics";
 import { CookieConsent } from "@/components/CookieConsent";
 import { Footer } from "@/components/Footer";
@@ -18,7 +19,7 @@ const sora = localFont({
   src: "./fonts/sora-latin.woff2",
   weight: "600 800",
   variable: "--font-sora",
-  display: "optional",
+  display: "swap",
   preload: true,
   adjustFontFallback: "Arial",
 });
@@ -27,7 +28,7 @@ const inter = localFont({
   src: "./fonts/inter-latin.woff2",
   weight: "400 600",
   variable: "--font-inter",
-  display: "optional",
+  display: "swap",
   preload: true,
   adjustFontFallback: "Arial",
 });
@@ -85,6 +86,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const { disabled } = analytics;
   // Owner Measurement ID. Prefer resolved env, fall back to the published default.
   const gaId = analytics.gaId || DEFAULT_GA_MEASUREMENT_ID;
+  const consentBootScript = `(function(){try{var v=localStorage.getItem(${JSON.stringify(CONSENT_STORAGE_KEY)});if(v==="accepted"||v==="essential")document.documentElement.classList.add("qnvo-consent-set");}catch(e){}})();`;
 
   // Browsers strip `nonce` from the DOM after applying CSP. That makes React see a
   // server/client attribute mismatch on hydration — suppress those false warnings.
@@ -93,6 +95,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       {/* Explicit <head> so sitewide JSON-LD is in the initial document head (Metadata API
           does not cover application/ld+json). Page title/canonical/OG still come from Metadata. */}
       <head>
+        <script
+          {...(nonce ? { nonce } : {})}
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: consentBootScript }}
+        />
         <StructuredData data={[organizationNode(), websiteNode(), professionalServiceNode()]} />
       </head>
       <body data-csp-nonce={nonce} className="bg-offwhite font-sans text-slate antialiased" suppressHydrationWarning>

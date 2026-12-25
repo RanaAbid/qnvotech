@@ -3,6 +3,8 @@
   --film-tilt-y: 0deg;
   position: relative;
   isolation: isolate;
+  content-visibility: auto;
+  contain-intrinsic-size: 720px;
   overflow: hidden;
   background:
     radial-gradient(ellipse 48% 62% at 78% 28%, rgba(1, 168, 210, 0.2), transparent 62%),
@@ -586,55 +588,71 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .services-film-scene {
+  .services-film-scene,
+  .services-film-aurora-a,
+  .services-film-aurora-b,
+  .services-film-floor,
+  .services-film-horizon,
+  .services-film-ring-a,
+  .services-film-ring-b,
+  .services-film-ring-c,
+  .services-film-plane-a,
+  .services-film-plane-b,
+  .services-film-plane-c,
+  .services-film-beam,
+  .services-film-play-ring {
+    animation-play-state: paused;
+  }
+
+  .services-film.is-live .services-film-scene {
     animation: services-film-drift 18s ease-in-out infinite;
   }
 
-  .services-film-aurora-a {
+  .services-film.is-live .services-film-aurora-a {
     animation: services-film-glow-a 12s ease-in-out infinite;
   }
 
-  .services-film-aurora-b {
+  .services-film.is-live .services-film-aurora-b {
     animation: services-film-glow-b 15s ease-in-out infinite;
   }
 
-  .services-film-floor {
+  .services-film.is-live .services-film-floor {
     animation: services-film-floor 16s linear infinite;
   }
 
-  .services-film-horizon {
+  .services-film.is-live .services-film-horizon {
     animation: services-film-horizon 7s ease-in-out infinite;
   }
 
-  .services-film-ring-a {
+  .services-film.is-live .services-film-ring-a {
     animation: services-film-orbit-a 20s linear infinite;
   }
 
-  .services-film-ring-b {
+  .services-film.is-live .services-film-ring-b {
     animation: services-film-orbit-b 26s linear infinite;
   }
 
-  .services-film-ring-c {
+  .services-film.is-live .services-film-ring-c {
     animation: services-film-orbit-c 14s linear infinite;
   }
 
-  .services-film-plane-a {
+  .services-film.is-live .services-film-plane-a {
     animation: services-film-float-a 8s ease-in-out infinite;
   }
 
-  .services-film-plane-b {
+  .services-film.is-live .services-film-plane-b {
     animation: services-film-float-b 10s ease-in-out infinite;
   }
 
-  .services-film-plane-c {
+  .services-film.is-live .services-film-plane-c {
     animation: services-film-float-c 12s ease-in-out infinite;
   }
 
-  .services-film-beam {
+  .services-film.is-live .services-film-beam {
     animation: services-film-beam 11s ease-in-out infinite;
   }
 
-  .services-film-play-ring {
+  .services-film.is-live .services-film-play-ring {
     animation: services-film-pulse 2.8s ease-out infinite;
   }
 
@@ -693,10 +711,10 @@
 
 @keyframes services-film-floor {
   from {
-    background-position: 0 0, 0 0;
+    transform: rotateX(70deg) translate3d(0, 0, 0);
   }
   to {
-    background-position: 0 58px, 58px 0;
+    transform: rotateX(70deg) translate3d(58px, 58px, 0);
   }
 }
 

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MotionGate } from "@/components/MotionGate";
 import { Reveal } from "@/components/Motion";
 import { Container } from "@/components/ui";
 import { faqs } from "@/lib/data";
@@ -25,6 +26,7 @@ export function HomeFaq() {
 
   return (
     <section className="home-faq" aria-labelledby="home-faq-heading">
+      <MotionGate />
       <FaqAtmosphere />
       <Container className="relative z-[1]">
         <div className="home-faq__layout">

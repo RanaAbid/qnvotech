@@ -23,6 +23,7 @@ export function writeConsent(choice: ConsentChoice): void {
   } catch {
     /* ignore */
   }
+  document.documentElement.classList.add("qnvo-consent-set");
   window.dispatchEvent(new Event(CONSENT_EVENT));
 }
 
@@ -33,5 +34,6 @@ export function clearConsent(): void {
   } catch {
     /* ignore */
   }
+  document.documentElement.classList.remove("qnvo-consent-set");
   window.dispatchEvent(new Event(CONSENT_EVENT));
 }

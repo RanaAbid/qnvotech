@@ -9,8 +9,24 @@ export function ServicesFilmBackdrop() {
     const node = ref.current;
     const section = node?.parentElement;
     if (!node || !section) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (window.matchMedia("(pointer: coarse)").matches) return;
+
+    const motionOk = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const observer = motionOk
+      ? new IntersectionObserver(
+          (entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+              section.classList.add("is-live");
+              observer?.disconnect();
+            }
+          },
+          { rootMargin: "120px 0px" },
+        )
+      : null;
+    observer?.observe(section);
+
+    if (!motionOk || window.matchMedia("(pointer: coarse)").matches) {
+      return () => observer?.disconnect();
+    }
 
     let frame = 0;
     const onMove = (event: PointerEvent) => {
@@ -32,6 +48,7 @@ export function ServicesFilmBackdrop() {
     section.addEventListener("pointermove", onMove);
     section.addEventListener("pointerleave", onLeave);
     return () => {
+      observer?.disconnect();
       section.removeEventListener("pointermove", onMove);
       section.removeEventListener("pointerleave", onLeave);
       if (frame) window.cancelAnimationFrame(frame);

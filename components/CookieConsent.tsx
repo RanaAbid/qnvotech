@@ -5,10 +5,15 @@ import { useEffect, useState } from "react";
 import { CONSENT_EVENT, readConsent, writeConsent, type ConsentChoice } from "@/lib/consent";
 
 export function CookieConsent() {
-  const [choice, setChoice] = useState<ConsentChoice | null | "pending">("pending");
+  // Show on first paint so Speed Index is not delayed by a late banner mount.
+  const [choice, setChoice] = useState<ConsentChoice | null>(null);
 
   useEffect(() => {
-    const sync = () => setChoice(readConsent());
+    const sync = () => {
+      const next = readConsent();
+      setChoice(next);
+      document.documentElement.classList.toggle("qnvo-consent-set", next !== null);
+    };
     sync();
     window.addEventListener(CONSENT_EVENT, sync);
     window.addEventListener("qnvo-open-cookie-preferences", sync);
@@ -18,7 +23,7 @@ export function CookieConsent() {
     };
   }, []);
 
-  if (choice === "pending" || choice === "accepted" || choice === "essential") {
+  if (choice === "accepted" || choice === "essential") {
     return null;
   }
 
