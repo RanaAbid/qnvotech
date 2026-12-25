@@ -100,10 +100,14 @@ export function Header() {
     const main = document.getElementById("main-content");
     const footer = document.querySelector("footer");
     const topline = rootRef.current?.querySelector(".site-topline");
-    main?.setAttribute("inert", "");
-    footer?.setAttribute("inert", "");
-    topline?.setAttribute("inert", "");
+    // Defer inert so the menu paint is not blocked by a full-document a11y update.
+    const frame = window.requestAnimationFrame(() => {
+      main?.setAttribute("inert", "");
+      footer?.setAttribute("inert", "");
+      topline?.setAttribute("inert", "");
+    });
     return () => {
+      window.cancelAnimationFrame(frame);
       document.body.style.overflow = previous;
       main?.removeAttribute("inert");
       footer?.removeAttribute("inert");
@@ -121,9 +125,9 @@ export function Header() {
       return burger ? [burger, ...inPanel] : inPanel;
     }
 
-    const focusTimer = window.setTimeout(() => {
+    const focusTimer = window.requestAnimationFrame(() => {
       getFocusable(panel)[0]?.focus();
-    }, 0);
+    });
 
     function onKey(event: KeyboardEvent) {
       if (event.key === "Escape") {
@@ -147,7 +151,7 @@ export function Header() {
 
     document.addEventListener("keydown", onKey);
     return () => {
-      window.clearTimeout(focusTimer);
+      window.cancelAnimationFrame(focusTimer);
       document.removeEventListener("keydown", onKey);
     };
   }, [mobileOpen, closeMobile]);
@@ -375,6 +379,7 @@ export function Header() {
                 else {
                   setDesktopOpen(null);
                   setMobileOpen(true);
+                  document.body.style.overflow = "hidden";
                 }
               }}
             >

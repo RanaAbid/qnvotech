@@ -25,7 +25,7 @@ const ogImage = {
 };
 
 const organizationDescription =
-  "QNVO Technologies is a technology services company for AI, web development, ecommerce, cloud, cybersecurity and technical SEO.";
+  "QNVO Technologies is a custom software development company for AI, web development, ecommerce, cloud, cybersecurity and technical SEO.";
 
 const organizationSameAs = [
   "https://www.youtube.com/@qnvotech",
@@ -52,9 +52,9 @@ export const clutchProfileUrl = "https://clutch.co/profile/qnvo-technologies";
 /** Package §4e Service overrides for the three core pages (Name + Description + serviceType). */
 const coreServiceSchema: Record<string, { name: string; description: string; serviceType: string }> = {
   "ai-agent-development": {
-    name: "AI Agent Development Company Services",
+    name: "AI Agent Pricing and Development",
     description:
-      "AI agent development for bounded tasks with approved data and human review. Discuss with QNVO Technologies — no accuracy guarantees.",
+      "AI agent pricing and development for bounded tasks with approved data and human review. Discovery $50 / Build $200 / Operate $100/mo. No accuracy guarantees.",
     serviceType: "AI Agent Development",
   },
   "web-development": {
@@ -302,6 +302,12 @@ export function videoObjectNode(input: {
         url: `${siteUrl}/android-chrome-512x512.png`,
       },
     },
+    creator: {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: companyName,
+      url: absoluteUrl("/"),
+    },
     ...(input.duration ? { duration: input.duration } : {}),
     ...(input.embedUrl ? { embedUrl: input.embedUrl } : {}),
     ...(input.transcript ? { transcript: input.transcript } : {}),
@@ -325,7 +331,7 @@ export function professionalServiceNode(): Record<string, unknown> {
     "@type": "ProfessionalService",
     name: "QNVO Technologies",
     description:
-      "AI agent development, AI automation, web development, technical SEO and enterprise software. Worldwide.",
+      "Custom software development company for AI agents, automation, web development, technical SEO and enterprise software. Worldwide.",
     url: absoluteUrl("/"),
     email: "info@qnvotech.com",
     foundingDate: "2026-10",

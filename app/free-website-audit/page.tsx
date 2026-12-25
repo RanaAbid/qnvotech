@@ -10,9 +10,9 @@ const AuditForm = dynamic(() => import("@/components/AuditForm").then((mod) => m
   loading: () => <p className="rounded-2xl border border-navy/10 bg-white p-6 text-slate">Loading the audit form…</p>,
 });
 
-const title = "Free Website Audit | QNVO Technologies";
+const title = "Free Website Audit for Speed and Indexation | QNVO Technologies";
 const description =
-  "Request a free website audit from QNVO Technologies — speed, indexation, schema, links and mobile. Short written reply in 24–48 hours.";
+  "Request a free website audit from QNVO Technologies — speed, indexation, schema, links and mobile. Written reply in 24–48 hours. Paid SEO Audit is $50.";
 
 export const metadata = pageMetadata({
   title,

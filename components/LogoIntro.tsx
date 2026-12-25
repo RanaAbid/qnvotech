@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { LogoGlobe } from "@/components/LogoGlobe";
-import { LOGO_INTRO_STORAGE_KEY, shouldSkipLogoIntroForLab } from "@/lib/logo-intro";
+import { LOGO_INTRO_STORAGE_KEY } from "@/lib/logo-intro";
 
 export { LOGO_INTRO_STORAGE_KEY };
 
@@ -15,17 +15,8 @@ function shouldSkipIntro(): boolean {
   } catch {
     // ignore
   }
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return true;
-  if (shouldSkipLogoIntroForLab()) return true;
-  try {
-    if (window.sessionStorage.getItem(LOGO_INTRO_STORAGE_KEY) === "1") return true;
-  } catch {
-    // Private mode: still allow once for this mount.
-  }
-  const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-  if (connection?.saveData) return true;
-  if (connection?.effectiveType === "slow-2g" || connection?.effectiveType === "2g") return true;
-  return false;
+  // Covering the hero for ~3.7s delayed first-visit LCP. Preview with ?intro=1.
+  return true;
 }
 
 function clearIntroLock(previousOverflow: string) {
@@ -40,7 +31,8 @@ function clearIntroLock(previousOverflow: string) {
  * paint; this component takes over as soon as JS hydrates (no late “boot” delay).
  */
 export function LogoIntro() {
-  const [phase, setPhase] = useState<"show" | "out" | "done">("show");
+  // Default done so the particle globe is not mounted on the LCP path.
+  const [phase, setPhase] = useState<"show" | "out" | "done">("done");
 
   useEffect(() => {
     const root = document.documentElement;

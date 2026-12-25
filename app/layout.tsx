@@ -42,7 +42,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "AI, Web Development & Technical SEO | QNVO Technologies",
+    default: "Custom Software Development Company | QNVO Technologies",
     template: "%s",
   },
   description: defaultDescription,
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   openGraph: {
-    title: "AI, Web Development & Technical SEO | QNVO Technologies",
+    title: "Custom Software Development Company | QNVO Technologies",
     description: defaultDescription,
     url: absoluteUrl("/"),
     siteName: companyName,
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI, Web Development & Technical SEO | QNVO Technologies",
+    title: "Custom Software Development Company | QNVO Technologies",
     description: defaultDescription,
     images: [`${siteUrl}/og-default.png`],
   },

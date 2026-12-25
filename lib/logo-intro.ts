@@ -2,8 +2,8 @@
 export const LOGO_INTRO_STORAGE_KEY = "qnvo-logo-intro-v3";
 
 /**
- * Skip the brand intro for lab / automation tools so Lighthouse and similar
- * audits are not blocked by the ~3.7s cover (timeout → NO_NAVSTART).
+ * First-visit cover hid the homepage LCP image for ~3.7s. Skip it unless
+ * `?intro=1` is present (preview). Lab skip below stays as a second guard.
  * Keep this logic tiny — it is also inlined into the home boot script.
  */
 export function shouldSkipLogoIntroForLab(): boolean {

@@ -49,14 +49,16 @@ function loadTurnstileScript(nonce: string): Promise<void> {
 export function TurnstileWidget({
   siteKey,
   onToken,
+  active = true,
 }: {
   siteKey: string;
   onToken: (token: string) => void;
+  active?: boolean;
 }) {
   const widgetRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!siteKey || !widgetRef.current) return;
+    if (!active || !siteKey || !widgetRef.current) return;
     const nonce = document.body.dataset.cspNonce ?? "";
     let widgetId = "";
     let cancelled = false;
@@ -79,7 +81,7 @@ export function TurnstileWidget({
       cancelled = true;
       if (widgetId && window.turnstile) window.turnstile.remove(widgetId);
     };
-  }, [onToken, siteKey]);
+  }, [active, onToken, siteKey]);
 
   if (!siteKey) {
     return (
@@ -89,5 +91,5 @@ export function TurnstileWidget({
     );
   }
 
-  return <div ref={widgetRef} className="min-h-16" role="group" aria-label="Spam check" />;
+  return <div ref={widgetRef} className="min-h-[4.75rem]" role="group" aria-label="Spam check" />;
 }

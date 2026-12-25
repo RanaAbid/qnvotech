@@ -108,6 +108,21 @@ if (!/path:\s*["']\/["']/.test(home)) {
   failures.push("homepage pageMetadata path is not / (needed so ?ref= URLs canonicalize to https://qnvotech.com/)");
 }
 
+const sitemapTs = fs.readFileSync(path.join(root, "app/sitemap.ts"), "utf8");
+const watchCatalog = fs.readFileSync(path.join(root, "content/watch-videos.ts"), "utf8");
+if (!sitemapTs.includes("extraWatchVideos")) {
+  failures.push("app/sitemap.ts must list the extra watch-page videos");
+}
+for (const needle of ["process-ambient.mp4", "qnvo-chat-demo.mp4", "/watch/process/", "/watch/qnvo-chat/"]) {
+  if (!watchCatalog.includes(needle)) {
+    failures.push(`content/watch-videos.ts is missing ${needle}`);
+  }
+}
+const extraWatchPage = fs.readFileSync(path.join(root, "app/watch/[slug]/page.tsx"), "utf8");
+if (!extraWatchPage.includes("videoObjectNode") || !extraWatchPage.includes("generateMetadata")) {
+  failures.push("app/watch/[slug]/page.tsx must emit VideoObject and a self-canonical");
+}
+
 const robots = fs.readFileSync(path.join(root, "app/robots.ts"), "utf8");
 if (/^\s*host\s*:/im.test(robots)) {
   failures.push("app/robots.ts must not emit a Host: line");

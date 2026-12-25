@@ -71,6 +71,7 @@ export function ThemedSelect({
   const searchRef = useRef<HTMLInputElement>(null);
   const onBlurRef = useRef(onBlur);
   const [open, setOpen] = useState(false);
+  const [listReady, setListReady] = useState(false);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(-1);
   const [panelBox, setPanelBox] = useState<{
@@ -184,8 +185,19 @@ export function ThemedSelect({
   }, [activeIndex, open]);
 
   useEffect(() => {
+    if (!open) {
+      setListReady(false);
+      return;
+    }
+    // Paint the panel chrome first; mount the long option list on the next frame.
+    const frame = window.requestAnimationFrame(() => setListReady(true));
+    return () => window.cancelAnimationFrame(frame);
+  }, [open]);
+
+  useEffect(() => {
     if (!open || !searchable) return;
-    queueMicrotask(() => searchRef.current?.focus());
+    const frame = window.requestAnimationFrame(() => searchRef.current?.focus());
+    return () => window.cancelAnimationFrame(frame);
   }, [open, searchable]);
 
   function closeList(focusTrigger = false) {
@@ -197,6 +209,8 @@ export function ThemedSelect({
 
   function openList(index = Math.max(0, filtered.findIndex((item) => item.value === value))) {
     if (disabled || flat.length === 0) return;
+    // Measure before paint so the portal mounts on the first open frame.
+    updatePanelBox();
     setOpen(true);
     setActiveIndex(index >= 0 ? index : filtered.length ? 0 : -1);
   }
@@ -303,7 +317,11 @@ export function ThemedSelect({
               </div>
             ) : null}
             <ul ref={listRef} id={listId} className="themed-select-menu" role="listbox" aria-label={label} tabIndex={-1}>
-              {filtered.length === 0 ? (
+              {!listReady ? (
+                <li className="themed-select-empty" role="presentation">
+                  Loading options…
+                </li>
+              ) : filtered.length === 0 ? (
                 <li className="themed-select-empty" role="presentation">
                   No matches for “{query.trim()}”
                 </li>

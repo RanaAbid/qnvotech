@@ -21,10 +21,10 @@ type HeroSlide = {
 const slides: HeroSlide[] = [
   {
     id: "enterprise",
-    eyebrow: "AI, web development and SEO company",
-    title: "AI Agent, Web Development & Technology Services Company",
-    line: "Enterprise software, ERP and automation shaped around a written scope.",
-    copy: "QNVO Technologies is a technology services company for AI, web development, ecommerce, cloud, cybersecurity and technical SEO. Contact us to discuss a project. Starter prices are published on /pricing/. This site does not publish client names or guaranteed search rankings.",
+    eyebrow: "Custom software, AI and web development",
+    title: "Custom Software Development Company",
+    line: "AI agents, ERP and web products shaped around a written scope.",
+    copy: "QNVO Technologies is a custom software development company for AI agents, websites, ERP workflows and SaaS products. Work is scoped in writing for businesses worldwide. Starter prices are published on /pricing/. This site does not publish client names or guaranteed search rankings.",
     primary: { href: "/contact/", label: "Discuss your project" },
     secondary: { href: "/services/", label: "Explore our services" },
     base: "/images/hero-systems",
@@ -90,6 +90,7 @@ export function HeroPanel() {
   const labelId = useId();
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [autoplayArmed, setAutoplayArmed] = useState(false);
   const [ready, setReady] = useState(false);
   const reduceMotion = useRef(false);
 
@@ -106,12 +107,23 @@ export function HeroPanel() {
   }, []);
 
   useEffect(() => {
-    if (paused || reduceMotion.current) return;
+    const arm = () => setAutoplayArmed(true);
+    window.addEventListener("pointerdown", arm, { once: true, passive: true });
+    window.addEventListener("keydown", arm, { once: true });
+    return () => {
+      window.removeEventListener("pointerdown", arm);
+      window.removeEventListener("keydown", arm);
+    };
+  }, []);
+
+  useEffect(() => {
+    // Auto-advance only after input so a later slide cannot become a new LCP.
+    if (!autoplayArmed || paused || reduceMotion.current) return;
     const timer = window.setInterval(() => {
       setIndex((current) => (current + 1) % slides.length);
     }, INTERVAL_MS);
     return () => window.clearInterval(timer);
-  }, [paused]);
+  }, [autoplayArmed, paused]);
 
   const active = slides[index];
 
@@ -184,7 +196,7 @@ export function HeroPanel() {
           <div className="hero-progress" aria-hidden="true">
             <span
               key={`${active.id}-${paused}`}
-              className={`hero-progress-bar${paused ? " is-paused" : ""}`}
+              className={`hero-progress-bar${paused || !autoplayArmed ? " is-paused" : ""}`}
               style={{ animationDuration: `${INTERVAL_MS}ms` }}
             />
           </div>
@@ -215,11 +227,18 @@ export function HeroPanel() {
               <button
                 type="button"
                 className="hero-pause"
-                aria-pressed={paused}
-                aria-label={paused ? "Play slides" : "Pause slides"}
-                onClick={() => setPaused((value) => !value)}
+                aria-pressed={paused || !autoplayArmed}
+                aria-label={paused || !autoplayArmed ? "Play slides" : "Pause slides"}
+                onClick={() => {
+                  if (!autoplayArmed) {
+                    setAutoplayArmed(true);
+                    setPaused(false);
+                    return;
+                  }
+                  setPaused((value) => !value);
+                }}
               >
-                {paused ? "Play" : "Pause"}
+                {paused || !autoplayArmed ? "Play" : "Pause"}
               </button>
               <p className="hero-count" aria-hidden="true">
                 <span>{String(index + 1).padStart(2, "0")}</span>

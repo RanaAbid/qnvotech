@@ -47,7 +47,7 @@ function CatalogCard({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={service.icon}
-            alt=""
+            alt={service.title}
             width={28}
             height={28}
             decoding="async"

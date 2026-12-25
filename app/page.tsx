@@ -1,6 +1,7 @@
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { headers } from "next/headers";
+import { preload } from "react-dom";
 import { HeroPanel } from "@/components/HeroMotion";
 import { Cta } from "@/components/Cta";
 import { LogoIntro } from "@/components/LogoIntro";
@@ -11,7 +12,7 @@ import { Container, TextLink } from "@/components/ui";
 import { FaqStructuredData, StructuredData } from "@/components/JsonLd";
 import { industries } from "@/content/industries";
 import { caseStudies, faqs, processSteps, services, servicesInOrder } from "@/lib/data";
-import { LOGO_INTRO_LAB_SKIP_JS, LOGO_INTRO_STORAGE_KEY } from "@/lib/logo-intro";
+import { LOGO_INTRO_STORAGE_KEY } from "@/lib/logo-intro";
 import { breadcrumbNode, pageMetadata, webPageNode } from "@/lib/seo";
 import { getServices } from "@/lib/sanity";
 
@@ -25,9 +26,9 @@ const IndustriesHome = dynamic(() => import("@/components/IndustriesHome").then(
 const HomeFaq = dynamic(() => import("@/components/HomeFaq").then((mod) => mod.HomeFaq));
 const ReviewsShowcase = dynamic(() => import("@/components/ReviewsShowcase").then((mod) => mod.ReviewsShowcase));
 
-const homeTitle = "AI, Web Development & Technical SEO | QNVO Technologies";
+const homeTitle = "Custom Software Development Company | QNVO Technologies";
 const homeDescription =
-  "AI agent, web development and technical SEO services for businesses worldwide — scoped in writing, with no invented clients or guaranteed rankings.";
+  "Custom software development company for AI, web, ERP and SaaS. QNVO Technologies works worldwide, scopes in writing, and publishes starter prices.";
 
 export const metadata = pageMetadata({
   title: homeTitle,
@@ -41,8 +42,10 @@ export default async function HomePage() {
   const ordered = servicesInOrder(services);
   const loop = [...ordered, ...ordered];
 
-  // Runs before paint so first-visit visitors see a cover immediately (not 2–3s after home content).
-  const introBootScript = `(function(){try{var k=${JSON.stringify(LOGO_INTRO_STORAGE_KEY)};var q=new URLSearchParams(location.search);if(q.get("intro")==="1"){sessionStorage.removeItem(k);document.documentElement.classList.add("qnvo-intro");return;}if(sessionStorage.getItem(k)==="1"){document.documentElement.classList.add("qnvo-intro-skip");return;}if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("qnvo-intro-skip");return;}${LOGO_INTRO_LAB_SKIP_JS}var c=navigator.connection;if(c&&(c.saveData||c.effectiveType==="slow-2g"||c.effectiveType==="2g")){document.documentElement.classList.add("qnvo-intro-skip");return;}document.documentElement.classList.add("qnvo-intro");}catch(e){document.documentElement.classList.add("qnvo-intro-skip");}})();`;
+  preload("/images/hero-systems-800.avif", { as: "image", fetchPriority: "high" });
+
+  // First-visit cover hid the LCP hero. Keep `?intro=1` as a preview path only.
+  const introBootScript = `(function(){try{var q=new URLSearchParams(location.search);if(q.get("intro")==="1"){sessionStorage.removeItem(${JSON.stringify(LOGO_INTRO_STORAGE_KEY)});document.documentElement.classList.add("qnvo-intro");return;}document.documentElement.classList.add("qnvo-intro-skip");}catch(e){document.documentElement.classList.add("qnvo-intro-skip");}})();`;
 
   return (
     <>
@@ -71,7 +74,7 @@ export default async function HomePage() {
       <StructuredData
         data={[
           webPageNode({
-            name: "AI, Web Development & Technical SEO",
+            name: "Custom Software Development Company",
             description: homeDescription,
             path: "/",
           }),
@@ -133,17 +136,38 @@ export default async function HomePage() {
               AI services first, then web, software and operations
             </h2>
             <p className="anim-copy mt-4 text-lg">
-              Every page says who the service is for, what a typical scope can include, and what QNVO Technologies does not
-              promise. The catalog covers AI, web, software and{" "}
-              <Link href="/insights/custom-erp-software-development/" className="font-semibold text-blue underline decoration-blue/40 underline-offset-[0.18em]">
-                custom ERP development
+              QNVO Technologies is a custom software development company for defined workflows, AI agents, websites and
+              operations systems. Every page says who the service is for, what a typical scope can include, and what we do
+              not promise. Start with{" "}
+              <Link href="/services/enterprise-software-development/" className="font-semibold text-blue underline decoration-blue/40 underline-offset-[0.18em]">
+                custom enterprise software
+              </Link>
+              ,{" "}
+              <Link href="/services/saas-development/" className="font-semibold text-blue underline decoration-blue/40 underline-offset-[0.18em]">
+                SaaS product development
+              </Link>
+              ,{" "}
+              <Link href="/services/erp-solutions/" className="font-semibold text-blue underline decoration-blue/40 underline-offset-[0.18em]">
+                ERP system development cost and custom ERP
+              </Link>
+              ,{" "}
+              <Link href="/insights/erp-cost/" className="font-semibold text-blue underline decoration-blue/40 underline-offset-[0.18em]">
+                ERP system development cost
+              </Link>
+              ,{" "}
+              <Link href="/services/ai-agent-development/" className="font-semibold text-blue underline decoration-blue/40 underline-offset-[0.18em]">
+                AI agent pricing
+              </Link>
+              ,{" "}
+              <Link href="/insights/ai-agent-development-cost/" className="font-semibold text-blue underline decoration-blue/40 underline-offset-[0.18em]">
+                how much an AI agent costs
               </Link>
               {" "}
-              and{" "}
-              <Link href="/services/erp-solutions/" className="font-semibold text-blue underline decoration-blue/40 underline-offset-[0.18em]">
-                custom ERP development services
+              or a{" "}
+              <Link href="/free-website-audit/" className="font-semibold text-blue underline decoration-blue/40 underline-offset-[0.18em]">
+                free website audit
               </Link>
-              , plus Shopify, WordPress, Wix and related capability areas.
+              . Shopify, WordPress, Wix and related areas stay in the same catalog.
             </p>
           </Reveal>
           <Reveal className="stagger-host mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-4" variant="scale">

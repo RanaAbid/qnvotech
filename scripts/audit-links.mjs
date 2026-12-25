@@ -77,6 +77,7 @@ const pages = collectPages(path.join(root, "app"));
 const serviceSlugs = new Set([...slugsFrom("content/services.ts"), ...slugsFrom("content/services-extended.ts")]);
 const industrySlugs = slugsFrom("content/industries.ts");
 const insightSlugs = slugsFrom("content/insights.ts");
+const watchSlugs = slugsFrom("content/watch-videos.ts");
 const redirects = new Set(["/privacy-policy", "/terms-of-use", "/accessibility-statement"]);
 
 function exists(href) {
@@ -85,6 +86,7 @@ function exists(href) {
   if (clean.startsWith("/services/") && serviceSlugs.has(clean.slice("/services/".length))) return true;
   if (clean.startsWith("/industries/") && industrySlugs.has(clean.slice("/industries/".length))) return true;
   if (clean.startsWith("/insights/") && insightSlugs.has(clean.slice("/insights/".length))) return true;
+  if (clean.startsWith("/watch/") && watchSlugs.has(clean.slice("/watch/".length))) return true;
   if (redirects.has(clean)) return true;
   return false;
 }

@@ -4,6 +4,7 @@ import { industries } from "@/content/industries";
 import { insights } from "@/content/insights";
 import { products } from "@/content/products";
 import { services } from "@/lib/data";
+import { extraWatchVideos } from "@/content/watch-videos";
 import { lastModifiedFor } from "@/lib/sitemap-lastmod";
 import { absoluteUrl, legalPagesIndexable, siteUrl } from "@/lib/site";
 
@@ -34,6 +35,9 @@ function lastmodForPath(routePath: string): string {
       ["app/watch/page.tsx", "components/WatchFilm.tsx", "components/ServicesFilmPlayer.tsx"],
       ["2026-12-21"],
     );
+  }
+  if (routePath.startsWith("/watch/") && routePath !== "/watch/") {
+    return lastModifiedFor(["app/watch/[slug]/page.tsx", "content/watch-videos.ts"]);
   }
   if (routePath === "/faq/") {
     return lastModifiedFor(["app/faq/page.tsx", "lib/data.ts"]);
@@ -70,6 +74,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/about/", priority: 0.7, changeFrequency: "monthly" },
     { path: "/how-we-deliver/", priority: 0.8, changeFrequency: "monthly" },
     { path: "/watch/", priority: 0.8, changeFrequency: "monthly" },
+    ...extraWatchVideos.map((video) => ({
+      path: video.path,
+      priority: 0.7,
+      changeFrequency: "monthly" as const,
+    })),
     { path: "/partners/", priority: 0.7, changeFrequency: "monthly" },
     { path: "/resources/", priority: 0.75, changeFrequency: "weekly" },
     { path: "/case-studies/", priority: 0.75, changeFrequency: "monthly" },
@@ -126,5 +135,31 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ],
   };
 
-  return [...primary.filter((entry) => entry.url !== watchFilm.url), watchFilm, ...articles, ...legal];
+  const extraWatchEntries = extraWatchVideos.map((video) => ({
+    url: absoluteUrl(video.path),
+    lastModified: lastmodForPath(video.path),
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+    videos: [
+      {
+        title: video.title,
+        thumbnail_loc: `${siteUrl}${video.thumbnailPath}`,
+        description: video.description,
+        content_loc: `${siteUrl}${video.contentPath}`,
+        duration: video.durationSeconds,
+        publication_date: video.uploadDate.slice(0, 10),
+        family_friendly: "yes" as const,
+      },
+    ],
+  }));
+
+  const extraWatchUrls = new Set(extraWatchEntries.map((entry) => entry.url));
+
+  return [
+    ...primary.filter((entry) => entry.url !== watchFilm.url && !extraWatchUrls.has(entry.url)),
+    watchFilm,
+    ...extraWatchEntries,
+    ...articles,
+    ...legal,
+  ];
 }

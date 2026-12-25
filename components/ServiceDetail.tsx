@@ -311,6 +311,30 @@ export function ServiceDetail({
                       ))}
                     </ul>
                   ) : null}
+                  {section.table ? (
+                    <div className="svc-detail-table-wrap mt-6">
+                      <table className="svc-detail-table">
+                        <thead>
+                          <tr>
+                            {section.table.headers.map((header) => (
+                              <th key={header} scope="col">
+                                {header}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {section.table.rows.map((row) => (
+                            <tr key={row.join("|")}>
+                              {row.map((cell) => (
+                                <td key={cell}>{cell}</td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  ) : null}
                 </div>
               </Reveal>
             ))}

@@ -37,7 +37,7 @@ export function ProductDemoVideo({ product }: { product: Product }) {
           controls
           playsInline
           preload="none"
-          poster={`${product.heroImage}.jpg`}
+          poster="/images/qnvo-chat-demo.jpg"
           aria-label={title}
         >
           <source src={product.demoVideo} type="video/mp4" />

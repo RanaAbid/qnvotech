@@ -8,6 +8,10 @@ export type ServiceContentSection = {
   heading: string;
   paragraphs: string[];
   bullets?: string[];
+  table?: {
+    headers: string[];
+    rows: string[][];
+  };
 };
 
 export type Service = {

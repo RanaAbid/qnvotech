@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from "react";
 import {
   contactRegions,
   contactServiceOptions,
@@ -10,7 +10,6 @@ import { ThemedSelect } from "@/components/ThemedSelect";
 import { TurnstileWidget } from "@/components/TurnstileWidget";
 import { FieldMessage, FormStatus, fieldStateClass, resolveFieldState } from "@/components/FormFeedback";
 import { trackLeadFormSubmit } from "@/lib/track-lead";
-import { notify } from "@/lib/notify";
 import type { ContactPrefill } from "@/lib/contact-links";
 import { contactSchema } from "@/lib/validations";
 
@@ -35,6 +34,7 @@ export function ContactForm({
   const [honeypot, setHoneypot] = useState("");
   const [region, setRegion] = useState("");
   const [country, setCountry] = useState("");
+  const [captchaActive, setCaptchaActive] = useState(false);
   const [serviceInterest, setServiceInterest] = useState(prefill?.serviceInterest ?? "");
   const [message, setMessage] = useState(prefill?.message ?? "");
   const [valid, setValid] = useState<Record<string, boolean>>(() =>
@@ -44,6 +44,15 @@ export function ContactForm({
   const submittingRef = useRef(false);
 
   const countryOptions = useMemo(() => countriesForRegion(region), [region]);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setCaptchaActive(true), 1600);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  function armCaptcha() {
+    setCaptchaActive(true);
+  }
 
   function getPayload(form?: HTMLFormElement) {
     const source = form ?? formRef.current;
@@ -159,16 +168,21 @@ export function ContactForm({
         for (const key of Object.keys(next)) delete nextValid[key];
         return nextValid;
       });
-      await notify.validation(next, {
-        title: "Form needs attention",
-        intro: "Fix the highlighted fields below, then submit again. Validation also runs when a field loses focus.",
-      });
       focusFirstInvalid(next);
+      void import("@/lib/notify").then(({ notify }) =>
+        notify.validation(next, {
+          title: "Form needs attention",
+          intro: "Fix the highlighted fields below, then submit again. Validation also runs when a field loses focus.",
+        }),
+      );
       return;
     }
     if (siteKey && !token) {
+      setCaptchaActive(true);
       setFormError("Complete the spam check before sending.");
-      await notify.error("Spam check required", "Complete the captcha, then submit again.");
+      void import("@/lib/notify").then(({ notify }) =>
+        notify.error("Spam check required", "Complete the captcha, then submit again."),
+      );
       return;
     }
     setErrors({});
@@ -195,9 +209,11 @@ export function ContactForm({
         if (!String(payload.companyWebsite ?? "").trim()) {
           trackLeadFormSubmit("contact");
         }
-        await notify.success(
-          "Message submitted",
-          "If email delivery is configured, your message is on its way to the QNVO Technologies inbox. You can also write to info@qnvotech.com.",
+        void import("@/lib/notify").then(({ notify }) =>
+          notify.success(
+            "Message submitted",
+            "If email delivery is configured, your message is on its way to the QNVO Technologies inbox. You can also write to info@qnvotech.com.",
+          ),
         );
         return;
       }
@@ -213,8 +229,8 @@ export function ContactForm({
           return nextValid;
         });
         if (Object.keys(next).length) {
-          await notify.validation(next);
           focusFirstInvalid(next);
+          void import("@/lib/notify").then(({ notify }) => notify.validation(next));
           return;
         }
       }
@@ -223,11 +239,11 @@ export function ContactForm({
           ? body.error
           : "The message could not be sent. Email info@qnvotech.com instead.";
       setFormError(message);
-      await notify.error("Could not send message", message);
+      void import("@/lib/notify").then(({ notify }) => notify.error("Could not send message", message));
     } catch {
       const message = "The message could not be sent. Email info@qnvotech.com instead.";
       setFormError(message);
-      await notify.error("Could not send message", message);
+      void import("@/lib/notify").then(({ notify }) => notify.error("Could not send message", message));
     } finally {
       submittingRef.current = false;
       setPending(false);
@@ -268,6 +284,8 @@ export function ContactForm({
       noValidate
       className="soft-card contact-form relative space-y-5 p-6 md:p-8"
       aria-busy={pending}
+      onFocusCapture={armCaptcha}
+      onPointerDownCapture={armCaptcha}
     >
       {prefill?.contextLabel ? (
         <div className="form-context-banner" role="status">
@@ -478,7 +496,7 @@ export function ContactForm({
           onChange={(event) => setHoneypot(event.target.value)}
         />
       </div>
-      <TurnstileWidget siteKey={siteKey} onToken={setToken} />
+      <TurnstileWidget siteKey={siteKey} onToken={setToken} active={captchaActive} />
       <button type="submit" disabled={pending} className="btn btn-blue disabled:cursor-not-allowed disabled:opacity-80">
         {pending ? "Sending…" : "Send message"}
       </button>

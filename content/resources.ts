@@ -36,6 +36,18 @@ export const resourceGroups: ResourceGroup[] = [
         kind: "Film",
       },
       {
+        title: "Process reel",
+        body: "A 6-second workstation reel. The homepage uses the same clip behind the process steps.",
+        href: "/watch/process/",
+        kind: "Film",
+      },
+      {
+        title: "WhatsApp walkthrough",
+        body: "A 35-second walkthrough currently embedded on the QNVO Chat product page.",
+        href: "/watch/qnvo-chat/",
+        kind: "Film",
+      },
+      {
         title: "FAQ",
         body: "Services, worldwide availability, contact and non-promises in plain language.",
         href: "/faq/",

@@ -820,11 +820,11 @@ export const extendedServiceCatalog: Service[] = [
     slug: "saas-development",
     title: "SaaS development",
     card: "SaaS product development for multi-tenant software with accounts, billing hooks and operational basics named in the written scope.",
-    seoTitle: "SaaS Product Development Services | QNVO Technologies",
+    seoTitle: "SaaS Development Company Services | QNVO Technologies",
     description:
       "SaaS development for multi-tenant products with accounts, billing hooks and ops basics in scope. Published starter tiers from $50.",
     metaDescription:
-      "SaaS development for multi-tenant products. Published starter tiers: MVP Discovery $50, SaaS MVP Build from $500, Maintenance $100/month.",
+      "SaaS development for multi-tenant products worldwide. MVP Discovery $50, SaaS MVP Build from $500, Maintenance $100/month.",
     h1: "SaaS Product Development Services",
     summary:
       "SaaS development at QNVO Technologies means designing and building a software product delivered over the web with accounts, roles and tenant boundaries you define. It is for teams that can describe the subscriber, the core workflow and who will operate the service after launch. QNVO Technologies works with businesses worldwide. Published starter tiers: MVP Discovery $50, SaaS MVP Build from $500, and Maintenance $100/month. Contact QNVO Technologies about the product. This page does not promise subscriber growth, uptime percentages or a required billing vendor. Hosting, compliance and final fees belong in a written agreement.",

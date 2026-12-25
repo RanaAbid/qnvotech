@@ -128,7 +128,7 @@ export const ServicesFilmPlayer = forwardRef<
           controls={started}
           playsInline
           preload="none"
-          poster={POSTER_JPG}
+          poster={posterPriority || started ? POSTER_JPG : undefined}
           aria-labelledby={labelId}
         >
           <source src={FILM_SRC} type="video/mp4" />
@@ -145,7 +145,7 @@ export const ServicesFilmPlayer = forwardRef<
               <source srcSet={POSTER_WEBP} type="image/webp" />
               <img
                 src={POSTER_JPG}
-                alt=""
+                alt="QNVO Technologies services film poster"
                 width={1280}
                 height={720}
                 decoding="async"

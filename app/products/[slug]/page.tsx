@@ -105,9 +105,9 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                 </Link>
               )}
               {product.demoVideo ? (
-                <a href={`#${product.slug}-demo`} className="btn btn-outline">
+                <Link href="/watch/qnvo-chat/" className="btn btn-outline">
                   Watch demo
-                </a>
+                </Link>
               ) : null}
               {product.appUrl ? (
                 <Link href={contactHref({ product: product.slug })} className="btn btn-outline">

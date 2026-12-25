@@ -185,7 +185,7 @@ export function ProductsHub({ products }: { products: Product[] }) {
             <div className="products-hub__cinema-frame">
               <PictureFill
                 base="/images/product-generic-suite"
-                alt=""
+                alt="QNVO product suite covering retail, messaging, agents, support and voice"
                 aria-hidden="true"
                 sizes="(max-width: 900px) 100vw, 1100px"
                 width={1600}

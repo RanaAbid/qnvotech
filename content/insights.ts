@@ -497,20 +497,20 @@ export const insights: Insight[] = [
   },
   {
     slug: "erp-cost",
-    title: "ERP Cost and Custom ERP Software Development Cost",
-    seoTitle: "ERP Cost & Custom ERP Software Development Cost | QNVO",
+    title: "ERP System Development Cost",
+    seoTitle: "ERP System Development Cost Guide | QNVO Technologies",
     description:
-      "ERP cost and custom ERP software development cost in 2026: market ranges, QNVO tiers, cost drivers, timeline, maintenance and illustrative scenarios.",
-    focusKeyword: "custom ERP software development cost",
+      "ERP system development cost in 2026: how much it costs to build an ERP system, published market ranges, and QNVO starter pricing from $80.",
+    focusKeyword: "ERP system development cost",
     publishedAt: "2026-12-16",
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-25",
     draft: false,
     relatedServiceSlug: "erp-solutions",
-    relatedServiceLabel: "Custom ERP development services",
-    serviceLinkLabel: "ERP cost and custom ERP software development cost",
+    relatedServiceLabel: "ERP system development cost and custom ERP services",
+    serviceLinkLabel: "ERP system development cost",
     intro: [
-      "Search \"ERP cost\" or \"custom ERP software development cost\" and you will find everything from a low monthly subscription to a six-figure implementation programme. Both can be real. The difference is rarely the software alone — it is users, modules, locations, integrations, and how much of your process must change. This guide covers both ERP cost and custom ERP software development cost: published 2026 market ranges, QNVO's starter tiers, what drives the bill, timeline versus cost, and maintenance after go-live.",
-      "For the build-versus-buy decision in more depth, read the [custom ERP development guide](/insights/custom-erp-software-development/). To hire QNVO, see [custom ERP development services](/services/erp-solutions/).",
+      "ERP system development cost is the full bill for planning, building or configuring, migrating data, integrating other tools, training people, and supporting the system after go-live — not a single software licence. How much it costs to build an ERP system depends on users, modules, locations, and how much of the process must change. Search \"ERP cost\", \"ERP development cost\", or \"custom ERP development cost\" and you will find everything from a low monthly subscription to a six-figure implementation programme. This guide covers those ranges, QNVO's starter pricing from $80, what drives the bill, timeline versus cost, and maintenance after go-live.",
+      "For the build-versus-buy decision in more depth, read the [custom ERP development guide](/insights/custom-erp-software-development/). To hire QNVO, see [ERP system development cost and custom ERP services](/services/erp-solutions/).",
     ],
     sections: [
       {
@@ -547,19 +547,22 @@ export const insights: Insight[] = [
         },
       },
       {
-        heading: "What an ERP budget actually covers",
+        heading: "ERP system development cost breakdown",
         paragraphs: [
-          "A realistic ERP budget has six parts, and honest quotes separate them:",
+          "A realistic ERP system development cost has six parts. Honest quotes separate them. Published market ranges sit in the tables above; they are planning ranges, not a QNVO quote. QNVO starter work begins at $80 for a tightly scoped ERP as a Service engagement.",
           "If a proposal shows only the licence or only the build, you are not looking at the full cost. Ask what is excluded before you compare it with another quote.",
         ],
-        numbered: [
-          "**Software** — subscription per user, or the build cost if the system is developed for you.",
-          "**Implementation** — configuring modules, roles, approvals, taxes, and document formats such as invoices and purchase orders.",
-          "**Data migration** — cleaning and moving customers, products, stock, opening balances, and history. Dirty data is where timelines quietly double.",
-          "**Integrations** — accounting, ecommerce, payment, shipping, CRM, or industry tools that must exchange data with the ERP.",
-          "**Training and change** — teaching each role its daily screens, and agreeing who owns each process after go-live.",
-          "**Ongoing support** — fixes, small changes, backups, updates, and someone to call when month-end will not close.",
-        ],
+        table: {
+          headers: ["Cost part", "What it covers", "QNVO starting point"],
+          rows: [
+            ["Software", "Subscription per user, or the build cost if the system is developed for you", "From $80 (ERP as a Service)"],
+            ["Implementation", "Modules, roles, approvals, taxes, and document formats", "Included only when named in the written scope"],
+            ["Data migration", "Cleaning and moving customers, products, stock, balances, and agreed history", "Scoped separately; dirty data is not assumed"],
+            ["Integrations", "Accounting, ecommerce, payment, shipping, CRM, or other tools you authorize", "Named systems only"],
+            ["Training and change", "Role screens and who owns each process after go-live", "Named in handover when the agreement includes it"],
+            ["Ongoing support", "Fixes, small changes, and an owner after launch", "$100/month when maintenance is scoped"],
+          ],
+        },
       },
       {
         heading: "Cost-driver checklist",
@@ -638,9 +641,19 @@ export const insights: Insight[] = [
     ],
     faqs: [
       {
+        question: "How much does it cost to build an ERP system?",
+        answer:
+          "It depends on whether you configure an existing product or commission a custom build. Published 2026 market ranges put small-business implementation commonly at $25,000–$150,000 one-time, and a small-to-mid custom build around $50,000–$250,000. QNVO's published starting price is $80 for ERP as a Service; ERP as a Product starts at $200 and Custom ERP Solutions at $500, plus $100/month maintenance when scoped. Those are founding-stage starter prices for tightly scoped work, not a full enterprise rollout.",
+      },
+      {
         question: "How much does an ERP system cost in 2026?",
         answer:
           "Typical published market ranges run from about $15–$50 per user/month for entry-level cloud ERP and $80–$300 per user/month for mid-market systems, with small-business implementation commonly published at $25,000–$150,000 one-time. QNVO publishes ERP starter tiers at $80, $200, and $500 with $100/month maintenance — founding-stage pricing for small, tightly scoped starting points.",
+      },
+      {
+        question: "What is ERP system development cost?",
+        answer:
+          "ERP system development cost is the combined spend on software or build work, implementation, data migration, integrations, training, and support. ERP development cost, ERP software cost, and cost of ERP system searches usually mean that same total, not only the licence.",
       },
       {
         question: "How much does custom ERP software development cost?",
@@ -676,26 +689,27 @@ export const insights: Insight[] = [
     outro: {
       heading: "Start with a scoped conversation",
       paragraphs: [
-        "If you are weighing options, start with [custom ERP development services](/services/erp-solutions/), the [custom ERP development guide](/insights/custom-erp-software-development/), and the published tiers on /pricing/. Bring your user count, locations, current tools, and the process that hurts most.",
+        "If you are weighing options, start with [ERP system development cost and custom ERP services](/services/erp-solutions/), the [custom ERP development guide](/insights/custom-erp-software-development/), and the published tiers on /pricing/. Bring your user count, locations, current tools, and the process that hurts most.",
         "This article is a planning guide based on typical published 2026 pricing ranges — not a quote. Final scope and fees belong in a written agreement before work starts.",
       ],
     },
   },
   {
     slug: "ai-agent-development-cost",
-    title: "AI agent development cost in 2026: an honest breakdown",
-    seoTitle: "AI Agent Development Cost in 2026 | QNVO Technologies",
+    title: "How Much Does an AI Agent Cost? AI Agent Pricing",
+    seoTitle: "How Much Does an AI Agent Cost? | QNVO Technologies",
     description:
-      "What an AI agent really costs in 2026: published market ranges, what drives the price, running costs, build vs buy vs no-code, and QNVO's published tiers.",
-    focusKeyword: "AI agent development cost",
+      "How much does an AI agent cost? AI agent pricing in 2026: published market ranges, running costs, and QNVO tiers at Discovery $50, Build $200, Operate $100/mo.",
+    focusKeyword: "how much does an AI agent cost",
     publishedAt: "2026-12-11",
-    updatedAt: "2026-12-11",
+    updatedAt: "2026-12-25",
     draft: false,
     relatedServiceSlug: "ai-agent-development",
-    relatedServiceLabel: "AI agent development",
-    serviceLinkLabel: "what an AI agent costs",
+    relatedServiceLabel: "AI agent pricing and development",
+    serviceLinkLabel: "how much an AI agent costs",
     intro: [
-      "Search \"AI agent development cost\" and you will find quotes from a few thousand dollars to several hundred thousand. Both ends exist, and neither helps you budget. This guide sets out what published 2026 pricing actually says, what drives an agent's price up or down, what it costs to run one after launch, and — because we publish our own prices — exactly where QNVO's tiers sit against those ranges.",
+      "How much does an AI agent cost? AI agent pricing in published 2026 sources runs from a few thousand dollars to several hundred thousand, depending on autonomy, integrations, and data. Both ends exist, and neither helps you budget. This guide sets out what those ranges actually say, what drives an agent's price up or down, what it costs to run one after launch, and QNVO's published AI agent pricing: Discovery $50, Build $200, Operate $100/month.",
+      "To hire QNVO for a bounded agent, see [AI agent pricing and development](/services/ai-agent-development/). Tiers are also listed on [pricing](/pricing/).",
     ],
     sections: [
       {
@@ -749,16 +763,19 @@ export const insights: Insight[] = [
         ],
       },
       {
-        heading: "Where QNVO's published prices sit",
+        heading: "AI agent pricing at QNVO",
         paragraphs: [
-          "We publish starter prices because \"contact us for a quote\" helps no one budget. Our AI tiers on /pricing/ are:",
+          "We publish starter prices because \"contact us for a quote\" helps no one budget. These are QNVO AI agent pricing tiers on /pricing/, not market averages:",
           "Be clear-eyed about why these sit below the published market ranges above: QNVO is a young company (founded October 2026) pricing its first engagements to win reference work, not a large agency carrying large overheads. The tiers cover bounded, single-workflow agents with human review — not enterprise multi-agent programmes, and we will say so in Discovery if your scope needs more. Our first three clients also get 40% off any one service under the founding-client offer on the pricing page, in exchange for a testimonial, a Clutch review, and case-study permission.",
         ],
-        bullets: [
-          "**Discovery — $50.** A written scope: use-case workshop notes, data and tool boundaries, human-review checkpoints, risks and out-of-scope list. About 1–2 weeks. This is the step most quotes bury inside a larger build.",
-          "**Build — $200.** Agreed agent flows in staging, tool and API wiring listed in the scope, logging for review handoff. Final scope and timeline are confirmed in writing after Discovery.",
-          "**Operate — $100/month.** Ongoing prompt and tool updates inside scope, monitoring of agreed failure cases, a monthly written summary, and a change log.",
-        ],
+        table: {
+          headers: ["QNVO tier", "Published price", "What you get"],
+          rows: [
+            ["Discovery", "$50", "Written scope: use case, data and tool boundaries, review checkpoints, risks, and out-of-scope list. About 1–2 weeks."],
+            ["Build", "$200", "Agreed agent flows in staging, tool and API wiring named in the scope, and logging for review handoff. Final scope after Discovery."],
+            ["Operate", "$100/month", "Prompt and tool updates inside scope, monitoring of agreed failure cases, a monthly written summary, and a change log."],
+          ],
+        },
       },
       {
         heading: "How to get a quote you can compare",
@@ -776,6 +793,16 @@ export const insights: Insight[] = [
       },
     ],
     faqs: [
+      {
+        question: "How much does an AI agent cost?",
+        answer:
+          "Published 2026 ranges for a proof of concept are about $15,000–$40,000, a narrow production agent about $20,000–$45,000, and more complex or regulated systems higher. Cost of an AI agent also includes running and upkeep after launch. QNVO's published AI agent pricing is Discovery $50, Build $200, and Operate $100/month for a bounded single-workflow agent with human review — founding-stage pricing, not a market average.",
+      },
+      {
+        question: "What is AI agent pricing at QNVO?",
+        answer:
+          "AI agent pricing at QNVO is published: Discovery $50, Build $200, and Operate $100/month. Final fees follow the written scope after Discovery. See [AI agent pricing and development](/services/ai-agent-development/) and [pricing](/pricing/).",
+      },
       {
         question: "How much does it cost to build an AI agent in 2026?",
         answer:
@@ -811,7 +838,7 @@ export const insights: Insight[] = [
       heading: "Start with the scope, not the build",
       paragraphs: [
         "If you want a number for your workflow rather than a market range, start with Discovery on /pricing/ or book a [free consultation](/book-consultation/) and bring the workflow you have in mind. A conversation can end without a project when the fit is poor, and that outcome is still useful.",
-        "This article is a planning guide based on published 2026 pricing sources — not a quote. Final fees and timelines belong in a written agreement after Discovery.",
+        "This article is a planning guide based on published 2026 pricing sources — not a quote. Final fees and timelines belong in a written agreement after Discovery. For the service page, see [AI agent pricing and development](/services/ai-agent-development/).",
       ],
     },
   },
@@ -1079,7 +1106,7 @@ export const insights: Insight[] = [
     intro: [
       "Custom ERP development is the work of building or reshaping enterprise resource planning software around how one company actually operates, instead of bending every workflow to fit a packaged product. Search the phrase and you will see everything from light configuration to a full rebuild — this guide keeps the build-versus-buy angle clear so you can name which path you need before anyone quotes a rebuild.",
       "Most companies do not need a greenfield ERP. They need finance, inventory, or operations workflows to match how people already work, with integrations to the software they already run. If a provider leads with a rebuild before asking about your current product and processes, treat that as a warning: custom work should earn its place against simpler options.",
-      "QNVO Technologies discusses ERP work as configuration and integration for defined workflows. Partnership with a specific ERP vendor is not claimed on this site. For hiring QNVO, see [custom ERP development services](/services/erp-solutions/). For budget ranges, see [ERP cost and custom ERP software development cost](/insights/erp-cost/).",
+      "QNVO Technologies discusses ERP work as configuration and integration for defined workflows. Partnership with a specific ERP vendor is not claimed on this site. For hiring QNVO, see [custom ERP development services](/services/erp-solutions/). For budget ranges, see [ERP system development cost](/insights/erp-cost/).",
     ],
     introBullets: [
       "**Configuration** — staying inside a commercial product's settings: fields, roles, approval chains, document types.",

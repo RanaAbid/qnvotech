@@ -10,9 +10,9 @@ import { absoluteUrl, siteUrl } from "@/lib/site";
 import { contactHref } from "@/lib/contact-links";
 
 export const metadata = pageMetadata({
-  title: "AI, Web, SEO & Software Services Catalog | QNVO Technologies",
+  title: "Custom Software Development Company Services | QNVO Technologies",
   description:
-    "24 service areas — AI agent development, AI security agents, web development, technical SEO, ecommerce, Shopify, WordPress, cloud, cybersecurity and more.",
+    "Custom software development company services from QNVO: AI agents, ERP, SaaS, web, technical SEO and 24 practice areas. Scoped in writing, worldwide.",
   path: "/services/",
 });
 
@@ -36,24 +36,38 @@ export default async function ServicesPage() {
         { name: "Services", path: "/services/" },
       ]}
       eyebrow="Services"
-      title="AI, web, SEO and software services"
+      title="Custom software development company services"
       lede={
         <>
-          Twenty-four practice areas across AI, web, commerce, platforms, cloud, security and growth. Each page states who
-          it suits, what a typical scope can include, and how to start a conversation — never a quote or a guaranteed
-          ranking. Finance and operations workflows are covered under{" "}
+          QNVO Technologies is a custom software development company with twenty-four practice areas across AI, web,
+          commerce, platforms, cloud, security and growth. Each page states who it suits, what a typical scope can
+          include, and how to start a conversation — never a quote or a guaranteed ranking. Custom workflows start with{" "}
+          <Link
+            href="/services/enterprise-software-development/"
+            className="font-semibold text-amber underline decoration-amber/70 underline-offset-[0.18em]"
+          >
+            enterprise software development
+          </Link>
+          . Finance and operations workflows are covered under{" "}
           <Link
             href="/services/erp-solutions/"
             className="font-semibold text-amber underline decoration-amber/70 underline-offset-[0.18em]"
           >
-            Custom ERP development services
+            ERP system development cost and custom ERP
           </Link>
           ; multi-tenant product work is covered under{" "}
           <Link
             href="/services/saas-development/"
             className="font-semibold text-amber underline decoration-amber/70 underline-offset-[0.18em]"
           >
-            SaaS development
+            SaaS product development
+          </Link>
+          . A public site can start with a{" "}
+          <Link
+            href="/free-website-audit/"
+            className="font-semibold text-amber underline decoration-amber/70 underline-offset-[0.18em]"
+          >
+            free website audit
           </Link>
           . Starter prices for published tiers are on the{" "}
           <Link
@@ -68,10 +82,10 @@ export default async function ServicesPage() {
       extraGraph={[
         {
           "@type": "CollectionPage",
-          name: "Technology Services for Growing Businesses",
+          name: "Custom Software Development Company Services",
           url: absoluteUrl("/services/"),
           description:
-            "Browse QNVO Technologies service areas across AI, software, web, commerce, cloud, security and digital growth.",
+            "Browse QNVO Technologies custom software development company services across AI, software, web, commerce, cloud, security and digital growth.",
           isPartOf: { "@id": `${siteUrl}/#website` },
           mainEntity: {
             "@type": "ItemList",
