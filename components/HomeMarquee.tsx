@@ -12,17 +12,28 @@ export function HomeMarquee({ items }: { items: string[] }) {
     if (!node) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setRunning(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "80px 0px" },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
+    let observer: IntersectionObserver | undefined;
+    const start = () => {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            setRunning(true);
+            observer?.disconnect();
+          }
+        },
+        { rootMargin: "80px 0px" },
+      );
+      observer.observe(node);
+    };
+
+    // Keep the first viewport still until load so Speed Index can settle.
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+
+    return () => {
+      window.removeEventListener("load", start);
+      observer?.disconnect();
+    };
   }, []);
 
   return (

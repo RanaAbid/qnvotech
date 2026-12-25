@@ -29,6 +29,7 @@ export function ProcessFilm() {
       (entries) => {
         const visible = entries.some((entry) => entry.isIntersecting);
         if (visible) {
+          stage.classList.add("is-live");
           setVideoReady(true);
           video.play().catch(() => undefined);
         } else {

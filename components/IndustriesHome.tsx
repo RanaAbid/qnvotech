@@ -100,7 +100,20 @@ export function IndustriesHome({ items }: { items: IndustryTeaser[] }) {
     }
 
     stage.addEventListener("pointermove", onMove);
-    return () => stage.removeEventListener("pointermove", onMove);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          stage.classList.add("is-live");
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "120px 0px" },
+    );
+    observer.observe(stage);
+    return () => {
+      stage.removeEventListener("pointermove", onMove);
+      observer.disconnect();
+    };
   }, []);
 
   return (
@@ -112,7 +125,7 @@ export function IndustriesHome({ items }: { items: IndustryTeaser[] }) {
       <span className="industry-float industry-float-c" aria-hidden="true" />
 
       <Container className="relative z-10">
-        <Reveal variant="blur">
+        <Reveal variant="rise">
           <div className="industry-head">
             <p className="anim-eyebrow eyebrow industry-eyebrow">Industries</p>
             <div className="mt-3 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
