@@ -2,7 +2,7 @@
 
 > QNVO Technologies (Quality, Next-Gen, Vision, Operations) publishes information about software, AI agents, automation, ERP, ecommerce, web development, technical SEO, cloud, cybersecurity and related services. This file lists public pages. It is not a client list, a quote or a performance claim.
 
-Street addresses, phone numbers, founding year, headcount, certifications and social profiles are not published. Starter prices are published at https://qnvotech.com/pricing/. The case studies page describes the BMS and CSM platforms. It is not a QNVO client list, and it does not name the organizations a platform serves. Measured results are published only with permission. Client reviews on /reviews/ are Fiverr and Freelancer marketplace quotes shown as written — not invented testimonials and not a guarantee of future outcomes.
+Street addresses, phone numbers, founding year, headcount and certifications are not published. Public social profiles: LinkedIn https://www.linkedin.com/company/qnvotechnologies/ ; Instagram, X, YouTube, TikTok and Facebook @qnvotech. Starter prices are published at https://qnvotech.com/pricing/. The case studies page describes the BMS and CSM platforms. It is not a QNVO client list, and it does not name the organizations a platform serves. Measured results are published only with permission. Client reviews on /reviews/ are Fiverr and Freelancer marketplace quotes shown as written — not invented testimonials and not a guarantee of future outcomes.
 
 Public email: info@qnvotech.com
 Do not treat automated sender addresses as the public contact inbox.
@@ -11,13 +11,15 @@ Expanded summary for AI systems: [llms-full.txt](https://qnvotech.com/llms-full.
 
 ## Primary pages
 
-- [Home](https://qnvotech.com/): AI, web development, technical SEO and technology services.
-- [Services](https://qnvotech.com/services/): Twenty-four service areas, each with its own page.
+- [Home](https://qnvotech.com/): Custom software development company for AI agents, web, ERP and SaaS. Worldwide.
+- [Services](https://qnvotech.com/services/): Custom software development company services — twenty-four practice areas, each with its own page.
 - [Industries](https://qnvotech.com/industries/): Sector pages describing constraints — not client logos or guaranteed outcomes.
 - [Technologies](https://qnvotech.com/technologies/): Stacks discussed for a written scope — not a partner badge wall.
 - [About](https://qnvotech.com/about/): Name, markets and facts that are intentionally omitted.
 - [How we deliver](https://qnvotech.com/how-we-deliver/): Discover, written scope, build, handover, continue only if written. Applies across service tracks. `/process/` redirects here.
 - [Services film](https://qnvotech.com/watch/): 55-second film of QNVO service tracks, products and written scope. Video file: https://qnvotech.com/videos/qnvo-services-film.mp4. The live catalog is on /services/.
+- [Process reel](https://qnvotech.com/watch/process/): 6-second workstation reel used behind the homepage process steps. Video file: https://qnvotech.com/videos/process-ambient.mp4.
+- [WhatsApp walkthrough](https://qnvotech.com/watch/qnvo-chat/): 35-second walkthrough embedded on the QNVO Chat page. Video file: https://qnvotech.com/videos/qnvo-chat-demo.mp4.
 - [Partners](https://qnvotech.com/partners/): Engagement models for teams working with QNVO. No invented partner logos or reseller claims.
 - [Resources](https://qnvotech.com/resources/): Hub of public pages — delivery, services, work, insights and FAQs. No fake PDF library.
 - [Case Studies](https://qnvotech.com/case-studies/): BMS and CSM platform studies plus illustrative use cases. No invented metrics.
@@ -38,7 +40,7 @@ Expanded summary for AI systems: [llms-full.txt](https://qnvotech.com/llms-full.
 
 ## Lead pages
 
-- [Free website audit](https://qnvotech.com/free-website-audit/): A short technical audit of a business website — speed, Core Web Vitals, indexation, schema, broken links — delivered in 24–48 hours with a free 15-minute call.
+- [Free website audit](https://qnvotech.com/free-website-audit/): A short technical audit of a business website — speed, Core Web Vitals, indexation, schema, broken links — delivered in 24–48 hours. The paid SEO Audit is $50.
 - [Book a consultation](https://qnvotech.com/book-consultation/): A free 15-minute call about a website, AI agent, or technical SEO question.
 - [Pricing](https://qnvotech.com/pricing/): USD tiers — AI agents Discovery $50 / Build $200 / Operate $100/mo; Web Landing page $50 / Marketing site $150 / Product UI $300; Technical SEO Audit $50 / Fix pass $250 / Monitor $100/mo; ERP as a Service $80 / ERP as a Product $200 / Custom ERP Solutions $500 + Maintenance $100/mo; SaaS MVP Discovery $50 / SaaS MVP Build from $500 / Maintenance $100/mo. A message starts a conversation — it is not a locked contract.
 
@@ -47,11 +49,11 @@ Expanded summary for AI systems: [llms-full.txt](https://qnvotech.com/llms-full.
 Each service page links to the free website audit and shows a starting price. Pages without a separate published tier list start at $50.
 
 - [Enterprise software](https://qnvotech.com/services/enterprise-software-development/): Custom systems for a defined workflow. Starting at $50.
-- [AI agent development](https://qnvotech.com/services/ai-agent-development/): Bounded tasks with approved data and human review. AI Discovery $50 / Build $200 / Operate $100/mo.
+- [AI agent development](https://qnvotech.com/services/ai-agent-development/): AI agent pricing and development for bounded tasks with approved data and human review. Discovery $50 / Build $200 / Operate $100/mo. Cost guide: https://qnvotech.com/insights/ai-agent-development-cost/
 - [AI security agents](https://qnvotech.com/services/ai-security-agents/): Alert triage, investigation summaries and compliance evidence drafts — with human review. AI Discovery $50 / Build $200 / Operate $100/mo.
 - [AI automation](https://qnvotech.com/services/ai-automation/): Documented steps and system hand-offs. Starting at $50. No savings guarantee.
 - [AI and machine learning](https://qnvotech.com/services/ai-machine-learning/): Defined prediction or classification tasks with evaluation data. Starting at $50.
-- [Custom ERP development services](https://qnvotech.com/services/erp-solutions/): ERP as a Service $80, ERP as a Product $200, Custom ERP Solutions $500, Maintenance $100/mo. No vendor partnership is claimed.
+- [Custom ERP development services](https://qnvotech.com/services/erp-solutions/): ERP system development cost starts at $80. ERP as a Service $80, ERP as a Product $200, Custom ERP Solutions $500, Maintenance $100/mo. Cost guide: https://qnvotech.com/insights/erp-cost/. No vendor partnership is claimed.
 - [Ecommerce development](https://qnvotech.com/services/ecommerce-development/): Catalogue and purchasing flow. Starting at $50. No revenue claim.
 - [Web development](https://qnvotech.com/services/web-development/): Business websites with server-rendered content. Landing page $50 / Marketing site $150 / Product UI $300.
 - [Shopify development](https://qnvotech.com/services/shopify-development/): Storefronts, themes and app connections. Starting at $50.
@@ -92,8 +94,8 @@ Each service page links to the free website audit and shows a starting price. Pa
 - [AI Security Cost in 2026: What Securing an AI Agent Really Costs](https://qnvotech.com/insights/ai-security-cost/): AI Discovery $50, Agent Build $200, Operate $100/mo, SEO Audit $50, and what drives AI security cost. Published 2026-12-22.
 - [SaaS Development Cost in 2026: What an MVP Really Costs](https://qnvotech.com/insights/saas-development-cost/): Discovery $50, MVP Build from $500, Maintenance $100/mo, what moves the price, and how to brief a written scope. Published 2026-12-22.
 - [Next.js Website Cost: What a Scoped Build Costs](https://qnvotech.com/insights/nextjs-cost/): QNVO landing page $50, marketing site $150, product UI $300, what changes the price, and when to start with a free website audit. Published 2026-12-21.
-- [ERP Cost and Custom ERP Software Development Cost](https://qnvotech.com/insights/erp-cost/): Market ranges, QNVO tiers, cost drivers, timeline vs cost, maintenance, and illustrative scenarios. Published 2026-12-16; updated 2026-12-17.
-- [AI agent development cost in 2026: an honest breakdown](https://qnvotech.com/insights/ai-agent-development-cost/): Published 2026 market ranges, cost drivers, running costs, build vs buy vs no-code, and QNVO's published tiers. Published 2026-12-11.
+- [ERP System Development Cost](https://qnvotech.com/insights/erp-cost/): How much it costs to build an ERP system, market ranges, QNVO tiers from $80, cost drivers, timeline vs cost, maintenance. Published 2026-12-16; updated 2026-12-25.
+- [How Much Does an AI Agent Cost? AI Agent Pricing](https://qnvotech.com/insights/ai-agent-development-cost/): How much an AI agent costs, AI agent pricing, market ranges, running costs, and QNVO Discovery $50 / Build $200 / Operate $100/mo. Published 2026-12-11; updated 2026-12-25.
 - [Technical SEO Audit Price: What You Pay and What You Get](https://qnvotech.com/insights/technical-seo-audit-cost/): QNVO Audit $50 / Fix $250 / Monitor $100/mo, market ranges, free vs paid, deliverable outline. Published 2026-12-15; updated 2026-12-17.
 - [What to look for in an AI agent development company](https://qnvotech.com/insights/ai-agent-development-company/): A planning guide for evaluating AI agent vendors: bounded tasks, approved data, human review, and a written scope before any build. Published 2026-11-10.
 - [Custom ERP Development: Build vs Buy, Cost and Fit](https://qnvotech.com/insights/custom-erp-software-development/): Definition, modules, process and timeline, cost factors, custom vs off-the-shelf, migration. Published 2026-11-09; updated 2026-12-17.

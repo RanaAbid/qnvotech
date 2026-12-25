@@ -394,6 +394,36 @@
 <priority>0.8</priority>
 </url>
 <url>
+<loc>https://qnvotech.com/watch/process/</loc>
+<video:video>
+<video:title>QNVO process reel</video:title>
+<video:thumbnail_loc>https://qnvotech.com/images/process-ambient.jpg</video:thumbnail_loc>
+<video:description>Watch the 6-second QNVO process reel: a person typing at a dual-monitor workstation. The same clip sits behind the homepage process steps.</video:description>
+<video:content_loc>https://qnvotech.com/videos/process-ambient.mp4</video:content_loc>
+<video:duration>6</video:duration>
+<video:publication_date>2026-11-11</video:publication_date>
+<video:family_friendly>yes</video:family_friendly>
+</video:video>
+<lastmod>2026-12-25</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://qnvotech.com/watch/qnvo-chat/</loc>
+<video:video>
+<video:title>WhatsApp texts and calls walkthrough</video:title>
+<video:thumbnail_loc>https://qnvotech.com/images/qnvo-chat-demo.jpg</video:thumbnail_loc>
+<video:description>Watch the 35-second walkthrough currently embedded on the QNVO Chat page: WhatsApp texts, a live call, and a Link inbox with operator takeover.</video:description>
+<video:content_loc>https://qnvotech.com/videos/qnvo-chat-demo.mp4</video:content_loc>
+<video:duration>35</video:duration>
+<video:publication_date>2026-11-24</video:publication_date>
+<video:family_friendly>yes</video:family_friendly>
+</video:video>
+<lastmod>2026-12-25</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
 <loc>https://qnvotech.com/insights/ai-security-cost/</loc>
 <lastmod>2026-12-25</lastmod>
 <changefreq>monthly</changefreq>

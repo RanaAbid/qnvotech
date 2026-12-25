@@ -29,10 +29,7 @@ export function ProcessFilm() {
       (entries) => {
         const visible = entries.some((entry) => entry.isIntersecting);
         if (visible) {
-          if (!video.src) {
-            video.src = "/videos/process-ambient.mp4";
-            setVideoReady(true);
-          }
+          setVideoReady(true);
           video.play().catch(() => undefined);
         } else {
           video.pause();
@@ -45,12 +42,12 @@ export function ProcessFilm() {
   }, [reduceMotion]);
 
   useEffect(() => {
-    if (paused || reduceMotion) return;
+    if (paused || reduceMotion || !videoReady) return;
     const timer = window.setInterval(() => {
       setActive((value) => (value + 1) % processSteps.length);
     }, STEP_MS);
     return () => window.clearInterval(timer);
-  }, [paused, reduceMotion]);
+  }, [paused, reduceMotion, videoReady]);
 
   const step = processSteps[active];
 
@@ -64,9 +61,12 @@ export function ProcessFilm() {
           loop
           playsInline
           preload="none"
+          poster={videoReady ? "/images/process-ambient.jpg" : undefined}
           aria-hidden="true"
           data-ready={videoReady ? "1" : "0"}
-        />
+        >
+          <source src="/videos/process-ambient.mp4" type="video/mp4" />
+        </video>
         <div className="process-film-veil" aria-hidden="true" />
         <div className="process-film-grid" aria-hidden="true" />
 
