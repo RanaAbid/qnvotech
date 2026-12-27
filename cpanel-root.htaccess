@@ -53,7 +53,15 @@ Options -MultiViews
   </FilesMatch>
   <FilesMatch "^(llms\.txt|llms-full\.txt)$">
     Header set Content-Type "text/plain; charset=utf-8"
+    Header set Cache-Control "public, max-age=0, must-revalidate"
   </FilesMatch>
+  # Document-root copies of public icons and the OG image are served by LiteSpeed.
+  <FilesMatch "\.(?:ico|png)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <Files "og-default.png">
+    Header set Cache-Control "public, max-age=86400, stale-while-revalidate=604800"
+  </Files>
   # LiteSpeed serves /_next/static from disk, so next.config headers() never run.
   # Scope to hashed Next assets only — HTML and /images|/icons keep their own rules.
   <If "%{REQUEST_URI} =~ m#/_next/static/#">

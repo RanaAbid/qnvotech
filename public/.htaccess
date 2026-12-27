@@ -52,7 +52,15 @@ Options -MultiViews
 <IfModule mod_headers.c>
   <FilesMatch "^(llms\.txt|llms-full\.txt)$">
     Header set Content-Type "text/plain; charset=utf-8"
+    Header set Cache-Control "public, max-age=0, must-revalidate"
   </FilesMatch>
+  # LiteSpeed serves document-root icons and the OG image from disk, so next.config headers never run.
+  <FilesMatch "\.(?:ico|png)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <Files "og-default.png">
+    Header set Cache-Control "public, max-age=86400, stale-while-revalidate=604800"
+  </Files>
 </IfModule>
 
 # Legacy URLs that otherwise 404 or 308. Host is already canonical after the block above.
