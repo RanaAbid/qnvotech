@@ -1143,6 +1143,12 @@
       "namedRegex": "^/terms\\-of\\-use(?:/)?$"
     },
     {
+      "page": "/use-cases",
+      "regex": "^/use\\-cases(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/use\\-cases(?:/)?$"
+    },
+    {
       "page": "/watch",
       "regex": "^/watch(?:/)?$",
       "routeKeys": {},
