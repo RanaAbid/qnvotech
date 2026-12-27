@@ -29,6 +29,17 @@
       ]
     },
     {
+      "identifier": "urn:air:qnvotech.com:use-cases",
+      "displayName": "QNVO AI use cases",
+      "type": "text/html",
+      "url": "https://qnvotech.com/use-cases/",
+      "description": "Demo example AI solutions QNVO Technologies can design and build. Not client case studies, and no client results are claimed.",
+      "representativeQueries": [
+        "Where are QNVO Technologies demo AI use cases published?",
+        "Does QNVO list example AI solutions separately from client case studies?"
+      ]
+    },
+    {
       "identifier": "urn:air:qnvotech.com:insights",
       "displayName": "QNVO insights",
       "type": "text/html",
