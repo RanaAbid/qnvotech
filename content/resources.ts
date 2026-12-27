@@ -128,6 +128,12 @@ export const resourceGroups: ResourceGroup[] = [
         kind: "Work",
       },
       {
+        title: "AI use cases",
+        body: "Demo example AI solutions QNVO Technologies can design and build. Not client case studies.",
+        href: "/use-cases/",
+        kind: "Work",
+      },
+      {
         title: "Insights",
         body: "Original articles linked to service pages. Drafts stay noindex until approved.",
         href: "/insights/",

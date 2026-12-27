@@ -434,6 +434,45 @@ html {
 .site-nav-label {
   position: relative;
   z-index: 1;
+  white-space: nowrap;
+}
+
+@media (min-width: 1100px) {
+  .site-nav-inner {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .site-nav-bar .site-logo {
+    min-width: max-content;
+  }
+
+  .site-nav-bar .site-logo img {
+    width: auto;
+    max-width: none;
+  }
+}
+
+@media (min-width: 1100px) and (max-width: 1279px) {
+  .site-nav-link,
+  .site-nav-trigger {
+    padding-inline: 0.34rem;
+    font-size: 0.84rem;
+  }
+
+  .site-nav-list {
+    gap: 0;
+  }
+}
+
+@media (min-width: 1280px) {
+  .site-nav-link,
+  .site-nav-trigger {
+    padding-inline: 0.5rem;
+  }
+
+  .site-nav-list {
+    gap: 0.08rem;
+  }
 }
 
 .site-nav-link::after,

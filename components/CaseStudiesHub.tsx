@@ -267,6 +267,10 @@ export function CaseStudiesHub({
                 Common challenge shapes and approaches across web, software, cloud, backup and support. These patterns
                 help you recognize similar work — not anonymized guarantees or published outcome metrics.
               </p>
+              <p className="work-hub__lede">
+                Demo AI solutions are listed separately on the{" "}
+                <TextLink href="/use-cases/">AI use cases</TextLink> page. They are examples, not client case studies.
+              </p>
             </div>
           </Reveal>
 

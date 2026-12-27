@@ -184,6 +184,7 @@ export const primaryNav: NavEntry[] = [
       imageAlt: "Systems and platform engineering",
     },
   },
+  { id: "use-cases", type: "link", label: "Use Cases", href: "/use-cases/" },
   {
     id: "technologies",
     type: "mega",

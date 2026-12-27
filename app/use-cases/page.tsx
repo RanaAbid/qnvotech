@@ -11,7 +11,7 @@ import {
   demoUseCaseCaption,
   demoUseCases,
 } from "@/content/demo-use-cases";
-import { breadcrumbNode, pageMetadata } from "@/lib/seo";
+import { breadcrumbNode, pageMetadata, webPageNode } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 import "./use-cases.css";
 
@@ -64,7 +64,18 @@ export default function UseCasesPage() {
 
   return (
     <UseCasesMotion>
-      <StructuredData data={[breadcrumbNode(crumbs), itemList]} />
+      <StructuredData
+        data={[
+          breadcrumbNode(crumbs),
+          webPageNode({
+            name: "AI Use Cases",
+            description,
+            path: "/use-cases/",
+            type: "CollectionPage",
+          }),
+          itemList,
+        ]}
+      />
       <div className="uc-page">
         <section className="uc-hero" aria-labelledby="use-cases-heading">
           <div className="uc-hero-glow" aria-hidden="true" />
@@ -85,10 +96,10 @@ export default function UseCasesPage() {
                 case studies, and no client results are claimed.
               </p>
               <div className="uc-hero-actions" data-uc-hero-motion>
-                <Link href="/free-website-audit/" className="uc-btn uc-btn-light">
+                <Link href="/free-website-audit/" className="btn btn-white">
                   Get a Free Website Audit
                 </Link>
-                <Link href="/book-consultation/" className="uc-btn uc-btn-ghost">
+                <Link href="/book-consultation/" className="btn btn-ghost">
                   Book a Consultation
                 </Link>
               </div>
@@ -230,10 +241,10 @@ export default function UseCasesPage() {
                 solution could help — no obligation.
               </p>
               <div className="uc-hero-actions">
-                <Link href="/free-website-audit/" className="uc-btn uc-btn-light">
+                <Link href="/free-website-audit/" className="btn btn-white">
                   Get a Free Audit
                 </Link>
-                <Link href="/contact/" className="uc-btn uc-btn-ghost">
+                <Link href="/contact/" className="btn btn-ghost">
                   Contact Us
                 </Link>
               </div>

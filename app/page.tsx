@@ -221,9 +221,12 @@ export default async function HomePage() {
               </article>
             ))}
           </Reveal>
-          <Reveal className="anim-cta mt-8">
+          <Reveal className="anim-cta mt-8 flex flex-col gap-3 sm:flex-row sm:gap-6">
             <TextLink href="/case-studies/#use-cases-heading" arrow>
               Browse illustrative use cases
+            </TextLink>
+            <TextLink href="/use-cases/" arrow>
+              See demo AI use cases
             </TextLink>
           </Reveal>
         </Container>
