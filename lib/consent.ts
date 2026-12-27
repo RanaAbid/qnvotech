@@ -16,6 +16,30 @@ export function readConsent(): ConsentChoice | null {
   return null;
 }
 
+type ConsentWindow = Window & {
+  dataLayer?: unknown[];
+  gtag?: (...args: unknown[]) => void;
+};
+
+/** Consent Mode v2 update. Defaults stay denied until the visitor accepts analytics. */
+export function updateConsentMode(choice: ConsentChoice): void {
+  if (typeof window === "undefined") return;
+  const w = window as ConsentWindow;
+  const analytics = choice === "accepted" ? "granted" : "denied";
+  const payload = {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: analytics,
+  };
+  if (typeof w.gtag === "function") {
+    w.gtag("consent", "update", payload);
+    return;
+  }
+  w.dataLayer = w.dataLayer || [];
+  w.dataLayer.push(["consent", "update", payload]);
+}
+
 export function writeConsent(choice: ConsentChoice): void {
   if (typeof window === "undefined") return;
   try {
@@ -24,6 +48,7 @@ export function writeConsent(choice: ConsentChoice): void {
     /* ignore */
   }
   document.documentElement.classList.add("qnvo-consent-set");
+  updateConsentMode(choice);
   window.dispatchEvent(new Event(CONSENT_EVENT));
 }
 

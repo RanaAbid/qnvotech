@@ -171,6 +171,9 @@ if (publicHtaccess.indexOf("BEGIN QNVO-CANONICAL-HOST") > publicHtaccess.indexOf
 if (!publicHtaccess.includes("charset=utf-8")) {
   failures.push("public/.htaccess must serve .txt as UTF-8");
 }
+if (!publicHtaccess.includes("max-age=31536000, immutable") || !publicHtaccess.includes("og-default.png")) {
+  failures.push("public/.htaccess must restore cache headers for document-root icons and the OG image");
+}
 
 const rootHtaccess = fs.readFileSync(path.join(root, "cpanel-root.htaccess"), "utf8");
 if (rootHtaccess.indexOf("BEGIN QNVO-CANONICAL-HOST") > rootHtaccess.indexOf("QNVO-NEXT-STATIC") && rootHtaccess.includes("QNVO-NEXT-STATIC")) {
@@ -181,6 +184,14 @@ if (rootHtaccess.indexOf("BEGIN QNVO-CANONICAL-HOST") > 400) {
 }
 if (!rootHtaccess.includes("charset=utf-8")) {
   failures.push("cpanel-root.htaccess must serve .txt as UTF-8");
+}
+if (!rootHtaccess.includes("max-age=31536000, immutable") || !rootHtaccess.includes("og-default.png")) {
+  failures.push("cpanel-root.htaccess must restore cache headers for document-root icons and the OG image");
+}
+
+const middleware = fs.readFileSync(path.join(root, "middleware.ts"), "utf8");
+if (!middleware.includes("lowercasePublicPath") || !middleware.includes("needsLowercase")) {
+  failures.push("middleware.ts must 301 uppercase public paths to the lowercase canonical URL");
 }
 
 const nextConfigText = nextConfig;
@@ -204,6 +215,9 @@ const packageCpanel = fs.readFileSync(path.join(root, "scripts/package-cpanel.mj
 if (!packageCpanel.includes("upsert-canonical-htaccess.py") || !packageCpanel.includes("cpanel-canonical-host.htaccess")) {
   failures.push("scripts/package-cpanel.mjs must copy the canonical-host snippet and upsert script");
 }
+if (!packageCpanel.includes("Document-root static missing") || !packageCpanel.includes('join(appDir, name)')) {
+  failures.push("scripts/package-cpanel.mjs must publish statics to the document root and fail if they are missing there");
+}
 
 const upsertPy = fs.readFileSync(path.join(root, "scripts/cpanel/upsert-canonical-htaccess.py"), "utf8");
 if (!upsertPy.includes("written.startswith(BEGIN)")) {
@@ -217,6 +231,9 @@ for (const deployFile of ["scripts/cpanel/deploy.sh", "scripts/cpanel-deploy.sh"
   }
   if (!text.includes('APPDIR/public/.htaccess') && !text.includes("$APPDIR/public/.htaccess")) {
     failures.push(`${deployFile} must upsert public/.htaccess as well as the app-root file`);
+  }
+  if (!text.includes('public/ "$APPDIR/"') && !text.includes("public/ \"$APPDIR/\"")) {
+    failures.push(`${deployFile} must publish public statics to the document root, not only app-root public/`);
   }
 }
 

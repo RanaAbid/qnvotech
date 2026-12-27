@@ -14,7 +14,7 @@ const description =
 const filmUrl = `${siteUrl}/videos/qnvo-services-film.mp4`;
 const posterUrl = `${siteUrl}/images/qnvo-services-film.jpg`;
 const posterAlt = "Poster frame from the QNVO Technologies services film";
-const filmDurationSeconds = 55;
+const filmDurationSeconds = 55.02;
 
 const crumbs = [
   { name: "Home", path: "/" },
@@ -131,9 +131,9 @@ export default function WatchPage() {
             path: "/watch/",
             contentUrl: filmUrl,
             thumbnailUrl: posterUrl,
-            uploadDate: "2026-12-21",
-            duration: "PT55S",
-            embedUrl: `${siteUrl}/watch/`,
+            uploadDate: "2026-12-21T00:00:00+00:00",
+            duration: "PT55.02S",
+            embedUrl: filmUrl,
             transcript: transcriptLines.join(" "),
             clips: chapters.map((chapter, index) => ({
               name: chapter.label,

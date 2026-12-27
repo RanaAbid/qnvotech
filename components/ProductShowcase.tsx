@@ -209,7 +209,7 @@ export function ProductCard({ product }: { product: Product }) {
           <p className="mt-4 leading-relaxed text-slate">{product.description}</p>
           <div className="product-card-actions mt-6">
             <Link href={`/products/${product.slug}/`} className="btn btn-blue">
-              View product details
+              View {product.name} details
             </Link>
             {product.appUrl ? (
               <a href={product.appUrl} className="btn btn-outline" rel="noopener noreferrer" target="_blank">

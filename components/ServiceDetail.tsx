@@ -10,6 +10,7 @@ import { ServiceEngageBand } from "@/components/ServiceEngageBand";
 import { Container, InsightProse, TextLink } from "@/components/ui";
 import type { Insight } from "@/content/insights";
 import { pricingLineById, startingOfferForService } from "@/content/leads";
+import { products } from "@/content/products";
 import type { Service } from "@/lib/data";
 import { serviceGroups, servicesForGroup } from "@/lib/data";
 import { breadcrumbNode, serviceNode } from "@/lib/seo";
@@ -61,6 +62,7 @@ export function ServiceDetail({
   const pricing = service.pricingLineId ? pricingLineById(service.pricingLineId) : undefined;
   const startingOffer = startingOfferForService(pricing);
   const tiersHref = pricing ? "#pricing" : undefined;
+  const relatedProduct = products.find((product) => product.relatedServiceSlugs.includes(service.slug));
   const contentSections = service.contentSections ?? [];
   const sections = [
     ...(pricing ? [{ id: "pricing", label: "Pricing" }] : []),
@@ -451,6 +453,15 @@ export function ServiceDetail({
                 <p className="svc-detail-rail-copy">{group.blurb}</p>
                 <TextLink href={`/services/#svc-group-${group.id}`} arrow>
                   View group on services
+                </TextLink>
+              </div>
+            ) : null}
+
+            {relatedProduct ? (
+              <div className="svc-detail-rail-card svc-detail-rail-quiet">
+                <p className="svc-detail-rail-label">Related product</p>
+                <TextLink href={`/products/${relatedProduct.slug}/`} arrow>
+                  {relatedProduct.name}
                 </TextLink>
               </div>
             ) : null}

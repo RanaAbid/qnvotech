@@ -318,7 +318,7 @@ export function videoObjectNode(input: {
             name: clip.name,
             startOffset: clip.startOffset,
             endOffset: clip.endOffset,
-            url: pageUrl,
+            url: `${pageUrl}?t=${clip.startOffset}`,
           })),
         }
       : {}),

@@ -92,7 +92,8 @@ export default async function ExtraWatchPage({ params }: { params: Promise<{ slu
             thumbnailUrl: posterUrl,
             uploadDate: video.uploadDate,
             duration: video.durationIso,
-            embedUrl: absoluteUrl(video.path),
+            embedUrl: filmUrl,
+            transcript: video.transcript.join(" "),
           }),
         ]}
       />
@@ -133,8 +134,18 @@ export default async function ExtraWatchPage({ params }: { params: Promise<{ slu
             </div>
           </Container>
         </section>
-        <section className="watch-script" aria-labelledby="watch-note-title">
+        <section className="watch-script" aria-labelledby="watch-script-title">
           <Container>
+            <h2 id="watch-script-title">On-screen text</h2>
+            <p className="watch-note">
+              These lines follow the video in order. They describe what appears on screen. They are not a client list, a
+              quote, or a ranking promise.
+            </p>
+            <ul>
+              {video.transcript.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
             <h2 id="watch-note-title">About this video</h2>
             <p className="watch-note">{video.note}</p>
             <p className="watch-note">

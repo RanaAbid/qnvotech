@@ -18,8 +18,8 @@ Expanded summary for AI systems: [llms-full.txt](https://qnvotech.com/llms-full.
 - [About](https://qnvotech.com/about/): Name, markets and facts that are intentionally omitted.
 - [How we deliver](https://qnvotech.com/how-we-deliver/): Discover, written scope, build, handover, continue only if written. Applies across service tracks. `/process/` redirects here.
 - [Services film](https://qnvotech.com/watch/): 55-second film of QNVO service tracks, products and written scope. Video file: https://qnvotech.com/videos/qnvo-services-film.mp4. The live catalog is on /services/.
-- [Process reel](https://qnvotech.com/watch/process/): 6-second workstation reel used behind the homepage process steps. Video file: https://qnvotech.com/videos/process-ambient.mp4.
-- [WhatsApp walkthrough](https://qnvotech.com/watch/qnvo-chat/): 35-second walkthrough embedded on the QNVO Chat page. Video file: https://qnvotech.com/videos/qnvo-chat-demo.mp4.
+- [Process reel](https://qnvotech.com/watch/process/): 6.04-second workstation reel used behind the homepage process steps. On-screen transcript is on the watch page. Video file: https://qnvotech.com/videos/process-ambient.mp4.
+- [WhatsApp walkthrough](https://qnvotech.com/watch/qnvo-chat/): 34.6-second walkthrough embedded on the QNVO Chat page. On-screen transcript is on the watch page. Video file: https://qnvotech.com/videos/qnvo-chat-demo.mp4.
 - [Partners](https://qnvotech.com/partners/): Engagement models for teams working with QNVO. No invented partner logos or reseller claims.
 - [Resources](https://qnvotech.com/resources/): Hub of public pages — delivery, services, work, insights and FAQs. No fake PDF library.
 - [Case Studies](https://qnvotech.com/case-studies/): BMS and CSM platform studies plus illustrative use cases. No invented metrics.

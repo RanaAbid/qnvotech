@@ -86,7 +86,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const { disabled } = analytics;
   // Owner Measurement ID. Prefer resolved env, fall back to the published default.
   const gaId = analytics.gaId || DEFAULT_GA_MEASUREMENT_ID;
-  const consentBootScript = `(function(){try{var v=localStorage.getItem(${JSON.stringify(CONSENT_STORAGE_KEY)});if(v==="accepted"||v==="essential")document.documentElement.classList.add("qnvo-consent-set");}catch(e){}})();`;
+  const consentBootScript = `(function(){try{window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=window.gtag||gtag;gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",functionality_storage:"granted",security_storage:"granted",wait_for_update:500});var v=localStorage.getItem(${JSON.stringify(CONSENT_STORAGE_KEY)});if(v==="accepted"){gtag("consent","update",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"granted"});document.documentElement.classList.add("qnvo-consent-set");}else if(v==="essential"){document.documentElement.classList.add("qnvo-consent-set");}}catch(e){}})();`;
 
   // Browsers strip `nonce` from the DOM after applying CSP. That makes React see a
   // server/client attribute mismatch on hydration — suppress those false warnings.

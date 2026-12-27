@@ -69,6 +69,12 @@ function isStaticAssetPath(pathname: string): boolean {
   return /\.(?:avif|webp|png|jpe?g|gif|svg|ico|txt|xml|webmanifest|woff2?|mp4|webm)$/i.test(pathname);
 }
 
+/** Public paths are lowercase. Hashed Next assets and API routes stay case-sensitive. */
+function lowercasePublicPath(pathname: string): string {
+  if (pathname.startsWith("/_next") || pathname.startsWith("/api")) return pathname;
+  return pathname.toLowerCase();
+}
+
 export function middleware(request: NextRequest) {
   const rawHost = requestHost(request);
   const isLocal = rawHost === "localhost" || rawHost === "127.0.0.1";
@@ -77,17 +83,21 @@ export function middleware(request: NextRequest) {
   // Runs for HTML, robots.txt, sitemap.xml, and public files when the request reaches Node.
   // Skip host forcing on loopback so local `next start` is not forced onto broken https://localhost.
   const { pathname, search } = request.nextUrl;
-  const legacyPath = legacyRedirectPath(pathname);
+  const canonicalPath = lowercasePublicPath(pathname);
+  const legacyPath = legacyRedirectPath(canonicalPath);
+  const needsLowercase = canonicalPath !== pathname;
   if (!isLocal) {
     const needsHttps = requestIsHttp(request);
     const needsApex = rawHost === "www.qnvotech.com";
-    if (needsHttps || needsApex || legacyPath) {
-      let destination = legacyPath ?? pathname;
+    if (needsHttps || needsApex || legacyPath || needsLowercase) {
+      let destination = legacyPath ?? canonicalPath;
       if (!legacyPath && needsTrailingSlash(destination)) destination = `${destination}/`;
       return NextResponse.redirect(`https://qnvotech.com${destination}${search}`, 301);
     }
-  } else if (legacyPath) {
-    return NextResponse.redirect(new URL(`${legacyPath}${search}`, request.url), 301);
+  } else if (legacyPath || needsLowercase) {
+    let destination = legacyPath ?? canonicalPath;
+    if (!legacyPath && needsTrailingSlash(destination)) destination = `${destination}/`;
+    return NextResponse.redirect(new URL(`${destination}${search}`, request.url), 301);
   }
 
   // Host is already canonical. Static files, robots, sitemap, and APIs skip HTML CSP/nonces.

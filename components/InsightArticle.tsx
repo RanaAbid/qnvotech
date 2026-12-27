@@ -155,6 +155,10 @@ export function InsightArticle({ article, crumbs }: { article: Insight; crumbs: 
               <TextLink href={`/services/${article.relatedServiceSlug}/`} arrow>
                 {article.relatedServiceLabel}
               </TextLink>
+              <p className="ia-rail-label">Free check</p>
+              <TextLink href="/free-website-audit/" arrow>
+                Free website audit
+              </TextLink>
             </div>
           </aside>
 

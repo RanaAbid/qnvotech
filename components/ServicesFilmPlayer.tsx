@@ -106,6 +106,22 @@ export const ServicesFilmPlayer = forwardRef<
   }, [started, onChapterChange]);
 
   useEffect(() => {
+    const raw = new URLSearchParams(window.location.search).get("t");
+    const seconds = raw ? Number(raw) : Number.NaN;
+    const video = videoRef.current;
+    if (!video || !Number.isFinite(seconds) || seconds <= 0) return;
+    const seek = () => {
+      try {
+        video.currentTime = seconds;
+      } catch {
+        /* Seek can fail before metadata is ready. */
+      }
+    };
+    if (video.readyState >= 1) seek();
+    else video.addEventListener("loadedmetadata", seek, { once: true });
+  }, []);
+
+  useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 

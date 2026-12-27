@@ -22,6 +22,31 @@ export function AnalyticsClicks({ gaId }: { gaId: string }) {
       const href = anchor.getAttribute("href") ?? "";
       if (!href || href.startsWith("#")) return;
 
+      try {
+        const targetUrl = new URL(anchor.href, window.location.href);
+        if (targetUrl.host === window.location.host) {
+          const path = targetUrl.pathname.endsWith("/") ? targetUrl.pathname : `${targetUrl.pathname}/`;
+          const ctaEvent =
+            path === "/contact/"
+              ? "contact_click"
+              : path === "/book-consultation/"
+                ? "book_consultation_click"
+                : path === "/free-website-audit/"
+                  ? "free_audit_click"
+                  : path === "/pricing/"
+                    ? "pricing_cta_click"
+                    : null;
+          if (ctaEvent) {
+            sendGAEvent("event", ctaEvent, {
+              page_location: window.location.href,
+              send_to: gaId,
+            });
+          }
+        }
+      } catch {
+        /* CTA tracking must not interrupt navigation. */
+      }
+
       const mail = href.toLowerCase().startsWith("mailto:");
       let outbound = false;
       try {

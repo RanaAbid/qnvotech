@@ -23,6 +23,12 @@ console.log("Copying standalone server, static assets and public/ ...");
 cpSync(standalone, appDir, { recursive: true });
 cpSync(join(root, ".next", "static"), join(appDir, ".next", "static"), { recursive: true });
 cpSync(join(root, "public"), join(appDir, "public"), { recursive: true });
+// LiteSpeed document root is the app root. Publish statics there so www/http
+// requests hit the app-root .htaccess instead of bypassing it from public/.
+for (const name of readdirSync(join(root, "public"))) {
+  if (name === ".htaccess") continue;
+  cpSync(join(root, "public", name), join(appDir, name), { recursive: true });
+}
 
 // Standalone server.js does not load .env.local — prepend a tiny loader so
 // TURNSTILE_SECRET_KEY / MAIL_* from the live app-root .env.local are available.
@@ -118,6 +124,30 @@ if (existsSync(sharpPkg)) {
   );
   cpSync(join(tmp, "node_modules", "@img"), imgDir, { recursive: true });
   rmSync(tmp, { recursive: true, force: true });
+}
+
+const requiredDocumentRoot = [
+  "favicon.ico",
+  "llms.txt",
+  "og-default.png",
+  ".well-known/security.txt",
+  "images/hero-systems-800.avif",
+];
+for (const relative of requiredDocumentRoot) {
+  const documentRootFile = join(appDir, relative);
+  const appPublicFile = join(appDir, "public", relative);
+  if (!existsSync(documentRootFile)) {
+    console.error(`Document-root static missing: ${relative}`);
+    process.exit(1);
+  }
+  if (existsSync(appPublicFile) && !existsSync(documentRootFile)) {
+    console.error(`Static landed only in app-root public/: ${relative}`);
+    process.exit(1);
+  }
+}
+if (!readFileSync(join(appDir, ".htaccess"), "utf8").includes("BEGIN QNVO-CANONICAL-HOST")) {
+  console.error("Document-root .htaccess is missing the canonical host block");
+  process.exit(1);
 }
 
 console.log("Creating zip ...");

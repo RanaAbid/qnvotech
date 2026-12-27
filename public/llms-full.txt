@@ -18,13 +18,15 @@ Compact index: https://qnvotech.com/llms.txt
 - Watch page: https://qnvotech.com/watch/process/
 - Video: https://qnvotech.com/videos/process-ambient.mp4
 - Poster: https://qnvotech.com/images/process-ambient.jpg
-- Duration: 6 seconds. The homepage uses this clip behind the process steps.
+- Duration: 6.04 seconds. The homepage uses this clip behind the process steps.
+- Transcript: no spoken narration and no on-screen titles. Hands type at a dual-monitor workstation. The watch page publishes that on-screen description.
 
 ## WhatsApp walkthrough
 - Watch page: https://qnvotech.com/watch/qnvo-chat/
 - Video: https://qnvotech.com/videos/qnvo-chat-demo.mp4
 - Poster: https://qnvotech.com/images/qnvo-chat-demo.jpg
-- Duration: 35 seconds. The QNVO Chat product page embeds the same file.
+- Duration: 34.6 seconds. The QNVO Chat product page embeds the same file.
+- Transcript: on-screen titles and product frames, including Texts. Calls. One AI., WhatsApp messaging, a WhatsApp call, a Link inbox, and the Link end card. The watch page publishes that transcript.
 
 ## How we deliver
 - Discover: Understand the system, users and constraints before proposing build work. You describe the audience, the current tools and the constraint that matters most. QNVO Technologies confirms whether it fits a published service area. A conversation can end here without a project.

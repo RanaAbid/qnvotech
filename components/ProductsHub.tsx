@@ -112,7 +112,7 @@ function ProductFeature({ product, index }: { product: Product; index: number })
 
           <div className="products-feature__actions">
             <Link href={`/products/${product.slug}/`} className="btn btn-blue">
-              View product details
+              View {product.name} details
             </Link>
             {product.appUrl ? (
               <a href={product.appUrl} className="btn btn-outline" rel="noopener noreferrer" target="_blank">

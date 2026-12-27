@@ -28,6 +28,8 @@ rm -f "$APPDIR"/*.zip
 /bin/rsync -a --delete --exclude static .next/standalone/.next/ "$APPDIR/.next/"
 /bin/rsync -a --delete .next/static/ "$APPDIR/.next/static/"
 /bin/rsync -a --delete public/ "$APPDIR/public/"
+# Document root is the app root. LiteSpeed serves files that exist there.
+/bin/rsync -a --exclude .htaccess public/ "$APPDIR/"
 /bin/cp -f .next/standalone/server.js .next/standalone/package.json "$APPDIR/"
 if [ -f .env ]; then /bin/cp -f .env "$APPDIR/.env"; fi
 

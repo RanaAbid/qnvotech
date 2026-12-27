@@ -142,7 +142,7 @@ export default async function HomePage() {
               operations systems. Every page says who the service is for, what a typical scope can include, and what we do
               not promise. Start with{" "}
               <Link href="/services/enterprise-software-development/" className="font-semibold text-blue underline decoration-blue/40 underline-offset-[0.18em]">
-                custom enterprise software
+                enterprise software development
               </Link>
               ,{" "}
               <Link href="/services/saas-development/" className="font-semibold text-blue underline decoration-blue/40 underline-offset-[0.18em]">
@@ -150,22 +150,21 @@ export default async function HomePage() {
               </Link>
               ,{" "}
               <Link href="/services/erp-solutions/" className="font-semibold text-blue underline decoration-blue/40 underline-offset-[0.18em]">
-                ERP system development cost and custom ERP
+                custom ERP
               </Link>
-              ,{" "}
-              <Link href="/insights/erp-cost/" className="font-semibold text-blue underline decoration-blue/40 underline-offset-[0.18em]">
-                ERP system development cost
-              </Link>
-              ,{" "}
+              , or{" "}
               <Link href="/services/ai-agent-development/" className="font-semibold text-blue underline decoration-blue/40 underline-offset-[0.18em]">
-                AI agent pricing
+                AI agent development
               </Link>
-              ,{" "}
+              . Planning notes are in the{" "}
+              <Link href="/insights/erp-cost/" className="font-semibold text-blue underline decoration-blue/40 underline-offset-[0.18em]">
+                ERP cost guide
+              </Link>{" "}
+              and the{" "}
               <Link href="/insights/ai-agent-development-cost/" className="font-semibold text-blue underline decoration-blue/40 underline-offset-[0.18em]">
-                how much an AI agent costs
+                AI agent pricing guide
               </Link>
-              {" "}
-              or a{" "}
+              . If a site is already live, request a{" "}
               <Link href="/free-website-audit/" className="font-semibold text-blue underline decoration-blue/40 underline-offset-[0.18em]">
                 free website audit
               </Link>

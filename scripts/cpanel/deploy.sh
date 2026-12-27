@@ -27,6 +27,8 @@ rm -f "$APPDIR"/*.zip
 # Keep the server's own image cache.
 /bin/rsync -a --delete --exclude /cache .next/ "$APPDIR/.next/"
 /bin/rsync -a --delete public/ "$APPDIR/public/"
+# Document root is the app root. LiteSpeed serves files that exist there.
+/bin/rsync -a --exclude .htaccess public/ "$APPDIR/"
 /bin/rsync -a --delete _next/ "$APPDIR/_next/"
 /bin/cp -f server.js package.json "$APPDIR/"
 if [ -f .env ]; then /bin/cp -f .env "$APPDIR/.env"; fi

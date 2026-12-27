@@ -73,7 +73,7 @@ export const resourceGroups: ResourceGroup[] = [
       },
       {
         title: "Pricing scope",
-        body: "USD tiers for AI agents, web development and technical SEO.",
+        body: "USD tiers for AI agents, SaaS, ERP, web development and technical SEO.",
         href: "/pricing/",
         kind: "Scope",
       },
