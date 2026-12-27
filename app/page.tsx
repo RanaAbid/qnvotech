@@ -171,7 +171,7 @@ export default async function HomePage() {
               . Shopify, WordPress, Wix and related areas stay in the same catalog.
             </p>
           </Reveal>
-          <Reveal className="stagger-host mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-4" variant="scale">
+          <Reveal className="stagger-host mt-10 grid gap-5 md:grid-cols-2" variant="scale">
             {servicesInOrder(catalog)
               .filter((service) => service.slug.startsWith("ai-"))
               .map((service) => (

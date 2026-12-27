@@ -2595,6 +2595,27 @@ html.qnvo-intro-skip .logo-intro {
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
+.service-card--featured {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem 1.15rem;
+  align-items: start;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 1.6rem;
+  padding: 1.45rem 1.4rem 1.5rem;
+  color: #ffffff;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(0, 112, 232, 0.34), transparent 42%),
+    #02285f;
+  box-shadow: 0 18px 40px rgba(2, 40, 95, 0.16);
+}
+
+.service-card--featured .icon-tile {
+  margin-top: 0.15rem;
+}
+
 .step-index {
   display: inline-flex;
   height: 3.25rem;
