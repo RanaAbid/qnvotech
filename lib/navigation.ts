@@ -166,6 +166,11 @@ export const primaryNav: NavEntry[] = [
         title: "Explore",
         items: [
           { href: "/case-studies/", label: "All case studies" },
+          {
+            href: "/use-cases/",
+            label: "AI use cases",
+            description: "Demo example AI solutions — not client case studies.",
+          },
           { href: "/services/", label: "Related services" },
         ],
       },

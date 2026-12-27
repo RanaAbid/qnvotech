@@ -82,6 +82,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/partners/", priority: 0.7, changeFrequency: "monthly" },
     { path: "/resources/", priority: 0.75, changeFrequency: "weekly" },
     { path: "/case-studies/", priority: 0.75, changeFrequency: "monthly" },
+    { path: "/use-cases/", priority: 0.75, changeFrequency: "monthly" },
     { path: "/insights/", priority: 0.65, changeFrequency: "weekly" },
     { path: "/reviews/", priority: 0.7, changeFrequency: "monthly" },
     { path: "/faq/", priority: 0.6, changeFrequency: "monthly" },
