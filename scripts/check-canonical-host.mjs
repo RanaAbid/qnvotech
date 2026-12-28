@@ -215,8 +215,8 @@ const packageCpanel = fs.readFileSync(path.join(root, "scripts/package-cpanel.mj
 if (!packageCpanel.includes("upsert-canonical-htaccess.py") || !packageCpanel.includes("cpanel-canonical-host.htaccess")) {
   failures.push("scripts/package-cpanel.mjs must copy the canonical-host snippet and upsert script");
 }
-if (!packageCpanel.includes("Document-root static missing") || !packageCpanel.includes('join(appDir, name)')) {
-  failures.push("scripts/package-cpanel.mjs must publish statics to the document root and fail if they are missing there");
+if (!packageCpanel.includes("Loose document-root file would bypass the host redirect") || !packageCpanel.includes("name.isDirectory()")) {
+  failures.push("scripts/package-cpanel.mjs must publish folders to the document root and refuse loose files there");
 }
 
 const upsertPy = fs.readFileSync(path.join(root, "scripts/cpanel/upsert-canonical-htaccess.py"), "utf8");
@@ -232,9 +232,14 @@ for (const deployFile of ["scripts/cpanel/deploy.sh", "scripts/cpanel-deploy.sh"
   if (!text.includes('APPDIR/public/.htaccess') && !text.includes("$APPDIR/public/.htaccess")) {
     failures.push(`${deployFile} must upsert public/.htaccess as well as the app-root file`);
   }
-  if (!text.includes('public/ "$APPDIR/"') && !text.includes("public/ \"$APPDIR/\"")) {
-    failures.push(`${deployFile} must publish public statics to the document root, not only app-root public/`);
+  if (!text.includes("publish_docroot_dirs") || !text.includes("public_html")) {
+    failures.push(`${deployFile} must publish folder statics and keep loose files out of the document root, including a separate public_html`);
   }
+}
+
+const rootCache = fs.readFileSync(path.join(root, "cpanel-root.htaccess"), "utf8");
+if (!rootCache.includes("robots\\.txt|sitemap")) {
+  failures.push("cpanel-root.htaccess must set a short cache for robots.txt and sitemap files");
 }
 
 for (const llms of ["public/llms.txt", "public/llms-full.txt"]) {

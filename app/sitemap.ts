@@ -32,7 +32,7 @@ function lastmodForPath(routePath: string): string {
   }
   if (routePath === "/watch/") {
     return lastModifiedFor(
-      ["app/watch/page.tsx", "components/WatchFilm.tsx", "components/ServicesFilmPlayer.tsx"],
+      ["app/watch/page.tsx", "components/WatchFilm.tsx", "components/ServicesFilmPlayer.tsx", "public/videos/qnvo-services-film.vtt"],
       ["2026-12-21"],
     );
   }

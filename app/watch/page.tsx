@@ -61,7 +61,7 @@ const chapters: WatchChapter[] = [
       "Delivery starts with Discover, then a written scope. Clarity before code.",
       "No invented client lists. No ranking guarantees. Just what’s agreed.",
       "Fees, timelines and deliverables belong in a written agreement.",
-      "Your sector, for teams in the United States, United Kingdom, Middle East and Pakistan.",
+      "Your sector, for teams worldwide.",
       "What you’re building. Services and products.",
     ],
   },

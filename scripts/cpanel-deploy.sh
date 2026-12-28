@@ -28,8 +28,29 @@ rm -f "$APPDIR"/*.zip
 /bin/rsync -a --delete --exclude static .next/standalone/.next/ "$APPDIR/.next/"
 /bin/rsync -a --delete .next/static/ "$APPDIR/.next/static/"
 /bin/rsync -a --delete public/ "$APPDIR/public/"
-# Document root is the app root. LiteSpeed serves files that exist there.
-/bin/rsync -a --exclude .htaccess public/ "$APPDIR/"
+# Same document-root rule as scripts/cpanel/deploy.sh: folders only.
+publish_docroot_dirs() {
+  dest="$1"
+  src="$2"
+  mkdir -p "$dest"
+  for entry in "$src"/* "$src"/.well-known; do
+    [ -e "$entry" ] || continue
+    base="$(basename "$entry")"
+    [ "$base" = ".htaccess" ] && continue
+    if [ -d "$entry" ]; then
+      /bin/rsync -a "$entry" "$dest/"
+    elif [ -f "$dest/$base" ]; then
+      rm -f "$dest/$base"
+    fi
+  done
+  for entry in "$src"/*; do
+    [ -f "$entry" ] || continue
+    base="$(basename "$entry")"
+    [ "$base" = ".htaccess" ] && continue
+    rm -f "$dest/$base"
+  done
+}
+publish_docroot_dirs "$APPDIR" "$APPDIR/public"
 /bin/cp -f .next/standalone/server.js .next/standalone/package.json "$APPDIR/"
 if [ -f .env ]; then /bin/cp -f .env "$APPDIR/.env"; fi
 
@@ -62,6 +83,24 @@ mkdir -p "$APPDIR/_next/static" "$APPDIR/public/_next/static" "$APPDIR/.next/sta
 /bin/cp -f cpanel-next-static.htaccess "$APPDIR/.next/static/.htaccess"
 /bin/cp -f cpanel-next-dir.htaccess "$APPDIR/_next/.htaccess"
 /bin/cp -f cpanel-next-dir.htaccess "$APPDIR/public/_next/.htaccess"
+
+if [ -d "$HOME/public_html" ]; then
+  PUB_REAL="$(cd "$HOME/public_html" && pwd -P)"
+  APP_REAL="$(cd "$APPDIR" && pwd -P)"
+  if [ "$PUB_REAL" != "$APP_REAL" ]; then
+    echo "==> public_html is separate from $APPDIR; publishing folder statics only"
+    publish_docroot_dirs "$HOME/public_html" "$APPDIR/public"
+    if [ -d "$APPDIR/_next" ]; then
+      /bin/rsync -a --delete "$APPDIR/_next/" "$HOME/public_html/_next/"
+    fi
+    touch "$HOME/public_html/.htaccess"
+    python3 scripts/cpanel/upsert-canonical-htaccess.py "$HOME/public_html/.htaccess" cpanel-canonical-host.htaccess
+    grep -q "BEGIN QNVO-CANONICAL-HOST" "$HOME/public_html/.htaccess"
+    mkdir -p "$HOME/public_html/_next/static" "$HOME/public_html/_next"
+    /bin/cp -f cpanel-next-static.htaccess "$HOME/public_html/_next/static/.htaccess"
+    /bin/cp -f cpanel-next-dir.htaccess "$HOME/public_html/_next/.htaccess"
+  fi
+fi
 
 echo "==> Restarting app"
 # Passenger reloads when tmp/restart.txt changes.

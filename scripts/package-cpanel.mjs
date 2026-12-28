@@ -23,11 +23,12 @@ console.log("Copying standalone server, static assets and public/ ...");
 cpSync(standalone, appDir, { recursive: true });
 cpSync(join(root, ".next", "static"), join(appDir, ".next", "static"), { recursive: true });
 cpSync(join(root, "public"), join(appDir, "public"), { recursive: true });
-// LiteSpeed document root is the app root. Publish statics there so www/http
-// requests hit the app-root .htaccess instead of bypassing it from public/.
-for (const name of readdirSync(join(root, "public"))) {
-  if (name === ".htaccess") continue;
-  cpSync(join(root, "public", name), join(appDir, name), { recursive: true });
+// LiteSpeed serves an existing document-root file before rewrite rules run.
+// Publish folders (each has its own host .htaccess). Leave loose files in
+// public/ only, so /favicon.ico and /llms.txt miss on disk and Next can 301.
+for (const name of readdirSync(join(root, "public"), { withFileTypes: true })) {
+  if (!name.isDirectory() || name.name === ".htaccess") continue;
+  cpSync(join(root, "public", name.name), join(appDir, name.name), { recursive: true });
 }
 
 // Standalone server.js does not load .env.local — prepend a tiny loader so
@@ -126,22 +127,29 @@ if (existsSync(sharpPkg)) {
   rmSync(tmp, { recursive: true, force: true });
 }
 
-const requiredDocumentRoot = [
+const requiredPublic = [
   "favicon.ico",
   "llms.txt",
   "og-default.png",
   ".well-known/security.txt",
   "images/hero-systems-800.avif",
 ];
-for (const relative of requiredDocumentRoot) {
-  const documentRootFile = join(appDir, relative);
-  const appPublicFile = join(appDir, "public", relative);
-  if (!existsSync(documentRootFile)) {
-    console.error(`Document-root static missing: ${relative}`);
+for (const relative of requiredPublic) {
+  if (!existsSync(join(appDir, "public", relative))) {
+    console.error(`App public static missing: ${relative}`);
     process.exit(1);
   }
-  if (existsSync(appPublicFile) && !existsSync(documentRootFile)) {
-    console.error(`Static landed only in app-root public/: ${relative}`);
+}
+const looseDocumentRoot = ["favicon.ico", "llms.txt", "llms-full.txt", "og-default.png", "ebcd18246bbd00a95fcbc2f4db3c7d17.txt"];
+for (const relative of looseDocumentRoot) {
+  if (existsSync(join(appDir, relative))) {
+    console.error(`Loose document-root file would bypass the host redirect: ${relative}`);
+    process.exit(1);
+  }
+}
+for (const relative of [".well-known/security.txt", "images/hero-systems-800.avif"]) {
+  if (!existsSync(join(appDir, relative))) {
+    console.error(`Document-root folder static missing: ${relative}`);
     process.exit(1);
   }
 }
