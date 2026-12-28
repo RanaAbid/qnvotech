@@ -67,4 +67,8 @@ Options -MultiViews
   <If "%{REQUEST_URI} =~ m#/_next/static/#">
     Header always set Cache-Control "public, max-age=31536000, immutable"
   </If>
+  # robots.txt and sitemap.xml are app routes, but keep a short cache if a disk copy appears.
+  <If "%{REQUEST_URI} =~ m#^/(robots\.txt|sitemap.*\.xml)$#">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </If>
 </IfModule>
