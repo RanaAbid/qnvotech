@@ -73,7 +73,8 @@ export function UseCasesMotion({ children }: { children: ReactNode }) {
       if (cancelled || !rootRef.current) return;
 
       gsap.registerPlugin(ScrollTrigger);
-      const ctx = gsap.context(() => {
+      const cleanups: Array<() => void> = [];
+      const context = gsap.context(() => {
         const heroBits = root.querySelectorAll<HTMLElement>("[data-uc-hero-motion]");
         gsap.from(heroBits, {
           y: 16,
@@ -130,14 +131,17 @@ export function UseCasesMotion({ children }: { children: ReactNode }) {
           };
           frame.addEventListener("pointermove", onMove);
           frame.addEventListener("pointerleave", onLeave);
-          ctx.add(() => {
+          cleanups.push(() => {
             frame.removeEventListener("pointermove", onMove);
             frame.removeEventListener("pointerleave", onLeave);
           });
         });
       }, root);
 
-      revert = () => ctx.revert();
+      revert = () => {
+        cleanups.forEach((cleanup) => cleanup());
+        context.revert();
+      };
     })();
 
     return () => {

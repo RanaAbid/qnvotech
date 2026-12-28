@@ -146,7 +146,6 @@ export const aiUseCases: AiUseCase[] = [
     serviceLabel: "Explore our AI automation services",
     layout: "image-right",
     accent: "plum",
-    imageHold: "spelling",
   },
   {
     id: "seo-content",
