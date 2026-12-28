@@ -9,8 +9,58 @@ export function UseCasesMotion({ children }: { children: ReactNode }) {
     const root = rootRef.current;
     if (!root) return;
 
+    const jumpLinks = Array.from(root.querySelectorAll<HTMLAnchorElement>("[data-uc-jump]"));
+    const setActive = (id: string) => {
+      jumpLinks.forEach((link) => {
+        if (link.dataset.ucJump === id) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+    };
+    const sections = jumpLinks
+      .map((link) => document.getElementById(link.dataset.ucJump ?? ""))
+      .filter((section): section is HTMLElement => Boolean(section));
+    const syncActive = () => {
+      const jump = root.querySelector<HTMLElement>(".uc-jump");
+      const aim = (jump?.getBoundingClientRect().bottom ?? 120) + 28;
+      let current = sections[0]?.id;
+      let best = Number.POSITIVE_INFINITY;
+      for (const section of sections) {
+        const heading = section.querySelector("h2");
+        const top = (heading ?? section).getBoundingClientRect().top;
+        if (top > window.innerHeight - 24) continue;
+        const distance = Math.abs(top - aim);
+        if (distance < best) {
+          best = distance;
+          current = section.id;
+        }
+      }
+      if (current) setActive(current);
+    };
+    syncActive();
+    window.addEventListener("scroll", syncActive, { passive: true });
+    window.addEventListener("resize", syncActive);
+
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reduce.matches) return;
+    const onJump = (event: Event) => {
+      const link = event.currentTarget;
+      if (!(link instanceof HTMLAnchorElement)) return;
+      const id = link.dataset.ucJump;
+      const target = id ? document.getElementById(id) : null;
+      if (!target) return;
+      event.preventDefault();
+      target.scrollIntoView({ behavior: reduce.matches ? "auto" : "smooth", block: "start" });
+      history.replaceState(null, "", `#${id}`);
+      if (id) setActive(id);
+    };
+    jumpLinks.forEach((link) => link.addEventListener("click", onJump));
+
+    if (reduce.matches) {
+      return () => {
+        window.removeEventListener("scroll", syncActive);
+        window.removeEventListener("resize", syncActive);
+        jumpLinks.forEach((link) => link.removeEventListener("click", onJump));
+      };
+    }
 
     let cancelled = false;
     let revert: (() => void) | undefined;
@@ -93,6 +143,9 @@ export function UseCasesMotion({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true;
       revert?.();
+      window.removeEventListener("scroll", syncActive);
+      window.removeEventListener("resize", syncActive);
+      jumpLinks.forEach((link) => link.removeEventListener("click", onJump));
     };
   }, []);
 

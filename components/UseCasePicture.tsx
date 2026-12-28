@@ -8,6 +8,7 @@ type Props = {
   height: number;
   widths: number[];
   sizes: string;
+  priority?: boolean;
 };
 
 function srcSet(base: string, ext: "avif" | "webp", widths: number[]): string {
@@ -25,7 +26,7 @@ function publicFile(urlPath: string): boolean {
 }
 
 /** Static AVIF/WebP picture so dashboard text stays sharp above the 1200px optimizer cap. */
-export function UseCasePicture({ base, alt, width, height, widths, sizes }: Props) {
+export function UseCasePicture({ base, alt, width, height, widths, sizes, priority = false }: Props) {
   const jpg = `${base}.jpg`;
   if (!publicFile(jpg)) return null;
 
@@ -42,7 +43,15 @@ export function UseCasePicture({ base, alt, width, height, widths, sizes }: Prop
       {avif ? <source type="image/avif" srcSet={srcSet(base, "avif", candidates)} sizes={sizes} /> : null}
       {webp ? <source type="image/webp" srcSet={srcSet(base, "webp", candidates)} sizes={sizes} /> : null}
       {/* eslint-disable-next-line @next/next/no-img-element -- picture fallback keeps native aspect ratio */}
-      <img src={jpg} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+      <img
+        src={jpg}
+        alt={alt}
+        width={width}
+        height={height}
+        loading={priority ? "eager" : "lazy"}
+        decoding="async"
+        fetchPriority={priority ? "high" : "auto"}
+      />
     </picture>
   );
 }

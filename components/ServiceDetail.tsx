@@ -168,11 +168,12 @@ export function ServiceDetail({
       <ServiceEngageBand placement="top" pricing={pricing} tiersHref={tiersHref} />
 
       {service.slug === "ai-automation" ? (
-        <section className="bg-white py-8" aria-label="Demo AI use cases">
+        <section className="bg-white py-8" aria-label="AI use cases">
           <Container>
             <p className="text-lg leading-relaxed text-slate">
-              Example AI solutions QNVO Technologies can design and build are shown as demo use cases on the{" "}
-              <TextLink href="/use-cases/">AI use cases</TextLink> page. They are not client case studies.
+              AI solutions delivered under QNVO Technologies&apos; team leadership are described on the{" "}
+              <TextLink href="/use-cases/">AI use cases</TextLink> page. Client names and identifying details are withheld
+              for confidentiality.
             </p>
           </Container>
         </section>

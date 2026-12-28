@@ -169,7 +169,7 @@ export const primaryNav: NavEntry[] = [
           {
             href: "/use-cases/",
             label: "AI use cases",
-            description: "Demo example AI solutions — not client case studies.",
+            description: "Client projects delivered under QNVO team leadership. Client details confidential.",
           },
           { href: "/services/", label: "Related services" },
         ],

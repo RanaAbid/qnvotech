@@ -49,6 +49,7 @@ Compact index: https://qnvotech.com/llms.txt
 
 ## Lead pages
 - [Free website audit](https://qnvotech.com/free-website-audit/): Short technical audit of a public website. Written reply in 24–48 hours. Paid SEO Audit is $50.
+- [AI Use Cases](https://qnvotech.com/use-cases/): Client projects delivered under QNVO Technologies team leadership. Client details confidential. Includes AI customer support agent, business workflow automation, invoice and document processing, recruitment and CV screening, SEO content automation, product recommendation, matrimonial matchmaking, and social media marketing automation.
 
 ## Services (24)
 
@@ -81,7 +82,7 @@ Each service page links to the free website audit at https://qnvotech.com/free-w
 
 ## FAQ (site FAQ page)
 ### What does QNVO Technologies do?
-QNVO Technologies discusses software, AI, cloud, security, web, ecommerce, CMS platforms such as Shopify, WordPress and Wix, and related digital services across multiple industries. Each engagement is defined in writing. The Work page presents platform case studies and illustrative use cases. Demo/example AI solutions are published at https://qnvotech.com/use-cases/ and are not client case studies. Measured results are published only when they are real and permissioned.
+QNVO Technologies discusses software, AI, cloud, security, web, ecommerce, CMS platforms such as Shopify, WordPress and Wix, and related digital services across multiple industries. Each engagement is defined in writing. The Work page presents platform case studies and illustrative use cases. AI use cases at https://qnvotech.com/use-cases/ are client projects delivered under QNVO Technologies team leadership; client details are confidential. They cover customer support, workflow automation, invoice processing, recruitment screening, SEO content, product recommendation, matrimonial matchmaking, and social media automation. Measured results are published only when they are real and permissioned.
 
 ### Which industries do you write for?
 The Industries pages cover sectors such as banking, retail, travel, healthcare, energy, telecoms, manufacturing, logistics, education, public sector, gaming and SaaS. Listing a sector is not a claim of named clients or guaranteed outcomes in that sector.

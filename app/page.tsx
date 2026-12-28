@@ -226,7 +226,7 @@ export default async function HomePage() {
               Browse illustrative use cases
             </TextLink>
             <TextLink href="/use-cases/" arrow>
-              See demo AI use cases
+              See AI use cases
             </TextLink>
           </Reveal>
         </Container>
