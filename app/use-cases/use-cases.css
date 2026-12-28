@@ -3,11 +3,11 @@ html:has(.uc-page) {
 }
 
 .uc-page {
-  --uc-navy: #1d356d;
-  --uc-plum: #86396e;
-  --uc-magenta: #c23e73;
-  --uc-ink: #1d356d;
-  --uc-paper: #f6f3f7;
+  --uc-navy: #02285f;
+  --uc-plum: #0070e8;
+  --uc-magenta: #01a8d2;
+  --uc-ink: #02285f;
+  --uc-paper: #f4f7fa;
   overflow-x: clip;
   background: var(--uc-paper);
   color: var(--uc-ink);
@@ -24,16 +24,16 @@ html:has(.uc-page) {
   overflow: hidden;
   color: #ffffff;
   background:
-    radial-gradient(circle at 88% 18%, rgba(194, 62, 115, 0.42), transparent 34%),
-    radial-gradient(circle at 12% 82%, rgba(134, 57, 110, 0.4), transparent 32%),
-    linear-gradient(135deg, #1d356d 0%, #86396e 58%, #c23e73 100%);
+    radial-gradient(circle at 88% 18%, rgba(1, 168, 210, 0.42), transparent 34%),
+    radial-gradient(circle at 12% 82%, rgba(0, 112, 232, 0.4), transparent 32%),
+    linear-gradient(135deg, #02285f 0%, #0070e8 58%, #01a8d2 100%);
 }
 
 .uc-hero::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(29, 53, 109, 0.42);
+  background: rgba(2, 40, 95, 0.42);
   pointer-events: none;
 }
 
@@ -61,7 +61,7 @@ html:has(.uc-page) {
 }
 
 .uc-hero .crumb-current {
-  color: #1d356d;
+  color: #02285f;
 }
 
 .uc-kicker {
@@ -75,7 +75,7 @@ html:has(.uc-page) {
 
 .uc-kicker-dark {
   margin-top: 0;
-  color: #86396e;
+  color: #0070e8;
 }
 
 .uc-hero h1 {
@@ -100,7 +100,7 @@ html:has(.uc-page) {
   padding: 0.9rem 1rem;
   border: 1px solid rgba(255, 255, 255, 0.38);
   border-radius: 1rem;
-  background: rgba(15, 24, 52, 0.28);
+  background: rgba(2, 40, 95, 0.28);
   color: #ffffff;
   line-height: 1.55;
 }
@@ -119,7 +119,7 @@ html:has(.uc-page) {
 
 .uc-jump a:focus-visible,
 .uc-text-link:focus-visible {
-  outline: 2px solid #1d356d;
+  outline: 2px solid #02285f;
   outline-offset: 3px;
 }
 
@@ -184,7 +184,7 @@ html:has(.uc-page) {
 
 .uc-jump a:hover,
 .uc-jump a[aria-current="true"] {
-  background: #1d356d;
+  background: #02285f;
   color: #ffffff;
 }
 
@@ -203,14 +203,14 @@ html:has(.uc-page) {
 
 .uc-case--magenta {
   background:
-    linear-gradient(180deg, rgba(194, 62, 115, 0.08), transparent 28%),
-    #fbf6f8;
+    linear-gradient(180deg, rgba(1, 168, 210, 0.08), transparent 28%),
+    #f4f7fa;
 }
 
 .uc-case--navy {
   background:
-    linear-gradient(180deg, rgba(29, 53, 109, 0.06), transparent 30%),
-    #f6f3f7;
+    linear-gradient(180deg, rgba(2, 40, 95, 0.06), transparent 30%),
+    #f4f7fa;
 }
 
 .uc-case-grid {
@@ -224,7 +224,7 @@ html:has(.uc-page) {
   border: 1px solid rgba(255, 255, 255, 0.7);
   border-radius: 1.35rem;
   background: rgba(255, 255, 255, 0.72);
-  box-shadow: 0 16px 40px rgba(29, 53, 109, 0.08);
+  box-shadow: 0 16px 40px rgba(2, 40, 95, 0.08);
   backdrop-filter: blur(14px);
 }
 
@@ -235,7 +235,7 @@ html:has(.uc-page) {
   margin: 0;
   padding: 0.35rem 0.75rem;
   border-radius: 999px;
-  background: #1d356d;
+  background: #02285f;
   color: #ffffff;
   font-size: 0.78rem;
   font-weight: 700;
@@ -243,12 +243,12 @@ html:has(.uc-page) {
 }
 
 .uc-case--plum .uc-badge {
-  background: #86396e;
+  background: #0070e8;
   color: #ffffff;
 }
 
 .uc-case--magenta .uc-badge {
-  background: #c23e73;
+  background: #02285f;
   color: #ffffff;
 }
 
@@ -269,7 +269,7 @@ html:has(.uc-page) {
 
 .uc-case h2 {
   margin-top: 0.85rem;
-  color: #1d356d;
+  color: #02285f;
   font-size: clamp(1.7rem, 3vw, 2.35rem);
   line-height: 1.15;
 }
@@ -277,7 +277,7 @@ html:has(.uc-page) {
 .uc-case h3,
 .uc-process h3 {
   margin-top: 1.15rem;
-  color: #86396e;
+  color: #0070e8;
   font-size: 1rem;
 }
 
@@ -314,18 +314,18 @@ html:has(.uc-page) {
   justify-content: center;
   margin-top: 0.1rem;
   border-radius: 999px;
-  background: rgba(29, 53, 109, 0.08);
-  color: #1d356d;
+  background: rgba(2, 40, 95, 0.08);
+  color: #02285f;
 }
 
 .uc-case--plum .uc-icon {
-  background: rgba(134, 57, 110, 0.12);
-  color: #86396e;
+  background: rgba(0, 112, 232, 0.12);
+  color: #0070e8;
 }
 
 .uc-case--magenta .uc-icon {
-  background: rgba(194, 62, 115, 0.12);
-  color: #86396e;
+  background: rgba(1, 168, 210, 0.12);
+  color: #0070e8;
 }
 
 .uc-chips {
@@ -336,10 +336,10 @@ html:has(.uc-page) {
 
 .uc-chips li {
   padding: 0.4rem 0.7rem;
-  border: 1px solid rgba(29, 53, 109, 0.14);
+  border: 1px solid rgba(2, 40, 95, 0.14);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.78);
-  color: #1d356d;
+  color: #02285f;
   font-size: 0.88rem;
   font-weight: 650;
 }
@@ -355,19 +355,19 @@ html:has(.uc-page) {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
-  color: #1d356d;
+  color: #02285f;
   font-weight: 700;
   text-decoration: underline;
-  text-decoration-color: rgba(194, 62, 115, 0.55);
+  text-decoration-color: rgba(1, 168, 210, 0.55);
   text-underline-offset: 0.18em;
 }
 
 .uc-text-link:hover {
-  color: #c23e73;
+  color: #0070e8;
 }
 
 .uc-text-link:focus-visible {
-  outline-color: #1d356d;
+  outline-color: #02285f;
 }
 
 .uc-figure {
@@ -378,24 +378,24 @@ html:has(.uc-page) {
   padding: 0.7rem;
   border: 1px solid rgba(255, 255, 255, 0.55);
   border-radius: 1.35rem;
-  background: linear-gradient(145deg, #1d356d, #86396e);
-  box-shadow: 0 22px 50px rgba(29, 53, 109, 0.16);
+  background: linear-gradient(145deg, #02285f, #0070e8);
+  box-shadow: 0 22px 50px rgba(2, 40, 95, 0.16);
   transform-style: preserve-3d;
 }
 
 .uc-case--plum .uc-frame {
-  background: linear-gradient(145deg, #86396e, #1d356d);
+  background: linear-gradient(145deg, #0070e8, #02285f);
 }
 
 .uc-case--magenta .uc-frame {
-  background: linear-gradient(145deg, #c23e73, #1d356d);
+  background: linear-gradient(145deg, #01a8d2, #02285f);
 }
 
 .uc-picture {
   display: block;
   overflow: hidden;
   border-radius: 0.9rem;
-  background: #10182c;
+  background: #02285f;
 }
 
 .uc-picture img {
@@ -420,7 +420,7 @@ html:has(.uc-page) {
 .uc-process h2,
 .uc-close h2 {
   margin-top: 0.45rem;
-  color: #1d356d;
+  color: #02285f;
   font-size: clamp(1.7rem, 3vw, 2.4rem);
 }
 
@@ -436,15 +436,15 @@ html:has(.uc-page) {
 
 .uc-steps li {
   padding: 1.1rem 1.15rem;
-  border: 1px solid rgba(29, 53, 109, 0.1);
+  border: 1px solid rgba(2, 40, 95, 0.1);
   border-radius: 1.15rem;
   background: linear-gradient(180deg, #ffffff, #f4f7fa);
-  box-shadow: 0 10px 24px rgba(29, 53, 109, 0.05);
+  box-shadow: 0 10px 24px rgba(2, 40, 95, 0.05);
 }
 
 .uc-steps h3 {
   margin-top: 0;
-  color: #1d356d;
+  color: #02285f;
 }
 
 .uc-close {
@@ -457,8 +457,8 @@ html:has(.uc-page) {
   border-radius: 1.6rem;
   color: #ffffff;
   background:
-    radial-gradient(circle at 90% 20%, rgba(194, 62, 115, 0.38), transparent 32%),
-    linear-gradient(135deg, #1d356d, #86396e 62%, #c23e73);
+    radial-gradient(circle at 90% 20%, rgba(1, 168, 210, 0.38), transparent 32%),
+    linear-gradient(135deg, #02285f, #0070e8 62%, #01a8d2);
 }
 
 .uc-close h2,
@@ -515,8 +515,8 @@ html:has(.uc-page) {
 .uc-privacy {
   padding: 0.45rem 0.55rem;
   border-radius: 0.8rem;
-  background: rgba(134, 57, 110, 0.1);
-  color: #1d356d;
+  background: rgba(0, 112, 232, 0.1);
+  color: #02285f;
   font-weight: 650;
 }
 
@@ -530,7 +530,7 @@ html:has(.uc-page) {
 
 .uc-page .btn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 10px 22px rgba(29, 53, 109, 0.16);
+  box-shadow: 0 10px 22px rgba(2, 40, 95, 0.16);
 }
 
 .uc-page .btn:active {
