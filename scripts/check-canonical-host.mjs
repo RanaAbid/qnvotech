@@ -235,6 +235,12 @@ for (const deployFile of ["scripts/cpanel/deploy.sh", "scripts/cpanel-deploy.sh"
   if (!text.includes("publish_docroot_dirs") || !text.includes("public_html")) {
     failures.push(`${deployFile} must publish folder statics and keep loose files out of the document root, including a separate public_html`);
   }
+  if (!text.includes("cleanup_docroot_loose_files") || !text.includes("deleted loose document-root file:")) {
+    failures.push(`${deployFile} must delete leftover loose document-root files on every deploy`);
+  }
+  if (!text.includes(".htaccess|.user.ini|php.ini")) {
+    failures.push(`${deployFile} must keep .htaccess when deleting loose document-root files`);
+  }
 }
 
 const rootCache = fs.readFileSync(path.join(root, "cpanel-root.htaccess"), "utf8");
@@ -258,4 +264,59 @@ if (failures.length) {
   process.exit(1);
 }
 
-console.log("check-canonical-host: ok");
+const indexNowKey = JSON.parse(fs.readFileSync(path.join(root, "lib/indexnow-key.json"), "utf8")).key;
+const LIVE_STATIC_FILES = [
+  "favicon.ico",
+  "llms.txt",
+  "llms-full.txt",
+  `${indexNowKey}.txt`,
+];
+const LIVE_REDIRECTS = [
+  "https://www.qnvotech.com/favicon.ico",
+  "https://www.qnvotech.com/llms.txt",
+  "https://www.qnvotech.com/llms-full.txt",
+  `https://www.qnvotech.com/${indexNowKey}.txt`,
+  "http://qnvotech.com/favicon.ico",
+  "http://www.qnvotech.com/llms.txt",
+  "https://www.qnvotech.com/",
+  "https://www.qnvotech.com/about/",
+  "https://www.qnvotech.com/images/hero-systems-800.avif",
+];
+
+async function fetchManual(url) {
+  const response = await fetch(url, { redirect: "manual" });
+  return response;
+}
+
+if (process.env.CHECK_LIVE_CANONICAL === "1") {
+  const liveFailures = [];
+  for (const url of LIVE_REDIRECTS) {
+    const response = await fetchManual(url);
+    const location = response.headers.get("location") || "";
+    const expected = url.replace(/^https?:\/\/(www\.)?qnvotech\.com/, CANONICAL_ORIGIN);
+    if (response.status !== 301 || location !== expected) {
+      liveFailures.push(`${url} returned ${response.status} ${location || "(no Location)"}; expected 301 ${expected}`);
+      continue;
+    }
+    const apex = await fetchManual(expected);
+    if (apex.status !== 200) {
+      liveFailures.push(`${expected} returned ${apex.status}; expected 200 after the single 301`);
+    }
+  }
+  for (const file of LIVE_STATIC_FILES) {
+    const apexUrl = `${CANONICAL_ORIGIN}/${file}`;
+    const apex = await fetchManual(apexUrl);
+    if (apex.status !== 200) {
+      liveFailures.push(`${apexUrl} returned ${apex.status}; expected 200`);
+    }
+  }
+  if (liveFailures.length) {
+    console.error(`check-canonical-host: ${liveFailures.length} live failure(s)`);
+    for (const failure of liveFailures) console.error(`- ${failure}`);
+    process.exit(1);
+  }
+  console.log("check-canonical-host: live ok");
+} else {
+  console.log("check-canonical-host: ok");
+  console.log("check-canonical-host: live www/http static redirects are verify-after-deploy (CHECK_LIVE_CANONICAL=1)");
+}

@@ -140,10 +140,10 @@ for (const relative of requiredPublic) {
     process.exit(1);
   }
 }
-const looseDocumentRoot = ["favicon.ico", "llms.txt", "llms-full.txt", "og-default.png", "ebcd18246bbd00a95fcbc2f4db3c7d17.txt"];
-for (const relative of looseDocumentRoot) {
-  if (existsSync(join(appDir, relative))) {
-    console.error(`Loose document-root file would bypass the host redirect: ${relative}`);
+for (const entry of readdirSync(join(root, "public"), { withFileTypes: true })) {
+  if (!entry.isFile() || entry.name === ".htaccess") continue;
+  if (existsSync(join(appDir, entry.name))) {
+    console.error(`Loose document-root file would bypass the host redirect: ${entry.name}`);
     process.exit(1);
   }
 }
