@@ -38,7 +38,7 @@ allowed() {
   esac
   if [ "$mode" = "approot" ]; then
     case "$base" in
-      server.js|package.json|package-lock.json|.env|.env.local|BUILD_INFO|.cpanel.yml|deploy.sh|update.sh|install-production.sh|docroot-loose-files.sh|sync-tree.sh|upsert-canonical-htaccess.py|cpanel-canonical-host.htaccess|cpanel-canonical-host-subdir.htaccess|cpanel-next-dir.htaccess|cpanel-next-static.htaccess|cpanel-root.htaccess)
+      server.js|package.json|package-lock.json|.env|.env.local|BUILD_INFO|.cpanel.yml|deploy.sh|update.sh|install-production.sh|auto-deploy-check.sh|docroot-loose-files.sh|sync-tree.sh|restart-trap.sh|upsert-htaccess.sh|upsert-canonical-htaccess.py|upsert-canonical-htaccess.pl|cpanel-canonical-host.htaccess|cpanel-canonical-host-subdir.htaccess|cpanel-next-dir.htaccess|cpanel-next-static.htaccess|cpanel-root.htaccess)
         return 0
         ;;
     esac

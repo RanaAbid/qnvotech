@@ -21,4 +21,4 @@ git reset -q --hard "origin/$BRANCH"
 git clean -ffdx -e '.env*'
 
 # Run the freshly pulled installer, not the copy that was on disk before the pull.
-exec /bin/sh "$REPO_DIR/deploy.sh"
+/bin/sh "$REPO_DIR/deploy.sh"

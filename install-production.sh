@@ -9,14 +9,34 @@ BRANCH="${BRANCH:-production}"
 APPDIR="${APPDIR:-$HOME/qnvotech}"
 DOCROOT="${DOCROOT:-$HOME/public_html}"
 
-refresh_home_installer() {
-  if [ -f ./install-production.sh ]; then
-    tmp="$HOME/install-production.sh.$$"
-    cp -f ./install-production.sh "$tmp"
-    chmod 755 "$tmp"
-    mv -f "$tmp" "$HOME/install-production.sh"
-    echo "INSTALLER SELF-UPDATE OK $HOME/install-production.sh"
+TRAP_LIB=""
+for candidate in ./restart-trap.sh ./scripts/cpanel/restart-trap.sh; do
+  if [ -f "$candidate" ]; then
+    TRAP_LIB="$candidate"
+    break
   fi
+done
+if [ -n "$TRAP_LIB" ]; then
+  # shellcheck source=/dev/null
+  . "$TRAP_LIB"
+  qnvo_install_restart_trap
+fi
+
+refresh_home_file() {
+  src="$1"
+  dest="$2"
+  if [ -f "$src" ]; then
+    tmp="$dest.$$"
+    cp -f "$src" "$tmp"
+    chmod 755 "$tmp"
+    mv -f "$tmp" "$dest"
+    echo "SELF-UPDATE OK $dest"
+  fi
+}
+
+refresh_home_installer() {
+  refresh_home_file ./install-production.sh "$HOME/install-production.sh"
+  refresh_home_file ./auto-deploy-check.sh "$HOME/auto-deploy-check.sh"
 }
 
 if [ ! -d "$REPO_DIR/.git" ]; then
@@ -25,13 +45,30 @@ if [ ! -d "$REPO_DIR/.git" ]; then
 fi
 
 cd "$REPO_DIR"
+
+if [ -z "$TRAP_LIB" ]; then
+  for candidate in ./restart-trap.sh ./scripts/cpanel/restart-trap.sh; do
+    if [ -f "$candidate" ]; then
+      TRAP_LIB="$candidate"
+      break
+    fi
+  done
+  if [ -z "$TRAP_LIB" ]; then
+    echo "ERROR - restart-trap.sh missing from the production bundle"
+    exit 1
+  fi
+  # shellcheck source=/dev/null
+  . "$TRAP_LIB"
+  qnvo_install_restart_trap
+fi
+
 echo "==> Syncing $REPO_DIR with origin/$BRANCH"
 git fetch --prune origin "$BRANCH"
 git checkout -q -f -B "$BRANCH" "origin/$BRANCH"
 git reset -q --hard "origin/$BRANCH"
 git clean -ffdx -e '.env*'
 
-# Refresh the cron entry point before the install so the next run cannot stay
+# Refresh the cron entry points before the install so the next run cannot stay
 # on an older home copy if a later step fails.
 refresh_home_installer
 
@@ -45,6 +82,14 @@ if [ ! -f ./docroot-loose-files.sh ]; then
 fi
 if [ ! -f ./sync-tree.sh ]; then
   echo "ERROR - sync-tree.sh missing from the production bundle"
+  exit 1
+fi
+if [ ! -f ./upsert-htaccess.sh ]; then
+  echo "ERROR - upsert-htaccess.sh missing from the production bundle"
+  exit 1
+fi
+if [ ! -f ./restart-trap.sh ]; then
+  echo "ERROR - restart-trap.sh missing from the production bundle"
   exit 1
 fi
 

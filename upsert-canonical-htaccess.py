@@ -38,7 +38,7 @@ def main() -> None:
     snippet = Path(sys.argv[2])
     block = extract_block(snippet.read_text(encoding="utf-8"), snippet)
     current = htaccess.read_text(encoding="utf-8") if htaccess.exists() else ""
-    htaccess.write_text(block + "\n" + strip_block(current).lstrip(), encoding="utf-8")
+    htaccess.write_text(block + "\n" + strip_block(current).lstrip(), encoding="utf-8", newline="\n")
     written = htaccess.read_text(encoding="utf-8")
     if not written.startswith(BEGIN):
         raise SystemExit(f"{htaccess} canonical-host block is missing or not prepended")
