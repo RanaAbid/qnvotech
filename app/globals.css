@@ -270,26 +270,31 @@ html {
   overflow-wrap: anywhere;
 }
 
-/* Keep the tagline on one line. Sharing the row with the email was wrapping
-   the last word ("Operations") onto its own line above the menu. */
+/* Small screens keep the tagline and email on one row. */
 @media (max-width: 719px) {
   .site-topline-inner {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.12rem;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.35rem;
+    padding-inline: 0.65rem;
+    font-size: clamp(0.56rem, 2.7vw, 0.75rem);
+  }
+
+  .site-topline-inner p,
+  .site-topline-inner a {
+    white-space: nowrap;
   }
 
   .site-topline-inner p {
-    flex: none;
-    width: 100%;
+    flex: 1 1 auto;
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
-    white-space: nowrap;
-    font-size: clamp(0.7rem, 3.15vw, 0.8125rem);
   }
 
   .site-topline-inner a {
-    align-self: flex-start;
+    flex: 0 0 auto;
+    overflow-wrap: normal;
   }
 }
 
@@ -14937,17 +14942,29 @@ main h3 + p,
 
   .site-header .site-topline-inner {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.12rem;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem;
+  }
+
+  .site-header .site-topline-inner p,
+  .site-header .site-topline-inner a {
+    white-space: nowrap;
   }
 
   .site-header .site-topline-inner p {
-    flex: none;
-    white-space: nowrap;
+    flex: 1 1 auto;
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     max-width: 100%;
+  }
+
+  .site-header .site-topline-inner a {
+    flex: 0 0 auto;
+    overflow-wrap: normal;
   }
 }
 
