@@ -10,6 +10,62 @@
       "page": "/",
       "matchers": [
         {
+          "regexp": "^(?:\\/(_next\\/data\\/[^/]{1,}))?\\/favicon\\.ico(\\.json|\\.rsc|\\.segments\\/.+\\.segment\\.rsc)?[\\/#\\?]?$",
+          "originalSource": "/favicon.ico"
+        },
+        {
+          "regexp": "^(?:\\/(_next\\/data\\/[^/]{1,}))?\\/favicon-16x16\\.png(\\.json|\\.rsc|\\.segments\\/.+\\.segment\\.rsc)?[\\/#\\?]?$",
+          "originalSource": "/favicon-16x16.png"
+        },
+        {
+          "regexp": "^(?:\\/(_next\\/data\\/[^/]{1,}))?\\/favicon-32x32\\.png(\\.json|\\.rsc|\\.segments\\/.+\\.segment\\.rsc)?[\\/#\\?]?$",
+          "originalSource": "/favicon-32x32.png"
+        },
+        {
+          "regexp": "^(?:\\/(_next\\/data\\/[^/]{1,}))?\\/favicon-48x48\\.png(\\.json|\\.rsc|\\.segments\\/.+\\.segment\\.rsc)?[\\/#\\?]?$",
+          "originalSource": "/favicon-48x48.png"
+        },
+        {
+          "regexp": "^(?:\\/(_next\\/data\\/[^/]{1,}))?\\/apple-touch-icon\\.png(\\.json|\\.rsc|\\.segments\\/.+\\.segment\\.rsc)?[\\/#\\?]?$",
+          "originalSource": "/apple-touch-icon.png"
+        },
+        {
+          "regexp": "^(?:\\/(_next\\/data\\/[^/]{1,}))?\\/android-chrome-192x192\\.png(\\.json|\\.rsc|\\.segments\\/.+\\.segment\\.rsc)?[\\/#\\?]?$",
+          "originalSource": "/android-chrome-192x192.png"
+        },
+        {
+          "regexp": "^(?:\\/(_next\\/data\\/[^/]{1,}))?\\/android-chrome-512x512\\.png(\\.json|\\.rsc|\\.segments\\/.+\\.segment\\.rsc)?[\\/#\\?]?$",
+          "originalSource": "/android-chrome-512x512.png"
+        },
+        {
+          "regexp": "^(?:\\/(_next\\/data\\/[^/]{1,}))?\\/og-default\\.png(\\.json|\\.rsc|\\.segments\\/.+\\.segment\\.rsc)?[\\/#\\?]?$",
+          "originalSource": "/og-default.png"
+        },
+        {
+          "regexp": "^(?:\\/(_next\\/data\\/[^/]{1,}))?\\/llms\\.txt(\\.json|\\.rsc|\\.segments\\/.+\\.segment\\.rsc)?[\\/#\\?]?$",
+          "originalSource": "/llms.txt"
+        },
+        {
+          "regexp": "^(?:\\/(_next\\/data\\/[^/]{1,}))?\\/llms-full\\.txt(\\.json|\\.rsc|\\.segments\\/.+\\.segment\\.rsc)?[\\/#\\?]?$",
+          "originalSource": "/llms-full.txt"
+        },
+        {
+          "regexp": "^(?:\\/(_next\\/data\\/[^/]{1,}))?\\/robots\\.txt(\\.json|\\.rsc|\\.segments\\/.+\\.segment\\.rsc)?[\\/#\\?]?$",
+          "originalSource": "/robots.txt"
+        },
+        {
+          "regexp": "^(?:\\/(_next\\/data\\/[^/]{1,}))?\\/sitemap\\.xml(\\.json|\\.rsc|\\.segments\\/.+\\.segment\\.rsc)?[\\/#\\?]?$",
+          "originalSource": "/sitemap.xml"
+        },
+        {
+          "regexp": "^(?:\\/(_next\\/data\\/[^/]{1,}))?\\/manifest\\.webmanifest(\\.json|\\.rsc|\\.segments\\/.+\\.segment\\.rsc)?[\\/#\\?]?$",
+          "originalSource": "/manifest.webmanifest"
+        },
+        {
+          "regexp": "^(?:\\/(_next\\/data\\/[^/]{1,}))?\\/ebcd18246bbd00a95fcbc2f4db3c7d17\\.txt(\\.json|\\.rsc|\\.segments\\/.+\\.segment\\.rsc)?[\\/#\\?]?$",
+          "originalSource": "/ebcd18246bbd00a95fcbc2f4db3c7d17.txt"
+        },
+        {
           "missing": [
             {
               "type": "header",
@@ -28,11 +84,11 @@
       "wasm": [],
       "assets": [],
       "env": {
-        "__NEXT_BUILD_ID": "XrcWHf_c8hw7hkfw0tsO8",
-        "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY": "G7L7JcmyEE8zGchRyqAlFfRbP+ZR6kEQtlVYC/e096I=",
-        "__NEXT_PREVIEW_MODE_ID": "b36382ddcba9c1fed0052296fcf5bcb3",
-        "__NEXT_PREVIEW_MODE_SIGNING_KEY": "9f50a95653a0b7b6934eae92c569aab04ab1b4078b79018f8dbcabe6ce603c46",
-        "__NEXT_PREVIEW_MODE_ENCRYPTION_KEY": "07bc491ed25f7b03a5cadedd303a2642fe442e0d69b9ffbec12316bcbba01af5"
+        "__NEXT_BUILD_ID": "IB6XVR2RLaRmjGHJf5ruR",
+        "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY": "qDWdATwinsv5ZukbmjDI69GU4FE2zcsTG3xEw8GuVWs=",
+        "__NEXT_PREVIEW_MODE_ID": "c10d4540106dd632613701f0c228e919",
+        "__NEXT_PREVIEW_MODE_SIGNING_KEY": "b6accf788fffcd2c532d294be13e680d8ceb6735be8c63b52e75649a3e755776",
+        "__NEXT_PREVIEW_MODE_ENCRYPTION_KEY": "687b02a1f884ac0071859d2831ee947358386f4007ecfbfda60c90491e0fa1ac"
       }
     }
   },

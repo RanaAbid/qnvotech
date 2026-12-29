@@ -4,4 +4,4 @@
 # so cPanel's "Deploy HEAD Commit" only copies files and restarts the app.
 deployment:
   tasks:
-    - /bin/bash deploy.sh
+    - /bin/sh deploy.sh
