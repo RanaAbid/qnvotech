@@ -2397,238 +2397,11 @@ nextjs-portal > * {
   }
 }
 
-.hero-shell {
-  position: relative;
-  display: grid;
-  overflow: hidden;
-  background: #02285f;
-  color: #ffffff;
-}
-
-/* Lets the copy + photo columns remain the hero-shell grid children */
-.hero-carousel {
-  display: contents;
-}
-
-.hero-copy-stack {
-  display: grid;
-}
-
-.hero-copy {
-  grid-area: 1 / 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translateY(12px);
-}
-
-/* Cross-fade only after the carousel is interactive — first paint stays fully opaque for LCP. */
-.hero-carousel.is-ready .hero-copy {
-  transition:
-    opacity 0.45s ease,
-    transform 0.45s ease,
-    visibility 0.45s;
-}
-
-.hero-copy.is-on {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transform: none;
-}
-
-.hero-slide-title {
-  margin: 0;
-}
-
-.hero-controls {
-  position: relative;
-  z-index: 2;
-}
-
-.hero-progress {
-  height: 2px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-}
-
-.hero-progress-bar {
-  display: block;
-  height: 100%;
-  width: 100%;
-  transform-origin: left center;
-  background: linear-gradient(90deg, #01a8d2, #05d597);
-  animation: hero-progress-run linear forwards;
-}
-
-.hero-progress-bar.is-paused {
-  animation-play-state: paused;
-}
-
-.hero-control-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem 1rem;
-  margin-top: 0.85rem;
-}
-
-.hero-dots {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
-.hero-dot {
-  /* WCAG 2.2 2.5.8: ≥24×24px target; visual marker stays small via ::before. */
-  box-sizing: border-box;
-  width: 2.75rem;
-  height: 2.75rem;
-  margin: -0.65rem -0.35rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 0;
-  padding: 0;
-  background: transparent;
-  cursor: pointer;
-}
-
-.hero-dot::before {
-  content: "";
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.35);
-  transition:
-    width 0.25s ease,
-    background 0.25s ease;
-}
-
-.hero-dot.is-on::before {
-  width: 1.65rem;
-  background: #ffffff;
-}
-
-.hero-arrows {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.45rem;
-}
-
-.hero-arrow,
-.hero-pause {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 2.25rem;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
-  cursor: pointer;
-  transition:
-    background 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.hero-arrow {
-  width: 2.25rem;
-}
-
-.hero-pause {
-  padding: 0 0.85rem;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.hero-arrow:hover,
-.hero-pause:hover,
-.hero-dot:hover {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.45);
-}
-
-.hero-count {
-  margin-left: 0.35rem;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  color: rgba(244, 247, 250, 0.78);
-}
-
-.hero-count span {
-  color: #ffffff;
-}
-
-.hero-count em {
-  margin: 0 0.2rem;
-  font-style: normal;
-  opacity: 0.55;
-}
-
 .hero-grid {
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
   background-size: 52px 52px;
-}
-
-.hero-enter {
-  animation: rise 0.8s ease both;
-}
-
-.hero-stage {
-  position: relative;
-  min-height: 280px;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 70% 40%, rgba(0, 112, 232, 0.55), transparent 42%),
-    radial-gradient(circle at 40% 70%, rgba(5, 213, 151, 0.28), transparent 36%),
-    #03306f;
-}
-
-.hero-photo {
-  position: relative;
-  min-height: 340px;
-  overflow: hidden;
-  background: #03306f;
-}
-
-.hero-shot {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity 0.7s ease;
-}
-
-.hero-shot.is-on {
-  opacity: 1;
-}
-
-.hero-curve {
-  position: absolute;
-  z-index: 3;
-  left: -72px;
-  top: -8%;
-  height: 116%;
-  width: 120px;
-  border-radius: 0 100% 100% 0;
-  background: #02285f;
-  box-shadow: 16px 0 0 #0070e8;
 }
 
 /* Instant first-paint cover (before React hydrates LogoIntro). */
@@ -2833,23 +2606,19 @@ html.qnvo-intro-skip .logo-intro {
   }
 }
 
-/* Transform-only hero/banner enters — opacity:0 delays LCP on the largest text block. */
-.hero-enter .anim-eyebrow,
+/* Transform-only banner enters — opacity:0 delays LCP on the largest text block. */
 .page-banner-enter .anim-eyebrow {
   animation: rise-soft 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.hero-enter .anim-title,
 .page-banner-enter .anim-title {
   animation: title-rise-soft 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.hero-enter .anim-copy,
 .page-banner-enter .anim-copy {
   animation: rise-soft 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.hero-enter .anim-cta,
 .page-banner-enter .anim-cta {
   animation: rise-soft 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
 }
@@ -6124,139 +5893,6 @@ html.qnvo-consent-set .cookie-banner {
   }
 }
 
-@media (min-width: 1024px) {
-  .hero-shell {
-    min-height: 640px;
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .hero-stage,
-  .hero-photo {
-    min-height: 100%;
-  }
-}
-
-/* Mobile / tablet: one full-bleed composition — photo behind, copy over gradient */
-@media (max-width: 1023px) {
-  .hero-shell {
-    min-height: min(92svh, 44rem);
-    grid-template-columns: 1fr;
-    grid-template-rows: minmax(min(92svh, 44rem), auto);
-  }
-
-  .hero-copy-pane,
-  .hero-photo {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .hero-photo {
-    z-index: 0;
-    min-height: 100%;
-    height: 100%;
-  }
-
-  .hero-copy-pane {
-    z-index: 2;
-    justify-content: flex-end;
-    min-height: min(92svh, 44rem);
-    padding-top: 5rem;
-    padding-bottom: 1.25rem;
-    background:
-      linear-gradient(
-        180deg,
-        rgba(2, 40, 95, 0.22) 0%,
-        rgba(2, 40, 95, 0.42) 22%,
-        rgba(2, 28, 66, 0.82) 58%,
-        rgba(2, 28, 66, 0.96) 100%
-      );
-  }
-
-  .hero-curve {
-    display: none;
-  }
-
-  .hero-eyebrow {
-    letter-spacing: 0.14em;
-  }
-
-  .hero-title {
-    max-width: none;
-    width: 100%;
-  }
-
-  .hero-line {
-    max-width: none;
-    width: 100%;
-  }
-
-  .hero-body {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
-    max-width: none;
-    width: 100%;
-    opacity: 0.92;
-  }
-
-  .hero-controls {
-    margin-top: 1rem;
-  }
-
-  .hero-control-row {
-    gap: 0.45rem 0.65rem;
-  }
-
-  .hero-pause,
-  .hero-count {
-    display: none;
-  }
-
-  .hero-cta-row .btn {
-    width: 100%;
-    justify-content: center;
-    min-height: 2.85rem;
-  }
-
-  /* Keep one clear CTA on the smallest phones; secondary stays for SEO in DOM via sr-only feel */
-  .hero-cta-row .btn-white {
-    display: none;
-  }
-}
-
-@media (max-width: 1023px) and (min-width: 480px) {
-  .hero-body {
-    -webkit-line-clamp: 3;
-  }
-
-  .hero-cta-row .btn-white {
-    display: inline-flex;
-  }
-}
-
-@media (max-width: 1023px) and (min-width: 640px) {
-  .hero-cta-row {
-    flex-direction: row;
-  }
-
-  .hero-cta-row .btn {
-    width: auto;
-    flex: 1 1 auto;
-  }
-
-  .hero-title {
-    max-width: none;
-    width: 100%;
-  }
-
-  .hero-body {
-    -webkit-line-clamp: 4;
-    max-width: none;
-    width: 100%;
-  }
-}
-
 /* Home industries showcase */
 .industry-stage {
   --spot-x: 72%;
@@ -8459,16 +8095,12 @@ html.qnvo-consent-set .cookie-banner {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-enter,
-  .hero-copy,
-  .hero-progress-bar,
   .marquee-track,
   .marquee::before,
   .marquee-badge__pulse,
   .reveal-in,
   .scene-fade,
   .line-swap,
-  .hero-shot,
   .footer-orbit,
   .spark,
   .chip,
@@ -8518,10 +8150,6 @@ html.qnvo-consent-set .cookie-banner {
   .shape-ring,
   .shape-slash,
   .shape-dot,
-  .hero-enter .anim-eyebrow,
-  .hero-enter .anim-title,
-  .hero-enter .anim-copy,
-  .hero-enter .anim-cta,
   .page-banner-enter .anim-eyebrow,
   .page-banner-enter .anim-title,
   .page-banner-enter .anim-copy,
@@ -8544,16 +8172,6 @@ html.qnvo-consent-set .cookie-banner {
 @keyframes hero-spin {
   to {
     transform: rotate(360deg);
-  }
-}
-
-@keyframes hero-progress-run {
-  from {
-    transform: scaleX(0);
-  }
-
-  to {
-    transform: scaleX(1);
   }
 }
 
@@ -13230,7 +12848,6 @@ main h3,
 .page-banner h1,
 .page-banner h2,
 .anim-title,
-.hero-title,
 .process-film-title,
 .process-film-card-title,
 .svc-catalog-intro__title,
@@ -13248,8 +12865,6 @@ main h3 + p,
 [class*="__lede"],
 [class*="__blurb"],
 [class*="__summary"],
-.hero-line,
-.hero-body,
 .tech-footer-copy,
 .svc-group__blurb,
 .svc-catalog-intro__lede {
