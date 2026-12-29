@@ -53,7 +53,7 @@ jobs:
               ".htaccess", ".env", "server.js", "package.json", "package-lock.json",
               "cpanel-canonical-host.htaccess", "cpanel-canonical-host-subdir.htaccess",
               "cpanel-next-dir.htaccess", "cpanel-next-static.htaccess", "cpanel-root.htaccess",
-              "upsert-canonical-htaccess.py",
+              "upsert-canonical-htaccess.py", "upsert-canonical-htaccess.pl",
             ]);
             const loose = readdirSync(appDir, { withFileTypes: true })
               .filter((entry) => entry.isFile() || entry.isSymbolicLink())
@@ -68,15 +68,27 @@ jobs:
           test -f scripts/cpanel/install-production.sh
           test -f scripts/cpanel/docroot-loose-files.sh
           test -f scripts/cpanel/sync-tree.sh
+          test -f scripts/cpanel/auto-deploy-check.sh
+          test -f scripts/cpanel/upsert-htaccess.sh
+          test -f scripts/cpanel/upsert-canonical-htaccess.pl
+          test -f scripts/cpanel/restart-trap.sh
           grep -q "LOOSE FILES REMAIN" scripts/cpanel/docroot-loose-files.sh
           grep -q "LOOSE FILE CLEANUP OK" scripts/cpanel/docroot-loose-files.sh
           grep -q "SYNC METHOD: cp-fallback" scripts/cpanel/sync-tree.sh
           grep -q "command -v rsync" scripts/cpanel/sync-tree.sh
+          grep -q "INTERPRETER: perl-fallback" scripts/cpanel/upsert-htaccess.sh
+          grep -q "command -v python3" scripts/cpanel/upsert-htaccess.sh
+          grep -q "DEPLOY FAILED" scripts/cpanel/auto-deploy-check.sh
+          grep -q "RESTART TRIGGERED" scripts/cpanel/restart-trap.sh
           sh -n scripts/cpanel/install-production.sh
           sh -n scripts/cpanel/deploy.sh
           sh -n scripts/cpanel/docroot-loose-files.sh
           sh -n scripts/cpanel/sync-tree.sh
           sh -n scripts/cpanel/update.sh
+          sh -n scripts/cpanel/auto-deploy-check.sh
+          sh -n scripts/cpanel/upsert-htaccess.sh
+          sh -n scripts/cpanel/restart-trap.sh
+          sh -n scripts/cpanel-deploy.sh
 
       - name: Commit bundle to the production branch
         id: commit
@@ -100,13 +112,20 @@ jobs:
           cp scripts/cpanel/deploy.sh "$PROD/deploy.sh"
           cp scripts/cpanel/update.sh "$PROD/update.sh"
           cp scripts/cpanel/install-production.sh "$PROD/install-production.sh"
+          cp scripts/cpanel/auto-deploy-check.sh "$PROD/auto-deploy-check.sh"
           cp scripts/cpanel/docroot-loose-files.sh "$PROD/docroot-loose-files.sh"
           cp scripts/cpanel/sync-tree.sh "$PROD/sync-tree.sh"
-          chmod +x "$PROD/deploy.sh" "$PROD/update.sh" "$PROD/install-production.sh" "$PROD/docroot-loose-files.sh" "$PROD/sync-tree.sh"
+          cp scripts/cpanel/restart-trap.sh "$PROD/restart-trap.sh"
+          cp scripts/cpanel/upsert-htaccess.sh "$PROD/upsert-htaccess.sh"
+          chmod +x "$PROD/deploy.sh" "$PROD/update.sh" "$PROD/install-production.sh" "$PROD/auto-deploy-check.sh" "$PROD/docroot-loose-files.sh" "$PROD/sync-tree.sh" "$PROD/restart-trap.sh" "$PROD/upsert-htaccess.sh"
           cp scripts/cpanel/upsert-canonical-htaccess.py "$PROD/upsert-canonical-htaccess.py"
+          cp scripts/cpanel/upsert-canonical-htaccess.pl "$PROD/upsert-canonical-htaccess.pl"
           test -f "$PROD/install-production.sh"
           test -f "$PROD/docroot-loose-files.sh"
           test -f "$PROD/sync-tree.sh"
+          test -f "$PROD/auto-deploy-check.sh"
+          test -f "$PROD/upsert-htaccess.sh"
+          test -f "$PROD/restart-trap.sh"
           cp scripts/cpanel/production.cpanel.yml "$PROD/.cpanel.yml"
           cp cpanel-canonical-host.htaccess "$PROD/cpanel-canonical-host.htaccess"
           cp cpanel-next-dir.htaccess "$PROD/cpanel-next-dir.htaccess"

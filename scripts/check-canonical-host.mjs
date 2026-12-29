@@ -34,6 +34,8 @@ const ALLOW_FORBIDDEN = [
   "scripts/cpanel-deploy.sh",
   "scripts/cpanel/install-production.sh",
   "scripts/cpanel/sync-tree.sh",
+  "scripts/cpanel/auto-deploy-check.sh",
+  "scripts/cpanel/upsert-htaccess.sh",
   "scripts/verify-production.mjs",
 ];
 
@@ -228,6 +230,9 @@ for (const needle of [
   "install-production.sh",
   "docroot-loose-files.sh",
   "sync-tree.sh",
+  "auto-deploy-check.sh",
+  "upsert-htaccess.sh",
+  "restart-trap.sh",
   "LOOSE FILES IN BUNDLE",
   "sh -n scripts/cpanel/install-production.sh",
 ]) {
@@ -237,8 +242,8 @@ for (const needle of [
 }
 
 const packageCpanel = fs.readFileSync(path.join(root, "scripts/package-cpanel.mjs"), "utf8");
-if (!packageCpanel.includes("upsert-canonical-htaccess.py") || !packageCpanel.includes("cpanel-canonical-host.htaccess")) {
-  failures.push("scripts/package-cpanel.mjs must copy the canonical-host snippet and upsert script");
+if (!packageCpanel.includes("upsert-canonical-htaccess.py") || !packageCpanel.includes("upsert-canonical-htaccess.pl") || !packageCpanel.includes("cpanel-canonical-host.htaccess")) {
+  failures.push("scripts/package-cpanel.mjs must copy the canonical-host snippet and upsert scripts");
 }
 if (!packageCpanel.includes("Loose document-root file would bypass the host redirect") || !packageCpanel.includes("name.isDirectory()")) {
   failures.push("scripts/package-cpanel.mjs must publish folders to the document root and refuse loose files there");
@@ -265,7 +270,7 @@ if (!installProduction.includes("docroot-loose-files.sh") || !installProduction.
 if (!installProduction.includes("CANONICAL STATIC CHECK FAILED") || !installProduction.includes("https://www.qnvotech.com/llms.txt")) {
   failures.push("scripts/cpanel/install-production.sh must log a failed www static canonical check");
 }
-if (!installProduction.includes('mv -f "$tmp" "$HOME/install-production.sh"')) {
+if (!installProduction.includes('"$HOME/install-production.sh"') || !installProduction.includes('mv -f "$tmp" "$dest"')) {
   failures.push("scripts/cpanel/install-production.sh must refresh ~/install-production.sh from the bundle");
 }
 if (!installProduction.startsWith("#!/bin/sh") || installProduction.includes("pipefail") || installProduction.includes("return 0\n}\n\ncheck_www_redirect")) {
@@ -273,6 +278,30 @@ if (!installProduction.startsWith("#!/bin/sh") || installProduction.includes("pi
 }
 if (!installProduction.includes("exit 1") || !installProduction.includes('canonical_failed')) {
   failures.push("scripts/cpanel/install-production.sh must fail the deploy when the live static check fails");
+}
+if (!installProduction.includes("qnvo_install_restart_trap") || !installProduction.includes("auto-deploy-check.sh")) {
+  failures.push("scripts/cpanel/install-production.sh must install the restart trap and refresh the cron wrapper");
+}
+
+const cronWrapper = fs.readFileSync(path.join(root, "scripts/cpanel/auto-deploy-check.sh"), "utf8");
+if (!cronWrapper.startsWith("#!/bin/sh") || cronWrapper.includes("pipefail") || cronWrapper.includes("< <(")) {
+  failures.push("scripts/cpanel/auto-deploy-check.sh must be POSIX sh");
+}
+if (!cronWrapper.includes("DEPLOY FAILED") || !cronWrapper.includes("will retry next cron run") || !cronWrapper.includes("DEPLOY OK") || !cronWrapper.includes("DEPLOY SKIPPED — lock held")) {
+  failures.push("scripts/cpanel/auto-deploy-check.sh must retry failed deploys and skip overlapping runs");
+}
+if (!cronWrapper.includes('rc=0') || !cronWrapper.includes('/bin/sh "$INSTALLER" || rc=$?')) {
+  failures.push("scripts/cpanel/auto-deploy-check.sh must capture the installer exit code");
+}
+
+const upsertHelper = fs.readFileSync(path.join(root, "scripts/cpanel/upsert-htaccess.sh"), "utf8");
+if (!upsertHelper.includes("command -v python3") || !upsertHelper.includes("INTERPRETER: perl-fallback") || !upsertHelper.includes("INTERPRETER: python3")) {
+  failures.push("scripts/cpanel/upsert-htaccess.sh must detect python3 and fall back to perl");
+}
+
+const restartTrap = fs.readFileSync(path.join(root, "scripts/cpanel/restart-trap.sh"), "utf8");
+if (!restartTrap.includes("RESTART TRIGGERED (exit=") || !restartTrap.includes("trap qnvo_on_exit EXIT")) {
+  failures.push("scripts/cpanel/restart-trap.sh must restart on every exit path");
 }
 
 const syncTree = fs.readFileSync(path.join(root, "scripts/cpanel/sync-tree.sh"), "utf8");
@@ -287,8 +316,14 @@ if (!upsertPy.includes("written.startswith(BEGIN)")) {
 
 for (const deployFile of ["scripts/cpanel/deploy.sh", "scripts/cpanel-deploy.sh"]) {
   const text = fs.readFileSync(path.join(root, deployFile), "utf8");
-  if (!text.includes("upsert-canonical-htaccess.py")) {
-    failures.push(`${deployFile} must prepend the canonical-host block via upsert-canonical-htaccess.py`);
+  if (!text.includes("upsert-htaccess.sh")) {
+    failures.push(`${deployFile} must prepend the canonical-host block via upsert-htaccess.sh`);
+  }
+  if (text.includes("python3 is required") || text.includes("python3 \"$UPSERT\"") || text.includes("python3 scripts/cpanel/upsert-canonical-htaccess.py")) {
+    failures.push(`${deployFile} must not hard-depend on python3`);
+  }
+  if (!text.includes("qnvo_install_restart_trap")) {
+    failures.push(`${deployFile} must install the restart trap`);
   }
   if (!text.includes('APPDIR/public/.htaccess') && !text.includes("$APPDIR/public/.htaccess")) {
     failures.push(`${deployFile} must upsert public/.htaccess as well as the app-root file`);

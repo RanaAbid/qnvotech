@@ -17,12 +17,15 @@ if [ "$(pwd -P)" = "$(cd "$APPDIR" 2>/dev/null && pwd -P)" ]; then
   exit 1
 fi
 
-if [ ! -f scripts/cpanel/sync-tree.sh ] || [ ! -f scripts/cpanel/docroot-loose-files.sh ]; then
-  echo "ERROR - scripts/cpanel/sync-tree.sh or docroot-loose-files.sh is missing"
+if [ ! -f scripts/cpanel/sync-tree.sh ] || [ ! -f scripts/cpanel/docroot-loose-files.sh ] || [ ! -f scripts/cpanel/restart-trap.sh ] || [ ! -f scripts/cpanel/upsert-htaccess.sh ]; then
+  echo "ERROR - scripts/cpanel sync, cleanup, restart-trap, or upsert helper is missing"
   exit 1
 fi
 # shellcheck source=/dev/null
 . ./scripts/cpanel/sync-tree.sh
+# shellcheck source=/dev/null
+. ./scripts/cpanel/restart-trap.sh
+qnvo_install_restart_trap
 
 echo "==> Installing dependencies and building"
 npm ci --include=dev --no-audit --no-fund
@@ -54,16 +57,12 @@ touch "$APPDIR/.htaccess" "$APPDIR/public/.htaccess"
 grep -q "QNVO-NEXT-STATIC" "$APPDIR/.htaccess" || printf '\n# QNVO-NEXT-STATIC\nOptions -MultiViews\n<IfModule mod_rewrite.c>\nRewriteEngine On\nRewriteRule ^_next/static/(.*)$ .next/static/$1 [L]\n</IfModule>\n' >> "$APPDIR/.htaccess"
 
 # Same prepend upsert as scripts/cpanel/deploy.sh (Passenger lines stay).
-if ! command -v python3 >/dev/null 2>&1; then
-  echo "ERROR - python3 is required to upsert the canonical-host .htaccess block"
+if [ ! -f cpanel-canonical-host.htaccess ] || [ ! -f scripts/cpanel/upsert-htaccess.sh ]; then
+  echo "ERROR - canonical-host snippet or upsert helper is missing"
   exit 1
 fi
-if [ ! -f cpanel-canonical-host.htaccess ] || [ ! -f scripts/cpanel/upsert-canonical-htaccess.py ]; then
-  echo "ERROR - canonical-host snippet or upsert script is missing"
-  exit 1
-fi
-python3 scripts/cpanel/upsert-canonical-htaccess.py "$APPDIR/.htaccess" cpanel-canonical-host.htaccess
-python3 scripts/cpanel/upsert-canonical-htaccess.py "$APPDIR/public/.htaccess" cpanel-canonical-host.htaccess
+/bin/sh scripts/cpanel/upsert-htaccess.sh "$APPDIR/.htaccess" cpanel-canonical-host.htaccess
+/bin/sh scripts/cpanel/upsert-htaccess.sh "$APPDIR/public/.htaccess" cpanel-canonical-host.htaccess
 grep -q "BEGIN QNVO-CANONICAL-HOST" "$APPDIR/.htaccess"
 grep -q "BEGIN QNVO-CANONICAL-HOST" "$APPDIR/public/.htaccess"
 mkdir -p "$APPDIR/_next/static" "$APPDIR/public/_next/static" "$APPDIR/.next/static" "$APPDIR/_next" "$APPDIR/public/_next"
@@ -84,7 +83,7 @@ if [ -d "$HOME/public_html" ]; then
       sync_tree "$APPDIR/_next" "$HOME/public_html/_next"
     fi
     touch "$HOME/public_html/.htaccess"
-    python3 scripts/cpanel/upsert-canonical-htaccess.py "$HOME/public_html/.htaccess" cpanel-canonical-host.htaccess
+    /bin/sh scripts/cpanel/upsert-htaccess.sh "$HOME/public_html/.htaccess" cpanel-canonical-host.htaccess
     grep -q "BEGIN QNVO-CANONICAL-HOST" "$HOME/public_html/.htaccess"
     mkdir -p "$HOME/public_html/_next/static" "$HOME/public_html/_next"
     cp -f cpanel-next-static.htaccess "$HOME/public_html/_next/static/.htaccess"

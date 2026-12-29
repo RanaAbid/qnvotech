@@ -103,6 +103,8 @@ for (const name of [
 }
 const upsert = join(root, "scripts", "cpanel", "upsert-canonical-htaccess.py");
 if (existsSync(upsert)) cpSync(upsert, join(appDir, "upsert-canonical-htaccess.py"));
+const upsertPerl = join(root, "scripts", "cpanel", "upsert-canonical-htaccess.pl");
+if (existsSync(upsertPerl)) cpSync(upsertPerl, join(appDir, "upsert-canonical-htaccess.pl"));
 
 // cPanel servers are Linux x64: replace whatever native sharp binaries the local build traced.
 const imgDir = join(appDir, "node_modules", "@img");
@@ -161,6 +163,7 @@ const allowedBundleFiles = new Set([
   "cpanel-next-static.htaccess",
   "cpanel-root.htaccess",
   "upsert-canonical-htaccess.py",
+  "upsert-canonical-htaccess.pl",
 ]);
 const looseBundleFiles = readdirSync(appDir, { withFileTypes: true })
   .filter((entry) => entry.isFile() || entry.isSymbolicLink())

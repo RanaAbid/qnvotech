@@ -9,6 +9,21 @@ set -eu
 # Where the running app lives (Setup Node.js App > Application root).
 APPDIR="${APPDIR:-$HOME/qnvotech}"
 
+TRAP_LIB=""
+for candidate in ./restart-trap.sh ./scripts/cpanel/restart-trap.sh; do
+  if [ -f "$candidate" ]; then
+    TRAP_LIB="$candidate"
+    break
+  fi
+done
+if [ -z "$TRAP_LIB" ]; then
+  echo "ERROR - restart-trap.sh missing from the production bundle"
+  exit 1
+fi
+# shellcheck source=/dev/null
+. "$TRAP_LIB"
+qnvo_install_restart_trap
+
 if [ ! -f server.js ] || [ ! -d .next ]; then
   echo "ERROR - run this from a checkout of the 'production' branch (server.js and .next/ not found in $(pwd))"
   exit 1
@@ -72,10 +87,6 @@ grep -q "QNVO-NEXT-STATIC" "$APPDIR/.htaccess" || printf '\n# QNVO-NEXT-STATIC\n
 
 # Canonical host must be prepended. Appending left the block after Passenger /
 # _next/static [L] rules, so LiteSpeed kept serving disk files on www as 200.
-if ! command -v python3 >/dev/null 2>&1; then
-  echo "ERROR - python3 is required to upsert the canonical-host .htaccess block"
-  exit 1
-fi
 SNIPPET=""
 for candidate in ./cpanel-canonical-host.htaccess ./cpanel-root.htaccess ./.htaccess; do
   if [ -f "$candidate" ] && grep -q "BEGIN QNVO-CANONICAL-HOST" "$candidate"; then
@@ -87,13 +98,19 @@ if [ -z "$SNIPPET" ]; then
   echo "ERROR - canonical-host snippet not found in the production bundle"
   exit 1
 fi
-UPSERT="./upsert-canonical-htaccess.py"
-if [ ! -f "$UPSERT" ]; then
-  echo "ERROR - upsert-canonical-htaccess.py missing from the production bundle"
+UPSERT=""
+for candidate in ./upsert-htaccess.sh ./scripts/cpanel/upsert-htaccess.sh; do
+  if [ -f "$candidate" ]; then
+    UPSERT="$candidate"
+    break
+  fi
+done
+if [ -z "$UPSERT" ]; then
+  echo "ERROR - upsert-htaccess.sh missing from the production bundle"
   exit 1
 fi
-python3 "$UPSERT" "$APPDIR/.htaccess" "$SNIPPET"
-python3 "$UPSERT" "$APPDIR/public/.htaccess" "$SNIPPET"
+/bin/sh "$UPSERT" "$APPDIR/.htaccess" "$SNIPPET"
+/bin/sh "$UPSERT" "$APPDIR/public/.htaccess" "$SNIPPET"
 grep -q "BEGIN QNVO-CANONICAL-HOST" "$APPDIR/.htaccess"
 grep -q "BEGIN QNVO-CANONICAL-HOST" "$APPDIR/public/.htaccess"
 # LiteSpeed maps /_next/static from disk; copy the host rules into those directories too.
@@ -124,7 +141,7 @@ if [ -d "$HOME/public_html" ]; then
       sync_tree "$APPDIR/_next" "$HOME/public_html/_next"
     fi
     touch "$HOME/public_html/.htaccess"
-    python3 "$UPSERT" "$HOME/public_html/.htaccess" "$SNIPPET"
+    /bin/sh "$UPSERT" "$HOME/public_html/.htaccess" "$SNIPPET"
     grep -q "BEGIN QNVO-CANONICAL-HOST" "$HOME/public_html/.htaccess"
     if [ -f ./cpanel-next-static.htaccess ]; then
       mkdir -p "$HOME/public_html/_next/static"
