@@ -133,10 +133,16 @@ export default function UseCasesPage() {
               aria-labelledby={`${useCase.id}-heading`}
             >
               <Container>
-                <div className="uc-case-grid" data-uc-reveal>
-                  <div className="uc-case-copy">
-                    <p className="uc-badge">{aiUseCaseBadge}</p>
-                    <h2 id={`${useCase.id}-heading`}>{useCase.title}</h2>
+                <div className="uc-case-block" data-uc-reveal>
+                  <header className="uc-case-head">
+                    <p className="uc-case-index">{String(index + 1).padStart(2, "0")}</p>
+                    <div>
+                      <p className="uc-badge">{aiUseCaseBadge}</p>
+                      <h2 id={`${useCase.id}-heading`}>{useCase.title}</h2>
+                    </div>
+                  </header>
+                  <div className="uc-case-grid">
+                    <div className="uc-case-copy">
                     <h3>The problem</h3>
                     <p>{useCase.problem}</p>
                     <h3>How it works</h3>
@@ -192,6 +198,7 @@ export default function UseCasesPage() {
                       <figcaption>{aiUseCaseCaption}</figcaption>
                     </figure>
                   ) : null}
+                  </div>
                 </div>
               </Container>
             </section>
