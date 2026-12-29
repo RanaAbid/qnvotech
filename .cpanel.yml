@@ -10,4 +10,4 @@
 #   - The cPanel clone of this repo must have a clean working tree.
 deployment:
   tasks:
-    - /bin/bash scripts/cpanel-deploy.sh
+    - /bin/sh scripts/cpanel-deploy.sh

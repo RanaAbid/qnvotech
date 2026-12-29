@@ -7,7 +7,7 @@ import { HomeProducts } from "@/components/HomeProducts";
 import { HomeServices } from "@/components/HomeServices";
 import { HomeWork } from "@/components/HomeWork";
 import { Reveal } from "@/components/Motion";
-import { Container, TextLink } from "@/components/ui";
+import { Container } from "@/components/ui";
 import { FaqStructuredData, StructuredData } from "@/components/JsonLd";
 import { industries } from "@/content/industries";
 import { faqs, processSteps, services, servicesInOrder } from "@/lib/data";

@@ -33,6 +33,7 @@ const ALLOW_FORBIDDEN = [
   "scripts/cpanel/deploy.sh",
   "scripts/cpanel-deploy.sh",
   "scripts/cpanel/install-production.sh",
+  "scripts/cpanel/sync-tree.sh",
   "scripts/verify-production.mjs",
 ];
 
@@ -195,6 +196,23 @@ const middleware = fs.readFileSync(path.join(root, "middleware.ts"), "utf8");
 if (!middleware.includes("lowercasePublicPath") || !middleware.includes("needsLowercase")) {
   failures.push("middleware.ts must 301 uppercase public paths to the lowercase canonical URL");
 }
+for (const staticPath of [
+  "/favicon.ico",
+  "/llms.txt",
+  "/llms-full.txt",
+  "/robots.txt",
+  "/sitemap.xml",
+  "/manifest.webmanifest",
+  "/ebcd18246bbd00a95fcbc2f4db3c7d17.txt",
+]) {
+  if (!middleware.includes(`"${staticPath}"`)) {
+    failures.push(`middleware.ts matcher must include ${staticPath}`);
+  }
+}
+const matcherBlock = middleware.slice(middleware.indexOf("export const config"));
+if (matcherBlock.includes('"/_next/static') || matcherBlock.includes('"/images/') || matcherBlock.includes('"/videos/')) {
+  failures.push("middleware.ts matcher must not add folder assets or hashed Next files");
+}
 
 const nextConfigText = nextConfig;
 if (!nextConfigText.includes('/llms.txt') || !nextConfigText.includes("text/plain; charset=utf-8")) {
@@ -209,7 +227,9 @@ for (const needle of [
   "cpanel-next-static.htaccess",
   "install-production.sh",
   "docroot-loose-files.sh",
+  "sync-tree.sh",
   "LOOSE FILES IN BUNDLE",
+  "sh -n scripts/cpanel/install-production.sh",
 ]) {
   if (!bundleYml.includes(needle)) {
     failures.push(`production-bundle.yml must copy ${needle} into the production branch`);
@@ -234,6 +254,9 @@ if (!looseCleanup.includes("LOOSE FILES REMAIN") || !looseCleanup.includes("LOOS
 if (!looseCleanup.includes(".htaccess|.user.ini|php.ini") || !looseCleanup.includes("deleted loose document-root file:")) {
   failures.push("scripts/cpanel/docroot-loose-files.sh must delete leftover loose files and keep .htaccess");
 }
+if (!looseCleanup.startsWith("#!/bin/sh") || looseCleanup.includes("< <(") || looseCleanup.includes("pipefail")) {
+  failures.push("scripts/cpanel/docroot-loose-files.sh must be POSIX sh without process substitution");
+}
 
 const installProduction = fs.readFileSync(path.join(root, "scripts/cpanel/install-production.sh"), "utf8");
 if (!installProduction.includes("docroot-loose-files.sh") || !installProduction.includes("$HOME/public_html")) {
@@ -242,8 +265,19 @@ if (!installProduction.includes("docroot-loose-files.sh") || !installProduction.
 if (!installProduction.includes("CANONICAL STATIC CHECK FAILED") || !installProduction.includes("https://www.qnvotech.com/llms.txt")) {
   failures.push("scripts/cpanel/install-production.sh must log a failed www static canonical check");
 }
-if (!installProduction.includes('cp -f ./install-production.sh "$HOME/install-production.sh"')) {
+if (!installProduction.includes('mv -f "$tmp" "$HOME/install-production.sh"')) {
   failures.push("scripts/cpanel/install-production.sh must refresh ~/install-production.sh from the bundle");
+}
+if (!installProduction.startsWith("#!/bin/sh") || installProduction.includes("pipefail") || installProduction.includes("return 0\n}\n\ncheck_www_redirect")) {
+  failures.push("scripts/cpanel/install-production.sh must be POSIX sh and fail the deploy when the live static check fails");
+}
+if (!installProduction.includes("exit 1") || !installProduction.includes('canonical_failed')) {
+  failures.push("scripts/cpanel/install-production.sh must fail the deploy when the live static check fails");
+}
+
+const syncTree = fs.readFileSync(path.join(root, "scripts/cpanel/sync-tree.sh"), "utf8");
+if (!syncTree.includes("command -v rsync") || !syncTree.includes("SYNC METHOD: cp-fallback") || !syncTree.includes("SYNC METHOD: rsync")) {
+  failures.push("scripts/cpanel/sync-tree.sh must detect rsync and fall back to cp");
 }
 
 const upsertPy = fs.readFileSync(path.join(root, "scripts/cpanel/upsert-canonical-htaccess.py"), "utf8");
@@ -264,6 +298,12 @@ for (const deployFile of ["scripts/cpanel/deploy.sh", "scripts/cpanel-deploy.sh"
   }
   if (!text.includes("docroot-loose-files.sh")) {
     failures.push(`${deployFile} must delete leftover loose document-root files on every deploy`);
+  }
+  if (!text.includes("sync-tree.sh") || text.includes("/bin/rsync")) {
+    failures.push(`${deployFile} must sync through sync-tree.sh instead of requiring /bin/rsync`);
+  }
+  if (!text.startsWith("#!/bin/sh") || text.includes("pipefail") || text.includes("< <(")) {
+    failures.push(`${deployFile} must be POSIX sh`);
   }
   if (!text.includes("public_html")) {
     failures.push(`${deployFile} must clean a separate public_html document root`);

@@ -67,8 +67,16 @@ jobs:
           '
           test -f scripts/cpanel/install-production.sh
           test -f scripts/cpanel/docroot-loose-files.sh
+          test -f scripts/cpanel/sync-tree.sh
           grep -q "LOOSE FILES REMAIN" scripts/cpanel/docroot-loose-files.sh
           grep -q "LOOSE FILE CLEANUP OK" scripts/cpanel/docroot-loose-files.sh
+          grep -q "SYNC METHOD: cp-fallback" scripts/cpanel/sync-tree.sh
+          grep -q "command -v rsync" scripts/cpanel/sync-tree.sh
+          sh -n scripts/cpanel/install-production.sh
+          sh -n scripts/cpanel/deploy.sh
+          sh -n scripts/cpanel/docroot-loose-files.sh
+          sh -n scripts/cpanel/sync-tree.sh
+          sh -n scripts/cpanel/update.sh
 
       - name: Commit bundle to the production branch
         id: commit
@@ -93,10 +101,12 @@ jobs:
           cp scripts/cpanel/update.sh "$PROD/update.sh"
           cp scripts/cpanel/install-production.sh "$PROD/install-production.sh"
           cp scripts/cpanel/docroot-loose-files.sh "$PROD/docroot-loose-files.sh"
-          chmod +x "$PROD/deploy.sh" "$PROD/update.sh" "$PROD/install-production.sh" "$PROD/docroot-loose-files.sh"
+          cp scripts/cpanel/sync-tree.sh "$PROD/sync-tree.sh"
+          chmod +x "$PROD/deploy.sh" "$PROD/update.sh" "$PROD/install-production.sh" "$PROD/docroot-loose-files.sh" "$PROD/sync-tree.sh"
           cp scripts/cpanel/upsert-canonical-htaccess.py "$PROD/upsert-canonical-htaccess.py"
           test -f "$PROD/install-production.sh"
           test -f "$PROD/docroot-loose-files.sh"
+          test -f "$PROD/sync-tree.sh"
           cp scripts/cpanel/production.cpanel.yml "$PROD/.cpanel.yml"
           cp cpanel-canonical-host.htaccess "$PROD/cpanel-canonical-host.htaccess"
           cp cpanel-next-dir.htaccess "$PROD/cpanel-next-dir.htaccess"

@@ -1,8 +1,8 @@
-#!/bin/bash
+#!/bin/sh
 # Remove loose files that LiteSpeed would serve from the document root before
 # the canonical redirect can run. Folders stay. .htaccess stays.
-# Usage: bash docroot-loose-files.sh DEST EXPECTED [docroot|approot]
-set -euo pipefail
+# Usage: sh docroot-loose-files.sh DEST EXPECTED [docroot|approot]
+set -eu
 
 dest="${1:-}"
 expected="${2:-}"
@@ -38,7 +38,7 @@ allowed() {
   esac
   if [ "$mode" = "approot" ]; then
     case "$base" in
-      server.js|package.json|package-lock.json|.env|.env.local|BUILD_INFO|.cpanel.yml|deploy.sh|update.sh|install-production.sh|docroot-loose-files.sh|upsert-canonical-htaccess.py|cpanel-canonical-host.htaccess|cpanel-canonical-host-subdir.htaccess|cpanel-next-dir.htaccess|cpanel-next-static.htaccess|cpanel-root.htaccess)
+      server.js|package.json|package-lock.json|.env|.env.local|BUILD_INFO|.cpanel.yml|deploy.sh|update.sh|install-production.sh|docroot-loose-files.sh|sync-tree.sh|upsert-canonical-htaccess.py|cpanel-canonical-host.htaccess|cpanel-canonical-host-subdir.htaccess|cpanel-next-dir.htaccess|cpanel-next-static.htaccess|cpanel-root.htaccess)
         return 0
         ;;
     esac
@@ -46,36 +46,45 @@ allowed() {
   return 1
 }
 
-deleted=()
-while IFS= read -r -d '' entry; do
-  base="$(basename "$entry")"
+tmp_list="${TMPDIR:-/tmp}/qnvo-loose-$$.txt"
+trap 'rm -f "$tmp_list"' EXIT
+
+find "$dest_real" -mindepth 1 -maxdepth 1 \( -type f -o -type l \) -print > "$tmp_list"
+
+deleted=""
+while IFS= read -r entry; do
+  [ -n "$entry" ] || continue
+  base=$(basename "$entry")
   if allowed "$base"; then
     continue
   fi
   # rm removes a symlink itself and does not follow it out of the document root.
   if [ -L "$entry" ]; then
     rm -f -- "$entry"
-    deleted+=("$base")
+    deleted="${deleted}${deleted:+ }$base"
     echo "deleted loose document-root symlink: $entry"
     continue
   fi
   rm -f -- "$entry"
-  deleted+=("$base")
+  deleted="${deleted}${deleted:+ }$base"
   echo "deleted loose document-root file: $entry"
-done < <(find "$dest_real" -mindepth 1 -maxdepth 1 \( -type f -o -type l \) -print0)
+done < "$tmp_list"
 
-remain=()
-while IFS= read -r -d '' entry; do
-  base="$(basename "$entry")"
+find "$dest_real" -mindepth 1 -maxdepth 1 \( -type f -o -type l \) -print > "$tmp_list"
+
+remain=""
+while IFS= read -r entry; do
+  [ -n "$entry" ] || continue
+  base=$(basename "$entry")
   if allowed "$base"; then
     continue
   fi
-  remain+=("$base")
-done < <(find "$dest_real" -mindepth 1 -maxdepth 1 \( -type f -o -type l \) -print0)
+  remain="${remain}${remain:+ }$base"
+done < "$tmp_list"
 
-if [ "${#remain[@]}" -gt 0 ]; then
-  echo "LOOSE FILES REMAIN: ${remain[*]}"
+if [ -n "$remain" ]; then
+  echo "LOOSE FILES REMAIN: $remain"
   exit 1
 fi
 
-echo "LOOSE FILE CLEANUP OK deleted=[${deleted[*]}]"
+echo "LOOSE FILE CLEANUP OK deleted=[$deleted]"

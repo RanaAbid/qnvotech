@@ -131,6 +131,22 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
+    // public/ files can skip the default extension matcher. Name the root files
+    // so www/http still reach the canonical host redirect. Folder assets stay out.
+    "/favicon.ico",
+    "/favicon-16x16.png",
+    "/favicon-32x32.png",
+    "/favicon-48x48.png",
+    "/apple-touch-icon.png",
+    "/android-chrome-192x192.png",
+    "/android-chrome-512x512.png",
+    "/og-default.png",
+    "/llms.txt",
+    "/llms-full.txt",
+    "/robots.txt",
+    "/sitemap.xml",
+    "/manifest.webmanifest",
+    "/ebcd18246bbd00a95fcbc2f4db3c7d17.txt",
     {
       source: "/:path*",
       missing: [

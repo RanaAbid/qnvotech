@@ -1,10 +1,10 @@
-#!/bin/bash
+#!/bin/sh
 # Installs a pre-built bundle into the cPanel Node.js app root. No npm install, no build.
 #
 # This file is copied to the root of the `production` branch by
 # .github/workflows/production-bundle.yml; .cpanel.yml on that branch runs it
-# ("Deploy HEAD Commit"), and scripts/server-update.sh runs it from the Terminal.
-set -euo pipefail
+# ("Deploy HEAD Commit"), and update.sh runs it from the Terminal.
+set -eu
 
 # Where the running app lives (Setup Node.js App > Application root).
 APPDIR="${APPDIR:-$HOME/qnvotech}"
@@ -19,28 +19,32 @@ if [ "$(pwd -P)" = "$(cd "$APPDIR" 2>/dev/null && pwd -P)" ]; then
   exit 1
 fi
 
+SYNC_LIB=""
+for candidate in ./sync-tree.sh ./scripts/cpanel/sync-tree.sh; do
+  if [ -f "$candidate" ]; then
+    SYNC_LIB="$candidate"
+    break
+  fi
+done
+if [ -z "$SYNC_LIB" ]; then
+  echo "ERROR - sync-tree.sh missing from the production bundle"
+  exit 1
+fi
+# shellcheck source=/dev/null
+. "$SYNC_LIB"
+
 echo "==> Installing $(cat BUILD_INFO 2>/dev/null || echo bundle) into $APPDIR"
 mkdir -p "$APPDIR/.next" "$APPDIR/public" "$APPDIR/_next" "$APPDIR/tmp"
 # Leftovers from manual zip uploads.
 rm -f "$APPDIR"/*.zip
-/bin/rsync -a --delete node_modules/ "$APPDIR/node_modules/"
+sync_tree node_modules "$APPDIR/node_modules"
 # Keep the server's own image cache.
-/bin/rsync -a --delete --exclude /cache .next/ "$APPDIR/.next/"
-/bin/rsync -a --delete public/ "$APPDIR/public/"
+sync_tree .next "$APPDIR/.next" cache
+sync_tree public "$APPDIR/public"
 # LiteSpeed serves an existing document-root file before rewrite rules run.
 # Folder URLs already 301 from each folder .htaccess. Loose files (favicon,
 # llms.txt, the IndexNow key) stay only in public/, so the disk miss reaches
 # Next and middleware can 301 www and http in one hop.
-publish_docroot_dirs() {
-  dest="$1"
-  src="$2"
-  mkdir -p "$dest"
-  for entry in "$src"/* "$src"/.well-known; do
-    [ -e "$entry" ] || continue
-    [ -d "$entry" ] || continue
-    /bin/rsync -a "$entry" "$dest/"
-  done
-}
 # Cleanup + post-cleanup assertion live in the bundled script so a silent
 # no-op cannot pass. The cron installer calls the same file.
 CLEANUP=""
@@ -55,10 +59,10 @@ if [ -z "$CLEANUP" ]; then
   exit 1
 fi
 publish_docroot_dirs "$APPDIR" "$APPDIR/public"
-/bin/bash "$CLEANUP" "$APPDIR" "$APPDIR" approot
-/bin/rsync -a --delete _next/ "$APPDIR/_next/"
-/bin/cp -f server.js package.json "$APPDIR/"
-if [ -f .env ]; then /bin/cp -f .env "$APPDIR/.env"; fi
+/bin/sh "$CLEANUP" "$APPDIR" "$APPDIR" approot
+sync_tree _next "$APPDIR/_next"
+cp -f server.js package.json "$APPDIR/"
+if [ -f .env ]; then cp -f .env "$APPDIR/.env"; fi
 
 # LiteSpeed was returning 406/400 for /_next/static on a hard refresh, so the stylesheet
 # never applied. Serve the built files from disk and disable MultiViews. Only append, so
@@ -95,14 +99,14 @@ grep -q "BEGIN QNVO-CANONICAL-HOST" "$APPDIR/public/.htaccess"
 # LiteSpeed maps /_next/static from disk; copy the host rules into those directories too.
 if [ -f ./cpanel-next-static.htaccess ]; then
   mkdir -p "$APPDIR/_next/static" "$APPDIR/public/_next/static" "$APPDIR/.next/static"
-  /bin/cp -f ./cpanel-next-static.htaccess "$APPDIR/_next/static/.htaccess"
-  /bin/cp -f ./cpanel-next-static.htaccess "$APPDIR/public/_next/static/.htaccess"
-  /bin/cp -f ./cpanel-next-static.htaccess "$APPDIR/.next/static/.htaccess"
+  cp -f ./cpanel-next-static.htaccess "$APPDIR/_next/static/.htaccess"
+  cp -f ./cpanel-next-static.htaccess "$APPDIR/public/_next/static/.htaccess"
+  cp -f ./cpanel-next-static.htaccess "$APPDIR/.next/static/.htaccess"
 fi
 if [ -f ./cpanel-next-dir.htaccess ]; then
   mkdir -p "$APPDIR/_next" "$APPDIR/public/_next"
-  /bin/cp -f ./cpanel-next-dir.htaccess "$APPDIR/_next/.htaccess"
-  /bin/cp -f ./cpanel-next-dir.htaccess "$APPDIR/public/_next/.htaccess"
+  cp -f ./cpanel-next-dir.htaccess "$APPDIR/_next/.htaccess"
+  cp -f ./cpanel-next-dir.htaccess "$APPDIR/public/_next/.htaccess"
 fi
 
 # If cPanel document root is public_html and the app lives in ~/qnvotech, publish
@@ -115,25 +119,25 @@ if [ -d "$HOME/public_html" ]; then
   if [ "$PUB_REAL" != "$APP_REAL" ]; then
     echo "==> public_html is separate from $APPDIR; publishing folder statics only"
     publish_docroot_dirs "$HOME/public_html" "$APPDIR/public"
-    /bin/bash "$CLEANUP" "$HOME/public_html" "$HOME/public_html" docroot
+    /bin/sh "$CLEANUP" "$HOME/public_html" "$HOME/public_html" docroot
     if [ -d "$APPDIR/_next" ]; then
-      /bin/rsync -a --delete "$APPDIR/_next/" "$HOME/public_html/_next/"
+      sync_tree "$APPDIR/_next" "$HOME/public_html/_next"
     fi
     touch "$HOME/public_html/.htaccess"
     python3 "$UPSERT" "$HOME/public_html/.htaccess" "$SNIPPET"
     grep -q "BEGIN QNVO-CANONICAL-HOST" "$HOME/public_html/.htaccess"
     if [ -f ./cpanel-next-static.htaccess ]; then
       mkdir -p "$HOME/public_html/_next/static"
-      /bin/cp -f ./cpanel-next-static.htaccess "$HOME/public_html/_next/static/.htaccess"
+      cp -f ./cpanel-next-static.htaccess "$HOME/public_html/_next/static/.htaccess"
     fi
     if [ -f ./cpanel-next-dir.htaccess ]; then
       mkdir -p "$HOME/public_html/_next"
-      /bin/cp -f ./cpanel-next-dir.htaccess "$HOME/public_html/_next/.htaccess"
+      cp -f ./cpanel-next-dir.htaccess "$HOME/public_html/_next/.htaccess"
     fi
   fi
 fi
 
 echo "==> Restarting app"
 # Passenger reloads when tmp/restart.txt changes.
-/bin/touch "$APPDIR/tmp/restart.txt"
+touch "$APPDIR/tmp/restart.txt"
 echo "==> Done: $(cat BUILD_INFO 2>/dev/null || echo bundle) is live in $APPDIR"
