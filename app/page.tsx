@@ -3,15 +3,16 @@ import dynamic from "next/dynamic";
 import { headers } from "next/headers";
 import { HeroPanel } from "@/components/HeroMotion";
 import { Cta } from "@/components/Cta";
+import { HomeProducts } from "@/components/HomeProducts";
+import { HomeServices } from "@/components/HomeServices";
+import { HomeWork } from "@/components/HomeWork";
 import { Reveal } from "@/components/Motion";
-import { ServiceCard } from "@/components/ServiceCard";
 import { Container, TextLink } from "@/components/ui";
 import { FaqStructuredData, StructuredData } from "@/components/JsonLd";
 import { industries } from "@/content/industries";
-import { caseStudies, faqs, processSteps, services, servicesInOrder } from "@/lib/data";
+import { faqs, processSteps, services, servicesInOrder } from "@/lib/data";
 import { LOGO_INTRO_STORAGE_KEY } from "@/lib/logo-intro";
 import { breadcrumbNode, pageMetadata, webPageNode } from "@/lib/seo";
-import { getServices } from "@/lib/sanity";
 
 const LogoIntro = dynamic(() => import("@/components/LogoIntro").then((mod) => mod.LogoIntro));
 const HomeMarquee = dynamic(() => import("@/components/HomeMarquee").then((mod) => mod.HomeMarquee), {
@@ -42,7 +43,6 @@ export const metadata = pageMetadata({
 
 export default async function HomePage() {
   const nonce = (await headers()).get("x-nonce") ?? "";
-  const catalog = await getServices();
   const ordered = servicesInOrder(services);
   const loop = [...ordered, ...ordered];
 
@@ -120,61 +120,9 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      <section className="bg-offwhite py-16 md:py-24" aria-labelledby="services-heading">
-        <Container>
-          <Reveal variant="rise">
-            <p className="anim-eyebrow eyebrow">Our services</p>
-            <h2 id="services-heading" className="anim-title mt-3 font-display text-[1.85rem] font-bold leading-tight md:text-4xl">
-              AI services first, then web, software and operations
-            </h2>
-            <p className="anim-copy mt-4 text-lg">
-              QNVO Technologies is a custom software development company for defined workflows, AI agents, websites and
-              operations systems. Every page says who the service is for, what a typical scope can include, and what we do
-              not promise. Start with{" "}
-              <Link href="/services/enterprise-software-development/" className="font-semibold text-blue underline decoration-blue/40 underline-offset-[0.18em]">
-                enterprise software development
-              </Link>
-              ,{" "}
-              <Link href="/services/saas-development/" className="font-semibold text-blue underline decoration-blue/40 underline-offset-[0.18em]">
-                SaaS product development
-              </Link>
-              ,{" "}
-              <Link href="/services/erp-solutions/" className="font-semibold text-blue underline decoration-blue/40 underline-offset-[0.18em]">
-                custom ERP
-              </Link>
-              , or{" "}
-              <Link href="/services/ai-agent-development/" className="font-semibold text-blue underline decoration-blue/40 underline-offset-[0.18em]">
-                AI agent development
-              </Link>
-              . Planning notes are in the{" "}
-              <Link href="/insights/erp-cost/" className="font-semibold text-blue underline decoration-blue/40 underline-offset-[0.18em]">
-                ERP cost guide
-              </Link>{" "}
-              and the{" "}
-              <Link href="/insights/ai-agent-development-cost/" className="font-semibold text-blue underline decoration-blue/40 underline-offset-[0.18em]">
-                AI agent pricing guide
-              </Link>
-              . If a site is already live, request a{" "}
-              <Link href="/free-website-audit/" className="font-semibold text-blue underline decoration-blue/40 underline-offset-[0.18em]">
-                free website audit
-              </Link>
-              . Shopify, WordPress, Wix and related areas stay in the same catalog.
-            </p>
-          </Reveal>
-          <Reveal className="stagger-host mt-10 grid gap-5 md:grid-cols-2" variant="scale">
-            {servicesInOrder(catalog)
-              .filter((service) => service.slug.startsWith("ai-"))
-              .map((service) => (
-                <ServiceCard key={service.slug} service={service} featured />
-              ))}
-          </Reveal>
-          <Reveal className="anim-cta mt-8">
-            <TextLink href="/services/" arrow>
-              Browse all {catalog.length} service areas
-            </TextLink>
-          </Reveal>
-        </Container>
-      </section>
+      <HomeServices />
+
+      <HomeProducts />
 
       <ProcessFilm />
 
@@ -186,41 +134,7 @@ export default async function HomePage() {
         }))}
       />
 
-      <section className="bg-white py-16 md:py-20" aria-labelledby="work-heading">
-        <Container>
-          <Reveal variant="left">
-            <p className="anim-eyebrow eyebrow">Published work</p>
-            <h2 id="work-heading" className="anim-title mt-3 font-display text-[1.85rem] font-bold md:text-4xl">
-              Platforms and illustrative use cases
-            </h2>
-            <p className="anim-copy mt-4 text-lg">
-              BMS and CSM in depth, plus use-case patterns across web, software, cloud and support. Measured results are published only with permission.
-            </p>
-          </Reveal>
-          <Reveal className="stagger-host mt-8 grid gap-6 lg:grid-cols-2" variant="right">
-            {caseStudies.map((item) => (
-              <article key={item.id} className="service-card soft-card relative overflow-hidden p-8">
-                <p className="font-display text-sm font-bold tracking-[0.16em] text-blue">{item.code}</p>
-                <h3 className="mt-3 font-display text-2xl font-semibold">{item.title}</h3>
-                <p className="mt-3">{item.summary}</p>
-                <p className="mt-5">
-                  <TextLink href={`/case-studies/#${item.id}`} arrow>
-                    Read the {item.code} case study
-                  </TextLink>
-                </p>
-              </article>
-            ))}
-          </Reveal>
-          <Reveal className="anim-cta mt-8 flex flex-col gap-3 sm:flex-row sm:gap-6">
-            <TextLink href="/case-studies/#use-cases-heading" arrow>
-              Browse illustrative use cases
-            </TextLink>
-            <TextLink href="/use-cases/" arrow>
-              See AI use cases
-            </TextLink>
-          </Reveal>
-        </Container>
-      </section>
+      <HomeWork />
 
       <ReviewsShowcase variant="home" />
 

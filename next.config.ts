@@ -108,7 +108,11 @@ const nextConfig: NextConfig = {
           ...headers,
         ],
       },
-      { source: "/_next/static/:path*", headers: immutable },
+      // Dev chunks keep stable names such as app/page.js. Immutable caching there
+      // leaves the browser on a stale client bundle after a local edit.
+      ...(process.env.NODE_ENV === "production"
+        ? [{ source: "/_next/static/:path*", headers: immutable }]
+        : []),
       {
         source: "/.well-known/ard.json",
         headers: [
