@@ -2,96 +2,73 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { PictureFill } from "@/components/OptimizedImage";
-import { LinkedProse } from "@/components/ui";
 
 type HeroSlide = {
   id: string;
   eyebrow: string;
   title: string;
-  line: string;
+  accent: string;
   copy: string;
-  primary: { href: string; label: string };
-  secondary: { href: string; label: string };
-  base: string;
-  alt: string;
 };
 
-/** Five keyword-focused slides; all copy stays in the DOM for crawlers. */
+/** First slide is the homepage H1. Later slides stay in the DOM for crawlers. */
 const slides: HeroSlide[] = [
   {
-    id: "enterprise",
-    eyebrow: "Custom software, AI and web development",
-    title: "Custom Software Development Company",
-    line: "AI agents, ERP and web products shaped around a written scope.",
-    copy: "QNVO Technologies is a custom software development company for AI agents, websites, ERP workflows and SaaS products. Work is scoped in writing for businesses worldwide. Starter prices are published on /pricing/. This site does not publish client names or guaranteed search rankings.",
-    primary: { href: "/contact/", label: "Discuss your project" },
-    secondary: { href: "/services/", label: "Explore our services" },
-    base: "/images/hero-systems",
-    alt: "Two colleagues reviewing dashboards on a pair of monitors",
+    id: "software",
+    eyebrow: "Software development company",
+    title: "Custom software",
+    accent: "& AI agents.",
+    copy: "We build web apps, ERP systems and intelligent automation around the way your business works.",
   },
   {
     id: "ai",
-    eyebrow: "AI agent development company",
-    title: "AI Agent Development and AI Automation Services",
-    line: "Bounded AI tasks you can define, review and keep inside an approved tool set.",
-    copy: "Discuss AI agent development company services, AI business process automation and machine learning for a prediction task with evaluation data you can provide. Outcomes are scoped in writing — not promised as autonomous operations.",
-    primary: { href: "/services/ai-agent-development/", label: "AI agent development" },
-    secondary: { href: "/services/#svc-group-ai", label: "All AI services" },
-    base: "/images/hero-team",
-    alt: "Three colleagues reviewing a laptop together in an office",
+    eyebrow: "AI agent development",
+    title: "AI agents",
+    accent: "& automation.",
+    copy: "Give routine tasks to an AI agent. It can qualify leads, book appointments and pass complex questions to your team.",
   },
   {
     id: "web",
     eyebrow: "Web development company",
-    title: "Web, Ecommerce, Shopify and WordPress Development",
-    line: "Business websites and storefronts — built for editors, buyers and search engines to read.",
-    copy: "Browse web development company services, ecommerce website development, Shopify development, WordPress development, Wix, mobile apps and UI/UX design. Each page states who it is for and what a typical scope can include.",
-    primary: { href: "/services/web-development/", label: "Web development" },
-    secondary: { href: "/services/#svc-group-web-commerce", label: "Web and commerce" },
-    base: "/images/hero-web",
-    alt: "Two colleagues reviewing a website layout on a laptop",
+    title: "Web apps",
+    accent: "& ecommerce.",
+    copy: "Launch a storefront or a web app with clear navigation, a fast checkout and content your team can edit.",
+  },
+  {
+    id: "erp",
+    eyebrow: "Custom software and ERP",
+    title: "ERP systems",
+    accent: "& workflows.",
+    copy: "Connect sales, stock and finance in one system that follows the approval process your team already uses.",
   },
   {
     id: "cloud",
-    eyebrow: "Cloud DevOps and cybersecurity",
-    title: "Cloud DevOps, Cybersecurity and IT Support Services",
-    line: "Environments, hardening and helpdesk coverage with access written into the agreement.",
-    copy: "Talk through cloud DevOps, cybersecurity risk management, website security optimization, data backup and IT helpdesk support for systems you authorize — without invented uptime SLAs or 24/7 claims on this page.",
-    primary: { href: "/services/cloud-devops/", label: "Cloud and DevOps" },
-    secondary: { href: "/services/#svc-group-cloud-security", label: "Cloud and security" },
-    base: "/images/hero-cloud",
-    alt: "IT professionals reviewing infrastructure and cloud systems in an office",
-  },
-  {
-    id: "growth",
-    eyebrow: "Technical SEO for Google",
-    title: "Technical SEO and Digital Marketing Setup Services",
-    line: "Google crawlability, metadata and campaign setup — rankings and lead volume are not guaranteed here.",
-    copy: "Explore technical SEO services for Google and search engines, plus digital marketing campaign setup and industry pages for banking, retail, healthcare and more. Prefer examples? Browse platforms and use cases without invented client wins.",
-    primary: { href: "/services/technical-seo/", label: "Technical SEO" },
-    secondary: { href: "/industries/", label: "Explore industries" },
-    base: "/images/hero-growth",
-    alt: "Colleagues reviewing SEO and digital marketing dashboards on a monitor",
+    eyebrow: "Cloud and cybersecurity",
+    title: "Cloud setup",
+    accent: "& security.",
+    copy: "Set up cloud infrastructure, control access and plan how the team recovers if a system goes down.",
   },
 ];
 
 const INTERVAL_MS = 6500;
+const FRAME_COUNT = 85;
+const START_FRAME = 34;
 
-function Arrow() {
-  return (
-    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
-      <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
-  );
+function frameSrc(frame: number) {
+  return `/hero-motion/${frame}.webp`;
 }
 
 export function HeroPanel() {
   const labelId = useId();
+  const heroRef = useRef<HTMLElement | null>(null);
+  const artRef = useRef<HTMLDivElement | null>(null);
+  const imageRef = useRef<HTMLImageElement | null>(null);
+  const framesRef = useRef<HTMLImageElement[]>([]);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [autoplayArmed, setAutoplayArmed] = useState(false);
   const [ready, setReady] = useState(false);
+  const [motionOn, setMotionOn] = useState(true);
   const reduceMotion = useRef(false);
 
   const goTo = useCallback((next: number) => {
@@ -100,8 +77,11 @@ export function HeroPanel() {
 
   useEffect(() => {
     reduceMotion.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion.current) setPaused(true);
-    // Enable slide cross-fades only after first paint so LCP text is not opacity-tweened.
+    const saveData = Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData);
+    if (reduceMotion.current || saveData) {
+      setPaused(true);
+      setMotionOn(false);
+    }
     const timer = window.setTimeout(() => setReady(true), 700);
     return () => window.clearTimeout(timer);
   }, []);
@@ -117,7 +97,6 @@ export function HeroPanel() {
   }, []);
 
   useEffect(() => {
-    // Auto-advance only after input so a later slide cannot become a new LCP.
     if (!autoplayArmed || paused || reduceMotion.current) return;
     const timer = window.setInterval(() => {
       setIndex((current) => (current + 1) % slides.length);
@@ -125,156 +104,240 @@ export function HeroPanel() {
     return () => window.clearInterval(timer);
   }, [autoplayArmed, paused]);
 
+  useEffect(() => {
+    const hero = heroRef.current;
+    const art = artRef.current;
+    const image = imageRef.current;
+    if (!hero || !art || !image || !motionOn || reduceMotion.current) return;
+
+    let seen = false;
+    let running = false;
+    let clock = 0.42;
+    let yaw = 0;
+    let target = 0;
+    let tilt = 0;
+    let lean = 0;
+    let last = 0;
+    let shown = START_FRAME;
+    let frameId = 0;
+    const frames = framesRef.current;
+
+    const preload = () => {
+      if (frames.length) return;
+      const order = Array.from({ length: FRAME_COUNT }, (_, i) => i).sort(
+        (a, b) => Math.abs(a - 52) - Math.abs(b - 52),
+      );
+      const fetchNext = () => {
+        const next = order.shift();
+        if (next === undefined) return;
+        const pending = new Image();
+        frames[next] = pending;
+        pending.onload = fetchNext;
+        pending.onerror = fetchNext;
+        pending.src = frameSrc(next);
+      };
+      for (let i = 0; i < 4; i += 1) fetchNext();
+    };
+
+    const tick = (now: number) => {
+      if (!seen || document.hidden) {
+        running = false;
+        return;
+      }
+      const dt = Math.min(50, now - last) / 1000;
+      last = now;
+      clock += dt * 0.65;
+      yaw += (target - yaw) * dt * 4;
+      tilt += (lean - tilt) * dt * 4;
+      const frame = Math.max(0, Math.min(FRAME_COUNT - 1, Math.round(42 + 25 * Math.sin(clock) + yaw)));
+      const loaded = frames[frame];
+      if (frame !== shown && loaded?.naturalWidth) {
+        image.src = loaded.src;
+        shown = frame;
+      }
+      image.style.transform = `rotate(${tilt}deg)`;
+      frameId = window.requestAnimationFrame(tick);
+    };
+
+    const start = () => {
+      if (seen && !running && !document.hidden) {
+        preload();
+        running = true;
+        last = performance.now();
+        frameId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      seen = Boolean(entry?.isIntersecting);
+      start();
+    });
+    observer.observe(hero);
+
+    const onMove = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      const box = art.getBoundingClientRect();
+      target = Math.max(-19, Math.min(19, ((event.clientX - box.left) / box.width - 0.5) * 43));
+      lean = ((event.clientY - box.top) / box.height - 0.5) * 9;
+    };
+    const onLeave = () => {
+      target = 0;
+      lean = 0;
+    };
+    const onVisibility = () => start();
+
+    hero.addEventListener("pointermove", onMove);
+    hero.addEventListener("pointerleave", onLeave);
+    document.addEventListener("visibilitychange", onVisibility);
+
+    return () => {
+      observer.disconnect();
+      window.cancelAnimationFrame(frameId);
+      hero.removeEventListener("pointermove", onMove);
+      hero.removeEventListener("pointerleave", onLeave);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [motionOn]);
+
   const active = slides[index];
 
-  const pause = () => setPaused(true);
-  const resume = () => {
-    if (!reduceMotion.current) setPaused(false);
-  };
-
   return (
-    <div
-      className={`hero-carousel${ready ? " is-ready" : ""}`}
-      role="region"
-      aria-roledescription="carousel"
+    <section
+      ref={heroRef}
+      className={`studio-hero${ready ? " is-ready" : ""}${motionOn ? "" : " is-paused"}`}
       aria-labelledby={labelId}
     >
-      <div
-        className="hero-copy-pane hero-grid relative z-10 flex flex-col justify-center px-4 py-12 sm:px-6 sm:py-14 md:px-10 md:py-20 lg:px-16 lg:pr-24"
-        onMouseEnter={pause}
-        onMouseLeave={resume}
-        onFocusCapture={pause}
-        onBlurCapture={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget as Node)) resume();
-        }}
-      >
-        <p id={labelId} className="sr-only">
-          Featured QNVO Technologies service themes
-        </p>
-        <div className="hero-copy-stack">
-          {slides.map((slide, slideIndex) => {
-            const isOn = slideIndex === index;
-            const TitleTag = slideIndex === 0 ? "h1" : "p";
-            return (
-              <div
-                key={slide.id}
-                className={`hero-copy${isOn ? " is-on" : ""}`}
-                // Keep copy in the DOM for SEO; only park focus on inactive CTAs.
-                {...(!isOn ? { inert: true } : {})}
-              >
-                <p className="hero-eyebrow text-sm font-semibold uppercase tracking-[0.16em] text-amber">{slide.eyebrow}</p>
-                <TitleTag
-                  className={`hero-title mt-3 w-full font-display text-[1.7rem] font-bold leading-[1.1] text-white sm:mt-4 sm:text-[2.05rem] md:text-5xl lg:text-[3.05rem]${
-                    slideIndex === 0 ? "" : " hero-slide-title"
-                  }`}
-                >
-                  {slide.title}
-                </TitleTag>
-                <p className="hero-line mt-3 text-base font-semibold text-white sm:mt-4 sm:text-lg">{slide.line}</p>
-                <p className="hero-body mt-3 text-base leading-relaxed text-offwhite sm:mt-4 sm:text-lg">
-                  <LinkedProse text={slide.copy} tone="on-dark" />
-                </p>
-                <div className="hero-cta-row mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row">
-                  <Link href={slide.primary.href} className="btn btn-blue" tabIndex={isOn ? undefined : -1}>
-                    {slide.primary.label}
-                    <Arrow />
-                  </Link>
-                  <Link href={slide.secondary.href} className="btn btn-white" tabIndex={isOn ? undefined : -1}>
-                    {slide.secondary.label}
-                    <Arrow />
-                  </Link>
-                </div>
-              </div>
-            );
-          })}
-          <p className="sr-only" aria-live="polite">
-            Slide {index + 1} of {slides.length}: {active.eyebrow}
-          </p>
-        </div>
-
-        <div className="hero-controls mt-10">
-          <div className="hero-progress" aria-hidden="true">
-            <span
-              key={`${active.id}-${paused}`}
-              className={`hero-progress-bar${paused || !autoplayArmed ? " is-paused" : ""}`}
-              style={{ animationDuration: `${INTERVAL_MS}ms` }}
+      <div className="studio-hero-dots" aria-hidden="true" />
+      <svg className="studio-hero-waves" viewBox="0 0 1440 650" fill="none" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="studio-wave" x1="0" x2="1">
+            <stop stopColor="#84bffe" />
+            <stop offset=".3" stopColor="#cdeaff" />
+            <stop offset=".58" stopColor="#7eaefd" />
+            <stop offset="1" stopColor="#53e4d1" />
+          </linearGradient>
+        </defs>
+        <g stroke="url(#studio-wave)" strokeWidth=".75">
+          {Array.from({ length: 28 }, (_, i) => (
+            <path
+              key={i}
+              d={`M-10 ${500 + i * 4} C 360 ${710 + i * 6} 560 ${390 + i * 9} 908 ${516 + i * 4} S 1280 ${540 - i * 8} 1500 ${325 - i * 4}`}
             />
+          ))}
+        </g>
+      </svg>
+
+      <div className="studio-hero-stage">
+        <div
+          className="studio-hero-copy"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => {
+            if (!reduceMotion.current) setPaused(false);
+          }}
+          onFocusCapture={() => setPaused(true)}
+          onBlurCapture={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node) && !reduceMotion.current) {
+              setPaused(false);
+            }
+          }}
+        >
+          <p id={labelId} className="sr-only">
+            QNVO Technologies services
+          </p>
+          <div className="studio-hero-stack">
+            {slides.map((slide, slideIndex) => {
+              const isOn = slideIndex === index;
+              const TitleTag = slideIndex === 0 ? "h1" : "p";
+              return (
+                <div
+                  key={slide.id}
+                  className={`studio-hero-slide${isOn ? " is-on" : ""}`}
+                  {...(!isOn ? { inert: true } : {})}
+                >
+                  <p className="studio-hero-eyebrow">
+                    <i aria-hidden="true" />
+                    {slide.eyebrow}
+                  </p>
+                  <TitleTag className="studio-hero-title">
+                    {slide.title}
+                    <em>{slide.accent}</em>
+                  </TitleTag>
+                  <p className="studio-hero-lede">{slide.copy}</p>
+                </div>
+              );
+            })}
           </div>
-          <div className="hero-control-row">
-            <div className="hero-dots" role="group" aria-label="Hero slides">
+          <div className="studio-hero-cta">
+            <Link href="/contact/" className="btn btn-blue">
+              Start a project
+            </Link>
+            <Link href="/watch/" className="studio-hero-reel">
+              <span aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                  <path d="M8 5.5v13l11-6.5-11-6.5z" />
+                </svg>
+              </span>
+              Watch showreel
+            </Link>
+          </div>
+          <div className="studio-hero-controls">
+            <div className="studio-hero-dots-nav" role="group" aria-label="Hero slides">
               {slides.map((slide, slideIndex) => (
                 <button
                   key={slide.id}
                   type="button"
                   aria-current={slideIndex === index ? "true" : undefined}
                   aria-label={`Show slide ${slideIndex + 1}: ${slide.eyebrow}`}
-                  className={`hero-dot${slideIndex === index ? " is-on" : ""}`}
+                  className={`studio-hero-dot${slideIndex === index ? " is-on" : ""}`}
                   onClick={() => goTo(slideIndex)}
                 />
               ))}
             </div>
-            <div className="hero-arrows">
-              <button type="button" className="hero-arrow" aria-label="Previous slide" onClick={() => goTo(index - 1)}>
-                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M15 6l-6 6 6 6" />
-                </svg>
-              </button>
-              <button type="button" className="hero-arrow" aria-label="Next slide" onClick={() => goTo(index + 1)}>
-                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M9 6l6 6-6 6" />
-                </svg>
-              </button>
-              <button
-                type="button"
-                className="hero-pause"
-                aria-pressed={paused || !autoplayArmed}
-                aria-label={paused || !autoplayArmed ? "Play slides" : "Pause slides"}
-                onClick={() => {
-                  if (!autoplayArmed) {
-                    setAutoplayArmed(true);
-                    setPaused(false);
-                    return;
-                  }
-                  setPaused((value) => !value);
-                }}
-              >
-                {paused || !autoplayArmed ? "Play" : "Pause"}
-              </button>
-              <p className="hero-count" aria-hidden="true">
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <em>/</em>
-                {String(slides.length).padStart(2, "0")}
-              </p>
-            </div>
+            <p className="sr-only" aria-live="polite">
+              Slide {index + 1} of {slides.length}: {active.eyebrow}
+            </p>
           </div>
+        </div>
+
+        <div ref={artRef} className="studio-hero-art" aria-hidden="true">
+          <div className="studio-hero-floor" />
+          <div className="studio-hero-rings">
+            <i />
+            <i />
+            <i />
+          </div>
+          <div className="studio-hero-spin">
+            <img
+              ref={imageRef}
+              className="studio-hero-q"
+              src={frameSrc(START_FRAME)}
+              alt=""
+              width={755}
+              height={755}
+              fetchPriority="high"
+            />
+          </div>
+          <img className="studio-hero-cube is-a" src="/hero-motion/blue.webp" alt="" width={80} height={80} />
+          <img className="studio-hero-cube is-b" src="/hero-motion/mint.webp" alt="" width={90} height={90} />
+          <img className="studio-hero-cube is-c" src="/hero-motion/blue.webp" alt="" width={48} height={48} />
+          <span className="studio-hero-spark is-1" />
+          <span className="studio-hero-spark is-2" />
+          <span className="studio-hero-spark is-3" />
+          <span className="studio-hero-bead is-1" />
+          <span className="studio-hero-bead is-2" />
+          <span className="studio-hero-bead is-3" />
         </div>
       </div>
 
-      <div className="hero-photo" onMouseEnter={pause} onMouseLeave={resume}>
-        {slides.map((slide, slideIndex) => {
-          const isOn = slideIndex === index;
-          return (
-            <div
-              key={slide.base}
-              className={`hero-shot${isOn ? " is-on" : ""}`}
-              aria-hidden={!isOn}
-            >
-              {isOn ? (
-                <PictureFill
-                  base={slide.base}
-                  alt={slide.alt}
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  priority={slideIndex === 0}
-                  responsive
-                  width={1600}
-                  height={1067}
-                />
-              ) : null}
-            </div>
-          );
-        })}
-        <div className="hero-curve" aria-hidden="true" />
-      </div>
-    </div>
+      <button
+        type="button"
+        className="studio-hero-motion"
+        aria-pressed={!motionOn}
+        aria-label={motionOn ? "Pause animation" : "Play animation"}
+        onClick={() => setMotionOn((value) => !value)}
+      >
+        {motionOn ? "Pause" : "Play"}
+      </button>
+    </section>
   );
 }
