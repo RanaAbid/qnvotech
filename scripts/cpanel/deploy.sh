@@ -41,53 +41,21 @@ publish_docroot_dirs() {
     /bin/rsync -a "$entry" "$dest/"
   done
 }
-# Document root may keep only .htaccess (plus cPanel's own .user.ini / php.ini).
-# The Node app root also keeps Passenger runtime files. Never delete folders,
-# never follow a symlink, and refuse to run unless the path is the expected root.
-cleanup_docroot_loose_files() {
-  dest="$1"
-  expected="$2"
-  mode="$3"
-  if [ ! -d "$dest" ]; then
-    echo "ERROR - cleanup target missing: $dest"
-    exit 1
+# Cleanup + post-cleanup assertion live in the bundled script so a silent
+# no-op cannot pass. The cron installer calls the same file.
+CLEANUP=""
+for candidate in ./docroot-loose-files.sh ./scripts/cpanel/docroot-loose-files.sh; do
+  if [ -f "$candidate" ]; then
+    CLEANUP="$candidate"
+    break
   fi
-  dest_real="$(cd "$dest" && pwd -P)"
-  expected_real="$(cd "$expected" && pwd -P)"
-  if [ "$dest_real" != "$expected_real" ]; then
-    echo "ERROR - cleanup path mismatch: $dest_real != $expected_real"
-    exit 1
-  fi
-  case "$dest_real" in
-    /|/home|"$HOME")
-      echo "ERROR - refusing loose-file cleanup of $dest_real"
-      exit 1
-      ;;
-  esac
-  while IFS= read -r -d '' entry; do
-    base="$(basename "$entry")"
-    # rm removes the symlink itself and does not follow it out of the document root.
-    if [ -L "$entry" ]; then
-      rm -f -- "$entry"
-      echo "deleted loose document-root symlink: $entry"
-      continue
-    fi
-    case "$base" in
-      .htaccess|.user.ini|php.ini) continue ;;
-    esac
-    if [ "$mode" = "approot" ]; then
-      case "$base" in
-        server.js|package.json|package-lock.json|.env|.env.local|BUILD_INFO|.cpanel.yml|deploy.sh|update.sh|upsert-canonical-htaccess.py|cpanel-canonical-host.htaccess|cpanel-canonical-host-subdir.htaccess|cpanel-next-dir.htaccess|cpanel-next-static.htaccess|cpanel-root.htaccess)
-          continue
-          ;;
-      esac
-    fi
-    rm -f -- "$entry"
-    echo "deleted loose document-root file: $entry"
-  done < <(find "$dest_real" -mindepth 1 -maxdepth 1 \( -type f -o -type l \) -print0)
-}
+done
+if [ -z "$CLEANUP" ]; then
+  echo "ERROR - docroot-loose-files.sh missing from the production bundle"
+  exit 1
+fi
 publish_docroot_dirs "$APPDIR" "$APPDIR/public"
-cleanup_docroot_loose_files "$APPDIR" "$APPDIR" approot
+/bin/bash "$CLEANUP" "$APPDIR" "$APPDIR" approot
 /bin/rsync -a --delete _next/ "$APPDIR/_next/"
 /bin/cp -f server.js package.json "$APPDIR/"
 if [ -f .env ]; then /bin/cp -f .env "$APPDIR/.env"; fi
@@ -147,7 +115,7 @@ if [ -d "$HOME/public_html" ]; then
   if [ "$PUB_REAL" != "$APP_REAL" ]; then
     echo "==> public_html is separate from $APPDIR; publishing folder statics only"
     publish_docroot_dirs "$HOME/public_html" "$APPDIR/public"
-    cleanup_docroot_loose_files "$HOME/public_html" "$HOME/public_html" docroot
+    /bin/bash "$CLEANUP" "$HOME/public_html" "$HOME/public_html" docroot
     if [ -d "$APPDIR/_next" ]; then
       /bin/rsync -a --delete "$APPDIR/_next/" "$HOME/public_html/_next/"
     fi

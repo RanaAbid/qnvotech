@@ -233,6 +233,19 @@ results.api.push(
   ),
 );
 
+// Live regression guard: www loose files must 301 to the https apex.
+results.canonicalStatic = [];
+if (/qnvotech\.com/i.test(base) || process.env.CHECK_LIVE_CANONICAL === "1") {
+  for (const url of ["https://www.qnvotech.com/favicon.ico", "https://www.qnvotech.com/llms.txt"]) {
+    const res = await request(url);
+    const location = String(res.headers.location || "");
+    const expected = url.replace("https://www.qnvotech.com", "https://qnvotech.com");
+    results.canonicalStatic.push(
+      check(`www static 301 ${url}`, res.status === 301 && location === expected, `status=${res.status} location=${location || "(none)"}`),
+    );
+  }
+}
+
 const flat = [
   ...results.assetsOnDisk,
   ...results.pages,
@@ -241,6 +254,7 @@ const flat = [
   ...results.headers,
   results.robots,
   results.sitemap,
+  ...results.canonicalStatic,
 ].filter(Boolean);
 
 const summary = {

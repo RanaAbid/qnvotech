@@ -39,51 +39,13 @@ publish_docroot_dirs() {
     /bin/rsync -a "$entry" "$dest/"
   done
 }
-# Same loose-file cleanup as scripts/cpanel/deploy.sh.
-cleanup_docroot_loose_files() {
-  dest="$1"
-  expected="$2"
-  mode="$3"
-  if [ ! -d "$dest" ]; then
-    echo "ERROR - cleanup target missing: $dest"
-    exit 1
-  fi
-  dest_real="$(cd "$dest" && pwd -P)"
-  expected_real="$(cd "$expected" && pwd -P)"
-  if [ "$dest_real" != "$expected_real" ]; then
-    echo "ERROR - cleanup path mismatch: $dest_real != $expected_real"
-    exit 1
-  fi
-  case "$dest_real" in
-    /|/home|"$HOME")
-      echo "ERROR - refusing loose-file cleanup of $dest_real"
-      exit 1
-      ;;
-  esac
-  while IFS= read -r -d '' entry; do
-    base="$(basename "$entry")"
-    # rm removes the symlink itself and does not follow it out of the document root.
-    if [ -L "$entry" ]; then
-      rm -f -- "$entry"
-      echo "deleted loose document-root symlink: $entry"
-      continue
-    fi
-    case "$base" in
-      .htaccess|.user.ini|php.ini) continue ;;
-    esac
-    if [ "$mode" = "approot" ]; then
-      case "$base" in
-        server.js|package.json|package-lock.json|.env|.env.local|BUILD_INFO|.cpanel.yml|deploy.sh|update.sh|upsert-canonical-htaccess.py|cpanel-canonical-host.htaccess|cpanel-canonical-host-subdir.htaccess|cpanel-next-dir.htaccess|cpanel-next-static.htaccess|cpanel-root.htaccess)
-          continue
-          ;;
-      esac
-    fi
-    rm -f -- "$entry"
-    echo "deleted loose document-root file: $entry"
-  done < <(find "$dest_real" -mindepth 1 -maxdepth 1 \( -type f -o -type l \) -print0)
-}
+# Same bundled cleanup + assertion as scripts/cpanel/deploy.sh.
+if [ ! -f scripts/cpanel/docroot-loose-files.sh ]; then
+  echo "ERROR - scripts/cpanel/docroot-loose-files.sh is missing"
+  exit 1
+fi
 publish_docroot_dirs "$APPDIR" "$APPDIR/public"
-cleanup_docroot_loose_files "$APPDIR" "$APPDIR" approot
+/bin/bash scripts/cpanel/docroot-loose-files.sh "$APPDIR" "$APPDIR" approot
 /bin/cp -f .next/standalone/server.js .next/standalone/package.json "$APPDIR/"
 if [ -f .env ]; then /bin/cp -f .env "$APPDIR/.env"; fi
 
@@ -123,7 +85,7 @@ if [ -d "$HOME/public_html" ]; then
   if [ "$PUB_REAL" != "$APP_REAL" ]; then
     echo "==> public_html is separate from $APPDIR; publishing folder statics only"
     publish_docroot_dirs "$HOME/public_html" "$APPDIR/public"
-    cleanup_docroot_loose_files "$HOME/public_html" "$HOME/public_html" docroot
+    /bin/bash scripts/cpanel/docroot-loose-files.sh "$HOME/public_html" "$HOME/public_html" docroot
     if [ -d "$APPDIR/_next" ]; then
       /bin/rsync -a --delete "$APPDIR/_next/" "$HOME/public_html/_next/"
     fi

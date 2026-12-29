@@ -43,6 +43,33 @@ jobs:
 
       - run: npm run package:cpanel
 
+      - name: Assert bundle document-root payload has no loose files
+        run: |
+          set -euo pipefail
+          node --input-type=module -e '
+            import { readdirSync } from "node:fs";
+            const appDir = "deploy/app";
+            const allowed = new Set([
+              ".htaccess", ".env", "server.js", "package.json", "package-lock.json",
+              "cpanel-canonical-host.htaccess", "cpanel-canonical-host-subdir.htaccess",
+              "cpanel-next-dir.htaccess", "cpanel-next-static.htaccess", "cpanel-root.htaccess",
+              "upsert-canonical-htaccess.py",
+            ]);
+            const loose = readdirSync(appDir, { withFileTypes: true })
+              .filter((entry) => entry.isFile() || entry.isSymbolicLink())
+              .map((entry) => entry.name)
+              .filter((name) => !allowed.has(name));
+            if (loose.length) {
+              console.error("LOOSE FILES IN BUNDLE: " + loose.join(" "));
+              process.exit(1);
+            }
+            console.log("BUNDLE DOCROOT PAYLOAD OK");
+          '
+          test -f scripts/cpanel/install-production.sh
+          test -f scripts/cpanel/docroot-loose-files.sh
+          grep -q "LOOSE FILES REMAIN" scripts/cpanel/docroot-loose-files.sh
+          grep -q "LOOSE FILE CLEANUP OK" scripts/cpanel/docroot-loose-files.sh
+
       - name: Commit bundle to the production branch
         id: commit
         run: |
@@ -64,7 +91,12 @@ jobs:
           rm -rf "$PROD/.next/cache"
           cp scripts/cpanel/deploy.sh "$PROD/deploy.sh"
           cp scripts/cpanel/update.sh "$PROD/update.sh"
+          cp scripts/cpanel/install-production.sh "$PROD/install-production.sh"
+          cp scripts/cpanel/docroot-loose-files.sh "$PROD/docroot-loose-files.sh"
+          chmod +x "$PROD/deploy.sh" "$PROD/update.sh" "$PROD/install-production.sh" "$PROD/docroot-loose-files.sh"
           cp scripts/cpanel/upsert-canonical-htaccess.py "$PROD/upsert-canonical-htaccess.py"
+          test -f "$PROD/install-production.sh"
+          test -f "$PROD/docroot-loose-files.sh"
           cp scripts/cpanel/production.cpanel.yml "$PROD/.cpanel.yml"
           cp cpanel-canonical-host.htaccess "$PROD/cpanel-canonical-host.htaccess"
           cp cpanel-next-dir.htaccess "$PROD/cpanel-next-dir.htaccess"

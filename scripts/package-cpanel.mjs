@@ -147,6 +147,30 @@ for (const entry of readdirSync(join(root, "public"), { withFileTypes: true })) 
     process.exit(1);
   }
 }
+// Document-root payload may publish folders only. Runtime files required by
+// Passenger stay in the Node bundle; any other loose file fails packaging.
+const allowedBundleFiles = new Set([
+  ".htaccess",
+  ".env",
+  "server.js",
+  "package.json",
+  "package-lock.json",
+  "cpanel-canonical-host.htaccess",
+  "cpanel-canonical-host-subdir.htaccess",
+  "cpanel-next-dir.htaccess",
+  "cpanel-next-static.htaccess",
+  "cpanel-root.htaccess",
+  "upsert-canonical-htaccess.py",
+]);
+const looseBundleFiles = readdirSync(appDir, { withFileTypes: true })
+  .filter((entry) => entry.isFile() || entry.isSymbolicLink())
+  .map((entry) => entry.name)
+  .filter((name) => !allowedBundleFiles.has(name));
+if (looseBundleFiles.length) {
+  console.error(`Loose document-root file would bypass the host redirect: ${looseBundleFiles.join(" ")}`);
+  process.exit(1);
+}
+console.log("Bundle document-root payload: folders only");
 for (const relative of [".well-known/security.txt", "images/hero-systems-800.avif"]) {
   if (!existsSync(join(appDir, relative))) {
     console.error(`Document-root folder static missing: ${relative}`);

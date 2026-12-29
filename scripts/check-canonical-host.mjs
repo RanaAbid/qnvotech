@@ -32,6 +32,8 @@ const ALLOW_FORBIDDEN = [
   "scripts/check-canonical-host.mjs",
   "scripts/cpanel/deploy.sh",
   "scripts/cpanel-deploy.sh",
+  "scripts/cpanel/install-production.sh",
+  "scripts/verify-production.mjs",
 ];
 
 function walk(dir, acc = []) {
@@ -205,6 +207,9 @@ for (const needle of [
   "cpanel-canonical-host.htaccess",
   "cpanel-next-dir.htaccess",
   "cpanel-next-static.htaccess",
+  "install-production.sh",
+  "docroot-loose-files.sh",
+  "LOOSE FILES IN BUNDLE",
 ]) {
   if (!bundleYml.includes(needle)) {
     failures.push(`production-bundle.yml must copy ${needle} into the production branch`);
@@ -217,6 +222,28 @@ if (!packageCpanel.includes("upsert-canonical-htaccess.py") || !packageCpanel.in
 }
 if (!packageCpanel.includes("Loose document-root file would bypass the host redirect") || !packageCpanel.includes("name.isDirectory()")) {
   failures.push("scripts/package-cpanel.mjs must publish folders to the document root and refuse loose files there");
+}
+if (!packageCpanel.includes("Bundle document-root payload: folders only") || !packageCpanel.includes("allowedBundleFiles")) {
+  failures.push("scripts/package-cpanel.mjs must fail when the bundle document-root payload contains a loose file");
+}
+
+const looseCleanup = fs.readFileSync(path.join(root, "scripts/cpanel/docroot-loose-files.sh"), "utf8");
+if (!looseCleanup.includes("LOOSE FILES REMAIN") || !looseCleanup.includes("LOOSE FILE CLEANUP OK")) {
+  failures.push("scripts/cpanel/docroot-loose-files.sh must fail the deploy when loose document-root files remain");
+}
+if (!looseCleanup.includes(".htaccess|.user.ini|php.ini") || !looseCleanup.includes("deleted loose document-root file:")) {
+  failures.push("scripts/cpanel/docroot-loose-files.sh must delete leftover loose files and keep .htaccess");
+}
+
+const installProduction = fs.readFileSync(path.join(root, "scripts/cpanel/install-production.sh"), "utf8");
+if (!installProduction.includes("docroot-loose-files.sh") || !installProduction.includes("$HOME/public_html")) {
+  failures.push("scripts/cpanel/install-production.sh must clean the live document root on every cron deploy");
+}
+if (!installProduction.includes("CANONICAL STATIC CHECK FAILED") || !installProduction.includes("https://www.qnvotech.com/llms.txt")) {
+  failures.push("scripts/cpanel/install-production.sh must log a failed www static canonical check");
+}
+if (!installProduction.includes('cp -f ./install-production.sh "$HOME/install-production.sh"')) {
+  failures.push("scripts/cpanel/install-production.sh must refresh ~/install-production.sh from the bundle");
 }
 
 const upsertPy = fs.readFileSync(path.join(root, "scripts/cpanel/upsert-canonical-htaccess.py"), "utf8");
@@ -235,11 +262,11 @@ for (const deployFile of ["scripts/cpanel/deploy.sh", "scripts/cpanel-deploy.sh"
   if (!text.includes("publish_docroot_dirs") || !text.includes("public_html")) {
     failures.push(`${deployFile} must publish folder statics and keep loose files out of the document root, including a separate public_html`);
   }
-  if (!text.includes("cleanup_docroot_loose_files") || !text.includes("deleted loose document-root file:")) {
+  if (!text.includes("docroot-loose-files.sh")) {
     failures.push(`${deployFile} must delete leftover loose document-root files on every deploy`);
   }
-  if (!text.includes(".htaccess|.user.ini|php.ini")) {
-    failures.push(`${deployFile} must keep .htaccess when deleting loose document-root files`);
+  if (!text.includes("public_html")) {
+    failures.push(`${deployFile} must clean a separate public_html document root`);
   }
 }
 
