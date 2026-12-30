@@ -23,9 +23,14 @@ console.log("Copying standalone server, static assets and public/ ...");
 cpSync(standalone, appDir, { recursive: true });
 cpSync(join(root, ".next", "static"), join(appDir, ".next", "static"), { recursive: true });
 cpSync(join(root, "public"), join(appDir, "public"), { recursive: true });
+if (!existsSync(join(root, "content", "public-root"))) {
+  console.error("content/public-root is missing; route handlers cannot serve llms/favicon");
+  process.exit(1);
+}
+mkdirSync(join(appDir, "content"), { recursive: true });
+cpSync(join(root, "content", "public-root"), join(appDir, "content", "public-root"), { recursive: true });
 // LiteSpeed serves an existing document-root file before rewrite rules run.
-// Publish folders (each has its own host .htaccess). Leave loose files in
-// public/ only, so /favicon.ico and /llms.txt miss on disk and Next can 301.
+// Publish folders only. Root statics are served by Next route handlers.
 for (const name of readdirSync(join(root, "public"), { withFileTypes: true })) {
   if (!name.isDirectory() || name.name === ".htaccess") continue;
   cpSync(join(root, "public", name.name), join(appDir, name.name), { recursive: true });
@@ -130,9 +135,6 @@ if (existsSync(sharpPkg)) {
 }
 
 const requiredPublic = [
-  "favicon.ico",
-  "llms.txt",
-  "og-default.png",
   ".well-known/security.txt",
   "images/hero-systems-800.avif",
 ];
@@ -142,12 +144,31 @@ for (const relative of requiredPublic) {
     process.exit(1);
   }
 }
-for (const entry of readdirSync(join(root, "public"), { withFileTypes: true })) {
-  if (!entry.isFile() || entry.name === ".htaccess") continue;
-  if (existsSync(join(appDir, entry.name))) {
-    console.error(`Loose document-root file would bypass the host redirect: ${entry.name}`);
+const requiredRootPayload = [
+  "llms.txt",
+  "llms-full.txt",
+  "favicon.ico",
+  "og-default.png",
+  "ebcd18246bbd00a95fcbc2f4db3c7d17.txt",
+];
+for (const name of requiredRootPayload) {
+  if (!existsSync(join(appDir, "content", "public-root", name))) {
+    console.error(`Route-handler payload missing: content/public-root/${name}`);
     process.exit(1);
   }
+}
+const loosePublicRoot = readdirSync(join(appDir, "public"), { withFileTypes: true })
+  .filter((entry) => entry.isFile() || entry.isSymbolicLink())
+  .map((entry) => entry.name)
+  .filter((name) => name !== ".htaccess");
+if (loosePublicRoot.length) {
+  console.error(`Loose app public root file would bypass the host redirect: ${loosePublicRoot.join(" ")}`);
+  process.exit(1);
+}
+for (const entry of readdirSync(join(root, "public"), { withFileTypes: true })) {
+  if (!entry.isFile() || entry.name === ".htaccess") continue;
+  console.error(`Loose repo public root file would bypass the host redirect: ${entry.name}`);
+  process.exit(1);
 }
 // Document-root payload may publish folders only. Runtime files required by
 // Passenger stay in the Node bundle; any other loose file fails packaging.

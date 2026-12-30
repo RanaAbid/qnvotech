@@ -56,12 +56,22 @@ sync_tree node_modules "$APPDIR/node_modules"
 # Keep the server's own image cache.
 sync_tree .next "$APPDIR/.next" cache
 sync_tree public "$APPDIR/public"
-# LiteSpeed serves an existing document-root file before rewrite rules run.
-# Folder URLs already 301 from each folder .htaccess. Loose files (favicon,
-# llms.txt, the IndexNow key) stay only in public/, so the disk miss reaches
-# Next and middleware can 301 www and http in one hop.
-# Cleanup + post-cleanup assertion live in the bundled script so a silent
-# no-op cannot pass. The cron installer calls the same file.
+# Route-handler payloads. Standalone cwd is the app root, so these files must
+# be present beside server.js. LiteSpeed must never see them as loose files.
+if [ -d content/public-root ]; then
+  mkdir -p "$APPDIR/content"
+  sync_tree content/public-root "$APPDIR/content/public-root"
+elif [ -d .next/standalone/content/public-root ]; then
+  mkdir -p "$APPDIR/content"
+  sync_tree .next/standalone/content/public-root "$APPDIR/content/public-root"
+else
+  echo "ERROR - content/public-root missing from the production bundle"
+  exit 1
+fi
+# LiteSpeed serves an existing file from public_html OR app public/ before
+# Passenger/Next. cp-fallback has no --delete, so repo-removed statics survive
+# unless this cleanup runs AFTER sync. Order: sync -> clean public -> clean
+# app root -> publish folders -> clean public_html.
 CLEANUP=""
 for candidate in ./docroot-loose-files.sh ./scripts/cpanel/docroot-loose-files.sh; do
   if [ -f "$candidate" ]; then
@@ -73,6 +83,7 @@ if [ -z "$CLEANUP" ]; then
   echo "ERROR - docroot-loose-files.sh missing from the production bundle"
   exit 1
 fi
+/bin/sh "$CLEANUP" "$APPDIR/public" "$APPDIR/public" public
 publish_docroot_dirs "$APPDIR" "$APPDIR/public"
 /bin/sh "$CLEANUP" "$APPDIR" "$APPDIR" approot
 sync_tree _next "$APPDIR/_next"

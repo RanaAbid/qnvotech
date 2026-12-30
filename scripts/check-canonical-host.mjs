@@ -245,8 +245,11 @@ const packageCpanel = fs.readFileSync(path.join(root, "scripts/package-cpanel.mj
 if (!packageCpanel.includes("upsert-canonical-htaccess.py") || !packageCpanel.includes("upsert-canonical-htaccess.pl") || !packageCpanel.includes("cpanel-canonical-host.htaccess")) {
   failures.push("scripts/package-cpanel.mjs must copy the canonical-host snippet and upsert scripts");
 }
-if (!packageCpanel.includes("Loose document-root file would bypass the host redirect") || !packageCpanel.includes("name.isDirectory()")) {
+if (!packageCpanel.includes("Loose app public root file would bypass the host redirect") || !packageCpanel.includes("name.isDirectory()")) {
   failures.push("scripts/package-cpanel.mjs must publish folders to the document root and refuse loose files there");
+}
+if (!packageCpanel.includes("content/public-root") || !packageCpanel.includes("Loose repo public root file would bypass the host redirect")) {
+  failures.push("scripts/package-cpanel.mjs must copy route-handler payloads and refuse loose repo public-root files");
 }
 if (!packageCpanel.includes("Bundle document-root payload: folders only") || !packageCpanel.includes("allowedBundleFiles")) {
   failures.push("scripts/package-cpanel.mjs must fail when the bundle document-root payload contains a loose file");
@@ -266,6 +269,9 @@ if (!looseCleanup.startsWith("#!/bin/sh") || looseCleanup.includes("< <(") || lo
 const installProduction = fs.readFileSync(path.join(root, "scripts/cpanel/install-production.sh"), "utf8");
 if (!installProduction.includes("docroot-loose-files.sh") || !installProduction.includes("$HOME/public_html")) {
   failures.push("scripts/cpanel/install-production.sh must clean the live document root on every cron deploy");
+}
+if (!installProduction.includes("$APPDIR/public") || !installProduction.includes(" public")) {
+  failures.push("scripts/cpanel/install-production.sh must clean app public/ on every cron deploy");
 }
 if (!installProduction.includes("CANONICAL STATIC CHECK FAILED") || !installProduction.includes("https://www.qnvotech.com/llms.txt")) {
   failures.push("scripts/cpanel/install-production.sh must log a failed www static canonical check");
@@ -334,6 +340,12 @@ for (const deployFile of ["scripts/cpanel/deploy.sh", "scripts/cpanel-deploy.sh"
   if (!text.includes("docroot-loose-files.sh")) {
     failures.push(`${deployFile} must delete leftover loose document-root files on every deploy`);
   }
+  if (!text.includes('"$APPDIR/public" "$APPDIR/public" public') && !text.includes("$APPDIR/public\" \"$APPDIR/public\" public")) {
+    failures.push(`${deployFile} must clean app public/ after sync`);
+  }
+  if (!text.includes("content/public-root")) {
+    failures.push(`${deployFile} must install content/public-root for the static route handlers`);
+  }
   if (!text.includes("sync-tree.sh") || text.includes("/bin/rsync")) {
     failures.push(`${deployFile} must sync through sync-tree.sh instead of requiring /bin/rsync`);
   }
@@ -350,14 +362,85 @@ if (!rootCache.includes("robots\\.txt|sitemap")) {
   failures.push("cpanel-root.htaccess must set a short cache for robots.txt and sitemap files");
 }
 
-for (const llms of ["public/llms.txt", "public/llms-full.txt"]) {
-  const buf = fs.readFileSync(path.join(root, llms));
+for (const llms of ["content/public-root/llms.txt", "content/public-root/llms-full.txt"]) {
+  const full = path.join(root, llms);
+  if (!fs.existsSync(full)) {
+    failures.push(`${llms} is missing`);
+    continue;
+  }
+  const buf = fs.readFileSync(full);
   if (buf.includes(Buffer.from("â€”", "utf8"))) {
     failures.push(`${llms} contains mojibake instead of UTF-8 punctuation`);
   }
   if (!buf.includes(Buffer.from("—", "utf8"))) {
     failures.push(`${llms} is missing expected UTF-8 punctuation`);
   }
+  const text = buf.toString("utf8");
+  if (/illustrative/i.test(text)) {
+    failures.push(`${llms} still contains illustrative wording`);
+  }
+}
+
+const publicRootFiles = fs.readdirSync(path.join(root, "public"), { withFileTypes: true })
+  .filter((entry) => entry.isFile() || entry.isSymbolicLink())
+  .map((entry) => entry.name)
+  .filter((name) => name !== ".htaccess");
+if (publicRootFiles.length) {
+  failures.push(`public/ root must not contain loose files that LiteSpeed can serve: ${publicRootFiles.join(" ")}`);
+}
+
+for (const route of [
+  "app/llms.txt/route.ts",
+  "app/llms-full.txt/route.ts",
+  "app/favicon.ico/route.ts",
+  "app/ebcd18246bbd00a95fcbc2f4db3c7d17.txt/route.ts",
+  "lib/serve-public-root.ts",
+]) {
+  if (!fs.existsSync(path.join(root, route))) {
+    failures.push(`${route} is required so root static files can 301 on www/http`);
+  }
+}
+
+const useCasesTs = fs.readFileSync(path.join(root, "content/ai-use-cases.ts"), "utf8");
+const useCaseIds = [...useCasesTs.matchAll(/^\s+id: "([^"]+)"/gm)].map((match) => match[1]);
+if (useCaseIds.length !== 8) {
+  failures.push(`content/ai-use-cases.ts must list 8 use cases, found ${useCaseIds.length}`);
+}
+if (!useCaseIds.includes("social-media-automation")) {
+  failures.push("content/ai-use-cases.ts is missing social-media-automation");
+}
+
+const useCasesPage = fs.readFileSync(path.join(root, "app/use-cases/page.tsx"), "utf8");
+if (!useCasesPage.includes("aiUseCases.length !== 8")) {
+  failures.push("app/use-cases/page.tsx must fail the build when use-case data length is not 8");
+}
+
+for (const relative of [
+  "app/case-studies/page.tsx",
+  "components/CaseStudiesHub.tsx",
+  "lib/data.ts",
+  "lib/navigation.ts",
+  "content/resources.ts",
+  "app/page.tsx",
+]) {
+  const text = fs.readFileSync(path.join(root, relative), "utf8");
+  if (/illustrative/i.test(text)) {
+    failures.push(`${relative} still contains illustrative wording`);
+  }
+}
+
+const homePage = fs.readFileSync(path.join(root, "app/page.tsx"), "utf8");
+if (!homePage.includes("reviewAggregate") || !homePage.includes('href="/reviews/"') || !homePage.includes("marketplace reviews")) {
+  failures.push("homepage must show the /reviews/ aggregate rating linked to /reviews/");
+}
+
+const reviewsTs = fs.readFileSync(path.join(root, "content/reviews.ts"), "utf8");
+if (!reviewsTs.includes("reviewCount: 11") || !reviewsTs.includes("ratingValue: 4.9")) {
+  failures.push("content/reviews.ts aggregate numbers changed; homepage must keep the genuine 4.9/11 claim");
+}
+
+if (!looseCleanup.includes('[ "$mode" = "public" ]')) {
+  failures.push("scripts/cpanel/docroot-loose-files.sh must support public mode for app public/");
 }
 
 if (failures.length) {
@@ -378,8 +461,13 @@ const LIVE_REDIRECTS = [
   "https://www.qnvotech.com/llms.txt",
   "https://www.qnvotech.com/llms-full.txt",
   `https://www.qnvotech.com/${indexNowKey}.txt`,
+  "https://www.qnvotech.com/robots.txt",
+  "https://www.qnvotech.com/sitemap.xml",
+  "https://www.qnvotech.com/manifest.webmanifest",
   "http://qnvotech.com/favicon.ico",
+  "http://qnvotech.com/llms.txt",
   "http://www.qnvotech.com/llms.txt",
+  "http://www.qnvotech.com/favicon.ico",
   "https://www.qnvotech.com/",
   "https://www.qnvotech.com/about/",
   "https://www.qnvotech.com/images/hero-systems-800.avif",
@@ -405,11 +493,37 @@ if (process.env.CHECK_LIVE_CANONICAL === "1") {
       liveFailures.push(`${expected} returned ${apex.status}; expected 200 after the single 301`);
     }
   }
-  for (const file of LIVE_STATIC_FILES) {
+  for (const file of [...LIVE_STATIC_FILES, "robots.txt", "sitemap.xml"]) {
     const apexUrl = `${CANONICAL_ORIGIN}/${file}`;
     const apex = await fetchManual(apexUrl);
     if (apex.status !== 200) {
       liveFailures.push(`${apexUrl} returned ${apex.status}; expected 200`);
+    }
+  }
+  const homeLive = await fetch(`${CANONICAL_ORIGIN}/`);
+  const homeHtml = await homeLive.text();
+  if (!homeHtml.includes("4.9") || !homeHtml.includes("/reviews/")) {
+    liveFailures.push("homepage is missing the visible 4.9 reviews rating link");
+  }
+  const casesLive = await fetch(`${CANONICAL_ORIGIN}/case-studies/`);
+  const casesHtml = await casesLive.text();
+  if (/illustrative/i.test(casesHtml)) {
+    liveFailures.push("/case-studies/ still contains illustrative wording");
+  }
+  const useLive = await fetch(`${CANONICAL_ORIGIN}/use-cases/`);
+  const useHtml = await useLive.text();
+  for (const id of [
+    "customer-support",
+    "workflow-automation",
+    "invoice-processing",
+    "recruitment-screening",
+    "seo-content",
+    "product-recommendation",
+    "matrimonial-matchmaking",
+    "social-media-automation",
+  ]) {
+    if (!useHtml.includes(`id="${id}"`) && !useHtml.includes(`#${id}`)) {
+      liveFailures.push(`/use-cases/ is missing #${id}`);
     }
   }
   if (liveFailures.length) {

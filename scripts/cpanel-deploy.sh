@@ -40,6 +40,15 @@ sync_tree .next/standalone/node_modules "$APPDIR/node_modules"
 sync_tree .next/standalone/.next "$APPDIR/.next" static
 sync_tree .next/static "$APPDIR/.next/static"
 sync_tree public "$APPDIR/public"
+if [ -d content/public-root ]; then
+  mkdir -p "$APPDIR/content"
+  sync_tree content/public-root "$APPDIR/content/public-root"
+else
+  echo "ERROR - content/public-root missing after build"
+  exit 1
+fi
+# Clean after sync so cp-fallback cannot resurrect removed statics.
+/bin/sh scripts/cpanel/docroot-loose-files.sh "$APPDIR/public" "$APPDIR/public" public
 # Same document-root rule as scripts/cpanel/deploy.sh: folders only.
 publish_docroot_dirs "$APPDIR" "$APPDIR/public"
 /bin/sh scripts/cpanel/docroot-loose-files.sh "$APPDIR" "$APPDIR" approot

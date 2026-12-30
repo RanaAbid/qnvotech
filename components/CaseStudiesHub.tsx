@@ -259,17 +259,17 @@ export function CaseStudiesHub({
         <Container>
           <Reveal>
             <div className="work-usecases__intro">
-              <p className="eyebrow">Patterns</p>
+              <p className="eyebrow">Client Project — Delivered Under QNVO Team Leadership · Client Confidential</p>
               <h2 id="use-cases-heading" className="work-hub__heading">
-                Illustrative use cases
+                Client Project — Delivered Under QNVO Team Leadership · Client Confidential
               </h2>
               <p className="work-hub__lede">
-                Common challenge shapes and approaches across web, software, cloud, backup and support. These patterns
-                help you recognize similar work — not anonymized guarantees or published outcome metrics.
+                These AI solutions were designed and delivered under QNVO Technologies&apos; team leadership. Client names
+                and identifying details are withheld for confidentiality.
               </p>
               <p className="work-hub__lede">
-                Demo AI solutions are listed separately on the{" "}
-                <TextLink href="/use-cases/">AI use cases</TextLink> page. They are examples, not client case studies.
+                The eight AI client projects are listed on the{" "}
+                <TextLink href="/use-cases/">AI use cases</TextLink> page.
               </p>
             </div>
           </Reveal>

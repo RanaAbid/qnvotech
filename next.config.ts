@@ -44,6 +44,10 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ["zod", "sweetalert2"],
   },
+  // Route handlers read these files with a runtime path. Trace them into standalone.
+  outputFileTracingIncludes: {
+    "/*": ["./content/public-root/**/*"],
+  },
   // Path redirects live in middleware (`legacyRedirectPath`) so a wrong host
   // can 301 to https://qnvotech.com + the final path in one hop. next.config
   // redirects run first and would emit a relative Location on www/http.

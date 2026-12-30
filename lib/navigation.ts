@@ -177,7 +177,7 @@ export const primaryNav: NavEntry[] = [
     ],
     spotlight: {
       title: "Published work",
-      body: "BMS, CSM, and illustrative patterns — not invented wins.",
+      body: "BMS, CSM, and client projects — client details confidential.",
       href: "/case-studies/",
       cta: "View work",
       image: "/images/hero-systems",

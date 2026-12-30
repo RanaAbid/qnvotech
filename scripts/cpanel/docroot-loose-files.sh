@@ -1,7 +1,7 @@
 #!/bin/sh
 # Remove loose files that LiteSpeed would serve from the document root before
 # the canonical redirect can run. Folders stay. .htaccess stays.
-# Usage: sh docroot-loose-files.sh DEST EXPECTED [docroot|approot]
+# Usage: sh docroot-loose-files.sh DEST EXPECTED [docroot|approot|public]
 set -eu
 
 dest="${1:-}"
@@ -30,9 +30,19 @@ case "$dest_real" in
     ;;
 esac
 
+echo "CLEANUP TARGET $dest_real mode=$mode"
+
 # .user.ini and php.ini are cPanel PHP-handler files, not site content.
+# App public/ keeps only .htaccess. Loose statics there are served by LiteSpeed
+# before Passenger, which is how www /llms.txt stayed 200.
 allowed() {
   base="$1"
+  if [ "$mode" = "public" ]; then
+    case "$base" in
+      .htaccess) return 0 ;;
+    esac
+    return 1
+  fi
   case "$base" in
     .htaccess|.user.ini|php.ini) return 0 ;;
   esac

@@ -119,7 +119,7 @@ export const resourceGroups: ResourceGroup[] = [
   {
     id: "work-learning",
     title: "Work and learning",
-    body: "Published platforms, illustrative patterns and original writing.",
+    body: "Published platforms, confidential client projects and original writing.",
     items: [
       {
         title: "Case studies",

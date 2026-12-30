@@ -74,19 +74,19 @@ for (const job of logos) {
   await writeVariants(input, job.base, [job.maxWidth], { webpQuality: 78, avifQuality: 52 });
 }
 
-const og = join(root, "public/og-default.png");
+const og = join(root, "content/public-root/og-default.png");
 if (existsSync(og)) {
   await sharp(og)
     .resize({ width: 1200, withoutEnlargement: true })
     .png({ compressionLevel: 9, palette: true, quality: 80 })
-    .toFile(join(root, "public/og-default.tmp.png"));
+    .toFile(join(root, "content/public-root/og-default.tmp.png"));
   const { renameSync, unlinkSync } = await import("node:fs");
   try {
     unlinkSync(og);
   } catch {
     // ignore
   }
-  renameSync(join(root, "public/og-default.tmp.png"), og);
+  renameSync(join(root, "content/public-root/og-default.tmp.png"), og);
   const ogMeta = await sharp(og).metadata();
   console.log(`og-default.png -> ${Math.round((ogMeta.size ?? 0) / 1024)}KB`);
 }

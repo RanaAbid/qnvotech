@@ -10,6 +10,7 @@ import { Reveal } from "@/components/Motion";
 import { Container } from "@/components/ui";
 import { FaqStructuredData, StructuredData } from "@/components/JsonLd";
 import { industries } from "@/content/industries";
+import { reviewAggregate } from "@/content/reviews";
 import { faqs, processSteps, services, servicesInOrder } from "@/lib/data";
 import { LOGO_INTRO_STORAGE_KEY } from "@/lib/logo-intro";
 import { breadcrumbNode, pageMetadata, webPageNode } from "@/lib/seo";
@@ -79,6 +80,12 @@ export default async function HomePage() {
       <HeroPanel />
 
       <HomeMarquee items={loop.map((service) => service.title)} />
+
+      <p className="home-review-rating">
+        <Link href="/reviews/">
+          {reviewAggregate.ratingValue.toFixed(1)} average from {reviewAggregate.reviewCount} marketplace reviews
+        </Link>
+      </p>
 
       <ServicesFilmSection />
 

@@ -94,7 +94,8 @@ function exists(href) {
 const bad = [...found].filter((href) => !exists(href)).sort();
 
 const publicRoot = path.join(root, "public");
-const requiredAssets = [
+const publicRootPayload = path.join(root, "content", "public-root");
+const requiredRootPayload = [
   "favicon.ico",
   "favicon-16x16.png",
   "favicon-32x32.png",
@@ -103,11 +104,16 @@ const requiredAssets = [
   "android-chrome-192x192.png",
   "android-chrome-512x512.png",
   "og-default.png",
+];
+const requiredAssets = [
   "logo/qnvo-logo-horizontal-transparent.png",
   "logo/qnvo-logo-full-lockup-transparent.png",
   "videos/process-ambient.mp4",
 ];
-const missingAssets = requiredAssets.filter((asset) => !fs.existsSync(path.join(publicRoot, asset)));
+const missingAssets = [
+  ...requiredRootPayload.filter((asset) => !fs.existsSync(path.join(publicRootPayload, asset))),
+  ...requiredAssets.filter((asset) => !fs.existsSync(path.join(publicRoot, asset))),
+];
 
 const imageBases = new Set();
 for (const file of files) {

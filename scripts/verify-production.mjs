@@ -52,8 +52,10 @@ const assetFiles = [
   "public/images/hero-systems.avif",
   "public/images/hero-systems-800.avif",
   "public/logo/qnvo-logo-horizontal-transparent.webp",
-  "public/favicon.ico",
-  "public/og-default.png",
+  "content/public-root/favicon.ico",
+  "content/public-root/og-default.png",
+  "content/public-root/llms.txt",
+  "content/public-root/llms-full.txt",
   "public/icons/icon-ai-agents.svg",
 ];
 

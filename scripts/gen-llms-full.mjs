@@ -1,5 +1,5 @@
 /**
- * Generate public/llms-full.txt from published site content.
+ * Generate content/public-root/llms-full.txt from published site content.
  * Usage: node --import tsx scripts/gen-llms-full.mjs
  * (Prefer: npx tsx scripts/gen-llms-full.ts — this mjs loads via dynamic import of built data.)
  */
@@ -78,6 +78,6 @@ lines.push("- Rankings, revenue, uptime SLAs and invented client lists are not p
 lines.push("- Final fees and timelines belong in a written agreement.");
 lines.push("");
 
-const out = join(root, "public/llms-full.txt");
+const out = join(root, "content/public-root/llms-full.txt");
 writeFileSync(out, lines.join("\n"), "utf8");
 console.log(`Wrote ${out} (${lines.length} lines)`);

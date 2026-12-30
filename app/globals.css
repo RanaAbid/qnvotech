@@ -3107,6 +3107,21 @@ html.qnvo-intro-skip .logo-intro {
 }
 
 /* Home capability rail — navy signal band, no decorative geometry over text */
+.home-review-rating {
+  margin: 0;
+  padding: 0.75rem 1.25rem 0.15rem;
+  text-align: center;
+  font-size: 0.98rem;
+  font-weight: 600;
+  background: #ffffff;
+}
+
+.home-review-rating a {
+  color: #02285f;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 .marquee {
   --marquee-badge-w: 9.75rem;
   position: relative;
@@ -12650,6 +12665,27 @@ html.qnvo-consent-set .cookie-banner {
   align-items: center;
   gap: 0.85rem 1.1rem;
   margin: 1rem 0 1.15rem;
+}
+
+.review-stage__score-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.review-stage__score-link:hover .review-stage__score-value,
+.review-stage__score-link:focus-visible .review-stage__score-value {
+  text-decoration: underline;
+}
+
+.review-stage__score-plain {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.review-stage--page .review-stage__score-plain {
+  color: #02285f;
 }
 
 .review-stage__score-value {

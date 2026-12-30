@@ -131,7 +131,7 @@ export const faqs: Faq[] = [
   {
     question: "What does QNVO Technologies do?",
     answer:
-      "QNVO Technologies discusses software, AI, cloud, security, web, ecommerce, CMS platforms such as Shopify, WordPress and Wix, and related digital services across multiple industries. Each engagement is defined in writing. The Work page presents platform case studies and illustrative use cases. Measured results are published only when they are real and permissioned.",
+      "QNVO Technologies discusses software, AI, cloud, security, web, ecommerce, CMS platforms such as Shopify, WordPress and Wix, and related digital services across multiple industries. Each engagement is defined in writing. The Work page presents platform case studies and client projects delivered under QNVO team leadership. Client details are confidential. Measured results are published only when they are real and permissioned.",
   },
   {
     question: "Which industries do you write for?",
@@ -151,7 +151,7 @@ export const faqs: Faq[] = [
   {
     question: "Do you publish client names, prices or case studies?",
     answer:
-      "Starter prices are published on /pricing/. Testimonials are published on /reviews/. Team size and founding year are not published. The Work page presents BMS and CSM as platform case studies, plus illustrative use-case patterns. They are not framed as named QNVO client wins, and measured results are published only when they are real and permissioned.",
+      "Starter prices are published on /pricing/. Testimonials are published on /reviews/. Team size and founding year are not published. The Work page presents BMS and CSM as platform case studies, plus client projects delivered under QNVO team leadership. Client names and identifying details are withheld for confidentiality. Measured results are published only when they are real and permissioned.",
   },
   {
     question: "Will you guarantee rankings, revenue or compliance?",
@@ -282,12 +282,12 @@ export const caseStudyFaqs: Faq[] = [
   {
     question: "Are BMS, CSM or the use cases QNVO client wins?",
     answer:
-      "No. BMS and CSM are enterprise platform case studies. The use cases describe common problem shapes and approaches. Neither section invents named client wins, testimonials or outcome metrics. Measured results are published only when real and permissioned.",
+      "BMS and CSM are enterprise platform case studies. The use cases are client projects delivered under QNVO Technologies' team leadership. Client names and identifying details are withheld for confidentiality. Measured results are published only when real and permissioned.",
   },
   {
     question: "What are the use cases on this page?",
     answer:
-      "Use cases are illustrative engagement patterns — challenge and approach — mapped to QNVO service pages. They help buyers recognize similar workflows. They are not a public portfolio of anonymized guarantees.",
+      "These AI solutions were designed and delivered under QNVO Technologies' team leadership. Client names and identifying details are withheld for confidentiality.",
   },
   {
     question: "What kind of work does QNVO do on platforms like these?",

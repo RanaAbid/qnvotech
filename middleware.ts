@@ -52,7 +52,8 @@ function needsTrailingSlash(pathname: string): boolean {
 }
 
 function requestHost(request: NextRequest): string {
-  return (request.headers.get("host") ?? request.nextUrl.host).split(":")[0].trim().toLowerCase();
+  const forwarded = request.headers.get("x-forwarded-host")?.split(",")[0]?.trim();
+  return (forwarded || request.headers.get("host") || request.nextUrl.host).split(":")[0].trim().toLowerCase();
 }
 
 function requestIsHttp(request: NextRequest): boolean {

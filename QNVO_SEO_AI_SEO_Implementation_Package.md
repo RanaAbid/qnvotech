@@ -156,7 +156,7 @@ Do not treat automated sender addresses as the public contact inbox.
 
 - [Resources](https://qnvotech.com/resources/): Hub of public pages — delivery, services, work, insights and FAQs. No fake PDF library. 
 
-- [Case Studies](https://qnvotech.com/case-studies/): BMS and CSM platform studies plus illustrative use cases. No invented metrics. 
+- [Case Studies](https://qnvotech.com/case-studies/): BMS and CSM platform studies plus client projects delivered under QNVO team leadership. Client details confidential. No invented metrics. 
 
 - [Products](https://qnvotech.com/products/): QNVO software product catalog (eight products). 
 
@@ -403,7 +403,7 @@ Apply the same Service pattern to the other 20 service pages, using each page's 
     {
       "@type": "Question",
       "name": "What does QNVO Technologies do?",
-      "acceptedAnswer": {"@type": "Answer", "text": "QNVO Technologies discusses software, AI, cloud, security, web, ecommerce, CMS platforms such as Shopify, WordPress and Wix, and related digital services across multiple industries. Each engagement is defined in writing. The Work page presents platform case studies and illustrative use cases. Measured results are published only when they are real and permissioned."}
+      "acceptedAnswer": {"@type": "Answer", "text": "QNVO Technologies discusses software, AI, cloud, security, web, ecommerce, CMS platforms such as Shopify, WordPress and Wix, and related digital services across multiple industries. Each engagement is defined in writing. The Work page presents platform case studies and client projects delivered under QNVO team leadership. Client details are confidential. Measured results are published only when they are real and permissioned."}
     },
     {
       "@type": "Question",

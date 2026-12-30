@@ -28,7 +28,7 @@ export default function CaseStudiesPage() {
       ]}
       eyebrow="Work"
       title={title}
-      lede="QNVO Technologies presents two enterprise platforms in depth — BMS and CSM — then a set of illustrative use cases: common challenge shapes and approaches mapped to our service areas. None of these entries are named client wins. Measured results are published only with permission."
+      lede="QNVO Technologies presents two enterprise platforms in depth — BMS and CSM — then client projects delivered under QNVO team leadership. Client names and identifying details are withheld for confidentiality. Measured results are published only with permission."
       extraGraph={[
         {
           "@type": "CollectionPage",

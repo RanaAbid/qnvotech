@@ -31,6 +31,25 @@ const crumbs = [
   { name: "Use Cases", path: "/use-cases/" },
 ];
 
+const requiredUseCaseIds = [
+  "customer-support",
+  "workflow-automation",
+  "invoice-processing",
+  "recruitment-screening",
+  "seo-content",
+  "product-recommendation",
+  "matrimonial-matchmaking",
+  "social-media-automation",
+];
+if (aiUseCases.length !== 8) {
+  throw new Error(`use-cases data must contain 8 entries, found ${aiUseCases.length}`);
+}
+for (const id of requiredUseCaseIds) {
+  if (!aiUseCases.some((item) => item.id === id)) {
+    throw new Error(`use-cases data is missing #${id}`);
+  }
+}
+
 function CheckIcon() {
   return (
     <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2">

@@ -171,4 +171,4 @@ general terms.
    single `/case-studies/` page holds both profiles.
 4. **Wiring approval — DONE 2026-11-10:** copy is in `lib/data.ts` +
    `app/case-studies/page.tsx`, with FAQ + CollectionPage/ItemList/Service
-   + FAQPage JSON-LD. `public/llms.txt` lists the case studies page.
+   + FAQPage JSON-LD. `content/public-root/llms.txt` lists the case studies page.

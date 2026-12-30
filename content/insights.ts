@@ -593,14 +593,14 @@ export const insights: Insight[] = [
         ],
       },
       {
-        heading: "Illustrative scenarios (labelled illustrative)",
+        heading: "Planning scenarios",
         paragraphs: [
-          "These scenarios are illustrative planning examples — not quotes, client results, or promises:",
+          "These scenarios are planning examples — not quotes, client results, or promises:",
         ],
         bullets: [
-          "**Illustrative — small trading firm.** Off-the-shelf cloud ERP for a handful of users, one warehouse, standard invoicing: budget for subscription plus a small implementation and clean customer/item data. Custom build is usually unnecessary.",
-          "**Illustrative — mid-size with unique scheduling.** Keep a commercial finance core; extend or custom-build only the scheduling or settlement workflow that packages cannot record. Compare five-year seat fees against the extension cost.",
-          "**Illustrative — operations-first custom.** A focused custom system for orders and inventory first, finance later: higher upfront than a tiny SaaS plan, but clearer fit when per-seat fees would grow with every warehouse user.",
+          "**Planning example — small trading firm.** Off-the-shelf cloud ERP for a handful of users, one warehouse, standard invoicing: budget for subscription plus a small implementation and clean customer/item data. Custom build is usually unnecessary.",
+          "**Planning example — mid-size with unique scheduling.** Keep a commercial finance core; extend or custom-build only the scheduling or settlement workflow that packages cannot record. Compare five-year seat fees against the extension cost.",
+          "**Planning example — operations-first custom.** A focused custom system for orders and inventory first, finance later: higher upfront than a tiny SaaS plan, but clearer fit when per-seat fees would grow with every warehouse user.",
         ],
       },
       {
@@ -896,7 +896,7 @@ export const insights: Insight[] = [
           "The same word \"audit\" covers very different hours. Use this as a planning lens — still not a quote:",
         ],
         table: {
-          headers: ["Site type (illustrative)", "What usually drives hours", "Price pressure"],
+          headers: ["Site type (planning)", "What usually drives hours", "Price pressure"],
           rows: [
             ["Small business site (~30–100 URLs)", "Templates, redirects, basics", "Lower — often fits a fixed starter audit"],
             ["Marketing or content site (hundreds of URLs)", "Structure, cannibalisation, CWV", "Mid — more templates and priorities"],

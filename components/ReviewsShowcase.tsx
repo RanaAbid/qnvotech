@@ -62,9 +62,9 @@ export function ReviewsShowcase({ variant = "page" }: Props) {
         <div className="review-stage__intro">
           <Reveal variant="blur">
             <p className="anim-eyebrow review-stage__eyebrow">Client reviews</p>
-            <div
-              className="review-stage__score"
-              role="img"
+            <Link
+              href="/reviews/"
+              className="review-stage__score review-stage__score-link"
               aria-label={`${reviewAggregate.ratingValue} average from ${reviewAggregate.reviewCount} marketplace reviews`}
             >
               <span className="review-stage__score-value">{reviewAggregate.ratingValue.toFixed(1)}</span>
@@ -75,7 +75,12 @@ export function ReviewsShowcase({ variant = "page" }: Props) {
                   {freelancerAggregate.ratingValue.toFixed(1)} ({freelancerAggregate.reviewCount})
                 </p>
               </div>
-            </div>
+            </Link>
+            {variant === "home" ? (
+              <p className="review-stage__score-plain">
+                {reviewAggregate.ratingValue.toFixed(1)} average from {reviewAggregate.reviewCount} marketplace reviews
+              </p>
+            ) : null}
             <h2 id={headingId} className="anim-title review-stage__title font-display text-[1.85rem] font-bold leading-tight md:text-4xl">
               {variant === "home" ? "What clients wrote after delivery" : "Marketplace reviews for QNVO work"}
             </h2>
