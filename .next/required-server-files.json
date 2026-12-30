@@ -288,6 +288,11 @@
     "bundlePagesRouterDependencies": false,
     "configFileName": "next.config.ts",
     "skipTrailingSlashRedirect": true,
+    "outputFileTracingIncludes": {
+      "/*": [
+        "./content/public-root/**/*"
+      ]
+    },
     "turbopack": {
       "root": "/home/runner/work/qnvotech/qnvotech"
     }

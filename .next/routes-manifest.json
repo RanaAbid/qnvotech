@@ -987,6 +987,24 @@
       "namedRegex": "^/accessibility\\-statement(?:/)?$"
     },
     {
+      "page": "/android-chrome-192x192.png",
+      "regex": "^/android\\-chrome\\-192x192\\.png(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/android\\-chrome\\-192x192\\.png(?:/)?$"
+    },
+    {
+      "page": "/android-chrome-512x512.png",
+      "regex": "^/android\\-chrome\\-512x512\\.png(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/android\\-chrome\\-512x512\\.png(?:/)?$"
+    },
+    {
+      "page": "/apple-touch-icon.png",
+      "regex": "^/apple\\-touch\\-icon\\.png(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/apple\\-touch\\-icon\\.png(?:/)?$"
+    },
+    {
       "page": "/book-consultation",
       "regex": "^/book\\-consultation(?:/)?$",
       "routeKeys": {},
@@ -1011,10 +1029,40 @@
       "namedRegex": "^/cookies(?:/)?$"
     },
     {
+      "page": "/ebcd18246bbd00a95fcbc2f4db3c7d17.txt",
+      "regex": "^/ebcd18246bbd00a95fcbc2f4db3c7d17\\.txt(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/ebcd18246bbd00a95fcbc2f4db3c7d17\\.txt(?:/)?$"
+    },
+    {
       "page": "/faq",
       "regex": "^/faq(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/faq(?:/)?$"
+    },
+    {
+      "page": "/favicon-16x16.png",
+      "regex": "^/favicon\\-16x16\\.png(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/favicon\\-16x16\\.png(?:/)?$"
+    },
+    {
+      "page": "/favicon-32x32.png",
+      "regex": "^/favicon\\-32x32\\.png(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/favicon\\-32x32\\.png(?:/)?$"
+    },
+    {
+      "page": "/favicon-48x48.png",
+      "regex": "^/favicon\\-48x48\\.png(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/favicon\\-48x48\\.png(?:/)?$"
+    },
+    {
+      "page": "/favicon.ico",
+      "regex": "^/favicon\\.ico(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/favicon\\.ico(?:/)?$"
     },
     {
       "page": "/free-website-audit",
@@ -1041,10 +1089,28 @@
       "namedRegex": "^/insights(?:/)?$"
     },
     {
+      "page": "/llms-full.txt",
+      "regex": "^/llms\\-full\\.txt(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/llms\\-full\\.txt(?:/)?$"
+    },
+    {
+      "page": "/llms.txt",
+      "regex": "^/llms\\.txt(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/llms\\.txt(?:/)?$"
+    },
+    {
       "page": "/manifest.webmanifest",
       "regex": "^/manifest\\.webmanifest(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/manifest\\.webmanifest(?:/)?$"
+    },
+    {
+      "page": "/og-default.png",
+      "regex": "^/og\\-default\\.png(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/og\\-default\\.png(?:/)?$"
     },
     {
       "page": "/partners",

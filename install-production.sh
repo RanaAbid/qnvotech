@@ -109,6 +109,9 @@ if [ -d "$APPDIR" ]; then
   fi
 fi
 /bin/sh ./docroot-loose-files.sh "$DOCROOT" "$DOCROOT" "$mode"
+if [ -d "$APPDIR/public" ]; then
+  /bin/sh ./docroot-loose-files.sh "$APPDIR/public" "$APPDIR/public" public
+fi
 
 refresh_home_installer
 
@@ -133,6 +136,7 @@ fi
 
 canonical_failed=0
 check_www_redirect "https://www.qnvotech.com/llms.txt" "https://qnvotech.com/llms.txt" || canonical_failed=1
+check_www_redirect "https://www.qnvotech.com/llms-full.txt" "https://qnvotech.com/llms-full.txt" || canonical_failed=1
 check_www_redirect "https://www.qnvotech.com/favicon.ico" "https://qnvotech.com/favicon.ico" || canonical_failed=1
 if [ "$canonical_failed" -ne 0 ]; then
   echo "CANONICAL STATIC CHECK FAILED"
