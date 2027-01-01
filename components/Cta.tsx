@@ -30,20 +30,24 @@ export function Cta({
               {foundingNote ? (
                 <p className="anim-copy mt-4 w-full text-base leading-relaxed text-offwhite">
                   Founding clients: our first three clients get 40% off any one service.{" "}
-                  <Link href="/pricing/" className="font-semibold text-amber underline decoration-amber/70 underline-offset-[0.18em]">
+                  <Link
+                    href="/pricing/"
+                    className="font-semibold text-amber underline decoration-amber/70 underline-offset-[0.18em]"
+                    data-cta="section_pricing"
+                  >
                     See pricing
                   </Link>
                   .
                 </p>
               ) : null}
               <div className="anim-cta mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <Link href="/book-consultation/" className="btn btn-blue">
+                <Link href="/book-consultation/" className="btn btn-blue" data-cta="section_book">
                   Book a free consultation
                 </Link>
-                <Link href="/free-website-audit/" className="btn btn-white">
+                <Link href="/free-website-audit/" className="btn btn-white" data-cta="section_free_audit">
                   Free website audit
                 </Link>
-                <Link href={contactHref} className="btn btn-ghost">
+                <Link href={contactHref} className="btn btn-ghost" data-cta="section_contact">
                   Contact QNVO Technologies
                 </Link>
               </div>

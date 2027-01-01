@@ -319,7 +319,7 @@ export function Header() {
                             <Link href={entry.href} className="mega-foot-link" onClick={closeDesktop}>
                               View all {entry.label.toLowerCase()}
                             </Link>
-                            <Link href="/contact/" className="mega-foot-cta" onClick={closeDesktop}>
+                            <Link href="/contact/" className="mega-foot-cta" data-cta="mega_contact" onClick={closeDesktop}>
                               Discuss a project
                               <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4">
                                 <path d="M5 12h14M13 6l6 6-6 6" />
@@ -365,7 +365,7 @@ export function Header() {
           </nav>
 
           <div className="site-nav-actions">
-            <Link href="/contact/" className="btn btn-blue site-nav-cta" onClick={closeDesktop}>
+            <Link href="/contact/" className="btn btn-blue site-nav-cta" data-cta="header_contact" onClick={closeDesktop}>
               Discuss a project
             </Link>
             <button
@@ -470,7 +470,7 @@ export function Header() {
                 );
               })}
               <li>
-                <Link href="/contact/" className="site-mobile-cta" onClick={() => closeMobile(false)}>
+                <Link href="/contact/" className="site-mobile-cta" data-cta="header_mobile_contact" onClick={() => closeMobile(false)}>
                   Discuss a project
                 </Link>
               </li>

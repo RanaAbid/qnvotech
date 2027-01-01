@@ -60,5 +60,6 @@ export function clearConsent(): void {
     /* ignore */
   }
   document.documentElement.classList.remove("qnvo-consent-set");
+  updateConsentMode("essential");
   window.dispatchEvent(new Event(CONSENT_EVENT));
 }

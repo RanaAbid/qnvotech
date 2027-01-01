@@ -31,7 +31,7 @@ export default function NotFound() {
           <Link href="/services/" className="btn btn-ghost">
             Explore our services
           </Link>
-          <Link href="/contact/" className="btn btn-blue">
+          <Link href="/contact/" className="btn btn-blue" data-cta="not_found_contact">
             Contact QNVO Technologies
           </Link>
         </div>

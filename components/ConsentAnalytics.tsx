@@ -39,6 +39,7 @@ t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
 y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 })(window,document,"clarity","script",${JSON.stringify(CLARITY_PROJECT_ID)});`;
   document.head.appendChild(script);
+  window.clarity?.("consent");
 }
 
 /**
@@ -56,7 +57,11 @@ export function ConsentAnalytics({ gaId, nonce: layoutNonce = "" }: { gaId: stri
     setChoice(readConsent());
     const fromDom = document.body.dataset.cspNonce ?? "";
     setNonce(layoutNonce || fromDom);
-    const sync = () => setChoice(readConsent());
+    const sync = () => {
+      const next = readConsent();
+      setChoice(next);
+      if (next !== "accepted") window.clarity?.("consent", false);
+    };
     window.addEventListener(CONSENT_EVENT, sync);
     return () => window.removeEventListener(CONSENT_EVENT, sync);
   }, [layoutNonce]);

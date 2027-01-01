@@ -1,7 +1,4 @@
-"use client";
-
 import Link from "next/link";
-import { useRef, type PointerEvent as ReactPointerEvent } from "react";
 import { FaqList } from "@/components/FaqList";
 import { Reveal } from "@/components/Motion";
 import { Container, TextLink } from "@/components/ui";
@@ -71,47 +68,12 @@ function CategoryIcon({ category }: { category: string }) {
   );
 }
 
-function useTilt<T extends HTMLElement>() {
-  const ref = useRef<T | null>(null);
-
-  function onMove(event: ReactPointerEvent<T>) {
-    const node = ref.current;
-    if (!node) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const rect = node.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width;
-    const y = (event.clientY - rect.top) / rect.height;
-    node.style.setProperty("--tilt-x", `${((0.5 - y) * 8).toFixed(2)}deg`);
-    node.style.setProperty("--tilt-y", `${((x - 0.5) * 8).toFixed(2)}deg`);
-    node.style.setProperty("--glow-x", `${(x * 100).toFixed(1)}%`);
-    node.style.setProperty("--glow-y", `${(y * 100).toFixed(1)}%`);
-  }
-
-  function onLeave() {
-    const node = ref.current;
-    if (!node) return;
-    node.style.setProperty("--tilt-x", "0deg");
-    node.style.setProperty("--tilt-y", "0deg");
-    node.style.setProperty("--glow-x", "50%");
-    node.style.setProperty("--glow-y", "35%");
-  }
-
-  return { ref, onMove, onLeave };
-}
-
 function PlatformStudy({ item, index }: { item: CaseStudy; index: number }) {
-  const tilt = useTilt<HTMLElement>();
   const tone = index === 0 ? "navy" : "cyan";
 
   return (
     <Reveal variant={index === 0 ? "left" : "right"}>
-      <article
-        id={item.id}
-        ref={tilt.ref}
-        className={`work-platform work-platform--${tone} scroll-mt-36`}
-        onPointerMove={tilt.onMove}
-        onPointerLeave={tilt.onLeave}
-      >
+      <article id={item.id} className={`work-platform work-platform--${tone} scroll-mt-36`}>
         <div className="work-platform__banner">
           <span className="work-platform__orb work-platform__orb--a" aria-hidden="true" />
           <span className="work-platform__orb work-platform__orb--b" aria-hidden="true" />
@@ -153,7 +115,7 @@ function PlatformStudy({ item, index }: { item: CaseStudy; index: number }) {
 
           <p className="work-platform__note">{item.notClaimed}</p>
           <p className="work-platform__cta">
-            <Link href={contactHref({ topic: "case-studies" })} className="btn btn-blue">
+            <Link href={contactHref({ topic: "case-studies" })} className="btn btn-blue" data-cta="case_study_contact">
               Tell us about your platform
             </Link>
           </p>
@@ -164,18 +126,11 @@ function PlatformStudy({ item, index }: { item: CaseStudy; index: number }) {
 }
 
 function UseCaseCard({ item, index }: { item: UseCase; index: number }) {
-  const tilt = useTilt<HTMLElement>();
   const tone = categoryTone[item.category] ?? ((index % 5) + 1);
 
   return (
     <Reveal variant={index % 2 === 0 ? "rise" : "scale"}>
-      <article
-        id={item.id}
-        ref={tilt.ref}
-        className={`work-usecase work-usecase--t${tone} scroll-mt-36`}
-        onPointerMove={tilt.onMove}
-        onPointerLeave={tilt.onLeave}
-      >
+      <article id={item.id} className={`work-usecase work-usecase--t${tone} scroll-mt-36`}>
         <span className="work-usecase__glow" aria-hidden="true" />
         <span className="work-usecase__sheen" aria-hidden="true" />
         <span className="work-usecase__index" aria-hidden="true">
@@ -302,7 +257,7 @@ export function CaseStudiesHub({
               measured result is published later, it will be real and permissioned.
             </p>
             <p className="work-usecases__cta">
-              <Link href={contactHref({ topic: "case-studies" })} className="btn btn-blue">
+              <Link href={contactHref({ topic: "case-studies" })} className="btn btn-blue" data-cta="case_studies_contact">
                 Discuss a similar workflow
               </Link>
             </p>

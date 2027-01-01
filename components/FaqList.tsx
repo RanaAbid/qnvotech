@@ -5,8 +5,8 @@ export function FaqList({ items }: { items: Faq[] }) {
   return (
     <div className="grid gap-3">
       {items.map((item) => (
-        <details key={item.question} className="soft-card group px-5 py-2">
-          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 rounded-md py-3 font-display text-lg font-semibold text-navy [&::-webkit-details-marker]:hidden">
+        <details key={item.question} className="soft-card group">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 rounded-md px-5 py-3 font-display text-lg font-semibold text-navy [&::-webkit-details-marker]:hidden">
             <span>{item.question}</span>
             <span aria-hidden="true" className="text-blue group-open:hidden">
               +
@@ -15,7 +15,7 @@ export function FaqList({ items }: { items: Faq[] }) {
               −
             </span>
           </summary>
-          <p className="pb-4 leading-relaxed">
+          <p className="px-5 pb-4 leading-relaxed">
             <InsightProse text={item.answer} />
           </p>
         </details>

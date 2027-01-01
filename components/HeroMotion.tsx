@@ -268,7 +268,7 @@ export function HeroPanel() {
             })}
           </div>
           <div className="studio-hero-cta">
-            <Link href="/contact/" className="btn btn-blue">
+            <Link href="/contact/" className="btn btn-blue" data-cta="hero_contact">
               Start a project
             </Link>
             <Link href="/watch/" className="studio-hero-reel">

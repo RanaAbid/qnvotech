@@ -115,10 +115,10 @@ export default function UseCasesPage() {
                 {aiUseCaseNote}
               </p>
               <div className="uc-hero-actions" data-uc-hero-motion>
-                <Link href="/free-website-audit/" className="btn btn-white">
+                <Link href="/free-website-audit/" className="btn btn-white" data-cta="usecases_free_audit">
                   Get a Free Website Audit
                 </Link>
-                <Link href="/book-consultation/" className="btn btn-ghost">
+                <Link href="/book-consultation/" className="btn btn-ghost" data-cta="usecases_book">
                   Book a Consultation
                 </Link>
               </div>
@@ -268,10 +268,10 @@ export default function UseCasesPage() {
                 solution could help — no obligation.
               </p>
               <div className="uc-hero-actions">
-                <Link href="/free-website-audit/" className="btn btn-white">
+                <Link href="/free-website-audit/" className="btn btn-white" data-cta="usecases_close_audit">
                   Get a Free Audit
                 </Link>
-                <Link href="/contact/" className="btn btn-ghost">
+                <Link href="/contact/" className="btn btn-ghost" data-cta="usecases_contact">
                   Contact Us
                 </Link>
               </div>

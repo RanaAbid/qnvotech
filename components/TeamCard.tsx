@@ -20,7 +20,7 @@ function LinkedInIcon() {
 export function TeamCard({ member, variant = "compact", index = 0 }: Props) {
   if (variant === "founder") {
     return (
-      <article className="team-card team-card--founder group" style={{ ["--team-i" as string]: index }}>
+          <article className="team-card team-card--founder" style={{ ["--team-i" as string]: index }}>
         <div className="team-card__halo" aria-hidden="true" />
         <div className="team-card__media">
           <div className="team-card__ring" aria-hidden="true" />
@@ -31,7 +31,7 @@ export function TeamCard({ member, variant = "compact", index = 0 }: Props) {
               facePosition={member.facePosition}
               sizes="(min-width: 1024px) 180px, min(40vw, 280px)"
               priority
-              className="transition duration-700 ease-out group-hover:scale-[1.06]"
+              className="transition duration-700 ease-out"
             />
           </div>
         </div>
@@ -63,14 +63,14 @@ export function TeamCard({ member, variant = "compact", index = 0 }: Props) {
   }
 
   return (
-    <article className="team-card team-card--compact group">
+    <article className="team-card team-card--compact">
       <div className="team-card__avatar">
         <TeamPortrait
           slug={member.slug}
           name={member.name}
           facePosition={member.facePosition}
           sizes="112px"
-          className="transition duration-500 ease-out group-hover:scale-105"
+          className="transition duration-500 ease-out"
         />
       </div>
       <div className="team-card__body">

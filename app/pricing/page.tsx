@@ -104,10 +104,10 @@ export default function PricingPage() {
                   Jump to a line, scan delivery and inclusions, then book the tier that matches your written scope. A message starts a conversation — it is not a locked contract.
                 </p>
                 <div className="lead-price-hero__actions">
-                  <Link href="/book-consultation/" className="btn btn-blue">
+                  <Link href="/book-consultation/" className="btn btn-blue" data-cta="pricing_book">
                     Book consultation
                   </Link>
-                  <Link href="/free-website-audit/" className="btn btn-outline">
+                  <Link href="/free-website-audit/" className="btn btn-outline" data-cta="pricing_free_audit">
                     Free website audit
                   </Link>
                 </div>
@@ -234,6 +234,7 @@ export default function PricingPage() {
                           <Link
                             href="/book-consultation/"
                             className={`btn lead-price-tier__cta ${featured ? "btn-blue" : "btn-outline"}`}
+                            data-cta="pricing_tier_book"
                           >
                             Book {tier.name}
                           </Link>
@@ -268,7 +269,7 @@ export default function PricingPage() {
                 above; the discount is applied in your written quote. When the three spots are filled, this offer closes.
               </p>
               <div className="lead-price-founding__actions">
-                <Link href="/book-consultation/" className="btn btn-blue">
+                <Link href="/book-consultation/" className="btn btn-blue" data-cta="pricing_founding">
                   Claim a founding spot
                 </Link>
               </div>
@@ -288,10 +289,10 @@ export default function PricingPage() {
                 <a href={`mailto:${publicEmail}`}>{publicEmail}</a> or book a short consultation.
               </p>
               <div className="lead-price-close__actions">
-                <Link href="/book-consultation/" className="btn btn-blue">
+                <Link href="/book-consultation/" className="btn btn-blue" data-cta="pricing_close_book">
                   Book consultation
                 </Link>
-                <Link href={contactHref({ topic: "pricing" })} className="btn btn-white">
+                <Link href={contactHref({ topic: "pricing" })} className="btn btn-white" data-cta="pricing_contact">
                   Contact form
                 </Link>
               </div>

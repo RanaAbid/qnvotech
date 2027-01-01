@@ -1,7 +1,4 @@
-"use client";
-
 import Link from "next/link";
-import { useRef, type PointerEvent as ReactPointerEvent } from "react";
 import { PictureFill } from "@/components/OptimizedImage";
 import { Reveal } from "@/components/Motion";
 import { Container, TextLink } from "@/components/ui";
@@ -9,36 +6,6 @@ import type { Product } from "@/content/products";
 import { contactHref } from "@/lib/contact-links";
 
 const toneByIndex = [1, 2, 3, 4, 5, 1, 2, 3] as const;
-
-function useTilt<T extends HTMLElement>() {
-  const ref = useRef<T | null>(null);
-
-  function onMove(event: ReactPointerEvent<T>) {
-    const node = ref.current;
-    if (!node) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const rect = node.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width;
-    const y = (event.clientY - rect.top) / rect.height;
-    node.style.setProperty("--tilt-x", `${((0.5 - y) * 6).toFixed(2)}deg`);
-    node.style.setProperty("--tilt-y", `${((x - 0.5) * 7).toFixed(2)}deg`);
-    node.style.setProperty("--glow-x", `${(x * 100).toFixed(1)}%`);
-    node.style.setProperty("--glow-y", `${(y * 100).toFixed(1)}%`);
-    node.style.setProperty("--shine", `${(x * 100).toFixed(1)}%`);
-  }
-
-  function onLeave() {
-    const node = ref.current;
-    if (!node) return;
-    node.style.setProperty("--tilt-x", "0deg");
-    node.style.setProperty("--tilt-y", "0deg");
-    node.style.setProperty("--glow-x", "50%");
-    node.style.setProperty("--glow-y", "35%");
-    node.style.setProperty("--shine", "40%");
-  }
-
-  return { ref, onMove, onLeave };
-}
 
 function statusTone(status: Product["status"]) {
   switch (status) {
@@ -56,19 +23,13 @@ function statusTone(status: Product["status"]) {
 }
 
 function ProductFeature({ product, index }: { product: Product; index: number }) {
-  const tilt = useTilt<HTMLElement>();
   const tone = toneByIndex[index % toneByIndex.length];
   const flip = index % 2 === 1;
   const modules = product.modules.slice(0, 5);
 
   return (
     <Reveal variant={flip ? "right" : "left"}>
-      <article
-        ref={tilt.ref}
-        className={`products-feature products-feature--t${tone}${flip ? " products-feature--flip" : ""}`}
-        onPointerMove={tilt.onMove}
-        onPointerLeave={tilt.onLeave}
-      >
+      <article className={`products-feature products-feature--t${tone}${flip ? " products-feature--flip" : ""}`}>
         <span className="products-feature__glow" aria-hidden="true" />
         <span className="products-feature__sheen" aria-hidden="true" />
 
@@ -111,7 +72,7 @@ function ProductFeature({ product, index }: { product: Product; index: number })
           ) : null}
 
           <div className="products-feature__actions">
-            <Link href={`/products/${product.slug}/`} className="btn btn-blue">
+            <Link href={`/products/${product.slug}/`} className="btn btn-blue" data-cta="product_details">
               View {product.name} details
             </Link>
             {product.appUrl ? (

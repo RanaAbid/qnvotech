@@ -94,11 +94,11 @@ export function ServiceDetail({
               </h1>
               <p className="anim-copy mt-5 text-lg leading-relaxed text-offwhite md:text-xl">{service.summary}</p>
               <div className="anim-cta mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link href={contactHref({ service: service.slug })} className="btn btn-blue">
+                <Link href={contactHref({ service: service.slug })} className="btn btn-blue" data-cta="service_contact">
                   Discuss this service
                   <ArrowIcon />
                 </Link>
-                <Link href="/free-website-audit/" className="btn btn-white">
+                <Link href="/free-website-audit/" className="btn btn-white" data-cta="service_free_audit">
                   Free website audit
                   <ArrowIcon />
                 </Link>
@@ -233,6 +233,7 @@ export function ServiceDetail({
                       <Link
                         href="/book-consultation/"
                         className={`btn lead-price-tier__cta ${featured ? "btn-blue" : "btn-outline"}`}
+                        data-cta="service_tier_book"
                       >
                         Book {tier.name}
                       </Link>
@@ -448,7 +449,7 @@ export function ServiceDetail({
               <p className="svc-detail-rail-copy">
                 Share the workflow, users and systems involved. QNVO Technologies will say whether it fits this service area.
               </p>
-              <Link href={contactHref({ service: service.slug })} className="btn btn-blue w-full justify-center">
+              <Link href={contactHref({ service: service.slug })} className="btn btn-blue w-full justify-center" data-cta="service_rail_contact">
                 Contact
                 <ArrowIcon />
               </Link>

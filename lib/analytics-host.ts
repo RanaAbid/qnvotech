@@ -1,10 +1,13 @@
-/** Measurement is allowed only on the public canonical hosts. */
+/** Measurement is allowed only on the public apex host. www redirects there. */
 export function isAnalyticsHost(hostname: string): boolean {
-  const host = hostname.trim().toLowerCase();
-  return host === "qnvotech.com" || host === "www.qnvotech.com";
+  return hostname.trim().toLowerCase() === "qnvotech.com";
 }
 
 export function analyticsHostAllowed(): boolean {
   if (typeof window === "undefined") return false;
-  return isAnalyticsHost(window.location.hostname);
+  try {
+    return isAnalyticsHost(window.location.hostname);
+  } catch {
+    return false;
+  }
 }

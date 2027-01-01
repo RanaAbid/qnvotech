@@ -15,6 +15,7 @@ type FooterLink = {
   href: string;
   label: string;
   strong?: boolean;
+  cta?: string;
 };
 
 const companyLinks: FooterLink[] = [
@@ -37,10 +38,10 @@ const resourceLinks: FooterLink[] = [
 ];
 
 const startLinks: FooterLink[] = [
-  { href: "/free-website-audit/", label: "Free website audit", strong: true },
-  { href: "/book-consultation/", label: "Book consultation", strong: true },
-  { href: "/pricing/", label: "Pricing", strong: true },
-  { href: "/contact/", label: "Contact", strong: true },
+  { href: "/free-website-audit/", label: "Free website audit", strong: true, cta: "footer_free_audit" },
+  { href: "/book-consultation/", label: "Book consultation", strong: true, cta: "footer_book" },
+  { href: "/pricing/", label: "Pricing", strong: true, cta: "footer_pricing" },
+  { href: "/contact/", label: "Contact", strong: true, cta: "footer_contact_link" },
   { href: `mailto:${publicEmail}`, label: publicEmail },
 ];
 
@@ -102,7 +103,7 @@ function FooterLinkItem({ item }: { item: FooterLink }) {
   }
 
   return (
-    <Link className={className} href={item.href}>
+    <Link className={className} href={item.href} {...(item.cta ? { "data-cta": item.cta } : {})}>
       {item.label}
     </Link>
   );
@@ -179,7 +180,7 @@ export function Footer() {
               />
             </a>
           </p>
-          <Link href="/contact/" className="site-footer-cta">
+          <Link href="/contact/" className="site-footer-cta" data-cta="footer_contact">
             Discuss a project
           </Link>
         </div>

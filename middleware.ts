@@ -31,7 +31,7 @@ function contentSecurityPolicy(nonce: string, isLocal: boolean, mode: "enforce" 
     "form-action 'self'",
     "frame-ancestors 'none'",
     "frame-src https://challenges.cloudflare.com",
-    "connect-src 'self' https://challenges.cloudflare.com https://www.google-analytics.com https://region1.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://*.clarity.ms https://clarity.ms https://c.bing.com https://*.bing.com",
+    "connect-src 'self' https://challenges.cloudflare.com https://www.google.com https://www.google-analytics.com https://region1.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://*.clarity.ms https://clarity.ms https://c.bing.com https://*.bing.com",
     "manifest-src 'self'",
     "worker-src 'self'",
     "media-src 'self'",

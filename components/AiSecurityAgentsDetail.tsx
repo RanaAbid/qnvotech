@@ -107,11 +107,11 @@ export function AiSecurityAgentsDetail({
                 closes alerts alone and never changes settings.
               </p>
               <div className="asa-hero-cta">
-                <Link href="/book-consultation/" className="btn btn-blue">
+                <Link href="/book-consultation/" className="btn btn-blue" data-cta="asa_book">
                   Book a 15-min scoping call
                   <ArrowIcon />
                 </Link>
-                <Link href="/free-website-audit/" className="btn btn-white">
+                <Link href="/free-website-audit/" className="btn btn-white" data-cta="asa_free_audit">
                   Free website audit
                   <ArrowIcon />
                 </Link>

@@ -60,6 +60,7 @@ export function ServiceEngageBand({
             <Link
               href="/free-website-audit/"
               className="btn btn-blue svc-engage__cta"
+              data-cta="service_engage_audit"
               aria-describedby={priceId}
             >
               Request the free audit

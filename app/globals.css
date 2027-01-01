@@ -4007,14 +4007,6 @@ html.qnvo-intro-skip .logo-intro {
   pointer-events: none;
 }
 
-.about-letter:hover,
-.about-letter:focus-within {
-  transform: translateY(-5px);
-  border-color: rgba(0, 112, 232, 0.32);
-  box-shadow:
-    0 22px 44px rgba(2, 40, 95, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
-}
 
 .about-letter__glow {
   position: absolute;
@@ -4305,16 +4297,6 @@ html.qnvo-intro-skip .logo-intro {
   opacity: 0.85;
 }
 
-.about-standard-card:hover,
-.about-standard-card:focus-within {
-  transform: translateY(-4px);
-  background:
-    linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.06) 100%);
-  border-color: rgba(5, 213, 151, 0.4);
-  box-shadow:
-    0 18px 36px rgba(0, 0, 0, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
-}
 
 .about-standard-card__index {
   display: block;
@@ -8527,7 +8509,7 @@ html.qnvo-consent-set .cookie-banner {
     transform: translateX(5px);
   }
 
-  .soft-card:hover {
+  details.soft-card:hover {
     box-shadow:
       0 1px 0 rgba(255, 255, 255, 0.9) inset,
       0 18px 40px rgba(2, 40, 95, 0.12);
@@ -9658,41 +9640,9 @@ html.qnvo-consent-set .cookie-banner {
   }
 }
 
+
 @media (hover: hover) and (pointer: fine) {
-  .product-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 22px 44px rgba(2, 40, 95, 0.14);
-  }
-
-  .product-card:hover .product-card-media picture,
-  .product-card:hover .product-card-media img {
-    transform: scale(1.05);
-  }
-
-  .product-capability-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 18px 36px rgba(2, 40, 95, 0.12);
-  }
-
-  .product-capability-card:hover::before {
-    transform: scaleX(1);
-  }
-
-  .product-gallery-item:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 22px 40px rgba(2, 40, 95, 0.2);
-  }
-
-  .product-gallery-item:hover picture,
-  .product-gallery-item:hover img {
-    transform: scale(1.06);
-  }
-
-  .deliver-phase-inner:hover,
-  .deliver-expect-card:hover,
   .deliver-track-card:hover,
-  .partner-model-card:hover,
-  .partner-step-card:hover,
   .resource-card:hover {
     transform: translateY(-4px);
   }
@@ -10328,17 +10278,6 @@ html.qnvo-consent-set .cookie-banner {
   pointer-events: none;
 }
 
-.team-card--founder:hover {
-  transform: translateY(-8px);
-  border-color: rgba(0, 112, 232, 0.28);
-  box-shadow:
-    0 26px 48px rgba(2, 40, 95, 0.14),
-    0 0 0 1px rgba(5, 213, 151, 0.18);
-}
-
-.team-card--founder:hover::before {
-  transform: translateX(120%);
-}
 
 .team-card__halo {
   position: absolute;
@@ -10548,15 +10487,6 @@ html.qnvo-consent-set .cookie-banner {
   z-index: 2;
 }
 
-.team-card--compact:hover {
-  transform: translateY(-4px);
-  border-color: rgba(0, 112, 232, 0.28);
-  box-shadow: 0 18px 36px rgba(2, 40, 95, 0.12);
-}
-
-.team-card--compact:hover::before {
-  transform: scaleY(1);
-}
 
 .team-card__avatar {
   position: relative;
@@ -12111,25 +12041,6 @@ html.qnvo-consent-set .cookie-banner {
   opacity: 0;
 }
 
-.lead-price-tier:hover {
-  transform: translateY(-10px);
-  border-color: color-mix(in srgb, var(--tier-accent) 45%, transparent);
-  box-shadow: 0 32px 56px rgba(2, 40, 95, 0.16);
-}
-
-.lead-price-tier:hover::before {
-  transform: scaleX(1.02);
-}
-
-.lead-price-tier:hover .lead-price-tier__shine {
-  opacity: 1;
-  animation: lead-card-shine 0.9s ease forwards;
-}
-
-.lead-price-tier:hover .lead-price-tier__check {
-  transform: scale(1.08);
-  color: var(--tier-accent);
-}
 
 .lead-price-tier--featured {
   border-color: rgba(0, 112, 232, 0.28);
@@ -12146,9 +12057,6 @@ html.qnvo-consent-set .cookie-banner {
     z-index: 2;
   }
 
-  .lead-price-tier--featured:hover {
-    transform: translateY(-18px) scale(1.035);
-  }
 }
 
 .lead-price-tier--featured::before {
@@ -12748,12 +12656,6 @@ html.qnvo-consent-set .cookie-banner {
   animation-delay: calc(0.1s * var(--review-i, 0));
 }
 
-.review-card:hover,
-.review-card:focus-within {
-  transform: translateY(-4px);
-  border-color: rgba(5, 213, 151, 0.45);
-  box-shadow: 0 28px 56px rgba(0, 0, 0, 0.28);
-}
 
 .review-card__glow {
   pointer-events: none;
@@ -12767,9 +12669,6 @@ html.qnvo-consent-set .cookie-banner {
   transition: opacity 0.3s ease;
 }
 
-.review-card:hover .review-card__glow {
-  opacity: 1;
-}
 
 .review-card__head {
   display: grid;
@@ -13847,14 +13746,10 @@ main h3 + p,
     animation: insights-orb-b 12s ease-in-out infinite alternate;
   }
 
-  .insights-card:hover,
   .insights-card:focus-within {
-    transform: translateY(-4px);
     border-color: rgba(0, 112, 232, 0.18);
-    box-shadow: 0 20px 40px rgba(2, 40, 95, 0.12);
   }
 
-  .insights-card:hover .insights-card__accent,
   .insights-card:focus-within .insights-card__accent {
     transform: scaleY(1);
   }
@@ -14897,22 +14792,10 @@ main h3 + p,
     animation: work-orb-c 10s ease-in-out infinite alternate;
   }
 
-  .work-platform:hover {
-    box-shadow: 0 28px 56px rgba(2, 40, 95, 0.18);
-  }
-
-  .work-usecase:hover,
-  .work-usecase:focus-within {
-    transform: perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(-7px) scale(1.01);
-    box-shadow: 0 24px 44px rgba(2, 40, 95, 0.14);
-  }
-
-  .work-usecase:hover .work-usecase__sheen,
   .work-usecase:focus-within .work-usecase__sheen {
     transform: translateX(130%);
   }
 
-  .work-usecase:hover .work-usecase__icon,
   .work-usecase:focus-within .work-usecase__icon {
     transform: translateY(-3px) scale(1.04);
   }
@@ -15433,18 +15316,6 @@ main h3 + p,
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .products-feature:hover {
-    box-shadow: 0 34px 64px rgba(2, 40, 95, 0.24);
-  }
-
-  .products-feature:hover .products-feature__sheen {
-    transform: translateX(140%);
-  }
-
-  .products-feature:hover .products-feature__stage picture,
-  .products-feature:hover .products-feature__stage img {
-    transform: scale(1.06);
-  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

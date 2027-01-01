@@ -408,18 +408,6 @@
   }
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .asa-glass:hover,
-  .asa-tier:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 22px 44px rgba(2, 40, 95, 0.14);
-  }
-
-  .asa-job:hover .asa-job-index {
-    transform: translateY(-2px);
-    box-shadow: 0 0 0 6px rgba(1, 168, 210, 0.12);
-  }
-}
 
 @media (prefers-reduced-motion: no-preference) {
   .asa-hero-aurora {

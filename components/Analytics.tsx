@@ -1,7 +1,7 @@
 "use client";
 
 import { sendGAEvent } from "@next/third-parties/google";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useRef } from "react";
 import { analyticsHostAllowed } from "@/lib/analytics-host";
 
@@ -17,7 +17,6 @@ function sendPageView(url: string, gaId: string) {
 
 function AnalyticsRouteListener({ gaId }: { gaId: string }) {
   const pathname = usePathname();
-  const searchParams = useSearchParams();
   const skipInitial = useRef(true);
 
   useEffect(() => {
@@ -26,10 +25,9 @@ function AnalyticsRouteListener({ gaId }: { gaId: string }) {
       skipInitial.current = false;
       return;
     }
-    const query = searchParams?.toString();
-    const url = query ? `${pathname}?${query}` : pathname;
-    sendPageView(url, gaId);
-  }, [pathname, searchParams, gaId]);
+    const path = pathname.endsWith("/") ? pathname : `${pathname}/`;
+    sendPageView(path, gaId);
+  }, [pathname, gaId]);
 
   return null;
 }
